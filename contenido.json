@@ -208,6 +208,55 @@
       "nombre_corto": "Micrómetro 0,001"
     },
     {
+      "id": "reloj-comparador",
+      "seccion": "instrumentos",
+      "titulo": "Reloj comparador (cilindros del motor)",
+      "seo_titulo": "Reloj comparador online: simulador para medir cilindros del motor con alesómetro",
+      "seo_descripcion": "Simulador de alesómetro con reloj comparador de 0,01 mm. Pon el reloj a cero, mide los cilindros a tres alturas y dos ejes, calcula ovalización y conicidad y decide si rectificar o encamisar.",
+      "descripcion": "Pon el alesómetro a cero, mide los 4 cilindros a tres alturas y en dos ejes y decide: válido, rectificar a sobremedida o encamisar.",
+      "icono": "⏱️",
+      "archivo": "instrumentos/reloj-comparador.html",
+      "boton": "Abrir instrumento",
+      "reto": true,
+      "nivel": 3,
+      "puntos": 20,
+      "nombre_corto": "Reloj comparador",
+      "guia": {
+        "que_es": "El reloj comparador montado en un alesómetro es el instrumento que se usa en el taller para medir el diámetro interior de los cilindros del motor. No da la medida directamente: compara el cilindro con una cota de referencia, la nominal, con una apreciación de 0,01 mm. Con esas lecturas se calcula el desgaste, la ovalización y la conicidad, y se decide si el bloque es válido, si hay que rectificarlo a sobremedida o si hay que encamisarlo.",
+        "pasos": [
+          "Ajusta el micrómetro a la cota nominal del cilindro, mete el alesómetro en él y gira el bisel del reloj hasta dejar el 0 bajo la aguja.",
+          "Introduce el alesómetro en el cilindro y balancéalo de un lado a otro. Lee en el punto de retorno, donde la aguja se para y cambia de sentido: esa es la medida real.",
+          "Si la aguja queda a la izquierda del 0, el cilindro es más grande que la nominal; si queda a la derecha, es más pequeño.",
+          "Mide cada cilindro a tres alturas (arriba, en medio y abajo) y en dos ejes: A, paralelo al cigüeñal, y B, perpendicular.",
+          "Calcula la ovalización (diferencia entre A y B a la misma altura) y la conicidad (diferencia entre arriba y abajo en el mismo eje).",
+          "Compara el desgaste, la ovalización y la conicidad con las cotas del fabricante y decide: válido, rectificar a +0,25, +0,50 o +0,75, o encamisar."
+        ],
+        "ejemplo": "En un motor de 79,00 mm de cota nominal, el cilindro mide arriba 79,04 en el eje A y 79,11 en el eje B. La ovalización es 79,11 − 79,04 = 0,07 mm, mayor que el máximo de 0,05 mm, así que hay que rectificar. Con +0,25 el cilindro queda en 79,25 mm, que deja 0,14 mm para limpiar el desgaste: se rectifica a +0,25 y se montan pistones de esa sobremedida.",
+        "preguntas": [
+          {
+            "p": "¿Por qué se lee en el punto de retorno de la aguja?",
+            "r": "Porque al balancear el alesómetro dentro del cilindro, la medida más pequeña es la que corresponde a la posición perpendicular a las paredes, que es el diámetro real. Ese punto es donde la aguja se para y cambia de sentido."
+          },
+          {
+            "p": "¿Qué es la ovalización de un cilindro?",
+            "r": "Es la diferencia entre el diámetro medido en el eje paralelo al cigüeñal y el medido en el eje perpendicular, a la misma altura. Aparece porque el pistón empuja más contra un lado del cilindro."
+          },
+          {
+            "p": "¿Qué es la conicidad de un cilindro?",
+            "r": "Es la diferencia de diámetro entre la parte de arriba y la de abajo del cilindro en el mismo eje. Arriba suele haber más desgaste porque es donde hay más presión y temperatura."
+          },
+          {
+            "p": "¿Cuándo se rectifica y cuándo se encamisa un cilindro?",
+            "r": "Se rectifica a la menor sobremedida (+0,25, +0,50 o +0,75 mm) que deje margen suficiente para limpiar todo el desgaste. Si ni la mayor sobremedida basta, se encamisa: se mete una camisa nueva y se mecaniza a la cota del resto."
+          },
+          {
+            "p": "¿Si un solo cilindro necesita sobremedida, se rectifican todos?",
+            "r": "Sí. Lo habitual es rectificar todos los cilindros a la misma sobremedida para que el motor quede equilibrado, con un juego de pistones iguales."
+          }
+        ]
+      }
+    },
+    {
       "id": "taller-motor",
       "seccion": "mecanica",
       "titulo": "Taller 3D del motor",

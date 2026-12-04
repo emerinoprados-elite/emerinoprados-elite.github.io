@@ -80,6 +80,34 @@ Ejemplo: Si el cilindro marca 7,5 mm, el tambor 23 y coincide la raya 4 del noni
 
 **¿Cómo se lee el nonio del micrómetro?** Se busca la única raya del nonio que coincide exactamente con una raya del tambor. Su número son las milésimas que hay que sumar a la lectura de cilindro y tambor.
 
+### Reloj comparador (cilindros del motor)
+
+URL: https://emerinoprados-elite.github.io/instrumentos/reloj-comparador.html
+
+Simulador de alesómetro con reloj comparador de 0,01 mm. Pon el reloj a cero, mide los cilindros a tres alturas y dos ejes, calcula ovalización y conicidad y decide si rectificar o encamisar.
+
+El reloj comparador montado en un alesómetro es el instrumento que se usa en el taller para medir el diámetro interior de los cilindros del motor. No da la medida directamente: compara el cilindro con una cota de referencia, la nominal, con una apreciación de 0,01 mm. Con esas lecturas se calcula el desgaste, la ovalización y la conicidad, y se decide si el bloque es válido, si hay que rectificarlo a sobremedida o si hay que encamisarlo.
+
+Cómo se lee:
+1. Ajusta el micrómetro a la cota nominal del cilindro, mete el alesómetro en él y gira el bisel del reloj hasta dejar el 0 bajo la aguja.
+2. Introduce el alesómetro en el cilindro y balancéalo de un lado a otro. Lee en el punto de retorno, donde la aguja se para y cambia de sentido: esa es la medida real.
+3. Si la aguja queda a la izquierda del 0, el cilindro es más grande que la nominal; si queda a la derecha, es más pequeño.
+4. Mide cada cilindro a tres alturas (arriba, en medio y abajo) y en dos ejes: A, paralelo al cigüeñal, y B, perpendicular.
+5. Calcula la ovalización (diferencia entre A y B a la misma altura) y la conicidad (diferencia entre arriba y abajo en el mismo eje).
+6. Compara el desgaste, la ovalización y la conicidad con las cotas del fabricante y decide: válido, rectificar a +0,25, +0,50 o +0,75, o encamisar.
+
+Ejemplo: En un motor de 79,00 mm de cota nominal, el cilindro mide arriba 79,04 en el eje A y 79,11 en el eje B. La ovalización es 79,11 − 79,04 = 0,07 mm, mayor que el máximo de 0,05 mm, así que hay que rectificar. Con +0,25 el cilindro queda en 79,25 mm, que deja 0,14 mm para limpiar el desgaste: se rectifica a +0,25 y se montan pistones de esa sobremedida.
+
+**¿Por qué se lee en el punto de retorno de la aguja?** Porque al balancear el alesómetro dentro del cilindro, la medida más pequeña es la que corresponde a la posición perpendicular a las paredes, que es el diámetro real. Ese punto es donde la aguja se para y cambia de sentido.
+
+**¿Qué es la ovalización de un cilindro?** Es la diferencia entre el diámetro medido en el eje paralelo al cigüeñal y el medido en el eje perpendicular, a la misma altura. Aparece porque el pistón empuja más contra un lado del cilindro.
+
+**¿Qué es la conicidad de un cilindro?** Es la diferencia de diámetro entre la parte de arriba y la de abajo del cilindro en el mismo eje. Arriba suele haber más desgaste porque es donde hay más presión y temperatura.
+
+**¿Cuándo se rectifica y cuándo se encamisa un cilindro?** Se rectifica a la menor sobremedida (+0,25, +0,50 o +0,75 mm) que deje margen suficiente para limpiar todo el desgaste. Si ni la mayor sobremedida basta, se encamisa: se mete una camisa nueva y se mecaniza a la cota del resto.
+
+**¿Si un solo cilindro necesita sobremedida, se rectifican todos?** Sí. Lo habitual es rectificar todos los cilindros a la misma sobremedida para que el motor quede equilibrado, con un juego de pistones iguales.
+
 ## Mecánica
 
 Mecánica del automóvil para verla y practicarla. Empezamos por el motor de combustión: un taller 3D del motor de gasolina de cuatro tiempos para explorar sus piezas, montarlo en el orden correcto y diagnosticar averías. Irán llegando más sistemas del vehículo con los vídeos del canal.
