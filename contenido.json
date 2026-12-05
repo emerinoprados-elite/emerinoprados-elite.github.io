@@ -303,7 +303,10 @@
             "r": "El borne de mA es para corrientes pequeñas, hasta 200 mA. Para corrientes mayores, como las de las lámparas o los motores del coche, se usa el borne de 10A, que tiene su propio fusible."
           }
         ]
-      }
+      },
+      "otras_secciones": [
+        "electricidad"
+      ]
     },
     {
       "id": "taller-motor",

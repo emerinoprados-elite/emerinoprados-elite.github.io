@@ -37,7 +37,7 @@ ICONO_YT = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M23
 def items_de(sec_id):
     if sec_id == "juegos":
         return [i for i in ITEMS if i.get("reto")]
-    return [i for i in ITEMS if i["seccion"] == sec_id]
+    return [i for i in ITEMS if i["seccion"] == sec_id or sec_id in i.get("otras_secciones", [])]
 
 
 def id_video(url):
@@ -202,7 +202,7 @@ def portada():
     tarjetas_sec = "\n".join(f'''<a class="tarjeta sec" href="{s["id"]}/">
   <h3><span class="em" aria-hidden="true">{s["icono"]}</span>{e(s["titulo"])}</h3>
   <p>{e(s["resumen"])}</p>
-  <span class="estado{" listo" if items_de(s["id"]) else ""}">{"Próximamente" if s["id"] == "cursos" else f"{len(items_de(s['id']))} disponibles" if items_de(s["id"]) else "Próximamente"}</span>
+  <span class="estado{" listo" if items_de(s["id"]) else ""}">{"Próximamente" if s["id"] == "cursos" else (f"{len(items_de(s['id']))} disponibles" if len(items_de(s["id"])) > 1 else "1 disponible") if items_de(s["id"]) else "Próximamente"}</span>
 </a>''' for s in SECCIONES)
     cuerpo = f'''  <section class="heroe">
     <div>

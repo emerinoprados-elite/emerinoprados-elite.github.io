@@ -26,9 +26,16 @@ Mecánica del automóvil con simuladores interactivos: el motor de combustión e
 - [Mecánica: ver todo](https://emerinoprados-elite.github.io/mecanica/)
 - [Taller 3D del motor](https://emerinoprados-elite.github.io/taller-motor/): Simulador 3D del motor de combustión: explora sus 12 piezas, móntalo en el orden correcto y diagnostica averías reales de taller como la junta de culata o la correa de distribución. Vídeo: https://www.youtube.com/watch?v=MhGTzdtuEnA
 
+## Electricidad
+
+Electricidad básica y del automóvil: polímetro, ley de Ohm y circuitos, con práctica interactiva.
+
+- [Electricidad: ver todo](https://emerinoprados-elite.github.io/electricidad/)
+- [Polímetro (multímetro)](https://emerinoprados-elite.github.io/instrumentos/polimetro.html): Simulador de polímetro o multímetro: elige la escala y los bornes, mide tensión, intensidad y resistencia en circuitos serie, paralelo, mixto y con relé, y localiza averías eléctricas del automóvil.
+
 ## Próximamente
 
-Libro + Curso online, Simulador de averías, Electricidad, Vehículos eléctricos, Vehículos híbridos, Sistemas ADAS: en preparación, con sus vídeos.
+Libro + Curso online, Simulador de averías, Vehículos eléctricos, Vehículos híbridos, Sistemas ADAS: en preparación, con sus vídeos.
 
 ## Opcional
 
