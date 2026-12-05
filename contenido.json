@@ -258,7 +258,7 @@
     },
     {
       "id": "polimetro",
-      "seccion": "instrumentos",
+      "seccion": "electricidad",
       "titulo": "Polímetro (multímetro)",
       "seo_titulo": "Polímetro online: simulador para aprender a medir tensión, intensidad y resistencia",
       "seo_descripcion": "Simulador de polímetro o multímetro: elige la escala y los bornes, mide tensión, intensidad y resistencia en circuitos serie, paralelo, mixto y con relé, y localiza averías eléctricas del automóvil.",
@@ -303,10 +303,7 @@
             "r": "El borne de mA es para corrientes pequeñas, hasta 200 mA. Para corrientes mayores, como las de las lámparas o los motores del coche, se usa el borne de 10A, que tiene su propio fusible."
           }
         ]
-      },
-      "otras_secciones": [
-        "electricidad"
-      ]
+      }
     },
     {
       "id": "taller-motor",

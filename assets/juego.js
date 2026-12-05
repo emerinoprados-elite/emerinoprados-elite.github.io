@@ -5,7 +5,7 @@
   // juego:inicio (lo rellena herramientas/generar.py desde contenido.json)
   const PUNTOS = {"calibre": 10, "micrometro-centesimal": 15, "micrometro-milesimal": 20, "reloj-comparador": 20, "polimetro": 15};
   const NOMBRES = {"calibre": "Calibre", "micrometro-centesimal": "Micrómetro 0,01", "micrometro-milesimal": "Micrómetro 0,001", "reloj-comparador": "Reloj comparador", "polimetro": "Polímetro"};
-  const INSTRUMENTOS = ["calibre", "micrometro-centesimal", "micrometro-milesimal", "reloj-comparador", "polimetro"];
+  const INSTRUMENTOS = ["calibre", "micrometro-centesimal", "micrometro-milesimal", "reloj-comparador"];
   // juego:fin
   const NIVELES = [
     { id: "aprendiz", nombre: "Aprendiz", desde: 0, icono: "🔧" },

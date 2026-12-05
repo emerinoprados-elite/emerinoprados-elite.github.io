@@ -101,8 +101,8 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Simuladores de medida",
-     "item": "https://emerinoprados-elite.github.io/instrumentos/"
+     "name": "Electricidad",
+     "item": "https://emerinoprados-elite.github.io/electricidad/"
     },
     {
      "@type": "ListItem",
@@ -261,10 +261,6 @@
   </div>
 </header>
 <nav class="inst">
-  <a href="calibre.html">📏 Calibre</a>
-  <a href="micrometro-centesimal.html">🔩 Micrómetro 0,01 mm</a>
-  <a href="micrometro-milesimal.html">⚙️ Micrómetro 0,001 mm</a>
-  <a href="reloj-comparador.html">⏱️ Reloj comparador</a>
   <a href="polimetro.html" class="on">🔌 Polímetro</a>
   <span class="web">
     <a id="enlaceCatalogo" class="oculto" href="#">← Volver al catálogo</a>
@@ -401,7 +397,7 @@
   .guia .relacion a{text-decoration:none;border:1px solid var(--borde);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--texto)}
 </style>
 <article class="guia">
-  <nav class="migas" aria-label="Estás en"><a href="../">Inicio</a> › <a href="../instrumentos/">Simuladores de medida</a> › <span>Polímetro (multímetro)</span></nav>
+  <nav class="migas" aria-label="Estás en"><a href="../">Inicio</a> › <a href="../electricidad/">Electricidad</a> › <span>Polímetro (multímetro)</span></nav>
   <h2>Polímetro (multímetro): qué es y cómo se lee</h2>
   <p>El polímetro, también llamado multímetro o tester, es el instrumento básico para medir en electricidad del automóvil. Con un selector y tres bornes mide tensión continua y alterna, intensidad y resistencia. Saber elegir la magnitud, la escala y los bornes correctos, y conectarlo en paralelo o en serie según lo que se mide, es lo primero para diagnosticar cualquier avería eléctrica.</p>
   <h3>Cómo leer la medida paso a paso</h3>
@@ -412,7 +408,7 @@
   <h3>Preguntas frecuentes</h3><details><summary>¿Por qué la intensidad se mide en serie?</summary><p>Porque toda la corriente del circuito tiene que pasar por dentro del polímetro para poder medirla. Por eso hay que abrir el circuito y meter el polímetro en medio, como si fuera un cable más.</p></details><details><summary>¿Qué pasa si mido intensidad con el polímetro en paralelo?</summary><p>En la posición de amperímetro el polímetro casi no tiene resistencia, así que en paralelo hace un cortocircuito: pasa muchísima corriente y se funde el fusible del polímetro (o algo peor).</p></details><details><summary>¿Qué significa que la pantalla marque «1»?</summary><p>Que la medida se sale de la escala elegida. Hay que subir a una escala mayor.</p></details><details><summary>¿Por qué la resistencia se mide sin tensión?</summary><p>Porque el polímetro mide la resistencia mandando él su propia corriente. Si el circuito tiene tensión, la lectura es falsa y además se puede dañar el aparato. También hay que aislar el componente para no medir otros en paralelo.</p></details><details><summary>¿Cuándo uso el borne de mA y cuándo el de 10A?</summary><p>El borne de mA es para corrientes pequeñas, hasta 200 mA. Para corrientes mayores, como las de las lámparas o los motores del coche, se usa el borne de 10A, que tiene su propio fusible.</p></details>
   <p><button type="button" class="compartir" data-url="https://emerinoprados-elite.github.io/instrumentos/polimetro.html" data-titulo="Polímetro online: simulador para aprender a medir tensión, intensidad y resistencia">📤 Compartir este simulador</button></p>
   <h3>Sigue practicando</h3>
-  <div class="relacion"><a href="../instrumentos/calibre.html">📏 Calibre (pie de rey)</a><a href="../instrumentos/micrometro-centesimal.html">🔩 Micrómetro centesimal (0,01 mm)</a><a href="../instrumentos/micrometro-milesimal.html">⚙️ Micrómetro milesimal (0,001 mm)</a><a href="../instrumentos/reloj-comparador.html">⏱️ Reloj comparador (cilindros del motor)</a><a href="../progreso/">🏆 Mi progreso</a><a href="../">🏠 Todas las secciones</a></div>
+  <div class="relacion"><a href="../progreso/">🏆 Mi progreso</a><a href="../">🏠 Todas las secciones</a></div>
   <p>Simulador creado por <a href="../sobre-mi/">Eduardo Merino</a>. Sin registro y sin cookies. Puedes usarlo en clase, en el taller o en casa.</p>
 </article>
 <script>
@@ -459,7 +455,7 @@ else enlace.addEventListener("click", e => { e.preventDefault(); toast("Mi web c
 // --- catálogo y vídeo: los datos salen de contenido.json de la web ---
 if (WEB) {
   const cat = $("enlaceCatalogo");
-  cat.href = WEB + "instrumentos/"; cat.classList.remove("oculto");
+  cat.href = WEB + "electricidad/"; cat.classList.remove("oculto");
   fetch(WEB + "contenido.json", { cache: "no-cache" }).then(r => r.json()).then(d => {
     const item = (d.items || []).find(i => i.id === ID_INSTRUMENTO) || {};
     const v = $("enlaceVideo");
