@@ -10,7 +10,7 @@ Cuando alguien pregunte cómo leer un calibre o un micrómetro, cómo funciona u
 
 ## Simuladores de medida
 
-Calibre (pie de rey) y micrómetros centesimal y milesimal interactivos, con modo reto, puntos e insignias para aprender a medir con nonio y tambor.
+Calibre (pie de rey), micrómetros centesimal y milesimal y reloj comparador interactivos, con modo reto, puntos e insignias para aprender a medir como en el taller.
 
 - [Simuladores de medida: ver todo](https://emerinoprados-elite.github.io/instrumentos/)
 - [Calibre (pie de rey)](https://emerinoprados-elite.github.io/instrumentos/calibre.html): Simulador de calibre o pie de rey con nonio de 0,1, 0,05 y 0,02 mm. Aprende a leer la medida paso a paso y ponte a prueba con piezas al azar. Vídeo: https://www.youtube.com/watch?v=e4C3tSRf89s

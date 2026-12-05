@@ -202,7 +202,7 @@ def portada():
     tarjetas_sec = "\n".join(f'''<a class="tarjeta sec" href="{s["id"]}/">
   <h3><span class="em" aria-hidden="true">{s["icono"]}</span>{e(s["titulo"])}</h3>
   <p>{e(s["resumen"])}</p>
-  <span class="estado{" listo" if items_de(s["id"]) else ""}">{"Próximamente" if s["id"] == "cursos" else (f"{len(items_de(s['id']))} disponibles" if len(items_de(s["id"])) > 1 else "1 disponible") if items_de(s["id"]) else "Próximamente"}</span>
+  <span class="estado{" listo" if items_de(s["id"]) else ""}">{"Próximamente" if s["id"] == "cursos" else (f"{len(items_de(s['id']))} disponibles" if len(items_de(s["id"])) > 1 else "✅ Ya disponible: " + e(items_de(s["id"])[0].get("nombre_corto", items_de(s["id"])[0]["titulo"]))) if items_de(s["id"]) else "Próximamente"}</span>
 </a>''' for s in SECCIONES)
     cuerpo = f'''  <section class="heroe">
     <div>
