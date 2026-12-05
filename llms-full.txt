@@ -108,6 +108,34 @@ Ejemplo: En un motor de 79,00 mm de cota nominal, el cilindro mide arriba 79,04 
 
 **¿Si un solo cilindro necesita sobremedida, se rectifican todos?** Sí. Lo habitual es rectificar todos los cilindros a la misma sobremedida para que el motor quede equilibrado, con un juego de pistones iguales.
 
+### Polímetro (multímetro)
+
+URL: https://emerinoprados-elite.github.io/instrumentos/polimetro.html
+
+Simulador de polímetro o multímetro: elige la escala y los bornes, mide tensión, intensidad y resistencia en circuitos serie, paralelo, mixto y con relé, y localiza averías eléctricas del automóvil.
+
+El polímetro, también llamado multímetro o tester, es el instrumento básico para medir en electricidad del automóvil. Con un selector y tres bornes mide tensión continua y alterna, intensidad y resistencia. Saber elegir la magnitud, la escala y los bornes correctos, y conectarlo en paralelo o en serie según lo que se mide, es lo primero para diagnosticar cualquier avería eléctrica.
+
+Cómo se lee:
+1. Conecta siempre el cable negro en el borne COM.
+2. Para medir tensión o resistencia, pon el cable rojo en VΩ. Para medir intensidad, pon el rojo en mA si son menos de 200 mA, o en 10A si son más.
+3. Gira el selector a la magnitud que vas a medir: V⎓ para continua (batería, coche), V~ para alterna (enchufe de casa), Ω para resistencia o A para intensidad.
+4. Elige la escala más pequeña que sea mayor que lo que vas a medir. Si no sabes cuánto puede dar, empieza por la más alta y ve bajando.
+5. Mide la tensión en paralelo, con las puntas a los dos lados del componente. Mide la intensidad en serie, abriendo el circuito. Mide la resistencia sin tensión y con el componente aislado.
+6. Lee la pantalla con su unidad. Si sale un signo menos, tienes las puntas al revés: la roja va al lado positivo.
+
+Ejemplo: Para medir la tensión de la batería del coche (unos 12,6 V) pones el negro en COM y el rojo en VΩ, giras el selector a V⎓ y eliges la escala de 20 V, que es la más pequeña que supera los 12,6 V. Con las puntas en los bornes de la batería, la pantalla marca 12,60 V.
+
+**¿Por qué la intensidad se mide en serie?** Porque toda la corriente del circuito tiene que pasar por dentro del polímetro para poder medirla. Por eso hay que abrir el circuito y meter el polímetro en medio, como si fuera un cable más.
+
+**¿Qué pasa si mido intensidad con el polímetro en paralelo?** En la posición de amperímetro el polímetro casi no tiene resistencia, así que en paralelo hace un cortocircuito: pasa muchísima corriente y se funde el fusible del polímetro (o algo peor).
+
+**¿Qué significa que la pantalla marque «1»?** Que la medida se sale de la escala elegida. Hay que subir a una escala mayor.
+
+**¿Por qué la resistencia se mide sin tensión?** Porque el polímetro mide la resistencia mandando él su propia corriente. Si el circuito tiene tensión, la lectura es falsa y además se puede dañar el aparato. También hay que aislar el componente para no medir otros en paralelo.
+
+**¿Cuándo uso el borne de mA y cuándo el de 10A?** El borne de mA es para corrientes pequeñas, hasta 200 mA. Para corrientes mayores, como las de las lámparas o los motores del coche, se usa el borne de 10A, que tiene su propio fusible.
+
 ## Mecánica
 
 Mecánica del automóvil para verla y practicarla. Empezamos por el motor de combustión: un taller 3D del motor de gasolina de cuatro tiempos para explorar sus piezas, montarlo en el orden correcto y diagnosticar averías. Irán llegando más sistemas del vehículo con los vídeos del canal.

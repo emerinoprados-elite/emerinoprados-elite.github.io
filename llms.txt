@@ -17,6 +17,7 @@ Calibre (pie de rey) y micrómetros centesimal y milesimal interactivos, con mod
 - [Micrómetro centesimal (0,01 mm)](https://emerinoprados-elite.github.io/instrumentos/micrometro-centesimal.html): Simulador de micrómetro de exteriores de 0 a 25 mm con apreciación de 0,01 mm. Gira el tambor, aprende a leer cilindro y tambor y comprueba tu lectura. Vídeo: https://www.youtube.com/watch?v=Mvob1TLmi-Y
 - [Micrómetro milesimal (0,001 mm)](https://emerinoprados-elite.github.io/instrumentos/micrometro-milesimal.html): Simulador de micrómetro de 0,001 mm con nonio. Aprende a leer cilindro, tambor y nonio hasta la micra y ponte a prueba con piezas al azar. Vídeo: https://www.youtube.com/watch?v=Mvob1TLmi-Y
 - [Reloj comparador (cilindros del motor)](https://emerinoprados-elite.github.io/instrumentos/reloj-comparador.html): Simulador de alesómetro con reloj comparador de 0,01 mm. Pon el reloj a cero, mide los cilindros a tres alturas y dos ejes, calcula ovalización y conicidad y decide si rectificar o encamisar.
+- [Polímetro (multímetro)](https://emerinoprados-elite.github.io/instrumentos/polimetro.html): Simulador de polímetro o multímetro: elige la escala y los bornes, mide tensión, intensidad y resistencia en circuitos serie, paralelo, mixto y con relé, y localiza averías eléctricas del automóvil.
 
 ## Mecánica
 
