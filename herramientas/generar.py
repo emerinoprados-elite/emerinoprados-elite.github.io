@@ -75,7 +75,7 @@ def pie(r):
     return f'''<footer class="pie">
   <div class="botones">{yt("yt peq", "Ver en YouTube")}{yt("peq", "🔔 Suscríbete", "suscribir")}</div>
   <img src="{r}assets/marca_agua.png" alt="{AUTOR} · {LEMA}" width="117" height="35"><br>
-  Mecánica, motor y electricidad con simuladores interactivos · © {datetime.date.today().year} {AUTOR}
+  Mecánica, motor y electricidad con simuladores interactivos · © {datetime.date.today().year} {AUTOR} · <a href="{r}privacidad/">Privacidad</a>
 </footer>'''
 
 
@@ -629,6 +629,7 @@ if __name__ == "__main__":
     pagina_contacto()
     pagina_fija("progreso", "Mi progreso", f"Tu nivel, tus insignias y tu racha diaria en los retos de {AUTOR}.",
                 scripts=("assets/juego.js", "assets/progreso.js"), indexar=False)
+    pagina_fija("privacidad", "Política de privacidad", f"Política de privacidad de la web, el aula virtual y la aplicación Atenea de {AUTOR}: sin cookies ni datos personales.")
     pagina_fija("sobre-mi", "Sobre mí", f"Quién es {AUTOR}, por qué hace estos simuladores de mecánica y electricidad y cómo contactar.")
     for i in ITEMS:
         if i.get("guia"):

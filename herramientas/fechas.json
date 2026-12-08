@@ -1,78 +1,82 @@
 {
  "index.html": {
-  "hash": "b34f481c472c",
-  "fecha": "2026-12-05"
+  "hash": "862449aa58de",
+  "fecha": "2026-12-08"
  },
  "cursos/index.html": {
-  "hash": "b0c50cf295e1",
-  "fecha": "2026-10-27"
+  "hash": "a0debd2554bf",
+  "fecha": "2026-12-08"
  },
  "instrumentos/index.html": {
-  "hash": "27f6d24938c3",
-  "fecha": "2026-12-05"
+  "hash": "9316d82f011d",
+  "fecha": "2026-12-08"
  },
  "averias/index.html": {
-  "hash": "73d04da48dd4",
-  "fecha": "2026-10-20"
+  "hash": "553f5d08faf7",
+  "fecha": "2026-12-08"
  },
  "mecanica/index.html": {
-  "hash": "47744c7e38a1",
-  "fecha": "2026-10-20"
+  "hash": "2239aa74383f",
+  "fecha": "2026-12-08"
  },
  "electricidad/index.html": {
-  "hash": "b474413da6ee",
-  "fecha": "2026-12-05"
+  "hash": "10dcecfae4fd",
+  "fecha": "2026-12-08"
  },
  "electricos/index.html": {
-  "hash": "51298b8b35b6",
-  "fecha": "2026-10-20"
+  "hash": "ef14634246d6",
+  "fecha": "2026-12-08"
  },
  "hibridos/index.html": {
-  "hash": "543e653db5b5",
-  "fecha": "2026-10-20"
+  "hash": "551e0a9b3831",
+  "fecha": "2026-12-08"
  },
  "adas/index.html": {
-  "hash": "868a4cafb83b",
-  "fecha": "2026-10-20"
+  "hash": "bb4463e188e0",
+  "fecha": "2026-12-08"
  },
  "videos/index.html": {
-  "hash": "5c495b908fbd",
-  "fecha": "2026-12-05"
+  "hash": "532cd2f2401b",
+  "fecha": "2026-12-08"
  },
  "contacto/index.html": {
-  "hash": "bf477a53485f",
-  "fecha": "2026-10-27"
+  "hash": "c40565d0b537",
+  "fecha": "2026-12-08"
  },
  "progreso/index.html": {
-  "hash": "f6de898868fe",
-  "fecha": "2026-10-20"
+  "hash": "bf0384304a0e",
+  "fecha": "2026-12-08"
+ },
+ "privacidad/index.html": {
+  "hash": "9e846eabcb18",
+  "fecha": "2026-12-08"
  },
  "sobre-mi/index.html": {
-  "hash": "85e93cb5aba1",
-  "fecha": "2026-10-27"
+  "hash": "d50cccf33c46",
+  "fecha": "2026-12-08"
  },
  "instrumentos/calibre.html": {
-  "hash": "99aff4c5f1d0",
-  "fecha": "2026-12-05"
+  "hash": "f31dc2df92b3",
+  "fecha": "2026-12-08"
  },
  "instrumentos/micrometro-centesimal.html": {
-  "hash": "ac5eb111ec17",
-  "fecha": "2026-12-05"
+  "hash": "59aab69ea5e0",
+  "fecha": "2026-12-08"
  },
  "instrumentos/micrometro-milesimal.html": {
-  "hash": "b53b481512d9",
-  "fecha": "2026-12-05"
+  "hash": "f543b86b4c46",
+  "fecha": "2026-12-08"
  },
  "instrumentos/reloj-comparador.html": {
-  "hash": "e726de118813",
-  "fecha": "2026-12-05"
+  "hash": "c250650973e2",
+  "fecha": "2026-12-08"
  },
  "instrumentos/polimetro.html": {
-  "hash": "8b4920a7dd54",
-  "fecha": "2026-12-05"
+  "hash": "b68a0a5aa092",
+  "fecha": "2026-12-08"
  },
  "taller-motor/index.html": {
-  "hash": "83f6ff4146c1",
-  "fecha": "2026-10-20"
+  "hash": "6f9f3667e79a",
+  "fecha": "2026-12-08"
  }
 }

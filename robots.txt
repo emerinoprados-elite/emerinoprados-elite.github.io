@@ -59,4 +59,4 @@ Allow: /
 User-agent: YandexBot
 Allow: /
 
-Sitemap: https://emerinoprados-elite.github.io/sitemap.xml
+Sitemap: https://tallerelite.org/sitemap.xml

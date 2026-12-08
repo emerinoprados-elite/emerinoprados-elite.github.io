@@ -7,7 +7,7 @@ Web estática para GitHub Pages: HTML, CSS y JS propios, sin frameworks.
 1. **`contenido.json`**
    - `"canal"`: URL del canal, por ejemplo `https://www.youtube.com/@TuNombre`. Activa todos los botones de YouTube y "Suscríbete".
    - `"video"` de cada instrumento: URL del vídeo cuando esté publicado. Activa "Ver el vídeo" y lo inserta en el catálogo.
-   - `"web"`: dirección final, por ejemplo `https://emerinoprados-elite.github.io/` (informativo).
+   - `"web"`: dirección final, por ejemplo `https://tallerelite.org/` (informativo).
 2. **`const WEB_PERSONAL = ""`** en cada archivo de `instrumentos/`: la misma dirección de la web. Hace que el instrumento, descargado como archivo suelto, siga enlazando con la web y su vídeo. Dentro de la web ya funciona aunque esté vacía.
 
 ## Cómo se actualiza
