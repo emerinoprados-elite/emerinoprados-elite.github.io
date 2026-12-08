@@ -357,20 +357,162 @@
   "aula": "https://aula.tallerelite.org/",
   "cursos": [
     {
+      "id": "fundamentos",
+      "titulo": "Fundamentos de mecánica y electricidad del automóvil",
+      "icono": "🔧",
+      "descripcion": "La base para empezar desde cero: cómo funciona el motor, sus circuitos, la suspensión, la dirección, la transmisión y los frenos, y los circuitos eléctricos del coche. Está basado en las clases que doy como profesor, pero es formación no reglada: no es un ciclo oficial ni lo imparte ningún centro educativo.",
+      "horas": 60,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "Mecánica",
+          "temas": [
+            {
+              "t": "El motor de combustión interna"
+            },
+            {
+              "t": "Elementos del motor"
+            },
+            {
+              "t": "Circuitos auxiliares del motor"
+            },
+            {
+              "t": "Suspensión, dirección y ruedas"
+            },
+            {
+              "t": "Sistemas de transmisión y frenado"
+            }
+          ]
+        },
+        {
+          "nombre": "Electricidad",
+          "temas": [
+            {
+              "t": "Circuitos eléctricos básicos"
+            },
+            {
+              "t": "Circuitos de carga y arranque"
+            },
+            {
+              "t": "Circuitos eléctricos auxiliares: alumbrado, señalización y maniobra"
+            },
+            {
+              "t": "Sistema de encendido",
+              "pendiente": true
+            },
+            {
+              "t": "Cuadro de instrumentos, bocina y alumbrado interior",
+              "pendiente": true
+            },
+            {
+              "t": "Limpiaparabrisas y lavaparabrisas",
+              "pendiente": true
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "alta-tension",
       "titulo": "Vehículos híbridos y eléctricos: alta tensión",
       "icono": "⚡",
-      "descripcion": "Trabajo seguro con la alta tensión de los vehículos híbridos y eléctricos: componentes, riesgos y procedimientos en el taller.",
-      "estado": "disponible",
-      "url": "https://aula.tallerelite.org/"
+      "descripcion": "Cómo funcionan los vehículos electrificados y cómo se trabaja con seguridad en su sistema de alta tensión: batería, motores eléctricos, electrónica de potencia, carga y climatización.",
+      "horas": 40,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Por qué se electrifica el automóvil"
+            },
+            {
+              "t": "Tipos de vehículo electrificado y arquitecturas híbridas"
+            },
+            {
+              "t": "Seguridad en alta tensión"
+            },
+            {
+              "t": "El camino de la energía"
+            },
+            {
+              "t": "Batería de alta tensión y BMS"
+            },
+            {
+              "t": "Máquinas eléctricas de tracción"
+            },
+            {
+              "t": "Electrónica de potencia"
+            },
+            {
+              "t": "Configuración de componentes"
+            },
+            {
+              "t": "Funcionamiento y operativa por tipo de vehículo"
+            },
+            {
+              "t": "Sistemas de carga"
+            },
+            {
+              "t": "Gestión térmica y climatización"
+            },
+            {
+              "t": "Sistema de frenado"
+            },
+            {
+              "t": "Conducción eficiente"
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "adas",
-      "titulo": "Sistemas ADAS",
+      "titulo": "Sistemas ADAS de ayuda a la conducción",
       "icono": "📡",
-      "descripcion": "Sistemas de ayuda a la conducción: cámaras, radares, sensores y su calibración.",
-      "estado": "preparacion",
-      "url": ""
+      "descripcion": "Qué son los sistemas de ayuda a la conducción, cómo ven el entorno con cámaras, radar y otros sensores, qué exige la normativa y cómo se diagnostican y calibran en el taller.",
+      "horas": 30,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Qué son los ADAS y por qué importan"
+            },
+            {
+              "t": "Mapa de funciones ADAS"
+            },
+            {
+              "t": "Sensores I: cámaras y ultrasonidos"
+            },
+            {
+              "t": "Sensores II: radar y LiDAR"
+            },
+            {
+              "t": "Cómo decide y actúa el coche"
+            },
+            {
+              "t": "Normativa: qué es obligatorio"
+            },
+            {
+              "t": "Euro NCAP: cómo se evalúan los ADAS"
+            },
+            {
+              "t": "Diagnosis de ADAS en el taller"
+            },
+            {
+              "t": "Calibración de sensores"
+            },
+            {
+              "t": "Reparaciones que afectan a los ADAS"
+            },
+            {
+              "t": "Epílogo: lo que viene"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -326,33 +326,49 @@ def acceso_cursos():
         <h2>📩 Solicita acceso gratuito</h2>
         <p>Escríbeme a <a href="mailto:{e(CORREO)}?subject={quote('Acceso a Autoaprendizaje')}">{e(CORREO)}</a> diciéndome qué curso te interesa y te doy de alta en el aula.</p>
         <ul class="incluye">{"".join(f"<li><span aria-hidden='true'>{ic}</span><b>{t}.</b> {x}</li>" for ic, t, x in INCLUYE)}</ul>
-        <p class="aviso">Proyecto educativo personal, gratuito y sin ánimo de lucro.</p>
+        <p class="aviso">Proyecto educativo personal, gratuito y sin ánimo de lucro. Formación no reglada.</p>
         <div class="botones"><a class="btn prim" href="mailto:{e(CORREO)}?subject={quote('Acceso a Autoaprendizaje')}">📩 Pedir acceso</a>{f'<a class="btn" href="{e(AULA)}" target="_blank" rel="noopener">🎓 Ya tengo acceso: entrar al aula ↗</a>' if AULA else ""}</div>
       </div>
     </div>'''
 
 
 def tarjetas_cursos():
-    """Elementos de aprendizaje: los cursos del aula Moodle. Se rellenan en "cursos" de contenido.json
-    ("estado": "disponible" o "preparacion")."""
+    """Elementos de aprendizaje: los cursos del aula Moodle, en "cursos" de contenido.json.
+    Cada curso: titulo, icono, descripcion, horas, estado ("disponible" o "elaboracion") y bloques de temas
+    (un tema con "pendiente": true sale marcado «en preparación»). Al pulsar el curso se despliega su ficha."""
     cursos = D.get("cursos", [])
     if not cursos:
         return ""
-    def boton(c):
-        if c.get("estado") == "disponible" and c.get("url"):
-            return f'<a class="btn prim" href="{e(c["url"])}" target="_blank" rel="noopener">Entrar al curso ↗</a>'
-        return '<span class="btn" aria-disabled="true">En preparación</span>'
-    def marca(c):
-        return "" if c.get("estado") == "disponible" else ' <span class="prox">Próximamente</span>'
-    tarjetas = "".join(f'''<article class="tarjeta">
-  <h3><span class="em" aria-hidden="true">{c.get("icono", "🎓")}</span>{e(c["titulo"])}{marca(c)}</h3>
-  <p>{e(c["descripcion"])}</p>
-  <div class="botones">{boton(c)}</div>
-</article>''' for c in cursos)
+    def temas(c):
+        out, n = [], 0
+        for bl in c.get("bloques", []):
+            lis = []
+            for tm in bl["temas"]:
+                n += 1
+                extra = ' <span class="pend">en preparación</span>' if tm.get("pendiente") else ""
+                lis.append(f'<li value="{n}">{e(tm["t"])}{extra}</li>')
+            cab = f'<h4>{e(bl["nombre"])}</h4>' if bl.get("nombre") else ""
+            out.append(f'{cab}<ol class="temas">{"".join(lis)}</ol>')
+        return "".join(out)
+    def estado(c):
+        return '<span class="prox">Disponible</span>' if c.get("estado") == "disponible" else '<span class="prox">En elaboración</span>'
+    def ficha(c):
+        asunto = quote(f"Acceso al curso: {c['titulo']}")
+        return f'''<details class="curso" id="{e(c["id"])}">
+  <summary><span class="em" aria-hidden="true">{c.get("icono", "🎓")}</span><span class="curso-tit">{e(c["titulo"])}</span>{estado(c)}</summary>
+  <div class="curso-ficha">
+    <p>{e(c["descripcion"])}</p>
+    <p class="curso-horas">⏱️ <b>{c["horas"]} horas</b> de autoaprendizaje · Formación no reglada</p>
+    <h3>Temas</h3>
+    {temas(c)}
+    <div class="botones"><a class="btn prim" href="mailto:{e(CORREO)}?subject={asunto}">📩 Pedir acceso a este curso</a></div>
+  </div>
+</details>'''
     return f'''
     <section class="seccion" id="elementos-de-aprendizaje">
       <h2>Elementos de aprendizaje</h2>
-      <div class="rejilla">{tarjetas}</div>
+      <p>Pulsa en un curso para ver de qué trata, sus horas y sus temas. Todos están en elaboración: voy añadiendo temas poco a poco.</p>
+      <div class="cursos">{"".join(ficha(c) for c in cursos)}</div>
     </section>'''
 
 
@@ -579,7 +595,7 @@ def llms():
             corto.append(f"\n## {s['titulo']}\n\n{s['intro']}\n\n- [{s['titulo']}]({WEB}juegos/)\n- [Mi progreso]({WEB}progreso/)\n")
             continue
         if s["id"] == "cursos":
-            lista = "\n".join(f"- {c['titulo']}" + ("" if c.get("estado") == "disponible" else " (en preparación)") for c in D.get("cursos", []))
+            lista = "\n".join(f"- {c['titulo']}" + f" ({c.get('horas', '?')} h" + ("" if c.get("estado") == "disponible" else ", en elaboración") + ")" for c in D.get("cursos", []))
             corto.append(f"\n## {s['titulo']}\n\n{s['intro']} Acceso gratuito escribiendo a {CORREO}.\n\n- [{s['titulo']}]({WEB}cursos/)\n{lista}\n")
             continue
         if not it:

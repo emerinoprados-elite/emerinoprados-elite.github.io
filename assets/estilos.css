@@ -155,3 +155,20 @@ a.tarjeta.sec:hover{transform:translateY(-3px);border-color:var(--naranja)}
 .incluye li span{font-size:20px;flex:none}
 .pasos-compra li{margin-bottom:8px}
 .prox{display:inline-block;vertical-align:middle;margin-left:8px;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--borde);color:var(--texto2)}
+/* Autoaprendizaje: fichas desplegables de los cursos */
+.cursos{display:grid;gap:14px;margin-top:14px}
+.curso{background:var(--panel);border:1px solid var(--borde);border-radius:18px;box-shadow:var(--sombra)}
+.curso[open]{border-color:var(--naranja)}
+.curso summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:16px 18px;font-weight:800;font-size:18px}
+.curso summary::-webkit-details-marker{display:none}
+.curso summary::after{content:"▾";margin-left:auto;color:var(--texto2);transition:transform .2s}
+.curso[open] summary::after{transform:rotate(180deg)}
+.curso summary .em{font-size:24px}
+.curso summary .prox{margin-left:4px}
+.curso-ficha{padding:0 18px 18px}
+.curso-ficha .botones{margin-top:16px}
+.curso-ficha h3{margin:16px 0 6px}
+.curso-ficha h4{margin:12px 0 4px;color:var(--naranja)}
+.curso-horas{font-size:16px}
+.temas{margin:0;padding-left:26px;display:grid;gap:4px}
+.temas .pend{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px dashed var(--borde);color:var(--texto2);margin-left:6px}
