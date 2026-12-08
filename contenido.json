@@ -13,9 +13,9 @@
     {
       "id": "cursos",
       "menu": "Cursos",
-      "titulo": "Libro + Curso online",
+      "titulo": "Autoaprendizaje",
       "icono": "🎓",
-      "seo_titulo": "Libro impreso + curso online de mecánica y electricidad del automóvil",
+      "seo_titulo": "Autoaprendizaje: libro impreso + curso online de mecánica y electricidad del automóvil",
       "resumen": "Libro impreso de mecánica y electricidad del automóvil con acceso a su curso online en Moodle: vídeos, autoevaluaciones, medallas y diploma.",
       "intro": "Cada libro impreso incluye el acceso a su curso online en la plataforma Moodle. Estudias con el libro en la mano y practicas en la plataforma con vídeos explicativos, autoevaluaciones al final de cada tema, medallas según avanzas y un diploma al terminar."
     },
@@ -359,7 +359,7 @@
       "id": "curso-online",
       "titulo": "Acceso al curso online",
       "icono": "🎓",
-      "descripcion": "Si ya tienes tu Libro + Curso online, entra aquí a la plataforma del curso con tu usuario y contraseña.",
+      "descripcion": "Si ya tienes tu Autoaprendizaje, entra aquí a la plataforma del curso con tu usuario y contraseña.",
       "url": ""
     }
   ]

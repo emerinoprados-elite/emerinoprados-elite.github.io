@@ -211,7 +211,7 @@ def portada():
       <p>Simuladores interactivos, vídeos explicativos y cursos online del profesor {AUTOR} para aprender mecánica, electricidad, vehículos eléctricos e híbridos y sistemas ADAS. Sin registro y desde el móvil en el taller o el ordenador en casa.</p>
       <div class="botones">
         <a class="btn prim" href="instrumentos/">📏 Probar los simuladores</a>
-        <a class="btn" href="cursos/">📘 Libro + Curso online</a>
+        <a class="btn" href="cursos/">📘 Autoaprendizaje</a>
         {yt("yt", "Ver el canal")}
       </div>
     </div>
@@ -318,7 +318,7 @@ INCLUYE = [("📘", "Libro impreso", "Te lo envío a casa en papel, listo para e
 
 OFERTA_LIBRO = f'''<div class="oferta">
       <div class="oferta-txt">
-        <h2>📘 Libro + Curso online <span class="prox">Próximamente</span></h2>
+        <h2>📘 Autoaprendizaje <span class="prox">Próximamente</span></h2>
         <p>Un libro impreso que te llega a casa con tu acceso personal a la plataforma del curso en Moodle.</p>
         <ul class="incluye">{"".join(f"<li><span aria-hidden='true'>{ic}</span><b>{t}.</b> {x}</li>" for ic, t, x in INCLUYE)}</ul>
         <p class="aviso">🛠️ <b>En preparación.</b> Los libros y la plataforma del curso estarán disponibles muy pronto. Si te interesa, escríbeme y te aviso en cuanto estén disponibles.</p>
