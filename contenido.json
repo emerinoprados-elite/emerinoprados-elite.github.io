@@ -417,6 +417,7 @@
       "titulo": "Vehículos híbridos y eléctricos: alta tensión",
       "icono": "⚡",
       "descripcion": "Cómo funcionan los vehículos electrificados y cómo se trabaja con seguridad en su sistema de alta tensión: batería, motores eléctricos, electrónica de potencia, carga y climatización.",
+      "url": "https://aula.tallerelite.org/course/view.php?id=2",
       "horas": 40,
       "estado": "elaboracion",
       "bloques": [
@@ -471,6 +472,7 @@
       "titulo": "Sistemas ADAS de ayuda a la conducción",
       "icono": "📡",
       "descripcion": "Qué son los sistemas de ayuda a la conducción, cómo ven el entorno con cámaras, radar y otros sensores, qué exige la normativa y cómo se diagnostican y calibran en el taller.",
+      "url": "https://aula.tallerelite.org/course/view.php?id=3",
       "horas": 30,
       "estado": "elaboracion",
       "bloques": [
