@@ -14,8 +14,8 @@ Autoaprendizaje es mi proyecto educativo personal: cursos online de mecánica y 
 
 - [Autoaprendizaje](https://tallerelite.org/cursos/)
 - Fundamentos de mecánica y electricidad del automóvil (33 h, en proceso)
-- Vehículos híbridos y eléctricos: alta tensión (39 h, en proceso)
-- Sistemas ADAS de ayuda a la conducción (31 h, en proceso)
+- Vehículos híbridos y eléctricos: alta tensión (40 h, en proceso)
+- Sistemas ADAS de ayuda a la conducción (30 h, en proceso)
 
 ## Simuladores de medida
 
