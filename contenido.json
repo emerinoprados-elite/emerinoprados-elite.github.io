@@ -361,7 +361,7 @@
       "titulo": "Fundamentos de mecánica y electricidad del automóvil",
       "icono": "🔧",
       "descripcion": "La base para empezar desde cero: cómo funciona el motor, sus circuitos, la suspensión, la dirección, la transmisión y los frenos, y los circuitos eléctricos del coche. Está basado en las clases que doy como profesor, pero es formación no reglada: no es un ciclo oficial ni lo imparte ningún centro educativo.",
-      "horas": 31,
+      "horas": 33,
       "estado": "elaboracion",
       "bloques": [
         {
@@ -471,7 +471,7 @@
       "titulo": "Sistemas ADAS de ayuda a la conducción",
       "icono": "📡",
       "descripcion": "Qué son los sistemas de ayuda a la conducción, cómo ven el entorno con cámaras, radar y otros sensores, qué exige la normativa y cómo se diagnostican y calibran en el taller.",
-      "horas": 30,
+      "horas": 31,
       "estado": "elaboracion",
       "bloques": [
         {
