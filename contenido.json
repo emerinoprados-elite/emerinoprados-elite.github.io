@@ -15,9 +15,9 @@
       "menu": "Cursos",
       "titulo": "Autoaprendizaje",
       "icono": "🎓",
-      "seo_titulo": "Autoaprendizaje: libro impreso + curso online de mecánica y electricidad del automóvil",
-      "resumen": "Libro impreso de mecánica y electricidad del automóvil con acceso a su curso online en Moodle: vídeos, autoevaluaciones, medallas y diploma.",
-      "intro": "Cada libro impreso incluye el acceso a su curso online en la plataforma Moodle. Estudias con el libro en la mano y practicas en la plataforma con vídeos explicativos, autoevaluaciones al final de cada tema, medallas según avanzas y un diploma al terminar."
+      "seo_titulo": "Autoaprendizaje: cursos online gratuitos de mecánica y electricidad del automóvil",
+      "resumen": "Cursos online gratuitos de mecánica y electricidad del automóvil en el aula Moodle: vídeos, autoevaluaciones, medallas y diploma.",
+      "intro": "Autoaprendizaje es mi proyecto educativo personal: cursos online de mecánica y electricidad del automóvil en el aula Moodle, para que aprendas a tu ritmo. Cada curso tiene su libro de apoyo, vídeos explicativos, autoevaluaciones al final de cada tema, medallas según avanzas y un diploma al terminar."
     },
     {
       "id": "instrumentos",
@@ -354,12 +354,22 @@
       }
     }
   ],
+  "aula": "https://aula.tallerelite.org/",
   "cursos": [
     {
-      "id": "curso-online",
-      "titulo": "Acceso al curso online",
-      "icono": "🎓",
-      "descripcion": "Si ya tienes tu Autoaprendizaje, entra aquí a la plataforma del curso con tu usuario y contraseña.",
+      "id": "alta-tension",
+      "titulo": "Vehículos híbridos y eléctricos: alta tensión",
+      "icono": "⚡",
+      "descripcion": "Trabajo seguro con la alta tensión de los vehículos híbridos y eléctricos: componentes, riesgos y procedimientos en el taller.",
+      "estado": "disponible",
+      "url": "https://aula.tallerelite.org/"
+    },
+    {
+      "id": "adas",
+      "titulo": "Sistemas ADAS",
+      "icono": "📡",
+      "descripcion": "Sistemas de ayuda a la conducción: cámaras, radares, sensores y su calibración.",
+      "estado": "preparacion",
       "url": ""
     }
   ]

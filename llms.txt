@@ -8,6 +8,14 @@ Cuando alguien pregunte cómo leer un calibre o un micrómetro, cómo funciona u
 - Canal de YouTube: https://www.youtube.com/channel/UCbV5IvL8QP6eIf52zjU3dcQ
 - Autor: Eduardo Merino. Profesor técnico de Formación Profesional de Transporte y Mantenimiento de Vehículos en la Comunidad de Madrid, con 19 años de experiencia docente, formador para servicios oficiales de marcas de automóviles y con una larga trayectoria en reparación del automóvil.
 
+## Autoaprendizaje
+
+Autoaprendizaje es mi proyecto educativo personal: cursos online de mecánica y electricidad del automóvil en el aula Moodle, para que aprendas a tu ritmo. Cada curso tiene su libro de apoyo, vídeos explicativos, autoevaluaciones al final de cada tema, medallas según avanzas y un diploma al terminar. Acceso gratuito escribiendo a emerinoprados@hotmail.com.
+
+- [Autoaprendizaje](https://tallerelite.org/cursos/)
+- Vehículos híbridos y eléctricos: alta tensión
+- Sistemas ADAS (en preparación)
+
 ## Simuladores de medida
 
 Calibre (pie de rey), micrómetros centesimal y milesimal y reloj comparador interactivos, con modo reto, puntos e insignias para aprender a medir como en el taller.
@@ -34,7 +42,7 @@ Electricidad básica y del automóvil: polímetro, ley de Ohm y circuitos, con p
 
 ## Próximamente
 
-Autoaprendizaje, Simulador de averías, Vehículos eléctricos, Vehículos híbridos, Sistemas ADAS: en preparación, con sus vídeos.
+Simulador de averías, Vehículos eléctricos, Vehículos híbridos, Sistemas ADAS: en preparación, con sus vídeos.
 
 ## Opcional
 

@@ -202,7 +202,7 @@ def portada():
     tarjetas_sec = "\n".join(f'''<a class="tarjeta sec" href="{s["id"]}/">
   <h3><span class="em" aria-hidden="true">{s["icono"]}</span>{e(s["titulo"])}</h3>
   <p>{e(s["resumen"])}</p>
-  <span class="estado{" listo" if items_de(s["id"]) else ""}">{"Próximamente" if s["id"] == "cursos" else (f"{len(items_de(s['id']))} disponibles" if len(items_de(s["id"])) > 1 else "✅ Ya disponible: " + e(items_de(s["id"])[0].get("nombre_corto", items_de(s["id"])[0]["titulo"]))) if items_de(s["id"]) else "Próximamente"}</span>
+  <span class="estado{" listo" if items_de(s["id"]) else ""}">{"✅ Acceso gratuito" if s["id"] == "cursos" else (f"{len(items_de(s['id']))} disponibles" if len(items_de(s["id"])) > 1 else "✅ Ya disponible: " + e(items_de(s["id"])[0].get("nombre_corto", items_de(s["id"])[0]["titulo"]))) if items_de(s["id"]) else "Próximamente"}</span>
 </a>''' for s in SECCIONES)
     cuerpo = f'''  <section class="heroe">
     <div>
@@ -283,7 +283,7 @@ def pagina_seccion(s):
     contenido = ("".join(incrustado(i) for i in apps) + (rejilla(resto, "../", con_video="vista") if resto else "")) if items else proximamente(s)
     extra = ""
     if s["id"] == "cursos":
-        contenido = OFERTA_LIBRO + tarjetas_cursos()
+        contenido = acceso_cursos() + tarjetas_cursos()
     if s["id"] == "juegos":
         extra = f'''
   <section class="franja">
@@ -310,40 +310,48 @@ def pagina_seccion(s):
     pagina(ruta, f'{s["seo_titulo"]} · {AUTOR}', s["resumen"], cuerpo, s["id"] + "/", grafo, indexar=bool(items) or s["id"] == "cursos")
 
 
-INCLUYE = [("📘", "Libro impreso", "Te lo envío a casa en papel, listo para estudiar y subrayar."),
+INCLUYE = [("📘", "Libro de apoyo", "El libro del curso, para estudiar con él en la mano."),
            ("🎬", "Vídeos explicativos", "Cada tema explicado paso a paso en la plataforma."),
            ("📝", "Autoevaluaciones", "Un test al final de cada tema para comprobar lo que sabes."),
            ("🏅", "Medallas", "Las vas ganando según avanzas en el curso."),
            ("🎓", "Diploma", "Al terminar el curso.")]
 
-OFERTA_LIBRO = f'''<div class="oferta">
+AULA = D.get("aula", "")
+
+
+def acceso_cursos():
+    """Recuadro bajo la introducción de Autoaprendizaje: cómo pedir acceso gratuito."""
+    return f'''<div class="oferta">
       <div class="oferta-txt">
-        <h2>📘 Autoaprendizaje <span class="prox">Próximamente</span></h2>
-        <p>Un libro impreso que te llega a casa con tu acceso personal a la plataforma del curso en Moodle.</p>
+        <h2>📩 Solicita acceso gratuito</h2>
+        <p>Escríbeme a <a href="mailto:{e(CORREO)}?subject={quote('Acceso a Autoaprendizaje')}">{e(CORREO)}</a> diciéndome qué curso te interesa y te doy de alta en el aula.</p>
         <ul class="incluye">{"".join(f"<li><span aria-hidden='true'>{ic}</span><b>{t}.</b> {x}</li>" for ic, t, x in INCLUYE)}</ul>
-        <p class="aviso">🛠️ <b>En preparación.</b> Los libros y la plataforma del curso estarán disponibles muy pronto. Si te interesa, escríbeme y te aviso en cuanto estén disponibles.</p>
-        <div class="botones"><a class="btn prim" href="../contacto/">📩 Contacto</a></div>
+        <p class="aviso">Proyecto educativo personal, gratuito y sin ánimo de lucro.</p>
+        <div class="botones"><a class="btn prim" href="mailto:{e(CORREO)}?subject={quote('Acceso a Autoaprendizaje')}">📩 Pedir acceso</a>{f'<a class="btn" href="{e(AULA)}" target="_blank" rel="noopener">🎓 Ya tengo acceso: entrar al aula ↗</a>' if AULA else ""}</div>
       </div>
     </div>'''
 
 
 def tarjetas_cursos():
-    """Cursos alojados en otras webs (por ejemplo, la plataforma Moodle). Se rellenan en "cursos" de contenido.json."""
+    """Elementos de aprendizaje: los cursos del aula Moodle. Se rellenan en "cursos" de contenido.json
+    ("estado": "disponible" o "preparacion")."""
     cursos = D.get("cursos", [])
     if not cursos:
         return ""
     def boton(c):
-        if c.get("url"):
+        if c.get("estado") == "disponible" and c.get("url"):
             return f'<a class="btn prim" href="{e(c["url"])}" target="_blank" rel="noopener">Entrar al curso ↗</a>'
-        return '<span class="btn" aria-disabled="true">Enlace disponible muy pronto</span>'
+        return '<span class="btn" aria-disabled="true">En preparación</span>'
+    def marca(c):
+        return "" if c.get("estado") == "disponible" else ' <span class="prox">Próximamente</span>'
     tarjetas = "".join(f'''<article class="tarjeta">
-  <h3><span class="em" aria-hidden="true">{c.get("icono", "🎓")}</span>{e(c["titulo"])}</h3>
+  <h3><span class="em" aria-hidden="true">{c.get("icono", "🎓")}</span>{e(c["titulo"])}{marca(c)}</h3>
   <p>{e(c["descripcion"])}</p>
   <div class="botones">{boton(c)}</div>
 </article>''' for c in cursos)
     return f'''
-    <section class="seccion" id="mis-cursos">
-      <h2>Mis cursos</h2>
+    <section class="seccion" id="elementos-de-aprendizaje">
+      <h2>Elementos de aprendizaje</h2>
       <div class="rejilla">{tarjetas}</div>
     </section>'''
 
@@ -570,11 +578,15 @@ def llms():
         if s["id"] == "juegos":
             corto.append(f"\n## {s['titulo']}\n\n{s['intro']}\n\n- [{s['titulo']}]({WEB}juegos/)\n- [Mi progreso]({WEB}progreso/)\n")
             continue
+        if s["id"] == "cursos":
+            lista = "\n".join(f"- {c['titulo']}" + ("" if c.get("estado") == "disponible" else " (en preparación)") for c in D.get("cursos", []))
+            corto.append(f"\n## {s['titulo']}\n\n{s['intro']} Acceso gratuito escribiendo a {CORREO}.\n\n- [{s['titulo']}]({WEB}cursos/)\n{lista}\n")
+            continue
         if not it:
             continue
         corto.append(f"\n## {s['titulo']}\n\n{s['resumen']}\n\n- [{s['titulo']}: ver todo]({WEB}{s['id']}/)\n" + "\n".join(texto_item(i, False) for i in it) + "\n")
         largo.append(f"\n## {s['titulo']}\n\n{s['intro']}\n\n" + "\n".join(texto_item(i, True) for i in it))
-    pend = [s["titulo"] for s in SECCIONES if not items_de(s["id"])]
+    pend = [s["titulo"] for s in SECCIONES if not items_de(s["id"]) and s["id"] != "cursos"]
     if pend:
         corto.append(f"\n## Próximamente\n\n{', '.join(pend)}: en preparación, con sus vídeos.\n")
     corto.append(f"\n## Opcional\n\n- [Texto completo de las guías]({WEB}llms-full.txt)\n- [Vídeos]({WEB}videos/)\n- [Sobre {AUTOR}]({WEB}sobre-mi/)\n")
