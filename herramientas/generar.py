@@ -317,6 +317,7 @@ INCLUYE = [("📘", "Libro de apoyo", "El libro del curso, para estudiar con él
            ("🎓", "Diploma", "Al terminar el curso.")]
 
 AULA = D.get("aula", "")
+ENTRAR_AULA = AULA.rstrip("/") + "/login/index.php" if AULA else ""
 
 
 def acceso_cursos():
@@ -328,7 +329,8 @@ def acceso_cursos():
         <p>Estoy terminando de pulir los cursos. Si te interesa alguno, escríbeme a <a href="mailto:{e(CORREO)}?subject={quote('Información sobre Autoaprendizaje')}">{e(CORREO)}</a> y te cuento.</p>
         <ul class="incluye">{"".join(f"<li><span aria-hidden='true'>{ic}</span><b>{t}.</b> {x}</li>" for ic, t, x in INCLUYE)}</ul>
         <p class="aviso">Proyecto educativo personal, gratuito y sin ánimo de lucro. Formación no reglada.</p>
-        <div class="botones"><a class="btn prim" href="mailto:{e(CORREO)}?subject={quote('Información sobre Autoaprendizaje')}">📩 Pedir información</a></div>
+        <div class="botones"><a class="btn" href="mailto:{e(CORREO)}?subject={quote('Información sobre Autoaprendizaje')}">📩 Solicitar información</a>{f'<a class="btn prim" href="{e(ENTRAR_AULA)}" target="_blank" rel="noopener">▶️ Comenzar el autoaprendizaje ↗</a>' if ENTRAR_AULA else ""}</div>
+        <p>Si ya tienes usuario y contraseña, pulsa «Comenzar el autoaprendizaje» para entrar al aula.</p>
       </div>
     </div>'''
 
@@ -363,9 +365,10 @@ def tarjetas_cursos():
     <h3>Temas</h3>
     {temas(c)}
     <details class="comenzar">
-      <summary class="btn prim">▶️ Comenzar el curso</summary>
+      <summary class="btn">📩 Solicitar información</summary>
       <p class="aviso">🛠️ <b>Autoaprendizaje en proceso.</b> Para pedir información sobre este curso, escríbeme a <a href="mailto:{e(CORREO)}?subject={asunto}">{e(CORREO)}</a>.</p>
     </details>
+    {f'<div class="botones"><a class="btn prim" href="{e(c.get("url") or ENTRAR_AULA)}" target="_blank" rel="noopener">▶️ Comenzar el autoaprendizaje ↗</a></div>' if ENTRAR_AULA else ""}
   </div>
 </details>'''
     return f'''

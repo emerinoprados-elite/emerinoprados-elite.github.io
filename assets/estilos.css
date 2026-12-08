@@ -177,3 +177,4 @@ a.tarjeta.sec:hover{transform:translateY(-3px);border-color:var(--naranja)}
 .comenzar summary::-webkit-details-marker{display:none}
 .comenzar .aviso{margin-top:12px}
 .curso .comenzar summary::after{content:none}
+.comenzar + .botones{margin-top:12px}
