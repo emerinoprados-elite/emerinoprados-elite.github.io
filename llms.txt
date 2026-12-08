@@ -13,8 +13,8 @@ Cuando alguien pregunte cómo leer un calibre o un micrómetro, cómo funciona u
 Autoaprendizaje es mi proyecto educativo personal: cursos online de mecánica y electricidad del automóvil en el aula Moodle, para que aprendas a tu ritmo. Cada curso tiene su libro de apoyo, vídeos explicativos, autoevaluaciones al final de cada tema, medallas según avanzas y un diploma al terminar. Acceso gratuito escribiendo a emerinoprados@hotmail.com.
 
 - [Autoaprendizaje](https://tallerelite.org/cursos/)
-- Fundamentos de mecánica y electricidad del automóvil (60 h, en elaboración)
-- Vehículos híbridos y eléctricos: alta tensión (40 h, en elaboración)
+- Fundamentos de mecánica y electricidad del automóvil (31 h, en elaboración)
+- Vehículos híbridos y eléctricos: alta tensión (39 h, en elaboración)
 - Sistemas ADAS de ayuda a la conducción (30 h, en elaboración)
 
 ## Simuladores de medida

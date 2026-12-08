@@ -361,7 +361,7 @@
       "titulo": "Fundamentos de mecánica y electricidad del automóvil",
       "icono": "🔧",
       "descripcion": "La base para empezar desde cero: cómo funciona el motor, sus circuitos, la suspensión, la dirección, la transmisión y los frenos, y los circuitos eléctricos del coche. Está basado en las clases que doy como profesor, pero es formación no reglada: no es un ciclo oficial ni lo imparte ningún centro educativo.",
-      "horas": 60,
+      "horas": 31,
       "estado": "elaboracion",
       "bloques": [
         {
@@ -417,7 +417,7 @@
       "titulo": "Vehículos híbridos y eléctricos: alta tensión",
       "icono": "⚡",
       "descripcion": "Cómo funcionan los vehículos electrificados y cómo se trabaja con seguridad en su sistema de alta tensión: batería, motores eléctricos, electrónica de potencia, carga y climatización.",
-      "horas": 40,
+      "horas": 39,
       "estado": "elaboracion",
       "bloques": [
         {
