@@ -352,7 +352,6 @@ def acceso_cursos():
       <div class="oferta-txt">
         <h2>📩 Solicita información <span class="prox">Autoaprendizaje en proceso</span></h2>
         <p>Estoy terminando de pulir cada autoaprendizaje. Si te interesa alguno, escríbeme a <a href="mailto:{e(CORREO)}?subject={quote('Información sobre Autoaprendizaje')}">{e(CORREO)}</a> y te cuento.</p>
-        <ul class="incluye">{"".join(f"<li><span aria-hidden='true'>{ic}</span><b>{t}.</b> {x}</li>" for ic, t, x in INCLUYE)}</ul>
         <p class="aviso">Proyecto educativo personal, gratuito y sin ánimo de lucro. Formación no reglada.</p>
         <div class="botones"><a class="btn" href="mailto:{e(CORREO)}?subject={quote('Información sobre Autoaprendizaje')}">📩 Solicitar información</a>{f'<a class="btn prim" href="{e(ENTRAR_AULA)}" target="_blank" rel="noopener">▶️ Comenzar el autoaprendizaje ↗</a>' if ENTRAR_AULA else ""}</div>
         <p>Si ya tienes usuario y contraseña, pulsa «Comenzar el autoaprendizaje» para entrar al aula.</p>
