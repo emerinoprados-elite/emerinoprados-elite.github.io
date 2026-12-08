@@ -15,9 +15,9 @@
       "menu": "Autoaprendizaje",
       "titulo": "Autoaprendizaje",
       "icono": "🎓",
-      "seo_titulo": "Autoaprendizaje: cursos online gratuitos de mecánica y electricidad del automóvil",
-      "resumen": "Cursos online gratuitos de mecánica y electricidad del automóvil en el aula Moodle: vídeos, autoevaluaciones, medallas y diploma.",
-      "intro": "Autoaprendizaje es mi proyecto educativo personal: cursos online de mecánica y electricidad del automóvil en el aula Moodle, para que aprendas a tu ritmo. Cada curso tiene su libro de apoyo, vídeos explicativos, autoevaluaciones al final de cada tema, medallas según avanzas y un diploma al terminar."
+      "seo_titulo": "Autoaprendizaje gratuito de mecánica y electricidad del automóvil, a tu ritmo",
+      "resumen": "Autoaprendizaje gratuito de mecánica y electricidad del automóvil en el aula Moodle: retos de aprendizaje guiado, autoevaluaciones, medallas y diploma.",
+      "intro": "Autoaprendizaje es mi proyecto educativo personal para aprender mecánica y electricidad del automóvil a tu ritmo, en el aula Moodle. Cada autoaprendizaje tiene su libro de apoyo, retos de aprendizaje guiado con un avatar que te acompaña, autoevaluaciones al final de cada tema, medallas según avanzas y un diploma al terminar."
     },
     {
       "id": "instrumentos",
@@ -355,6 +355,7 @@
     }
   ],
   "aula": "https://aula.tallerelite.org/",
+  "video_avatar": "",
   "cursos": [
     {
       "id": "fundamentos",

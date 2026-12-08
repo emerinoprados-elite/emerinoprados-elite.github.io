@@ -208,7 +208,7 @@ def portada():
     <div>
       <h1>Mecánica y electricidad <span class="grad">para practicar</span></h1>
       <p class="lema">«{LEMA}»</p>
-      <p>Simuladores interactivos, vídeos explicativos y cursos online del profesor {AUTOR} para aprender mecánica, electricidad, vehículos eléctricos e híbridos y sistemas ADAS. Sin registro y desde el móvil en el taller o el ordenador en casa.</p>
+      <p>Simuladores interactivos, vídeos explicativos y autoaprendizaje del profesor {AUTOR} para aprender mecánica, electricidad, vehículos eléctricos e híbridos y sistemas ADAS. Sin registro y desde el móvil en el taller o el ordenador en casa.</p>
       <div class="botones">
         <a class="btn prim" href="instrumentos/">📏 Probar los simuladores</a>
         <a class="btn" href="cursos/">📘 Autoaprendizaje</a>
@@ -283,7 +283,7 @@ def pagina_seccion(s):
     contenido = ("".join(incrustado(i) for i in apps) + (rejilla(resto, "../", con_video="vista") if resto else "")) if items else proximamente(s)
     extra = ""
     if s["id"] == "cursos":
-        contenido = acceso_cursos() + tarjetas_cursos()
+        contenido = como_funciona() + acceso_cursos() + tarjetas_cursos()
     if s["id"] == "juegos":
         extra = f'''
   <section class="franja">
@@ -310,14 +310,39 @@ def pagina_seccion(s):
     pagina(ruta, f'{s["seo_titulo"]} · {AUTOR}', s["resumen"], cuerpo, s["id"] + "/", grafo, indexar=bool(items) or s["id"] == "cursos")
 
 
-INCLUYE = [("📘", "Libro de apoyo", "El libro del curso, para estudiar con él en la mano."),
-           ("🎬", "Vídeos explicativos", "Cada tema explicado paso a paso en la plataforma."),
+INCLUYE = [("📘", "Libro de apoyo", "El libro de cada autoaprendizaje, para estudiar con él en la mano."),
+           ("🧭", "Retos de aprendizaje guiado", "Presentaciones interactivas con preguntas y retos al principio, a mitad y al final de cada lección, y un avatar que te acompaña y te explica cada paso."),
            ("📝", "Autoevaluaciones", "Un test al final de cada tema para comprobar lo que sabes."),
-           ("🏅", "Medallas", "Las vas ganando según avanzas en el curso."),
-           ("🎓", "Diploma", "Al terminar el curso.")]
+           ("🏅", "Medallas", "Las vas ganando según superas cada tema."),
+           ("🎓", "Diploma", "Al terminar el autoaprendizaje.")]
 
 AULA = D.get("aula", "")
 ENTRAR_AULA = AULA.rstrip("/") + "/login/index.php" if AULA else ""
+
+
+PASOS_AUTOAPRENDIZAJE = [
+    ("Pide tu acceso", "Escríbeme y te doy un usuario y una contraseña para el aula."),
+    ("Avanza tema a tema", "Cada tema tiene sus lecciones con retos de aprendizaje guiado. El avatar te presenta el tema y te acompaña en los momentos clave."),
+    ("Comprueba lo que sabes", "Al final de cada tema haces su autoevaluación. Puedes repetirla las veces que quieras y cuenta tu mejor nota."),
+    ("Consigue tu diploma", "Cada tema superado te da su medalla y, al terminar, recibes el diploma del autoaprendizaje."),
+]
+
+
+def como_funciona():
+    """Introducción con el avatar: vídeo (si hay "video_avatar" en contenido.json) y los pasos del autoaprendizaje."""
+    url = D.get("video_avatar", "")
+    vid = id_video(url) if url and ("youtu" in url) else ""
+    if vid:
+        medio = f'''<div class="avatar-video"><iframe src="https://www.youtube-nocookie.com/embed/{e(vid)}" title="Cómo funciona el Autoaprendizaje" loading="lazy" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>'''
+    elif url:
+        medio = f'<div class="avatar-video"><video src="{e(url)}" controls preload="metadata"></video></div>'
+    else:
+        medio = '''<div class="avatar-video avatar-prox"><span aria-hidden="true">🧑‍🏫</span><b>El avatar te lo explica</b><small>Vídeo de presentación próximamente</small></div>'''
+    pasos = "".join(f"<li><b>{e(t)}.</b> {e(x)}</li>" for t, x in PASOS_AUTOAPRENDIZAJE)
+    return f'''<div class="como-funciona">
+      {medio}
+      <div><h2>🎥 Cómo funciona el Autoaprendizaje</h2><ol class="pasos">{pasos}</ol></div>
+    </div>'''
 
 
 def acceso_cursos():
@@ -326,7 +351,7 @@ def acceso_cursos():
     return f'''<div class="oferta">
       <div class="oferta-txt">
         <h2>📩 Solicita información <span class="prox">Autoaprendizaje en proceso</span></h2>
-        <p>Estoy terminando de pulir los cursos. Si te interesa alguno, escríbeme a <a href="mailto:{e(CORREO)}?subject={quote('Información sobre Autoaprendizaje')}">{e(CORREO)}</a> y te cuento.</p>
+        <p>Estoy terminando de pulir cada autoaprendizaje. Si te interesa alguno, escríbeme a <a href="mailto:{e(CORREO)}?subject={quote('Información sobre Autoaprendizaje')}">{e(CORREO)}</a> y te cuento.</p>
         <ul class="incluye">{"".join(f"<li><span aria-hidden='true'>{ic}</span><b>{t}.</b> {x}</li>" for ic, t, x in INCLUYE)}</ul>
         <p class="aviso">Proyecto educativo personal, gratuito y sin ánimo de lucro. Formación no reglada.</p>
         <div class="botones"><a class="btn" href="mailto:{e(CORREO)}?subject={quote('Información sobre Autoaprendizaje')}">📩 Solicitar información</a>{f'<a class="btn prim" href="{e(ENTRAR_AULA)}" target="_blank" rel="noopener">▶️ Comenzar el autoaprendizaje ↗</a>' if ENTRAR_AULA else ""}</div>
@@ -356,7 +381,7 @@ def tarjetas_cursos():
     def estado(c):
         return '<span class="prox">Disponible</span>' if c.get("estado") == "disponible" else '<span class="prox">En proceso</span>'
     def ficha(c):
-        asunto = quote(f"Información del curso: {c['titulo']}")
+        asunto = quote(f"Información del autoaprendizaje: {c['titulo']}")
         return f'''<details class="curso" id="{e(c["id"])}">
   <summary><span class="em" aria-hidden="true">{c.get("icono", "🎓")}</span><span class="curso-tit">{e(c["titulo"])}</span>{estado(c)}</summary>
   <div class="curso-ficha">
@@ -366,7 +391,7 @@ def tarjetas_cursos():
     {temas(c)}
     <details class="comenzar">
       <summary class="btn">📩 Solicitar información</summary>
-      <p class="aviso">🛠️ <b>Autoaprendizaje en proceso.</b> Para pedir información sobre este curso, escríbeme a <a href="mailto:{e(CORREO)}?subject={asunto}">{e(CORREO)}</a>.</p>
+      <p class="aviso">🛠️ <b>Autoaprendizaje en proceso.</b> Para pedir información sobre este autoaprendizaje, escríbeme a <a href="mailto:{e(CORREO)}?subject={asunto}">{e(CORREO)}</a>.</p>
     </details>
     {f'<div class="botones"><a class="btn prim" href="{e(c.get("url") or ENTRAR_AULA)}" target="_blank" rel="noopener">▶️ Comenzar el autoaprendizaje ↗</a></div>' if ENTRAR_AULA else ""}
   </div>
@@ -374,7 +399,7 @@ def tarjetas_cursos():
     return f'''
     <section class="seccion" id="elementos-de-aprendizaje">
       <h2>Elementos de aprendizaje</h2>
-      <p>Pulsa en un curso para ver de qué trata, sus horas y sus temas. Todos están en proceso: voy añadiendo y puliendo temas poco a poco.</p>
+      <p>Pulsa en cada autoaprendizaje para ver de qué trata, sus horas y sus temas. Todos están en proceso: voy añadiendo y puliendo temas poco a poco.</p>
       <div class="cursos">{"".join(ficha(c) for c in cursos)}</div>
     </section>'''
 
@@ -383,7 +408,7 @@ def pagina_contacto():
     cuerpo = f'''  <nav class="migas" aria-label="Estás en"><a href="../">Inicio</a> › <span>Contacto</span></nav>
   <section class="seccion texto" style="margin-top:4px">
     <h1 class="titular">Contacto</h1>
-    <p>Si quieres preguntarme algo sobre los cursos, los simuladores o los vídeos, escríbeme a <a href="mailto:{e(CORREO)}">{e(CORREO)}</a>.</p>
+    <p>Si quieres preguntarme algo sobre el autoaprendizaje, los simuladores o los vídeos, escríbeme a <a href="mailto:{e(CORREO)}">{e(CORREO)}</a>.</p>
     <p>Las dudas sobre un vídeo o un simulador también puedes dejarlas en los comentarios del canal: leo todos.</p>
     <div class="botones"><a class="btn prim" href="mailto:{e(CORREO)}">📩 Escribir un correo</a>{yt("yt", "Ir al canal")}</div>
   </section>'''
@@ -392,7 +417,7 @@ def pagina_contacto():
                             "isPartOf": {"@id": ID_WEB}, "inLanguage": "es"},
                            migas([("Inicio", WEB), ("Contacto", url)])]
     pagina("contacto/index.html", f"Contacto · {AUTOR}",
-           f"Contacta con el {AUTOR} para dudas sobre sus cursos online, simuladores y vídeos de mecánica y electricidad del automóvil.",
+           f"Contacta con el {AUTOR} para dudas sobre su autoaprendizaje, simuladores y vídeos de mecánica y electricidad del automóvil.",
            cuerpo, "contacto/", grafo)
 
 
