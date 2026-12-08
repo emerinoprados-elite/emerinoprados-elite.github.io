@@ -172,3 +172,8 @@ a.tarjeta.sec:hover{transform:translateY(-3px);border-color:var(--naranja)}
 .curso-horas{font-size:16px}
 .temas{margin:0;padding-left:26px;display:grid;gap:4px}
 .temas .pend{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px dashed var(--borde);color:var(--texto2);margin-left:6px}
+.comenzar{margin-top:16px}
+.comenzar summary{list-style:none;display:inline-flex}
+.comenzar summary::-webkit-details-marker{display:none}
+.comenzar .aviso{margin-top:12px}
+.curso .comenzar summary::after{content:none}

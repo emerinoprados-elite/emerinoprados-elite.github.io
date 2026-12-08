@@ -202,7 +202,7 @@ def portada():
     tarjetas_sec = "\n".join(f'''<a class="tarjeta sec" href="{s["id"]}/">
   <h3><span class="em" aria-hidden="true">{s["icono"]}</span>{e(s["titulo"])}</h3>
   <p>{e(s["resumen"])}</p>
-  <span class="estado{" listo" if items_de(s["id"]) else ""}">{"✅ Acceso gratuito" if s["id"] == "cursos" else (f"{len(items_de(s['id']))} disponibles" if len(items_de(s["id"])) > 1 else "✅ Ya disponible: " + e(items_de(s["id"])[0].get("nombre_corto", items_de(s["id"])[0]["titulo"]))) if items_de(s["id"]) else "Próximamente"}</span>
+  <span class="estado{" listo" if items_de(s["id"]) else ""}">{"🛠️ En proceso" if s["id"] == "cursos" else (f"{len(items_de(s['id']))} disponibles" if len(items_de(s["id"])) > 1 else "✅ Ya disponible: " + e(items_de(s["id"])[0].get("nombre_corto", items_de(s["id"])[0]["titulo"]))) if items_de(s["id"]) else "Próximamente"}</span>
 </a>''' for s in SECCIONES)
     cuerpo = f'''  <section class="heroe">
     <div>
@@ -320,14 +320,15 @@ AULA = D.get("aula", "")
 
 
 def acceso_cursos():
-    """Recuadro bajo la introducción de Autoaprendizaje: cómo pedir acceso gratuito."""
+    """Recuadro bajo la introducción de Autoaprendizaje: estado y correo para pedir información.
+    Mientras los cursos están en proceso no se enlaza el aula."""
     return f'''<div class="oferta">
       <div class="oferta-txt">
-        <h2>📩 Solicita acceso gratuito</h2>
-        <p>Escríbeme a <a href="mailto:{e(CORREO)}?subject={quote('Acceso a Autoaprendizaje')}">{e(CORREO)}</a> diciéndome qué curso te interesa y te doy de alta en el aula.</p>
+        <h2>📩 Solicita información <span class="prox">Autoaprendizaje en proceso</span></h2>
+        <p>Estoy terminando de pulir los cursos. Si te interesa alguno, escríbeme a <a href="mailto:{e(CORREO)}?subject={quote('Información sobre Autoaprendizaje')}">{e(CORREO)}</a> y te cuento.</p>
         <ul class="incluye">{"".join(f"<li><span aria-hidden='true'>{ic}</span><b>{t}.</b> {x}</li>" for ic, t, x in INCLUYE)}</ul>
         <p class="aviso">Proyecto educativo personal, gratuito y sin ánimo de lucro. Formación no reglada.</p>
-        <div class="botones"><a class="btn prim" href="mailto:{e(CORREO)}?subject={quote('Acceso a Autoaprendizaje')}">📩 Pedir acceso</a>{f'<a class="btn" href="{e(AULA)}" target="_blank" rel="noopener">🎓 Ya tengo acceso: entrar al aula ↗</a>' if AULA else ""}</div>
+        <div class="botones"><a class="btn prim" href="mailto:{e(CORREO)}?subject={quote('Información sobre Autoaprendizaje')}">📩 Pedir información</a></div>
       </div>
     </div>'''
 
@@ -351,9 +352,9 @@ def tarjetas_cursos():
             out.append(f'{cab}<ol class="temas">{"".join(lis)}</ol>')
         return "".join(out)
     def estado(c):
-        return '<span class="prox">Disponible</span>' if c.get("estado") == "disponible" else '<span class="prox">En elaboración</span>'
+        return '<span class="prox">Disponible</span>' if c.get("estado") == "disponible" else '<span class="prox">En proceso</span>'
     def ficha(c):
-        asunto = quote(f"Acceso al curso: {c['titulo']}")
+        asunto = quote(f"Información del curso: {c['titulo']}")
         return f'''<details class="curso" id="{e(c["id"])}">
   <summary><span class="em" aria-hidden="true">{c.get("icono", "🎓")}</span><span class="curso-tit">{e(c["titulo"])}</span>{estado(c)}</summary>
   <div class="curso-ficha">
@@ -361,13 +362,16 @@ def tarjetas_cursos():
     <p class="curso-horas">⏱️ <b>{c["horas"]} horas</b> de autoaprendizaje · Formación no reglada</p>
     <h3>Temas</h3>
     {temas(c)}
-    <div class="botones"><a class="btn prim" href="mailto:{e(CORREO)}?subject={asunto}">📩 Pedir acceso a este curso</a></div>
+    <details class="comenzar">
+      <summary class="btn prim">▶️ Comenzar el curso</summary>
+      <p class="aviso">🛠️ <b>Autoaprendizaje en proceso.</b> Para pedir información sobre este curso, escríbeme a <a href="mailto:{e(CORREO)}?subject={asunto}">{e(CORREO)}</a>.</p>
+    </details>
   </div>
 </details>'''
     return f'''
     <section class="seccion" id="elementos-de-aprendizaje">
       <h2>Elementos de aprendizaje</h2>
-      <p>Pulsa en un curso para ver de qué trata, sus horas y sus temas. Todos están en elaboración: voy añadiendo temas poco a poco.</p>
+      <p>Pulsa en un curso para ver de qué trata, sus horas y sus temas. Todos están en proceso: voy añadiendo y puliendo temas poco a poco.</p>
       <div class="cursos">{"".join(ficha(c) for c in cursos)}</div>
     </section>'''
 
@@ -595,8 +599,8 @@ def llms():
             corto.append(f"\n## {s['titulo']}\n\n{s['intro']}\n\n- [{s['titulo']}]({WEB}juegos/)\n- [Mi progreso]({WEB}progreso/)\n")
             continue
         if s["id"] == "cursos":
-            lista = "\n".join(f"- {c['titulo']}" + f" ({c.get('horas', '?')} h" + ("" if c.get("estado") == "disponible" else ", en elaboración") + ")" for c in D.get("cursos", []))
-            corto.append(f"\n## {s['titulo']}\n\n{s['intro']} Acceso gratuito escribiendo a {CORREO}.\n\n- [{s['titulo']}]({WEB}cursos/)\n{lista}\n")
+            lista = "\n".join(f"- {c['titulo']}" + f" ({c.get('horas', '?')} h" + ("" if c.get("estado") == "disponible" else ", en proceso") + ")" for c in D.get("cursos", []))
+            corto.append(f"\n## {s['titulo']}\n\n{s['intro']} Autoaprendizaje en proceso: información escribiendo a {CORREO}.\n\n- [{s['titulo']}]({WEB}cursos/)\n{lista}\n")
             continue
         if not it:
             continue
