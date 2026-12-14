@@ -552,6 +552,49 @@
       "modelo": "Simplificada"
     },
     {
+      "id": "taller-caja-pilotada",
+      "titulo": "Taller 3D de la caja pilotada de 8 marchas",
+      "icono": "⚙️",
+      "modelo": "Pilotada 8V",
+      "seo_titulo": "Taller 3D de la caja pilotada de doble embrague de 8 marchas (DCT)",
+      "seo_descripcion": "Simulador 3D de una caja pilotada de doble embrague de 8 marchas: primarios concéntricos, ruedas locas, sincronizadores, horquillas, mecatrónica, reenvío de la R y diferencial. Mira la marcha preseleccionada y el cruce de embragues.",
+      "descripcion": "Pon D y acelera: verás dos marchas metidas a la vez, la que empuja y la preseleccionada, y los desplazables moverse antes de cada cambio; móntala, desmóntala y resuelve averías.",
+      "archivo": "taller-caja-pilotada/",
+      "fichero": "taller-caja-pilotada/index.html",
+      "seccion": "taller3d",
+      "otras_secciones": [
+        "mecanica"
+      ],
+      "pantalla_completa": true,
+      "boton": "Abrir el taller 3D",
+      "reto": false,
+      "nivel": 3,
+      "guia": {
+        "que_es": "El Taller 3D de la caja pilotada es un simulador de una caja de cambios de doble embrague (DCT o DSG) de 8 marchas y marcha atrás: primario macizo para las marchas impares, primario hueco para las pares y la R, secundario con sus ruedas locas y el piñón de salida, sincronizadores, horquillas con actuadores hidráulicos, mecatrónica, eje de reenvío de la marcha atrás y diferencial.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: pon D y acelera. Verás que siempre hay dos marchas metidas, una en cada primario, y que el cambio consiste en pasar la presión de K1 a K2 o al revés. Con Cámara lenta ves moverse los desplazables; con + y − cambias tú y con R metes la marcha atrás.",
+          "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué puede haber dos marchas metidas a la vez?",
+            "r": "Porque están en primarios distintos: la que empuja va con su embrague cerrado y la preseleccionada espera con el otro embrague abierto."
+          },
+          {
+            "p": "¿Por qué los sincronizadores van por parejas de marchas impares o pares?",
+            "r": "Para que una marcha impar y una par puedan estar metidas a la vez: cada sincronizador solo une marchas del mismo primario."
+          },
+          {
+            "p": "¿Cómo se distingue un zumbido de la caja de uno del diferencial?",
+            "r": "El de una rueda de la caja solo suena en su marcha; el del diferencial suena igual en todas y sube con la velocidad del coche."
+          }
+        ]
+      }
+    },
+    {
       "id": "taller-transmision-delantera",
       "titulo": "Taller 3D de la transmisión de tracción delantera",
       "icono": "🛞",
@@ -987,7 +1030,7 @@
       "id": "cajas",
       "titulo": "Cajas de cambio",
       "icono": "⚙️",
-      "descripcion": "Caja de ejes paralelos y caja simplificada con el diferencial dentro: cambia de marcha, sigue el giro por dentro, desmóntalas y resuelve averías.",
+      "descripcion": "Caja de ejes paralelos, caja simplificada con diferencial y caja pilotada de doble embrague de 8 marchas: cambia de marcha, sigue el giro por dentro, desmóntalas y resuelve averías.",
       "modelos": [
         "taller-caja-cambios",
         "taller-caja-simplificada",

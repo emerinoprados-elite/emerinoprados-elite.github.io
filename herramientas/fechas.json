@@ -1,6 +1,6 @@
 {
  "index.html": {
-  "hash": "754606a52ecc",
+  "hash": "83dfa6aacbb9",
   "fecha": "2026-12-14"
  },
  "cursos/index.html": {
@@ -12,7 +12,7 @@
   "fecha": "2026-12-14"
  },
  "taller3d/index.html": {
-  "hash": "972e165b2f8d",
+  "hash": "ccac18b9e1d3",
   "fecha": "2026-12-14"
  },
  "averias/index.html": {
@@ -20,7 +20,7 @@
   "fecha": "2026-12-14"
  },
  "mecanica/index.html": {
-  "hash": "b82eaf4ea368",
+  "hash": "ed8492fdd8f1",
   "fecha": "2026-12-14"
  },
  "electricidad/index.html": {
@@ -40,7 +40,7 @@
   "fecha": "2026-12-14"
  },
  "videos/index.html": {
-  "hash": "71f1aab147fd",
+  "hash": "c7f37ba3ebe7",
   "fecha": "2026-12-14"
  },
  "contacto/index.html": {
@@ -88,15 +88,19 @@
   "fecha": "2026-12-14"
  },
  "taller-doble-embrague/index.html": {
-  "hash": "5b9969b4b7cb",
+  "hash": "3e9496de74e0",
   "fecha": "2026-12-14"
  },
  "taller-caja-cambios/index.html": {
-  "hash": "381a8d3bc5d4",
+  "hash": "6900cb00caad",
   "fecha": "2026-12-14"
  },
  "taller-caja-simplificada/index.html": {
-  "hash": "420c35aacbb7",
+  "hash": "d0f5d67b937a",
+  "fecha": "2026-12-14"
+ },
+ "taller-caja-pilotada/index.html": {
+  "hash": "0612564bd3d5",
   "fecha": "2026-12-14"
  },
  "taller-transmision-delantera/index.html": {

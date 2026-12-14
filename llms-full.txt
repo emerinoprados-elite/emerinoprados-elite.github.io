@@ -226,6 +226,27 @@ Cómo se lee:
 
 **¿Por qué rasca la marcha atrás con el coche parado?** En esta caja la R también va sincronizada. Si rasca con el embrague bien, lo normal es un anillo sincronizador de R gastado.
 
+### Taller 3D de la caja pilotada de 8 marchas
+
+URL: https://tallerelite.org/taller-caja-pilotada/
+
+Simulador 3D de una caja pilotada de doble embrague de 8 marchas: primarios concéntricos, ruedas locas, sincronizadores, horquillas, mecatrónica, reenvío de la R y diferencial. Mira la marcha preseleccionada y el cruce de embragues.
+
+El Taller 3D de la caja pilotada es un simulador de una caja de cambios de doble embrague (DCT o DSG) de 8 marchas y marcha atrás: primario macizo para las marchas impares, primario hueco para las pares y la R, secundario con sus ruedas locas y el piñón de salida, sincronizadores, horquillas con actuadores hidráulicos, mecatrónica, eje de reenvío de la marcha atrás y diferencial.
+
+Cómo se lee:
+1. Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.
+2. Conducir: pon D y acelera. Verás que siempre hay dos marchas metidas, una en cada primario, y que el cambio consiste en pasar la presión de K1 a K2 o al revés. Con Cámara lenta ves moverse los desplazables; con + y − cambias tú y con R metes la marcha atrás.
+3. Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.
+4. Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.
+5. Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.
+
+**¿Por qué puede haber dos marchas metidas a la vez?** Porque están en primarios distintos: la que empuja va con su embrague cerrado y la preseleccionada espera con el otro embrague abierto.
+
+**¿Por qué los sincronizadores van por parejas de marchas impares o pares?** Para que una marcha impar y una par puedan estar metidas a la vez: cada sincronizador solo une marchas del mismo primario.
+
+**¿Cómo se distingue un zumbido de la caja de uno del diferencial?** El de una rueda de la caja solo suena en su marcha; el del diferencial suena igual en todas y sube con la velocidad del coche.
+
 ### Taller 3D de la transmisión de tracción delantera
 
 URL: https://tallerelite.org/taller-transmision-delantera/
@@ -469,6 +490,27 @@ Cómo se lee:
 **¿Por qué hacen chasquidos las curvas cerradas?** Porque en curva los satélites y planetarios giran entre sí. Si están gastados o les faltan arandelas de empuje, chasquean; en recta no se mueven entre ellos y no se oye.
 
 **¿Por qué rasca la marcha atrás con el coche parado?** En esta caja la R también va sincronizada. Si rasca con el embrague bien, lo normal es un anillo sincronizador de R gastado.
+
+### Taller 3D de la caja pilotada de 8 marchas
+
+URL: https://tallerelite.org/taller-caja-pilotada/
+
+Simulador 3D de una caja pilotada de doble embrague de 8 marchas: primarios concéntricos, ruedas locas, sincronizadores, horquillas, mecatrónica, reenvío de la R y diferencial. Mira la marcha preseleccionada y el cruce de embragues.
+
+El Taller 3D de la caja pilotada es un simulador de una caja de cambios de doble embrague (DCT o DSG) de 8 marchas y marcha atrás: primario macizo para las marchas impares, primario hueco para las pares y la R, secundario con sus ruedas locas y el piñón de salida, sincronizadores, horquillas con actuadores hidráulicos, mecatrónica, eje de reenvío de la marcha atrás y diferencial.
+
+Cómo se lee:
+1. Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.
+2. Conducir: pon D y acelera. Verás que siempre hay dos marchas metidas, una en cada primario, y que el cambio consiste en pasar la presión de K1 a K2 o al revés. Con Cámara lenta ves moverse los desplazables; con + y − cambias tú y con R metes la marcha atrás.
+3. Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.
+4. Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.
+5. Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.
+
+**¿Por qué puede haber dos marchas metidas a la vez?** Porque están en primarios distintos: la que empuja va con su embrague cerrado y la preseleccionada espera con el otro embrague abierto.
+
+**¿Por qué los sincronizadores van por parejas de marchas impares o pares?** Para que una marcha impar y una par puedan estar metidas a la vez: cada sincronizador solo une marchas del mismo primario.
+
+**¿Cómo se distingue un zumbido de la caja de uno del diferencial?** El de una rueda de la caja solo suena en su marcha; el del diferencial suena igual en todas y sube con la velocidad del coche.
 
 ### Taller 3D de la transmisión de tracción delantera
 

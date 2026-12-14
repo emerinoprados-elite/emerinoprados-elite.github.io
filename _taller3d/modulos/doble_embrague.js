@@ -7,7 +7,7 @@ clave:'taller3d-doble-embrague-v1',
 textos:{
   sist:'el doble embrague', montado:'¡Doble embrague montado!', desmontado:'¡Doble embrague desmontado!',
   intro:'Doble embrague de una caja pilotada: dos embragues de discos en aceite, uno dentro del otro. K1 mueve el eje de las marchas impares y K2 el de las pares. Pon D y acelera: verás que el eje libre ya lleva metida la marcha siguiente y que el cambio es pasar el par de un embrague al otro.',
-  ayuda:'Activa <b>Cámara lenta</b> para ver el cruce de los dos embragues en cada cambio. Con <b>+</b> y <b>−</b> cambias tú (modo manual). Pulsa <b>Despiece</b> para separar los paquetes de discos y <b>Rayos X</b> para ver dentro.',
+  ayuda:'Activa <b>Cámara lenta</b> para ver el cruce de los dos embragues en cada cambio. Con <b>+</b> y <b>−</b> cambias tú (modo manual) y con <b>R</b> metes la marcha atrás, que va con K2. Pulsa <b>Despiece</b> para separar los paquetes de discos y <b>Rayos X</b> para ver dentro.',
   retoMontar:'Solo quedan la campana de la caja y el volante bimasa en el motor.'
 },
 
@@ -196,102 +196,14 @@ construir(a){
   tubo([[.9,-.7,-.2],[.5,-.55,-.1],[.25,-.3,0],[.18,-.25,0]],R.l1M);
   tubo([[1.0,-.7,-.35],[.55,-.75,-.25],[.2,-.68,-.05],[.16,-.55,0]],R.l2M);
 
-  a.dc={thr:.35,v:0,sel:'N',g:0,pre:0,man:false,lenta:false,freno:false,sh:null,rpm:800,p1:0,p2:0,th:{m:0,e1:0,e2:0}};
+  a.dc=Object.assign(DCT.estado(),{th:{m:0,e1:0,e2:0}});
 },
 
-mandos(a,dock){
-  const t=a.dc;
-  dock.classList.add('dock-t');
-  dock.innerHTML=`<label for="acel">Acelerador <b id="acelVal">35 %</b></label>
-    <input type="range" id="acel" min="0" max="100" value="35" aria-label="Acelerador">
-    <div class="btns">
-      <button type="button" data-b="N">N</button><button type="button" data-b="D">D</button>
-      <button type="button" data-b="menos" aria-label="Bajar marcha">−</button><button type="button" data-b="mas" aria-label="Subir marcha">+</button>
-      <button type="button" data-b="freno">Freno</button><button type="button" data-b="lenta">Cámara lenta</button>
-    </div>`;
-  const q=s=>dock.querySelector(s);
-  q('#acel').addEventListener('input',e=>{t.thr=e.target.value/100; q('#acelVal').textContent=e.target.value+' %';});
-  const marcar=()=>{[['N',t.sel==='N'],['D',t.sel==='D'],['freno',t.freno],['lenta',t.lenta],['mas',t.man],['menos',t.man]].forEach(([id,on])=>{const b=q(`[data-b="${id}"]`); b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on));});};
-  const pedir=d=>{
-    if(t.sel!=='D'){ a.toast('Pon primero la D.',true); return; }
-    if(t.sh){ return; }
-    const n=t.g+d; if(n<1||n>8) return;
-    const rpmN=DC.rpmEje(t.v,n);
-    if(d<0 && rpmN>6300){ a.toast('La mecatrónica no baja a '+n+'.ª: el motor pasaría de 6300 rpm.',true); return; }
-    t.man=true; DC.cambiar(t,n); a.toast('Modo manual: '+n+'.ª');
-  };
-  dock.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{
-    const id=b.dataset.b;
-    if(id==='N'){ t.sel='N'; t.man=false; t.sh=null; a.toast('Punto muerto: los dos embragues abiertos'); }
-    else if(id==='D'){ if(t.sel!=='D'){ t.sel='D'; t.g=1; t.pre=2; t.man=false; a.toast('D: 1.ª metida en el eje impar y 2.ª preseleccionada en el par'); } else if(t.man){ t.man=false; a.toast('Vuelve al modo automático'); } }
-    else if(id==='mas') pedir(1);
-    else if(id==='menos') pedir(-1);
-    else if(id==='freno'){ t.freno=!t.freno; }
-    else if(id==='lenta'){ t.lenta=!t.lenta; a.toast(t.lenta?'Cámara lenta: el cambio dura 5 veces más':'Velocidad normal'); }
-    marcar();
-  }));
-  marcar();
-},
+mandos(a,dock){ DCT.mandos(a,dock,a.dc); },
 
 animar(a,dt,now){
   const R=a.R, t=a.dc, est=a.estado, th=t.th;
-  const d=dt*est.omega*(t.lenta?.2:1);
-  const imp=g=>g%2===1;
-  // Cambio automático
-  if(t.sel==='D' && !t.man && !t.sh && t.g){
-    const sube=2300+t.thr*3600, baja=1100+t.thr*900;
-    if(t.rpm>sube && t.g<8) DC.cambiar(t,t.g+1);
-    else if(t.rpm<baja && t.g>1 && t.v>2) DC.cambiar(t,t.g-1);
-  }
-  // Aunque vaya en manual, la mecatrónica reduce sola para que el motor no se cale
-  if(t.sel==='D' && t.man && !t.sh && t.g>1 && t.rpm<1000 && t.v>2) DC.cambiar(t,t.g-1);
-  if(t.sel==='D' && !t.sh && t.g>1 && t.v<2){ t.g=1; t.pre=2; }
-  // Preselección: la marcha siguiente (o la anterior si se va perdiendo velocidad) en el otro eje
-  if(t.sel==='D' && !t.sh && t.g){
-    const subir=t.thr>.08 && t.g<8, n=subir?t.g+1:Math.max(t.g-1,t.g===1?2:1);
-    t.pre=t.g===1?2:(t.g===8?7:n);
-  }
-  // Presión de cada embrague (0 abierto … 1 cerrado)
-  let p1=0,p2=0, motorLibre=t.sel!=='D';
-  const wE=g=>DC.rpmEje(t.v,g);
-  let acc=0;
-  const DR=.9;
-  if(t.sel==='D' && t.g){
-    if(t.sh){
-      t.sh.p+=d/.45; const p=Math.min(1,t.sh.p), s=p*p*(3-2*p);
-      const pa=1-s, pb=s;
-      if(imp(t.sh.de)){p1=pa;p2=pb;} else {p2=pa;p1=pb;}
-      t.rpm=wE(t.sh.de)*(1-s)+wE(t.sh.a)*s;
-      acc=t.thr*DC.tot(t.sh.a)*1.25*.9;
-      if(t.sh.p>=1){ t.g=t.sh.a; t.sh=null; }
-    } else {
-      const rw=wE(t.g);
-      const arranque=t.g===1 && rw<1100;
-      if(t.freno && t.v<4){ motorLibre=true; }
-      else if(arranque){
-        // K1 patina para arrancar (o para avanzar despacio sin acelerar)
-        const k=Math.max(.15,t.thr); if(imp(t.g)) p1=.35+.5*k; else p2=.35+.5*k;
-        t.rpm+=(900+t.thr*1800-t.rpm)*Math.min(1,dt*4);
-        acc=t.thr<.03?(t.v<6?1.5:0):t.thr*DC.tot(1)*1.25;
-      } else {
-        if(imp(t.g)) p1=1; else p2=1;
-        t.rpm=rw;
-        const par=rw>6300?0:(rw<1500?.8:1);
-        acc=t.thr*DC.tot(t.g)*1.25*par-(t.thr<.04?DC.tot(t.g)*.03*rw/1000:0);
-      }
-    }
-  }
-  if(motorLibre) t.rpm+=(800+t.thr*5400-t.rpm)*Math.min(1,dt*4);
-  t.p1+=(p1-t.p1)*Math.min(1,dt*12); t.p2+=(p2-t.p2)*Math.min(1,dt*12);
-  const roz=t.v>0?.25+.00045*t.v*t.v:0;
-  t.v=Math.max(0,t.v+(acc-roz-(t.freno&&t.v>0?30:0))*d);
-  // Giro de cada eje: el de la marcha que empuja y el de la preseleccionada (si el coche se mueve)
-  const gImp=t.g?(imp(t.g)?t.g:t.pre):0, gPar=t.g?(imp(t.g)?t.pre:t.g):0;
-  const sh=t.sh;
-  const rpmE1=sh?(imp(sh.de)?wE(sh.de):wE(sh.a)):(gImp?wE(gImp):0);
-  const rpmE2=sh?(imp(sh.de)?wE(sh.a):wE(sh.de)):(gPar?wE(gPar):0);
-  const e1=(t.sel==='D'&&t.g)?(t.g===1&&!sh&&wE(1)<1100&&t.p1>.05?Math.max(rpmE1,t.rpm*t.p1*.6):rpmE1):(t.p1>.5?t.rpm:0);
-  const e2=(t.sel==='D'&&t.g)?rpmE2:0;
+  const d=DCT.paso(a,t,dt), e1=t.e1, e2=t.e2;
   th.m+=TRN.rad(t.rpm)*d*.5; th.e1+=TRN.rad(e1)*d*.5; th.e2+=TRN.rad(e2)*d*.5;
   R.vol.rotation.x=th.m; R.arr.rotation.x=th.m; R.k1.ext.rotation.x=th.m; R.k2.ext.rotation.x=th.m; R.bo.rotation.z=th.m*2;
   R.k1.int.rotation.x=th.e1; R.e1.rotation.x=th.e1; R.k2.int.rotation.x=th.e2; R.e2.rotation.x=th.e2;
@@ -307,19 +219,8 @@ animar(a,dt,now){
   if(t.p1>.3 && t.thr>.03){ f.add(R.k1.fr); f.add(R.e1M); }
   if(t.p2>.3 && t.thr>.03){ f.add(R.k2.fr); f.add(R.e2M); }
   R.G.update(f,now);
-  const pc=p=>Math.round(p*100)+' %';
-  const est1=sh?'Cruzando':'', mar=t.sel!=='D'?'N':(sh?sh.de+'.ª → '+sh.a+'.ª':t.g+'.ª'+(t.man?' (M)':''));
-  const rows=[['Velocidad',TRN.kmh(t.v),''],['Motor',TRN.fmtRpm(t.rpm),t.rpm>6000?'bad':t.rpm>5200?'warn':''],
-    ['Marcha',mar,sh?'warn':''],['Preselec.',t.sel==='D'&&!sh&&t.pre?t.pre+'.ª':'—','cool'],
-    ['K1 impares',pc(t.p1),t.p1>.05&&t.p1<.95?'warn':t.p1>=.95?'ok':''],['K2 pares',pc(t.p2),t.p2>.05&&t.p2<.95?'warn':t.p2>=.95?'ok':'']];
+  const rows=DCT.filas(t);
   return rows;
 }
 };
 
-/* Relaciones de la caja de 8 marchas y ayudas comunes */
-window.DC={
-  REL:[0,4.7,2.84,1.84,1.37,1.08,.86,.71,.6], FINAL:3.3,
-  tot(g){return this.REL[g]*this.FINAL;},
-  rpmEje(v,g){return g?TRN.rpmDe(v)*this.tot(g):0;},
-  cambiar(t,n){ if(n===t.g||t.sh) return; if((n%2)===(t.g%2)){ t.g=n; return; } t.pre=n; t.sh={de:t.g,a:n,p:0}; }
-};

@@ -1,6 +1,6 @@
 /* Service worker: guarda la web para usarla sin conexión.
    VERSION y ARCHIVOS los actualiza herramientas/generar.py: así los móviles descargan lo nuevo. */
-const VERSION = "em-0cd8d9e2";
+const VERSION = "em-138fcf66";
 const ARCHIVOS = [
   "./", "cursos/", "instrumentos/", "taller3d/",
   "averias/", "mecanica/", "electricidad/", "electricos/",
@@ -8,11 +8,12 @@ const ARCHIVOS = [
   "progreso/", "privacidad/", "sobre-mi/", "instrumentos/calibre.html",
   "instrumentos/micrometro-centesimal.html", "instrumentos/micrometro-milesimal.html", "instrumentos/reloj-comparador.html", "instrumentos/polimetro.html",
   "taller-motor/", "taller-embrague/", "taller-doble-embrague/", "taller-caja-cambios/",
-  "taller-caja-simplificada/", "taller-transmision-delantera/", "taller-transmision-trasera/", "taller-transmision-4x4/",
-  "taller-frenos/", "taller-suspension/", "taller-vehiculo/", "contenido.json",
-  "manifest.webmanifest", "404.html", "assets/estilos.css", "assets/web.js",
-  "assets/juego.js", "assets/progreso.js", "assets/emblema.svg", "assets/emblema-200.png",
-  "assets/marca_agua.png", "assets/icono-192.png", "assets/icono-512.png", "assets/apple-touch-icon.png"
+  "taller-caja-simplificada/", "taller-caja-pilotada/", "taller-transmision-delantera/", "taller-transmision-trasera/",
+  "taller-transmision-4x4/", "taller-frenos/", "taller-suspension/", "taller-vehiculo/",
+  "contenido.json", "manifest.webmanifest", "404.html", "assets/estilos.css",
+  "assets/web.js", "assets/juego.js", "assets/progreso.js", "assets/emblema.svg",
+  "assets/emblema-200.png", "assets/marca_agua.png", "assets/icono-192.png", "assets/icono-512.png",
+  "assets/apple-touch-icon.png"
 ];
 
 self.addEventListener("install", e => {
