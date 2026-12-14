@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- seo:inicio (generado por herramientas/generar.py) -->
+<title>{{TITULO}} · Eduardo Merino</title>
+<meta name="claude:search" content="{{BUSCAR}}">
+<meta name="description" content="{{DESCRIPCION}}">
+<meta name="robots" content="noindex">
+<!-- seo:fin -->
+<link rel="stylesheet" href="fuentes.css"><!-- fuentes alojadas en la propia web: sin peticiones a Google -->
+<style>
+{{CSS}}
+</style>
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<div id="app">
+  <header class="hud">
+    <a class="volver" href="../mecanica/" target="_top" title="Volver a la web de Eduardo Merino" aria-label="Volver a la web">←</a>
+    <div class="brand">
+      <div class="eyebrow">{{EYEBROW}}</div>
+      <h1>{{H1}}</h1>
+    </div>
+    <div class="xp" aria-live="polite">
+      <div class="lvl" id="lvlName">Aprendiz</div>
+      <div class="xpnum" id="xpNum">0 XP</div>
+      <div class="bar"><i id="xpFill"></i></div>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+    <canvas id="c" aria-label="{{CANVAS}}"></canvas>
+    <div class="readout" id="readout" hidden></div>
+    <div class="tools">
+      <button class="tool" id="btnRun" aria-pressed="true"><svg viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9-5.5z"/></svg><span>Parar</span></button>
+      <button class="tool" id="btnExplode" aria-pressed="false"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 1v4M8 11v4M1 8h4M11 8h4"/><rect x="6" y="6" width="4" height="4"/></svg>Despiece</button>
+      <button class="tool" id="btnXray" aria-pressed="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="12" height="10" rx="1.5" stroke-dasharray="2 2"/><circle cx="8" cy="8" r="2"/></svg>Rayos X</button>
+      <button class="tool" id="btnCenter"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="5"/><path d="M8 1v3M8 12v3M1 8h3M12 8h3"/></svg>Centrar</button>
+    </div>
+    <div class="dock" id="dock" hidden></div>
+    <div class="hint" id="hint">Arrastra para girar · pellizca para acercar · toca una pieza</div>
+    <div class="toast" id="toast" hidden></div>
+  </main>
+
+  <section class="sheet">
+    <nav class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-mode="explore">Explorar</button>
+      <button class="tab" role="tab" aria-selected="false" data-mode="build">Montar</button>
+      <button class="tab" role="tab" aria-selected="false" data-mode="unbuild">Desmontar</button>
+      <button class="tab" role="tab" aria-selected="false" data-mode="diag">Averías</button>
+    </nav>
+    <div class="chips" id="chips"></div>
+    <div class="pane" id="pane"></div>
+  </section>
+</div>
+
+<script>{{THREE}}</script>
+<script>
+/* ---------- Contenido y modelo de este sistema ---------- */
+{{MODULO}}
+</script>
+<script>
+/* ---------- Núcleo común de los talleres 3D ---------- */
+{{NUCLEO}}
+</script>
+
+</body>
+</html>
