@@ -247,6 +247,27 @@ Cómo se lee:
 
 **¿Cómo se distingue un zumbido de la caja de uno del diferencial?** El de una rueda de la caja solo suena en su marcha; el del diferencial suena igual en todas y sube con la velocidad del coche.
 
+### Taller 3D de la caja automática
+
+URL: https://tallerelite.org/taller-caja-automatica/
+
+Simulador 3D de una caja automática: convertidor de par con estator y embrague de anulación, trenes epicicloidales, embragues y frenos multidisco, cuerpo de válvulas y trinquete de aparcamiento. Conduce con P, R, N y D.
+
+El Taller 3D de la caja automática es un simulador de una caja de 4 marchas y marcha atrás con convertidor de par: impulsor, turbina, estator con rueda libre y embrague de anulación, bomba de aceite, tres trenes epicicloidales en serie con sus embragues y frenos multidisco, cuerpo de válvulas, eje de salida y trinquete de aparcamiento.
+
+Cómo se lee:
+1. Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.
+2. Conducir: pisa el freno, pon D y suelta el freno. Acelera y mira el deslizamiento del convertidor, cuánto multiplica el par y qué elementos se aplican en cada marcha. A velocidad de crucero el convertidor se anula.
+3. Montar: empieza con la caja despiezada y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.
+4. Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.
+5. Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.
+
+**¿Por qué no se cala el motor parado en D?** Porque el convertidor une motor y caja con aceite: con el coche parado la turbina está quieta y el impulsor gira con el motor, deslizando.
+
+**¿Cómo salen las marchas sin desplazar ruedas?** Frenando o uniendo piezas de los trenes epicicloidales con frenos y embragues multidisco. Cada combinación da una relación distinta.
+
+**¿Para qué sirve el embrague de anulación?** Para unir la turbina con el motor a velocidad de crucero y acabar con el deslizamiento del convertidor: se gasta menos combustible y el aceite se calienta menos.
+
 ### Taller 3D de la transmisión de tracción delantera
 
 URL: https://tallerelite.org/taller-transmision-delantera/
@@ -351,6 +372,48 @@ Cómo se lee:
 **¿Qué es el golpeteo seco en firme irregular?** Suele venir de las bieletas de la barra estabilizadora con holgura en sus rótulas.
 
 **¿Por qué se gasta el neumático por un borde?** Por la convergencia mal ajustada o por una rótula de dirección con holgura. Hay que revisar y alinear.
+
+### Taller 3D de la dirección eléctrica
+
+URL: https://tallerelite.org/taller-direccion-electrica/
+
+Simulador 3D de la dirección asistida eléctrica de columna: sensor de par y ángulo, motor con reductor de sinfín, centralita, cremallera, bieletas y ruedas. Mira el esfuerzo en el volante y cómo cambia la asistencia con la velocidad.
+
+El Taller 3D de la dirección eléctrica es un simulador de la dirección asistida eléctrica de columna (EPS): sensor de par y ángulo con barra de torsión, motor eléctrico con reductor de tornillo sinfín y corona, centralita, columna con cardán, volante, cremallera, bieletas con rótulas, manguetas y ruedas.
+
+Cómo se lee:
+1. Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.
+2. Conducir: mueve el volante con el coche parado y luego sube la velocidad. Mira el esfuerzo en el volante, la asistencia y la corriente del motor. Quita el contacto o activa la avería para notar la diferencia.
+3. Montar: empieza con la dirección despiezada y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.
+4. Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.
+5. Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.
+
+**¿Por qué la asistencia baja con la velocidad?** Para que el volante vaya firme en carretera y el coche no reaccione de más. Aparcando hace falta mucha ayuda; a 120 km/h, poca.
+
+**¿Qué mide el sensor de par?** Lo que se retuerce una barra de torsión de la columna cuando el conductor hace fuerza. Con eso la centralita sabe cuánto ayudar y hacia qué lado.
+
+**¿Qué hay que hacer después de cambiar la cremallera o alinear?** Calibrar el sensor de ángulo con la diagnosis. Si no, el volante no vuelve bien al centro y el ESP marca error.
+
+### Taller 3D de la dirección hidráulica
+
+URL: https://tallerelite.org/taller-direccion-hidraulica/
+
+Simulador 3D de la dirección asistida hidráulica: bomba de paletas, depósito, tuberías, válvula rotativa, cremallera con cilindro y pistón, bieletas y ruedas. Mira qué cámara recibe la presión al girar.
+
+El Taller 3D de la dirección hidráulica es un simulador de la dirección asistida hidráulica: bomba de paletas movida por el motor, depósito con filtro, latiguillo de alta presión y tubo de retorno, válvula rotativa en el piñón, cremallera con cilindro de doble cámara y pistón, columna, volante, bieletas, manguetas y ruedas.
+
+Cómo se lee:
+1. Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.
+2. Conducir: mueve el volante y mira la presión y qué cámara del cilindro se llena. Para el motor o activa la bomba gastada y gira aparcando para notar la diferencia.
+3. Montar: empieza con la dirección despiezada y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.
+4. Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.
+5. Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.
+
+**¿Por qué con el motor parado el volante pesa tanto?** Porque la bomba la mueve el motor: sin motor no hay presión y la cremallera no recibe ayuda.
+
+**¿Qué hace la válvula rotativa?** Con el volante quieto devuelve el líquido al depósito; al girar, manda la presión a la cámara del cilindro que empuja la cremallera hacia donde giras.
+
+**¿Cómo se purga la dirección hidráulica?** Con el depósito lleno y el motor en marcha, girando de tope a tope varias veces sin quedarse en el tope, y rellenando hasta que no salgan burbujas.
 
 ### Taller 3D del coche completo
 
@@ -512,6 +575,27 @@ Cómo se lee:
 
 **¿Cómo se distingue un zumbido de la caja de uno del diferencial?** El de una rueda de la caja solo suena en su marcha; el del diferencial suena igual en todas y sube con la velocidad del coche.
 
+### Taller 3D de la caja automática
+
+URL: https://tallerelite.org/taller-caja-automatica/
+
+Simulador 3D de una caja automática: convertidor de par con estator y embrague de anulación, trenes epicicloidales, embragues y frenos multidisco, cuerpo de válvulas y trinquete de aparcamiento. Conduce con P, R, N y D.
+
+El Taller 3D de la caja automática es un simulador de una caja de 4 marchas y marcha atrás con convertidor de par: impulsor, turbina, estator con rueda libre y embrague de anulación, bomba de aceite, tres trenes epicicloidales en serie con sus embragues y frenos multidisco, cuerpo de válvulas, eje de salida y trinquete de aparcamiento.
+
+Cómo se lee:
+1. Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.
+2. Conducir: pisa el freno, pon D y suelta el freno. Acelera y mira el deslizamiento del convertidor, cuánto multiplica el par y qué elementos se aplican en cada marcha. A velocidad de crucero el convertidor se anula.
+3. Montar: empieza con la caja despiezada y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.
+4. Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.
+5. Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.
+
+**¿Por qué no se cala el motor parado en D?** Porque el convertidor une motor y caja con aceite: con el coche parado la turbina está quieta y el impulsor gira con el motor, deslizando.
+
+**¿Cómo salen las marchas sin desplazar ruedas?** Frenando o uniendo piezas de los trenes epicicloidales con frenos y embragues multidisco. Cada combinación da una relación distinta.
+
+**¿Para qué sirve el embrague de anulación?** Para unir la turbina con el motor a velocidad de crucero y acabar con el deslizamiento del convertidor: se gasta menos combustible y el aceite se calienta menos.
+
 ### Taller 3D de la transmisión de tracción delantera
 
 URL: https://tallerelite.org/taller-transmision-delantera/
@@ -616,6 +700,48 @@ Cómo se lee:
 **¿Qué es el golpeteo seco en firme irregular?** Suele venir de las bieletas de la barra estabilizadora con holgura en sus rótulas.
 
 **¿Por qué se gasta el neumático por un borde?** Por la convergencia mal ajustada o por una rótula de dirección con holgura. Hay que revisar y alinear.
+
+### Taller 3D de la dirección eléctrica
+
+URL: https://tallerelite.org/taller-direccion-electrica/
+
+Simulador 3D de la dirección asistida eléctrica de columna: sensor de par y ángulo, motor con reductor de sinfín, centralita, cremallera, bieletas y ruedas. Mira el esfuerzo en el volante y cómo cambia la asistencia con la velocidad.
+
+El Taller 3D de la dirección eléctrica es un simulador de la dirección asistida eléctrica de columna (EPS): sensor de par y ángulo con barra de torsión, motor eléctrico con reductor de tornillo sinfín y corona, centralita, columna con cardán, volante, cremallera, bieletas con rótulas, manguetas y ruedas.
+
+Cómo se lee:
+1. Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.
+2. Conducir: mueve el volante con el coche parado y luego sube la velocidad. Mira el esfuerzo en el volante, la asistencia y la corriente del motor. Quita el contacto o activa la avería para notar la diferencia.
+3. Montar: empieza con la dirección despiezada y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.
+4. Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.
+5. Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.
+
+**¿Por qué la asistencia baja con la velocidad?** Para que el volante vaya firme en carretera y el coche no reaccione de más. Aparcando hace falta mucha ayuda; a 120 km/h, poca.
+
+**¿Qué mide el sensor de par?** Lo que se retuerce una barra de torsión de la columna cuando el conductor hace fuerza. Con eso la centralita sabe cuánto ayudar y hacia qué lado.
+
+**¿Qué hay que hacer después de cambiar la cremallera o alinear?** Calibrar el sensor de ángulo con la diagnosis. Si no, el volante no vuelve bien al centro y el ESP marca error.
+
+### Taller 3D de la dirección hidráulica
+
+URL: https://tallerelite.org/taller-direccion-hidraulica/
+
+Simulador 3D de la dirección asistida hidráulica: bomba de paletas, depósito, tuberías, válvula rotativa, cremallera con cilindro y pistón, bieletas y ruedas. Mira qué cámara recibe la presión al girar.
+
+El Taller 3D de la dirección hidráulica es un simulador de la dirección asistida hidráulica: bomba de paletas movida por el motor, depósito con filtro, latiguillo de alta presión y tubo de retorno, válvula rotativa en el piñón, cremallera con cilindro de doble cámara y pistón, columna, volante, bieletas, manguetas y ruedas.
+
+Cómo se lee:
+1. Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.
+2. Conducir: mueve el volante y mira la presión y qué cámara del cilindro se llena. Para el motor o activa la bomba gastada y gira aparcando para notar la diferencia.
+3. Montar: empieza con la dirección despiezada y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.
+4. Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.
+5. Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.
+
+**¿Por qué con el motor parado el volante pesa tanto?** Porque la bomba la mueve el motor: sin motor no hay presión y la cremallera no recibe ayuda.
+
+**¿Qué hace la válvula rotativa?** Con el volante quieto devuelve el líquido al depósito; al girar, manda la presión a la cámara del cilindro que empuja la cremallera hacia donde giras.
+
+**¿Cómo se purga la dirección hidráulica?** Con el depósito lleno y el motor en marcha, girando de tope a tope varias veces sin quedarse en el tope, y rellenando hasta que no salgan burbujas.
 
 ### Taller 3D del coche completo
 

@@ -852,6 +852,92 @@
       "modelo": "McPherson"
     },
     {
+      "id": "taller-direccion-electrica",
+      "titulo": "Taller 3D de la dirección eléctrica",
+      "icono": "🛞",
+      "seo_titulo": "Taller 3D de la dirección asistida eléctrica: sensor de par, motor y centralita",
+      "seo_descripcion": "Simulador 3D de la dirección asistida eléctrica de columna: sensor de par y ángulo, motor con reductor de sinfín, centralita, cremallera, bieletas y ruedas. Mira el esfuerzo en el volante y cómo cambia la asistencia con la velocidad.",
+      "descripcion": "Gira el volante parado y a 100 km/h y mira el esfuerzo y la corriente del motor; quita la asistencia, móntala, desmóntala y resuelve averías.",
+      "archivo": "taller-direccion-electrica/",
+      "fichero": "taller-direccion-electrica/index.html",
+      "seccion": "taller3d",
+      "otras_secciones": [
+        "mecanica"
+      ],
+      "pantalla_completa": true,
+      "boton": "Abrir el taller 3D",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D de la dirección eléctrica es un simulador de la dirección asistida eléctrica de columna (EPS): sensor de par y ángulo con barra de torsión, motor eléctrico con reductor de tornillo sinfín y corona, centralita, columna con cardán, volante, cremallera, bieletas con rótulas, manguetas y ruedas.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: mueve el volante con el coche parado y luego sube la velocidad. Mira el esfuerzo en el volante, la asistencia y la corriente del motor. Quita el contacto o activa la avería para notar la diferencia.",
+          "Montar: empieza con la dirección despiezada y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué la asistencia baja con la velocidad?",
+            "r": "Para que el volante vaya firme en carretera y el coche no reaccione de más. Aparcando hace falta mucha ayuda; a 120 km/h, poca."
+          },
+          {
+            "p": "¿Qué mide el sensor de par?",
+            "r": "Lo que se retuerce una barra de torsión de la columna cuando el conductor hace fuerza. Con eso la centralita sabe cuánto ayudar y hacia qué lado."
+          },
+          {
+            "p": "¿Qué hay que hacer después de cambiar la cremallera o alinear?",
+            "r": "Calibrar el sensor de ángulo con la diagnosis. Si no, el volante no vuelve bien al centro y el ESP marca error."
+          }
+        ]
+      },
+      "modelo": "Dir. eléctrica"
+    },
+    {
+      "id": "taller-direccion-hidraulica",
+      "titulo": "Taller 3D de la dirección hidráulica",
+      "icono": "🛞",
+      "seo_titulo": "Taller 3D de la dirección asistida hidráulica: bomba, válvula rotativa y cilindro",
+      "seo_descripcion": "Simulador 3D de la dirección asistida hidráulica: bomba de paletas, depósito, tuberías, válvula rotativa, cremallera con cilindro y pistón, bieletas y ruedas. Mira qué cámara recibe la presión al girar.",
+      "descripcion": "Gira el volante y mira la presión llegar a cada cámara del cilindro; para el motor, móntala, desmóntala y resuelve averías.",
+      "archivo": "taller-direccion-hidraulica/",
+      "fichero": "taller-direccion-hidraulica/index.html",
+      "seccion": "taller3d",
+      "otras_secciones": [
+        "mecanica"
+      ],
+      "pantalla_completa": true,
+      "boton": "Abrir el taller 3D",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D de la dirección hidráulica es un simulador de la dirección asistida hidráulica: bomba de paletas movida por el motor, depósito con filtro, latiguillo de alta presión y tubo de retorno, válvula rotativa en el piñón, cremallera con cilindro de doble cámara y pistón, columna, volante, bieletas, manguetas y ruedas.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: mueve el volante y mira la presión y qué cámara del cilindro se llena. Para el motor o activa la bomba gastada y gira aparcando para notar la diferencia.",
+          "Montar: empieza con la dirección despiezada y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué con el motor parado el volante pesa tanto?",
+            "r": "Porque la bomba la mueve el motor: sin motor no hay presión y la cremallera no recibe ayuda."
+          },
+          {
+            "p": "¿Qué hace la válvula rotativa?",
+            "r": "Con el volante quieto devuelve el líquido al depósito; al girar, manda la presión a la cámara del cilindro que empuja la cremallera hacia donde giras."
+          },
+          {
+            "p": "¿Cómo se purga la dirección hidráulica?",
+            "r": "Con el depósito lleno y el motor en marcha, girando de tope a tope varias veces sin quedarse en el tope, y rellenando hasta que no salgan burbujas."
+          }
+        ]
+      },
+      "modelo": "Dir. hidráulica"
+    },
+    {
       "id": "taller-vehiculo",
       "titulo": "Taller 3D del coche completo",
       "icono": "🚗",

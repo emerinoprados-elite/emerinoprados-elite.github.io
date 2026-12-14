@@ -1,6 +1,6 @@
 {
  "index.html": {
-  "hash": "83dfa6aacbb9",
+  "hash": "a9da274b202b",
   "fecha": "2026-12-14"
  },
  "cursos/index.html": {
@@ -12,7 +12,7 @@
   "fecha": "2026-12-14"
  },
  "taller3d/index.html": {
-  "hash": "ccac18b9e1d3",
+  "hash": "d6a68113651c",
   "fecha": "2026-12-14"
  },
  "averias/index.html": {
@@ -20,7 +20,7 @@
   "fecha": "2026-12-14"
  },
  "mecanica/index.html": {
-  "hash": "ed8492fdd8f1",
+  "hash": "7449affb45bb",
   "fecha": "2026-12-14"
  },
  "electricidad/index.html": {
@@ -40,7 +40,7 @@
   "fecha": "2026-12-14"
  },
  "videos/index.html": {
-  "hash": "c7f37ba3ebe7",
+  "hash": "d4b4295e7953",
   "fecha": "2026-12-14"
  },
  "contacto/index.html": {
@@ -84,47 +84,59 @@
   "fecha": "2026-12-14"
  },
  "taller-embrague/index.html": {
-  "hash": "983f3fa6c806",
+  "hash": "66d2463b2c08",
   "fecha": "2026-12-14"
  },
  "taller-doble-embrague/index.html": {
-  "hash": "3e9496de74e0",
+  "hash": "2acda0f1370d",
   "fecha": "2026-12-14"
  },
  "taller-caja-cambios/index.html": {
-  "hash": "6900cb00caad",
+  "hash": "196b7f71b7d9",
   "fecha": "2026-12-14"
  },
  "taller-caja-simplificada/index.html": {
-  "hash": "d0f5d67b937a",
+  "hash": "332f4b960674",
   "fecha": "2026-12-14"
  },
  "taller-caja-pilotada/index.html": {
-  "hash": "0612564bd3d5",
+  "hash": "281a3f81bc90",
+  "fecha": "2026-12-14"
+ },
+ "taller-caja-automatica/index.html": {
+  "hash": "9144e1eac8c3",
   "fecha": "2026-12-14"
  },
  "taller-transmision-delantera/index.html": {
-  "hash": "37a41b15c1f9",
+  "hash": "903b8d0dd314",
   "fecha": "2026-12-14"
  },
  "taller-transmision-trasera/index.html": {
-  "hash": "8dbfa751fc0b",
+  "hash": "9304caaf3b8a",
   "fecha": "2026-12-14"
  },
  "taller-transmision-4x4/index.html": {
-  "hash": "9ca97d4fd918",
+  "hash": "fa344c4de932",
   "fecha": "2026-12-14"
  },
  "taller-frenos/index.html": {
-  "hash": "d4af40dc6670",
+  "hash": "a123d89c3ec4",
   "fecha": "2026-12-14"
  },
  "taller-suspension/index.html": {
-  "hash": "9c586d6a6dd4",
+  "hash": "b31217c87292",
+  "fecha": "2026-12-14"
+ },
+ "taller-direccion-electrica/index.html": {
+  "hash": "4ae0dff4a968",
+  "fecha": "2026-12-14"
+ },
+ "taller-direccion-hidraulica/index.html": {
+  "hash": "f3c4d9fedf5b",
   "fecha": "2026-12-14"
  },
  "taller-vehiculo/index.html": {
-  "hash": "220fd0aba761",
+  "hash": "2232f726a9b9",
   "fecha": "2026-12-14"
  }
 }
