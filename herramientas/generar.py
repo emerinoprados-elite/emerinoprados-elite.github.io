@@ -315,6 +315,9 @@ def pagina_seccion(s):
         # Como los simuladores de medida: tarjetas con su vista; las guías de las apps a pantalla completa van debajo, en su sección principal
         propias = [i for i in apps if i["seccion"] == s["id"]]
         contenido = rejilla(items, "../", con_video="vista") + "".join(guia_app(i) for i in propias) if items else proximamente(s)
+        if s["id"] == "taller3d":
+            contenido = ('<div class="recorrido" id="recorrido"><noscript>Activa JavaScript para ver tu recorrido por niveles.</noscript></div>'
+                         '<script src="../assets/niveles.js"></script><script>NIVELES.mapa(document.getElementById("recorrido"),"../")</script>') + contenido
     else:
         contenido = ("".join(incrustado(i) for i in apps) + (rejilla(resto, "../", con_video="vista") if resto else "")) if items else proximamente(s)
     extra = ""
@@ -718,7 +721,7 @@ def service_worker():
     sw = (RAIZ / "sw.js").read_text(encoding="utf-8")
     paginas = [r[:-len("index.html")] if r.endswith("index.html") else r for r, _, _ in ESCRITOS]
     paginas = ["./" if p == "" else p for p in paginas]
-    fijos = ["contenido.json", "manifest.webmanifest", "404.html", "assets/estilos.css", "assets/web.js", "assets/juego.js",
+    fijos = ["contenido.json", "manifest.webmanifest", "404.html", "assets/estilos.css", "assets/web.js", "assets/juego.js", "assets/niveles.js",
              "assets/progreso.js", "assets/emblema.svg", "assets/emblema-200.png", "assets/marca_agua.png",
              "assets/icono-192.png", "assets/icono-512.png", "assets/apple-touch-icon.png"]
     lista = paginas + fijos

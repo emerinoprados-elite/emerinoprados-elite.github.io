@@ -146,7 +146,7 @@ MODULOS = {
     ),
     "vehiculo": dict(
         carpeta="taller-vehiculo",
-        archivos=["_engranajes", "_transmision", "vehiculo"],
+        archivos=["_engranajes", "_transmision", "vehiculo", "_bloqueo"],
         titulo="Taller 3D del coche completo: motor, embrague, caja, transmisión, frenos, suspensión y dirección",
         descripcion="Simulador 3D de un coche completo de tracción delantera: motor transversal, embrague, caja con diferencial, palieres, suspensión, dirección, frenos con ABS, escape, depósito y batería. Conduce con embrague y marchas, monta el coche en orden, desmóntalo y diagnostica averías.",
         buscar="Simulador 3D educativo de un coche completo de tracción delantera: carrocería monocasco, subchasis, motor transversal de cuatro cilindros con pistones a la vista, embrague, caja de cambios manual con diferencial, palieres homocinéticos, suspensión McPherson delantera y eje torsional trasero, dirección de cremallera con columna y volante, frenos de disco delante y de tambor detrás con circuito hidráulico y ABS, escape con catalizador, depósito de combustible y batería. Se conduce con embrague, cinco marchas, acelerador, freno y volante, y se ve el giro llegar del motor a las ruedas; el motor se cala si se suelta mal el embrague. Estética de taller nocturno con acento naranja.",
@@ -190,7 +190,7 @@ def construir(nombre):
         "{{MODELOS}}": modelos(nombre),
         "{{CSS}}": (AQUI / "estilo.css").read_text(encoding="utf-8"),
         "{{THREE}}": (AQUI / "three-r128.js").read_text(encoding="utf-8"),
-        "{{MODULO}}": "\n".join((AQUI / "modulos" / f"{f}.js").read_text(encoding="utf-8") for f in ["_sonido"] + m.get("archivos", [nombre])),
+        "{{MODULO}}": (WEB / "assets" / "niveles.js").read_text(encoding="utf-8") + "\n" + "\n".join((AQUI / "modulos" / f"{f}.js").read_text(encoding="utf-8") for f in ["_sonido"] + m.get("archivos", [nombre])),
         "{{NUCLEO}}": (AQUI / "nucleo.js").read_text(encoding="utf-8"),
     }
     html = plantilla
