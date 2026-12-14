@@ -69,6 +69,9 @@ const api={THREE,root,scene,M,glassMat,piece,add,glass,edges,ring,AX,pieces,
   estado:{running:true,omega:0,assembled:true,mode:'explore',selected:null,xray:true},
   toast:(m,b)=>toast(m,b)};
 api.fallo=(id,t,d)=>{mistake(id,t,d); renderChips(); renderPane();};
+/* Despiece lateral: un subgrupo de la pieza que, además del despiece común, se aparta hacia su lado (k = ±1) */
+const LADOS=[];
+api.lado=(id,parent,k,dx)=>{const g=new THREE.Group(); parent.add(g); LADOS.push({pc:pieces[id],g,k,dx}); return g;};
 T.construir(api);
 
 /* ---------- Cámara ---------- */
@@ -384,6 +387,7 @@ function loop(now){
   view.cx+=(viewT.cx-view.cx)*k; view.cy+=(viewT.cy-view.cy)*k; view.size+=(viewT.size-view.size)*k;
   let maxE=0;
   for(const id in pieces){const pc=pieces[id]; pc.e+=(pc.eT-pc.e)*Math.min(1,dt*5); pc.g.position.copy(pc.ex).multiplyScalar(pc.e); maxE=Math.max(maxE,pc.e);}
+  LADOS.forEach(o=>o.g.position.x=o.k*o.dx*o.pc.e);
   est.assembled=maxE<.02;
   const rows=T.animar(api,dt,now/1000);
   if(rows && est.assembled){

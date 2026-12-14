@@ -108,7 +108,7 @@ CASES:[
 
 vista:{origen:[0,0,0], suelo:-.52, az:.72, pol:1.08,
   centro:[0,.2], tam:3.3,
-  despiece:{centro:[0,.6], tam:4.0}},
+  despiece:{centro:[0,.5], tam:4.6}},
 
 construir(a){
   const {THREE,M,piece,add,glass,edges,ring,AX}=a;
@@ -118,6 +118,7 @@ construir(a){
   const ZF=2.1, ZR=-2.1, XF=.3;
   const pos=(g,v)=>{const o=new THREE.Group(); o.position.set(...v); g.add(o); return o;};
   const cil=TRN.cil;
+  const L=(id,g,k,dx)=>a.lado(id,g,k,dx);
   const giro=(g,k,v)=>{const o=pos(g,v); R.spin[k].push(o); return o;};
 
   /* Motor y caja */
@@ -186,27 +187,27 @@ construir(a){
     TRN.corona(a,id,pos(o.dif.caja,[.14,0,0]),.22,.34,39,o.corM,1);
     return o;
   };
-  const gDF=piece('difDel',[0,.9,.7]);
+  const gDF=piece('difDel',[0,1.0,.5]);
   R.gF=grupo('difDel',gDF,XF,ZF,-1,true);
   add('difDel',gDF,new THREE.BoxGeometry(.5,.06,.14),dark,[XF,.38,ZF]);
 
   /* Palieres delanteros con dos homocinéticas cada uno */
-  const gPD=piece('palieresDel',[0,0,1.1]);
+  const gPD=piece('palieresDel',[0,-.3,0]);
   R.pdM={i:G.mat('palieresDel',0x9aa4aa),d:G.mat('palieresDel',0x9aa4aa)};
   [['i',1,XF+.36,1.22],['d',-1,XF-.36,-1.22]].forEach(([l,k,x0,x1])=>{
-    const s=giro(gPD,'p'+l,[0,0,ZF]);
+    const LP=L('palieresDel',gPD,k,.45), s=giro(LP,'p'+l,[0,0,ZF]);
     add('palieresDel',s,cil(.12,.16,22),dark,[x0,0,0],AX);
     add('palieresDel',s,cil(.04,Math.abs(x1-x0)-.1),R.pdM[l],[(x0+x1)/2,0,0],AX);
     TRN.fuelle(a,'palieresDel',s,k>0?x0+.06:x0-.26,.2,k>0?.11:.05,k>0?.05:.11,rub);
     TRN.fuelle(a,'palieresDel',s,k>0?x1-.2:x1,.2,k>0?.05:.11,k>0?.11:.05,rub);
-    const p=pos(gPD,[k*1.3,0,ZF]); R.piv[l].push(p); const sp=pos(p,[0,0,0]); R.spin['p'+l].push(sp);
+    const p=pos(LP,[k*1.3,0,ZF]); R.piv[l].push(p); const sp=pos(p,[0,0,0]); R.spin['p'+l].push(sp);
     const b=new THREE.SphereGeometry(.12,18,12); b.scale(.85,1,1); add('palieresDel',sp,b,dark,[k*.02,0,0]);
     add('palieresDel',sp,cil(.045,.24,12),steel,[k*.16,0,0],AX);});
 
   /* Bujes de rueda libre (giran con la rueda; su ruleta asoma por el centro) */
-  const gBL=piece('bujesLibres',[0,.9,.9]);
+  const gBL=piece('bujesLibres',[0,.5,0]);
   R.blM=G.mat('bujesLibres',0x6f8fa8,.7,.35);
-  ['i','d'].forEach(l=>{const k=l==='i'?1:-1, p=pos(gBL,[k*1.3,0,ZF]); R.piv[l].push(p); const sp=pos(p,[0,0,0]); R.spin['f'+l].push(sp);
+  ['i','d'].forEach(l=>{const k=l==='i'?1:-1, p=pos(L('bujesLibres',gBL,k,.8),[k*1.3,0,ZF]); R.piv[l].push(p); const sp=pos(p,[0,0,0]); R.spin['f'+l].push(sp);
     add('bujesLibres',sp,cil(.18,.04,26),M(0x8e989e,.75,.38),[k*.22,0,0],AX);
     add('bujesLibres',sp,cil(.09,.14,20),R.blM,[k*.3,0,0],AX);
     add('bujesLibres',sp,new THREE.BoxGeometry(.03,.12,.03),M(0xd2d9dc,.9,.2),[k*.38,0,0]);});
@@ -228,19 +229,19 @@ construir(a){
   R.gR=grupo('difTras',gDT,0,ZR,1,false);
 
   /* Semiejes traseros */
-  const gSe=piece('semiejesTras',[0,-.9,0]);
+  const gSe=piece('semiejesTras',[0,-.5,0]);
   R.stM={i:G.mat('semiejesTras',0x9aa4aa),d:G.mat('semiejesTras',0x9aa4aa)};
-  ['i','d'].forEach(l=>{const k=l==='i'?1:-1, s=giro(gSe,'t'+l,[0,0,ZR]);
+  ['i','d'].forEach(l=>{const k=l==='i'?1:-1, s=giro(L('semiejesTras',gSe,k,.6),'t'+l,[0,0,ZR]);
     add('semiejesTras',s,cil(.04,1.22),R.stM[l],[k*.8,0,0],AX);
     add('semiejesTras',s,cil(.17,.04,28),dark,[k*1.42,0,0],AX);
-    add('semiejesTras',gSe,ring(.05,.11,.07,24),steel,[k*1.32,0,ZR],AX);});
+    add('semiejesTras',s.parent,ring(.05,.11,.07,24),steel,[k*1.32,0,ZR],AX);});
 
   /* Ruedas */
   const gW=piece('ruedas',[0,0,0]);
   ['i','d'].forEach(l=>{const k=l==='i'?1:-1;
-    const p=pos(gW,[k*1.3,0,ZF]); R.piv[l].push(p); const sp=pos(p,[0,0,0]); R.spin['f'+l].push(sp);
+    const LW=L('ruedas',gW,k,1.3), p=pos(LW,[k*1.3,0,ZF]); R.piv[l].push(p); const sp=pos(p,[0,0,0]); R.spin['f'+l].push(sp);
     TRN.rueda(a,'ruedas',pos(sp,[k*.34,0,0]),.52,.4,k);
-    const st=giro(gW,'t'+l,[k*1.64,0,ZR]); TRN.rueda(a,'ruedas',st,.52,.4,k);});
+    const st=giro(LW,'t'+l,[k*1.64,0,ZR]); TRN.rueda(a,'ruedas',st,.52,.4,k);});
 
   a.tr={thr:.3,steer:0,s:0,v:0,e:0,hielo:false,modo:'2H',th:{fi:0,fd:0,ti:0,td:0,pi:0,pd:0,cf:0,cr:0,af:0,ar:0,in:0},tens:0,avisado:false,mg:0};
 },

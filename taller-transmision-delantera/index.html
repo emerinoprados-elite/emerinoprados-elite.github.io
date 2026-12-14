@@ -138,6 +138,13 @@ button:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
 @media (max-width:420px){.dock-t{width:200px}.dock-t label{font-size:11.5px}.dock-t input[type=range]{height:20px}.dock-t .btns button{min-height:28px;font-size:11px;padding:0 6px}}
 @media (max-width:420px){.dock-t{width:calc(100% - 20px);grid-template-columns:1fr 1fr;gap:0 10px}
  .dock-t label{grid-column:auto;grid-row:1}.dock-t input[type=range]{grid-row:2}.dock-t .btns{grid-column:1 / -1;grid-row:3}}
+.cruz{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:rgba(8,16,20,.55);backdrop-filter:blur(2px)}
+.cruz .caja{display:grid;justify-items:center;gap:8px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(19,39,48,.95);max-width:300px;text-align:center}
+.cruz p{margin:0;font-size:14px;line-height:1.35}
+.cruz .llanta{position:relative;width:170px;height:170px;border-radius:50%;border:10px solid #22272b;background:radial-gradient(circle,#59636a 0 22%,#b8c0c4 23% 62%,#8e989e 63%)}
+.cruz .llanta button{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid var(--line);background:var(--panel-2);font-family:var(--f-mono);font-size:13px;cursor:pointer}
+.cruz .llanta button.ok{border-color:var(--ok);color:var(--ok)}
+.cruz small{color:var(--muted);font-size:12px}
 
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
@@ -433,8 +440,12 @@ function mandos(a,dockEl,botones){
   q('#acel').addEventListener('input',e=>{t.thr=e.target.value/100; q('#acelVal').textContent=e.target.value+' %';});
   q('#vol').addEventListener('input',e=>{const v=+e.target.value; t.steer=Math.abs(v)<6?0:v/100;
     q('#volVal').textContent=Math.abs(v)<6?'Recto':(v<0?'Izquierda ':'Derecha ')+Math.abs(v)+' %';});
+  const marcar=()=>dockEl.querySelectorAll('[data-b]').forEach(b=>{const bt=botones.find(x=>x.id===b.dataset.b), on=bt.grupo?t[bt.grupo]===bt.id:!!t[bt.id]; b.setAttribute('aria-pressed',String(on)); b.classList.toggle('on',on);});
+  marcar();
   dockEl.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{
-    const id=b.dataset.b, bt=botones.find(x=>x.id===id); if(bt.antes && bt.antes(!t[id])===false) return; t[id]=!t[id]; b.setAttribute('aria-pressed',String(t[id])); b.classList.toggle('on',t[id]);
+    const id=b.dataset.b, bt=botones.find(x=>x.id===id);
+    if(bt.grupo){ if(t[bt.grupo]===id) return; if(bt.antes && bt.antes(id)===false) return; t[bt.grupo]=id; marcar(); if(bt.toast) a.toast(bt.toast(true)); return; }
+    if(bt.antes && bt.antes(!t[id])===false) return; t[id]=!t[id]; marcar();
     if(bt.toast) a.toast(bt.toast(t[id]));
   }));
 }
@@ -550,9 +561,9 @@ CASES:[
    ex:'No es una avería: el diferencial abierto da el mismo par a las dos ruedas, y la que no agarra admite muy poco. Pruébalo con el botón de la rueda en hielo.'}
 ],
 
-vista:{origen:[0,0,0], suelo:-.52, az:.62, pol:1.18,
+vista:{origen:[0,0,0], suelo:-.52, az:.32, pol:1.18,
   centro:[0,.15], tam:2.05,
-  despiece:{centro:[0,.45], tam:2.9}},
+  despiece:{centro:[0,.2], tam:3.9}},
 
 construir(a){
   const {THREE,M,piece,add,glass,edges,ring,AX}=a;
@@ -565,6 +576,8 @@ construir(a){
   const piv=(g,l)=>{const p=pos(g,[SG[l]*1.3,0,0]); R.piv[l].push(p); return p;};
   const pivGiro=(g,l)=>{const p=piv(g,l); const s=pos(p,[0,0,0]); R.spin[l].push(s); return s;};
   const cil=TRN.cil;
+  const DX={juntaInt:.25,palier:.45,fuelles:.55,juntaExt:.8,rodamiento:1.0,buje:1.25,tuerca:1.55,rueda:2.0};
+  const L=(id,g,l)=>DX[id]?a.lado(id,g,SG[l]||l,DX[id]):g;
 
   /* Motor y caja de referencia, con el piñón de ataque */
   const gM=piece('motorCaja',[0,0,0]);
@@ -577,7 +590,7 @@ construir(a){
   add('motorCaja',R.pin,ENG.gearGeo(12,.014,.08,.025),R.pinM,[XD+.17,0,0]);
 
   /* Diferencial con su corona */
-  const gD=piece('diferencial',[0,-1.1,.4]);
+  const gD=piece('diferencial',[0,-1.0,0]);
   const dP=pos(gD,[XD,0,0]);
   R.dif=TRN.diferencial(a,'diferencial',dP,1);
   R.corM=G.mat('diferencial',0xb8c0c4);
@@ -585,11 +598,11 @@ construir(a){
   R.corA=Math.atan2(R.pinZ,R.pinY);
 
   /* Retenes de salida */
-  const gR=piece('reten',[0,.55,.5]);
+  const gR=piece('reten',[0,.6,0]);
   [XD+.27,XD-.27].forEach(x=>add('reten',gR,ring(.06,.15,.05,28),rub,[x,0,0],AX));
 
   /* Semieje intermedio derecho con su rodamiento de apoyo */
-  const gPI=piece('palierInt',[0,-.6,.8]);
+  const gPI=piece('palierInt',[0,-.6,0]);
   R.pmI=G.mat('palierInt',0x9aa4aa);
   const sI=giro(gPI,'d',0);
   add('palierInt',sI,cil(.045,.62),R.pmI,[-.3,0,0],AX);
@@ -597,25 +610,25 @@ construir(a){
   add('palierInt',gPI,new THREE.BoxGeometry(.1,.24,.16),dark,[-.52,.13,0]);
 
   /* Juntas interiores (vaso del trípode) */
-  const gJI=piece('juntaInt',[0,0,.85]);
-  ['i','d'].forEach(l=>{const s=giro(gJI,l,SG[l]*.7);
+  const gJI=piece('juntaInt',[0,.45,0]);
+  ['i','d'].forEach(l=>{const s=giro(L('juntaInt',gJI,l),l,SG[l]*.7);
     add('juntaInt',s,cil(.13,.18,24),dark,[0,0,0],AX);
     add('juntaInt',s,cil(.05,.12,12),steel,[-SG[l]*.12,0,0],AX);});
 
   /* Palieres */
-  const gP=piece('palier',[0,0,1.35]);
+  const gP=piece('palier',[0,-.45,0]);
   R.pm={i:G.mat('palier',0x9aa4aa),d:G.mat('palier',0x9aa4aa)};
-  ['i','d'].forEach(l=>{const s=giro(gP,l,0); add('palier',s,cil(.04,.5),R.pm[l],[SG[l]*1.0,0,0],AX);});
+  ['i','d'].forEach(l=>{const s=giro(L('palier',gP,l),l,0); add('palier',s,cil(.04,.5),R.pm[l],[SG[l]*1.0,0,0],AX);});
 
   /* Fuelles: interior y exterior de cada lado */
-  const gF=piece('fuelles',[0,.6,1.1]);
-  ['i','d'].forEach(l=>{const s=giro(gF,l,0), k=SG[l];
+  const gF=piece('fuelles',[0,.8,0]);
+  ['i','d'].forEach(l=>{const s=giro(L('fuelles',gF,l),l,0), k=SG[l];
     if(k>0){TRN.fuelle(a,'fuelles',s,.76,.22,.12,.05,rub); TRN.fuelle(a,'fuelles',s,1.02,.2,.05,.12,rub);}
     else {TRN.fuelle(a,'fuelles',s,-.98,.22,.05,.12,rub); TRN.fuelle(a,'fuelles',s,-1.22,.2,.12,.05,rub);}});
 
   /* Juntas homocinéticas exteriores (giran con la rueda y con la dirección) */
-  const gJE=piece('juntaExt',[0,0,1.8]);
-  ['i','d'].forEach(l=>{const s=pivGiro(gJE,l), k=SG[l];
+  const gJE=piece('juntaExt',[0,0,0]);
+  ['i','d'].forEach(l=>{const s=pivGiro(L('juntaExt',gJE,l),l), k=SG[l];
     const b=new THREE.SphereGeometry(.13,20,14); b.scale(.85,1,1); add('juntaExt',s,b,dark,[k*.02,0,0]);
     add('juntaExt',s,cil(.045,.22,12),steel,[k*.15,0,0],AX);});
 
@@ -629,26 +642,26 @@ construir(a){
     add('mangueta',p,new THREE.BoxGeometry(.07,.07,.32),mM,[k*.08,.04,-.3]);});
 
   /* Rodamientos de rueda */
-  const gRo=piece('rodamiento',[0,1.0,-.4]);
-  ['i','d'].forEach(l=>{const p=piv(gRo,l), k=SG[l];
+  const gRo=piece('rodamiento',[0,.7,0]);
+  ['i','d'].forEach(l=>{const p=piv(L('rodamiento',gRo,l),l), k=SG[l];
     add('rodamiento',p,ring(.075,.15,.1,28),steel,[k*.12,0,0],AX);
     add('rodamiento',p,ring(.1,.125,.104,28),M(0xd2d9dc,.95,.15),[k*.12,0,0],AX);});
 
   /* Bujes */
-  const gB=piece('buje',[0,1.45,-.2]);
+  const gB=piece('buje',[0,-.5,0]);
   const bM=M(0x8e989e,.75,.38);
-  ['i','d'].forEach(l=>{const s=pivGiro(gB,l), k=SG[l];
+  ['i','d'].forEach(l=>{const s=pivGiro(L('buje',gB,l),l), k=SG[l];
     add('buje',s,cil(.07,.14,18),bM,[k*.14,0,0],AX);
     add('buje',s,cil(.19,.04,28),bM,[k*.21,0,0],AX);
     for(let j=0;j<4;j++){const t=j/4*Math.PI*2+.4; add('buje',s,cil(.016,.1,8),steel,[k*.25,Math.cos(t)*.13,Math.sin(t)*.13],AX);}});
 
   /* Tuercas de palier */
-  const gT=piece('tuerca',[0,.9,.6]);
-  ['i','d'].forEach(l=>{const s=pivGiro(gT,l); add('tuerca',s,cil(.06,.06,6),M(0xc9b27a,.8,.3),[SG[l]*.25,0,0],AX);});
+  const gT=piece('tuerca',[0,.5,0]);
+  ['i','d'].forEach(l=>{const s=pivGiro(L('tuerca',gT,l),l); add('tuerca',s,cil(.06,.06,6),M(0xc9b27a,.8,.3),[SG[l]*.25,0,0],AX);});
 
   /* Ruedas */
-  const gW=piece('rueda',[0,0,-1.6]);
-  ['i','d'].forEach(l=>{const s=pivGiro(gW,l); TRN.rueda(a,'rueda',pos(s,[SG[l]*.36,0,0]),.5,.36,SG[l]);});
+  const gW=piece('rueda',[0,0,0]);
+  ['i','d'].forEach(l=>{const s=pivGiro(L('rueda',gW,l),l); TRN.rueda(a,'rueda',pos(s,[SG[l]*.36,0,0]),.5,.36,SG[l]);});
 
   a.tr={thr:.3,steer:0,s:0,v:0,e:0,hielo:false,th:{i:0,d:0,c:0}};
 },
@@ -759,6 +772,10 @@ const AX=[0,0,Math.PI/2];  // cilindros y anillos con el eje a lo largo de X
 const api={THREE,root,scene,M,glassMat,piece,add,glass,edges,ring,AX,pieces,
   estado:{running:true,omega:0,assembled:true,mode:'explore',selected:null,xray:true},
   toast:(m,b)=>toast(m,b)};
+api.fallo=(id,t,d)=>{mistake(id,t,d); renderChips(); renderPane();};
+/* Despiece lateral: un subgrupo de la pieza que, además del despiece común, se aparta hacia su lado (k = ±1) */
+const LADOS=[];
+api.lado=(id,parent,k,dx)=>{const g=new THREE.Group(); parent.add(g); LADOS.push({pc:pieces[id],g,k,dx}); return g;};
 T.construir(api);
 
 /* ---------- Cámara ---------- */
@@ -873,6 +890,7 @@ function renderChips(){
 }
 
 function setMode(m){
+  if(T.cancelarPaso) T.cancelarPaso(api);
   mode=m; selected=null; api.estado.mode=m;
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.mode===m)));
   clearInterval(build.timer);
@@ -963,10 +981,16 @@ function onPiece(id){
       if(missing.length){
         mistake(id,'Todavía no va '+nameOf(b)+'.',BUILD[b].why);
       } else {
-        build.placed.add(b);
-        ORDER.filter(x=>bid(x)===b).forEach(x=>pieces[x].eT=0);
-        build.msg={good:true,t:BUILD[b].name+': en su sitio.',d:''};
-        if(build.placed.size===BUILD_IDS.length) finishBuild();
+        const colocar=()=>{
+          build.placed.add(b);
+          ORDER.filter(x=>bid(x)===b).forEach(x=>pieces[x].eT=0);
+          build.msg={good:true,t:BUILD[b].name+': en su sitio.',d:BUILD[b].ok||''};
+          if(build.placed.size===BUILD_IDS.length) finishBuild();
+          frameTarget(); renderChips(); renderPane();
+        };
+        // Un paso puede tener su propio minijuego (p. ej. apretar tornillos en cruz): llama a colocar() al acabar
+        if(T.paso && T.paso(api,b,colocar)===false) return;
+        colocar(); return;
       }
     } else {
       if(!build.placed.has(b)) return;
@@ -1008,6 +1032,7 @@ function flashWrong(id){
 }
 
 function startBuild(un){
+  if(T.cancelarPaso) T.cancelarPaso(api);
   build.on=true; build.done=false; build.un=un; build.errors=0; build.msg=null; build.time=0; build.t0=performance.now();
   build.placed=un?new Set(BUILD_IDS):new Set();
   setRunning(false); selected=null; setHighlight();
@@ -1066,6 +1091,7 @@ function loop(now){
   view.cx+=(viewT.cx-view.cx)*k; view.cy+=(viewT.cy-view.cy)*k; view.size+=(viewT.size-view.size)*k;
   let maxE=0;
   for(const id in pieces){const pc=pieces[id]; pc.e+=(pc.eT-pc.e)*Math.min(1,dt*5); pc.g.position.copy(pc.ex).multiplyScalar(pc.e); maxE=Math.max(maxE,pc.e);}
+  LADOS.forEach(o=>o.g.position.x=o.k*o.dx*o.pc.e);
   est.assembled=maxE<.02;
   const rows=T.animar(api,dt,now/1000);
   if(rows && est.assembled){

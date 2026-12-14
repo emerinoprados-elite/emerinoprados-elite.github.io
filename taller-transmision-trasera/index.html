@@ -138,6 +138,13 @@ button:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
 @media (max-width:420px){.dock-t{width:200px}.dock-t label{font-size:11.5px}.dock-t input[type=range]{height:20px}.dock-t .btns button{min-height:28px;font-size:11px;padding:0 6px}}
 @media (max-width:420px){.dock-t{width:calc(100% - 20px);grid-template-columns:1fr 1fr;gap:0 10px}
  .dock-t label{grid-column:auto;grid-row:1}.dock-t input[type=range]{grid-row:2}.dock-t .btns{grid-column:1 / -1;grid-row:3}}
+.cruz{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:rgba(8,16,20,.55);backdrop-filter:blur(2px)}
+.cruz .caja{display:grid;justify-items:center;gap:8px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(19,39,48,.95);max-width:300px;text-align:center}
+.cruz p{margin:0;font-size:14px;line-height:1.35}
+.cruz .llanta{position:relative;width:170px;height:170px;border-radius:50%;border:10px solid #22272b;background:radial-gradient(circle,#59636a 0 22%,#b8c0c4 23% 62%,#8e989e 63%)}
+.cruz .llanta button{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid var(--line);background:var(--panel-2);font-family:var(--f-mono);font-size:13px;cursor:pointer}
+.cruz .llanta button.ok{border-color:var(--ok);color:var(--ok)}
+.cruz small{color:var(--muted);font-size:12px}
 
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
@@ -433,8 +440,12 @@ function mandos(a,dockEl,botones){
   q('#acel').addEventListener('input',e=>{t.thr=e.target.value/100; q('#acelVal').textContent=e.target.value+' %';});
   q('#vol').addEventListener('input',e=>{const v=+e.target.value; t.steer=Math.abs(v)<6?0:v/100;
     q('#volVal').textContent=Math.abs(v)<6?'Recto':(v<0?'Izquierda ':'Derecha ')+Math.abs(v)+' %';});
+  const marcar=()=>dockEl.querySelectorAll('[data-b]').forEach(b=>{const bt=botones.find(x=>x.id===b.dataset.b), on=bt.grupo?t[bt.grupo]===bt.id:!!t[bt.id]; b.setAttribute('aria-pressed',String(on)); b.classList.toggle('on',on);});
+  marcar();
   dockEl.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{
-    const id=b.dataset.b, bt=botones.find(x=>x.id===id); if(bt.antes && bt.antes(!t[id])===false) return; t[id]=!t[id]; b.setAttribute('aria-pressed',String(t[id])); b.classList.toggle('on',t[id]);
+    const id=b.dataset.b, bt=botones.find(x=>x.id===id);
+    if(bt.grupo){ if(t[bt.grupo]===id) return; if(bt.antes && bt.antes(id)===false) return; t[bt.grupo]=id; marcar(); if(bt.toast) a.toast(bt.toast(true)); return; }
+    if(bt.antes && bt.antes(!t[id])===false) return; t[id]=!t[id]; marcar();
     if(bt.toast) a.toast(bt.toast(t[id]));
   }));
 }
@@ -541,7 +552,7 @@ CASES:[
 
 vista:{origen:[0,0,-.4], suelo:-.52, az:.75, pol:1.12,
   centro:[0,.2], tam:3.1,
-  despiece:{centro:[0,.5], tam:3.8}},
+  despiece:{centro:[0,.5], tam:4.3}},
 
 construir(a){
   const {THREE,M,piece,add,glass,edges,ring,AX}=a;
@@ -552,6 +563,7 @@ construir(a){
   const pos=(g,v)=>{const o=new THREE.Group(); o.position.set(...v); g.add(o); return o;};
   const giro=(g,l,x)=>{const o=pos(g,[x,0,ZP]); R.spin[l].push(o); return o;};
   const cil=TRN.cil;
+  const L=(id,g,l,dx)=>a.lado(id,g,SG[l],dx);
 
   /* Motor y caja longitudinales */
   const gM=piece('motorCaja',[0,0,0]);
@@ -591,7 +603,7 @@ construir(a){
   const nose=cil(.13,.3,20); glass('puente',gP,nose,[0,0,ZP+.55],[Math.PI/2,0,0]);
 
   /* Piñón de ataque con su brida */
-  const gPi=piece('pinon',[0,0,.85]);
+  const gPi=piece('pinon',[0,.6,.9]);
   const tp=TRN.entre(gPi,[0,0,ZP+.22],[0,0,ZP+.68]); R.pin=tp.spin;
   R.pinM=G.mat('pinon',0xb8c0c4);
   TRN.pinon(a,'pinon',tp.spin,.065,.095,.12,10,R.pinM);
@@ -600,7 +612,7 @@ construir(a){
   add('pinon',gPi,ring(.06,.12,.06,20),steel,[0,0,ZP+.55],[Math.PI/2,0,0]);
 
   /* Corona y diferencial */
-  const gD=piece('diferencial',[0,1.1,-.5]);
+  const gD=piece('diferencial',[0,1.1,0]);
   const dP=pos(gD,[0,0,ZP]);
   R.dif=TRN.diferencial(a,'diferencial',dP,1.05);
   R.corM=G.mat('diferencial',0xb8c0c4);
@@ -608,22 +620,22 @@ construir(a){
   TRN.corona(a,'diferencial',cg,.22,.34,39,R.corM,1);
 
   /* Tapa trasera del puente */
-  const gT=piece('tapaPuente',[0,0,-1.1]);
+  const gT=piece('tapaPuente',[0,.5,-.9]);
   add('tapaPuente',gT,cil(.36,.04,32),M(0x6f7c84,.6,.45),[0,0,ZP-.41],[Math.PI/2,0,0]);
   for(let k=0;k<10;k++){const t=k/10*Math.PI*2; add('tapaPuente',gT,cil(.018,.05,6),steel,[Math.cos(t)*.32,Math.sin(t)*.32,ZP-.44],[Math.PI/2,0,0]);}
 
   /* Semiejes con rodamiento y brida */
-  const gSe=piece('semiejes',[0,-.9,0]);
+  const gSe=piece('semiejes',[0,-.6,0]);
   R.sm={i:G.mat('semiejes',0x9aa4aa),d:G.mat('semiejes',0x9aa4aa)};
-  ['i','d'].forEach(l=>{const s=giro(gSe,l,0), k=SG[l];
+  ['i','d'].forEach(l=>{const s=giro(L('semiejes',gSe,l,.6),l,0), k=SG[l];
     add('semiejes',s,cil(.04,1.22),R.sm[l],[k*.8,0,0],AX);
     add('semiejes',s,cil(.17,.04,28),dark,[k*1.42,0,0],AX);
     for(let j=0;j<5;j++){const t=j/5*Math.PI*2; add('semiejes',s,cil(.015,.09,8),steel,[k*1.47,Math.cos(t)*.12,Math.sin(t)*.12],AX);}
-    add('semiejes',gSe,ring(.05,.11,.07,24),steel,[k*1.32,0,ZP],AX);});
+    add('semiejes',s.parent,ring(.05,.11,.07,24),steel,[k*1.32,0,ZP],AX);});
 
   /* Ruedas */
-  const gW=piece('rueda',[0,0,-1.6]);
-  ['i','d'].forEach(l=>{const s=giro(gW,l,0); TRN.rueda(a,'rueda',pos(s,[SG[l]*1.62,0,0]),.5,.36,SG[l]);});
+  const gW=piece('rueda',[0,0,0]);
+  ['i','d'].forEach(l=>{const s=giro(L('rueda',gW,l,1.3),l,0); TRN.rueda(a,'rueda',pos(s,[SG[l]*1.62,0,0]),.5,.36,SG[l]);});
 
   a.tr={thr:.3,steer:0,s:0,v:0,e:0,hielo:false,th:{i:0,d:0,c:0,a:0}};
 },
@@ -730,6 +742,10 @@ const AX=[0,0,Math.PI/2];  // cilindros y anillos con el eje a lo largo de X
 const api={THREE,root,scene,M,glassMat,piece,add,glass,edges,ring,AX,pieces,
   estado:{running:true,omega:0,assembled:true,mode:'explore',selected:null,xray:true},
   toast:(m,b)=>toast(m,b)};
+api.fallo=(id,t,d)=>{mistake(id,t,d); renderChips(); renderPane();};
+/* Despiece lateral: un subgrupo de la pieza que, además del despiece común, se aparta hacia su lado (k = ±1) */
+const LADOS=[];
+api.lado=(id,parent,k,dx)=>{const g=new THREE.Group(); parent.add(g); LADOS.push({pc:pieces[id],g,k,dx}); return g;};
 T.construir(api);
 
 /* ---------- Cámara ---------- */
@@ -844,6 +860,7 @@ function renderChips(){
 }
 
 function setMode(m){
+  if(T.cancelarPaso) T.cancelarPaso(api);
   mode=m; selected=null; api.estado.mode=m;
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.mode===m)));
   clearInterval(build.timer);
@@ -934,10 +951,16 @@ function onPiece(id){
       if(missing.length){
         mistake(id,'Todavía no va '+nameOf(b)+'.',BUILD[b].why);
       } else {
-        build.placed.add(b);
-        ORDER.filter(x=>bid(x)===b).forEach(x=>pieces[x].eT=0);
-        build.msg={good:true,t:BUILD[b].name+': en su sitio.',d:''};
-        if(build.placed.size===BUILD_IDS.length) finishBuild();
+        const colocar=()=>{
+          build.placed.add(b);
+          ORDER.filter(x=>bid(x)===b).forEach(x=>pieces[x].eT=0);
+          build.msg={good:true,t:BUILD[b].name+': en su sitio.',d:BUILD[b].ok||''};
+          if(build.placed.size===BUILD_IDS.length) finishBuild();
+          frameTarget(); renderChips(); renderPane();
+        };
+        // Un paso puede tener su propio minijuego (p. ej. apretar tornillos en cruz): llama a colocar() al acabar
+        if(T.paso && T.paso(api,b,colocar)===false) return;
+        colocar(); return;
       }
     } else {
       if(!build.placed.has(b)) return;
@@ -979,6 +1002,7 @@ function flashWrong(id){
 }
 
 function startBuild(un){
+  if(T.cancelarPaso) T.cancelarPaso(api);
   build.on=true; build.done=false; build.un=un; build.errors=0; build.msg=null; build.time=0; build.t0=performance.now();
   build.placed=un?new Set(BUILD_IDS):new Set();
   setRunning(false); selected=null; setHighlight();
@@ -1037,6 +1061,7 @@ function loop(now){
   view.cx+=(viewT.cx-view.cx)*k; view.cy+=(viewT.cy-view.cy)*k; view.size+=(viewT.size-view.size)*k;
   let maxE=0;
   for(const id in pieces){const pc=pieces[id]; pc.e+=(pc.eT-pc.e)*Math.min(1,dt*5); pc.g.position.copy(pc.ex).multiplyScalar(pc.e); maxE=Math.max(maxE,pc.e);}
+  LADOS.forEach(o=>o.g.position.x=o.k*o.dx*o.pc.e);
   est.assembled=maxE<.02;
   const rows=T.animar(api,dt,now/1000);
   if(rows && est.assembled){

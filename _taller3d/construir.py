@@ -83,6 +83,16 @@ MODULOS = {
         h1="Taller 3D <b>frenos</b>",
         canvas="Freno de disco, circuito hidráulico y ABS en 3D",
     ),
+    "suspension": dict(
+        carpeta="taller-suspension",
+        archivos=["_transmision", "suspension"],
+        titulo="Taller 3D de suspensión y dirección: McPherson, estabilizadora y cremallera",
+        descripcion="Simulador 3D de la suspensión McPherson y la dirección de cremallera: trapecio, rótula, amortiguador, muelle, copela, mangueta, barra estabilizadora, bieletas, cremallera, rótulas de dirección, columna y volante. Gira el volante, pasa baches, monta, desmonta y diagnostica averías.",
+        buscar="Simulador 3D educativo de la suspensión delantera McPherson y la dirección de cremallera: trapecios con silentblocks, rótulas, amortiguadores con muelle y copela, manguetas, barra estabilizadora con bieletas, cremallera con bieletas y rótulas de dirección, columna con cruceta y volante. Se gira el volante y se ven los ángulos Ackermann, se pasan baches con amortiguadores buenos y gastados y se ve trabajar la estabilizadora. Estética de taller nocturno con acento naranja.",
+        eyebrow="🛞 Taller 3D · Suspensión y dirección",
+        h1="Taller 3D <b>suspensión</b>",
+        canvas="Suspensión McPherson y dirección de cremallera en 3D",
+    ),
 }
 
 

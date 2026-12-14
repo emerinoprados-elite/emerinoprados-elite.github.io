@@ -94,7 +94,7 @@ CASES:[
 
 vista:{origen:[0,0,-.4], suelo:-.52, az:.75, pol:1.12,
   centro:[0,.2], tam:3.1,
-  despiece:{centro:[0,.5], tam:3.8}},
+  despiece:{centro:[0,.5], tam:4.3}},
 
 construir(a){
   const {THREE,M,piece,add,glass,edges,ring,AX}=a;
@@ -105,6 +105,7 @@ construir(a){
   const pos=(g,v)=>{const o=new THREE.Group(); o.position.set(...v); g.add(o); return o;};
   const giro=(g,l,x)=>{const o=pos(g,[x,0,ZP]); R.spin[l].push(o); return o;};
   const cil=TRN.cil;
+  const L=(id,g,l,dx)=>a.lado(id,g,SG[l],dx);
 
   /* Motor y caja longitudinales */
   const gM=piece('motorCaja',[0,0,0]);
@@ -144,7 +145,7 @@ construir(a){
   const nose=cil(.13,.3,20); glass('puente',gP,nose,[0,0,ZP+.55],[Math.PI/2,0,0]);
 
   /* Piñón de ataque con su brida */
-  const gPi=piece('pinon',[0,0,.85]);
+  const gPi=piece('pinon',[0,.6,.9]);
   const tp=TRN.entre(gPi,[0,0,ZP+.22],[0,0,ZP+.68]); R.pin=tp.spin;
   R.pinM=G.mat('pinon',0xb8c0c4);
   TRN.pinon(a,'pinon',tp.spin,.065,.095,.12,10,R.pinM);
@@ -153,7 +154,7 @@ construir(a){
   add('pinon',gPi,ring(.06,.12,.06,20),steel,[0,0,ZP+.55],[Math.PI/2,0,0]);
 
   /* Corona y diferencial */
-  const gD=piece('diferencial',[0,1.1,-.5]);
+  const gD=piece('diferencial',[0,1.1,0]);
   const dP=pos(gD,[0,0,ZP]);
   R.dif=TRN.diferencial(a,'diferencial',dP,1.05);
   R.corM=G.mat('diferencial',0xb8c0c4);
@@ -161,22 +162,22 @@ construir(a){
   TRN.corona(a,'diferencial',cg,.22,.34,39,R.corM,1);
 
   /* Tapa trasera del puente */
-  const gT=piece('tapaPuente',[0,0,-1.1]);
+  const gT=piece('tapaPuente',[0,.5,-.9]);
   add('tapaPuente',gT,cil(.36,.04,32),M(0x6f7c84,.6,.45),[0,0,ZP-.41],[Math.PI/2,0,0]);
   for(let k=0;k<10;k++){const t=k/10*Math.PI*2; add('tapaPuente',gT,cil(.018,.05,6),steel,[Math.cos(t)*.32,Math.sin(t)*.32,ZP-.44],[Math.PI/2,0,0]);}
 
   /* Semiejes con rodamiento y brida */
-  const gSe=piece('semiejes',[0,-.9,0]);
+  const gSe=piece('semiejes',[0,-.6,0]);
   R.sm={i:G.mat('semiejes',0x9aa4aa),d:G.mat('semiejes',0x9aa4aa)};
-  ['i','d'].forEach(l=>{const s=giro(gSe,l,0), k=SG[l];
+  ['i','d'].forEach(l=>{const s=giro(L('semiejes',gSe,l,.6),l,0), k=SG[l];
     add('semiejes',s,cil(.04,1.22),R.sm[l],[k*.8,0,0],AX);
     add('semiejes',s,cil(.17,.04,28),dark,[k*1.42,0,0],AX);
     for(let j=0;j<5;j++){const t=j/5*Math.PI*2; add('semiejes',s,cil(.015,.09,8),steel,[k*1.47,Math.cos(t)*.12,Math.sin(t)*.12],AX);}
-    add('semiejes',gSe,ring(.05,.11,.07,24),steel,[k*1.32,0,ZP],AX);});
+    add('semiejes',s.parent,ring(.05,.11,.07,24),steel,[k*1.32,0,ZP],AX);});
 
   /* Ruedas */
-  const gW=piece('rueda',[0,0,-1.6]);
-  ['i','d'].forEach(l=>{const s=giro(gW,l,0); TRN.rueda(a,'rueda',pos(s,[SG[l]*1.62,0,0]),.5,.36,SG[l]);});
+  const gW=piece('rueda',[0,0,0]);
+  ['i','d'].forEach(l=>{const s=giro(L('rueda',gW,l,1.3),l,0); TRN.rueda(a,'rueda',pos(s,[SG[l]*1.62,0,0]),.5,.36,SG[l]);});
 
   a.tr={thr:.3,steer:0,s:0,v:0,e:0,hielo:false,th:{i:0,d:0,c:0,a:0}};
 },

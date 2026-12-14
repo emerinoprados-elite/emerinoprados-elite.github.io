@@ -103,9 +103,9 @@ CASES:[
    ex:'No es una avería: el diferencial abierto da el mismo par a las dos ruedas, y la que no agarra admite muy poco. Pruébalo con el botón de la rueda en hielo.'}
 ],
 
-vista:{origen:[0,0,0], suelo:-.52, az:.62, pol:1.18,
+vista:{origen:[0,0,0], suelo:-.52, az:.32, pol:1.18,
   centro:[0,.15], tam:2.05,
-  despiece:{centro:[0,.45], tam:2.9}},
+  despiece:{centro:[0,.2], tam:3.9}},
 
 construir(a){
   const {THREE,M,piece,add,glass,edges,ring,AX}=a;
@@ -118,6 +118,8 @@ construir(a){
   const piv=(g,l)=>{const p=pos(g,[SG[l]*1.3,0,0]); R.piv[l].push(p); return p;};
   const pivGiro=(g,l)=>{const p=piv(g,l); const s=pos(p,[0,0,0]); R.spin[l].push(s); return s;};
   const cil=TRN.cil;
+  const DX={juntaInt:.25,palier:.45,fuelles:.55,juntaExt:.8,rodamiento:1.0,buje:1.25,tuerca:1.55,rueda:2.0};
+  const L=(id,g,l)=>DX[id]?a.lado(id,g,SG[l]||l,DX[id]):g;
 
   /* Motor y caja de referencia, con el piñón de ataque */
   const gM=piece('motorCaja',[0,0,0]);
@@ -130,7 +132,7 @@ construir(a){
   add('motorCaja',R.pin,ENG.gearGeo(12,.014,.08,.025),R.pinM,[XD+.17,0,0]);
 
   /* Diferencial con su corona */
-  const gD=piece('diferencial',[0,-1.1,.4]);
+  const gD=piece('diferencial',[0,-1.0,0]);
   const dP=pos(gD,[XD,0,0]);
   R.dif=TRN.diferencial(a,'diferencial',dP,1);
   R.corM=G.mat('diferencial',0xb8c0c4);
@@ -138,11 +140,11 @@ construir(a){
   R.corA=Math.atan2(R.pinZ,R.pinY);
 
   /* Retenes de salida */
-  const gR=piece('reten',[0,.55,.5]);
+  const gR=piece('reten',[0,.6,0]);
   [XD+.27,XD-.27].forEach(x=>add('reten',gR,ring(.06,.15,.05,28),rub,[x,0,0],AX));
 
   /* Semieje intermedio derecho con su rodamiento de apoyo */
-  const gPI=piece('palierInt',[0,-.6,.8]);
+  const gPI=piece('palierInt',[0,-.6,0]);
   R.pmI=G.mat('palierInt',0x9aa4aa);
   const sI=giro(gPI,'d',0);
   add('palierInt',sI,cil(.045,.62),R.pmI,[-.3,0,0],AX);
@@ -150,25 +152,25 @@ construir(a){
   add('palierInt',gPI,new THREE.BoxGeometry(.1,.24,.16),dark,[-.52,.13,0]);
 
   /* Juntas interiores (vaso del trípode) */
-  const gJI=piece('juntaInt',[0,0,.85]);
-  ['i','d'].forEach(l=>{const s=giro(gJI,l,SG[l]*.7);
+  const gJI=piece('juntaInt',[0,.45,0]);
+  ['i','d'].forEach(l=>{const s=giro(L('juntaInt',gJI,l),l,SG[l]*.7);
     add('juntaInt',s,cil(.13,.18,24),dark,[0,0,0],AX);
     add('juntaInt',s,cil(.05,.12,12),steel,[-SG[l]*.12,0,0],AX);});
 
   /* Palieres */
-  const gP=piece('palier',[0,0,1.35]);
+  const gP=piece('palier',[0,-.45,0]);
   R.pm={i:G.mat('palier',0x9aa4aa),d:G.mat('palier',0x9aa4aa)};
-  ['i','d'].forEach(l=>{const s=giro(gP,l,0); add('palier',s,cil(.04,.5),R.pm[l],[SG[l]*1.0,0,0],AX);});
+  ['i','d'].forEach(l=>{const s=giro(L('palier',gP,l),l,0); add('palier',s,cil(.04,.5),R.pm[l],[SG[l]*1.0,0,0],AX);});
 
   /* Fuelles: interior y exterior de cada lado */
-  const gF=piece('fuelles',[0,.6,1.1]);
-  ['i','d'].forEach(l=>{const s=giro(gF,l,0), k=SG[l];
+  const gF=piece('fuelles',[0,.8,0]);
+  ['i','d'].forEach(l=>{const s=giro(L('fuelles',gF,l),l,0), k=SG[l];
     if(k>0){TRN.fuelle(a,'fuelles',s,.76,.22,.12,.05,rub); TRN.fuelle(a,'fuelles',s,1.02,.2,.05,.12,rub);}
     else {TRN.fuelle(a,'fuelles',s,-.98,.22,.05,.12,rub); TRN.fuelle(a,'fuelles',s,-1.22,.2,.12,.05,rub);}});
 
   /* Juntas homocinéticas exteriores (giran con la rueda y con la dirección) */
-  const gJE=piece('juntaExt',[0,0,1.8]);
-  ['i','d'].forEach(l=>{const s=pivGiro(gJE,l), k=SG[l];
+  const gJE=piece('juntaExt',[0,0,0]);
+  ['i','d'].forEach(l=>{const s=pivGiro(L('juntaExt',gJE,l),l), k=SG[l];
     const b=new THREE.SphereGeometry(.13,20,14); b.scale(.85,1,1); add('juntaExt',s,b,dark,[k*.02,0,0]);
     add('juntaExt',s,cil(.045,.22,12),steel,[k*.15,0,0],AX);});
 
@@ -182,26 +184,26 @@ construir(a){
     add('mangueta',p,new THREE.BoxGeometry(.07,.07,.32),mM,[k*.08,.04,-.3]);});
 
   /* Rodamientos de rueda */
-  const gRo=piece('rodamiento',[0,1.0,-.4]);
-  ['i','d'].forEach(l=>{const p=piv(gRo,l), k=SG[l];
+  const gRo=piece('rodamiento',[0,.7,0]);
+  ['i','d'].forEach(l=>{const p=piv(L('rodamiento',gRo,l),l), k=SG[l];
     add('rodamiento',p,ring(.075,.15,.1,28),steel,[k*.12,0,0],AX);
     add('rodamiento',p,ring(.1,.125,.104,28),M(0xd2d9dc,.95,.15),[k*.12,0,0],AX);});
 
   /* Bujes */
-  const gB=piece('buje',[0,1.45,-.2]);
+  const gB=piece('buje',[0,-.5,0]);
   const bM=M(0x8e989e,.75,.38);
-  ['i','d'].forEach(l=>{const s=pivGiro(gB,l), k=SG[l];
+  ['i','d'].forEach(l=>{const s=pivGiro(L('buje',gB,l),l), k=SG[l];
     add('buje',s,cil(.07,.14,18),bM,[k*.14,0,0],AX);
     add('buje',s,cil(.19,.04,28),bM,[k*.21,0,0],AX);
     for(let j=0;j<4;j++){const t=j/4*Math.PI*2+.4; add('buje',s,cil(.016,.1,8),steel,[k*.25,Math.cos(t)*.13,Math.sin(t)*.13],AX);}});
 
   /* Tuercas de palier */
-  const gT=piece('tuerca',[0,.9,.6]);
-  ['i','d'].forEach(l=>{const s=pivGiro(gT,l); add('tuerca',s,cil(.06,.06,6),M(0xc9b27a,.8,.3),[SG[l]*.25,0,0],AX);});
+  const gT=piece('tuerca',[0,.5,0]);
+  ['i','d'].forEach(l=>{const s=pivGiro(L('tuerca',gT,l),l); add('tuerca',s,cil(.06,.06,6),M(0xc9b27a,.8,.3),[SG[l]*.25,0,0],AX);});
 
   /* Ruedas */
-  const gW=piece('rueda',[0,0,-1.6]);
-  ['i','d'].forEach(l=>{const s=pivGiro(gW,l); TRN.rueda(a,'rueda',pos(s,[SG[l]*.36,0,0]),.5,.36,SG[l]);});
+  const gW=piece('rueda',[0,0,0]);
+  ['i','d'].forEach(l=>{const s=pivGiro(L('rueda',gW,l),l); TRN.rueda(a,'rueda',pos(s,[SG[l]*.36,0,0]),.5,.36,SG[l]);});
 
   a.tr={thr:.3,steer:0,s:0,v:0,e:0,hielo:false,th:{i:0,d:0,c:0}};
 },
