@@ -107,6 +107,26 @@ MODULOS = {
 }
 
 
+# Familias: modelos del mismo sistema, con pestañas para pasar de uno a otro (solo salen los que existen)
+FAMILIAS = [
+    ("Embragues", [("embrague", "Monodisco"), ("doble-embrague", "Doble embrague")]),
+    ("Cajas de cambio", [("caja", "Ejes paralelos"), ("caja-simple", "Simplificada"), ("caja-dct", "Pilotada 8V"), ("caja-auto", "Automática")]),
+    ("Transmisiones", [("tr-delantera", "Delantera"), ("tr-trasera", "Trasera"), ("tr-4x4", "4x4")]),
+    ("Suspensión y dirección", [("suspension", "McPherson"), ("dir-electrica", "Dir. eléctrica"), ("dir-hidraulica", "Dir. hidráulica")]),
+]
+
+
+def modelos(nombre):
+    for titulo, lista in FAMILIAS:
+        lista = [(k, t) for k, t in lista if k in MODULOS]
+        if nombre in dict(lista) and len(lista) > 1:
+            enlaces = "".join(
+                f'<a href="../{MODULOS[k]["carpeta"]}/" target="_top"' + (' aria-current="page"' if k == nombre else "") + f">{t}</a>"
+                for k, t in lista)
+            return f'<nav class="modelos" aria-label="{titulo}: elige el modelo">{enlaces}</nav>'
+    return ""
+
+
 def construir(nombre):
     m = MODULOS[nombre]
     plantilla = (AQUI / "plantilla.html").read_text(encoding="utf-8")
@@ -117,6 +137,7 @@ def construir(nombre):
         "{{EYEBROW}}": m["eyebrow"],
         "{{H1}}": m["h1"],
         "{{CANVAS}}": m["canvas"],
+        "{{MODELOS}}": modelos(nombre),
         "{{CSS}}": (AQUI / "estilo.css").read_text(encoding="utf-8"),
         "{{THREE}}": (AQUI / "three-r128.js").read_text(encoding="utf-8"),
         "{{MODULO}}": "\n".join((AQUI / "modulos" / f"{f}.js").read_text(encoding="utf-8") for f in m.get("archivos", [nombre])),

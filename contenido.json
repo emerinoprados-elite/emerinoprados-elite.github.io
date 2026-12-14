@@ -411,7 +411,8 @@
       },
       "otras_secciones": [
         "mecanica"
-      ]
+      ],
+      "modelo": "Monodisco"
     },
     {
       "id": "taller-caja-cambios",
@@ -457,7 +458,8 @@
       },
       "otras_secciones": [
         "mecanica"
-      ]
+      ],
+      "modelo": "Ejes paralelos"
     },
     {
       "id": "taller-caja-simplificada",
@@ -503,7 +505,8 @@
       },
       "otras_secciones": [
         "mecanica"
-      ]
+      ],
+      "modelo": "Simplificada"
     },
     {
       "id": "taller-transmision-delantera",
@@ -545,7 +548,8 @@
             "r": "Porque el diferencial abierto reparte el par a partes iguales: si una rueda no agarra, la otra tampoco recibe par."
           }
         ]
-      }
+      },
+      "modelo": "Delantera"
     },
     {
       "id": "taller-transmision-trasera",
@@ -587,7 +591,8 @@
             "r": "Sujeta el árbol por el medio para que no vibre. Si su goma se rompe, el árbol vibra al acelerar."
           }
         ]
-      }
+      },
+      "modelo": "Trasera"
     },
     {
       "id": "taller-transmision-4x4",
@@ -629,7 +634,8 @@
             "r": "En 2H desacoplan las ruedas delanteras de los palieres, de modo que el eje delantero no gira. Así hay menos desgaste y menos consumo."
           }
         ]
-      }
+      },
+      "modelo": "4x4"
     },
     {
       "id": "taller-frenos",
@@ -713,7 +719,8 @@
             "r": "Por la convergencia mal ajustada o por una rótula de dirección con holgura. Hay que revisar y alinear."
           }
         ]
-      }
+      },
+      "modelo": "McPherson"
     }
   ],
   "aula": "https://aula.tallerelite.org/",
@@ -877,6 +884,52 @@
             }
           ]
         }
+      ]
+    }
+  ],
+  "familias": [
+    {
+      "id": "embragues",
+      "titulo": "Embragues",
+      "icono": "⚙️",
+      "descripcion": "Monodisco con caja manual y doble embrague para caja pilotada: mira cuándo se une y se separa el motor de la caja, desmóntalos y resuelve averías.",
+      "modelos": [
+        "taller-embrague",
+        "taller-doble-embrague"
+      ]
+    },
+    {
+      "id": "cajas",
+      "titulo": "Cajas de cambio",
+      "icono": "⚙️",
+      "descripcion": "Caja de ejes paralelos y caja simplificada con el diferencial dentro: cambia de marcha, sigue el giro por dentro, desmóntalas y resuelve averías.",
+      "modelos": [
+        "taller-caja-cambios",
+        "taller-caja-simplificada",
+        "taller-caja-pilotada",
+        "taller-caja-automatica"
+      ]
+    },
+    {
+      "id": "transmisiones",
+      "titulo": "Transmisiones",
+      "icono": "🛞",
+      "descripcion": "Tracción delantera, propulsión trasera y 4x4 conectable con 2H, 4H y 4L: acelera, gira el volante y mira el diferencial trabajar.",
+      "modelos": [
+        "taller-transmision-delantera",
+        "taller-transmision-trasera",
+        "taller-transmision-4x4"
+      ]
+    },
+    {
+      "id": "suspension-direccion",
+      "titulo": "Suspensión y dirección",
+      "icono": "🛞",
+      "descripcion": "Suspensión McPherson con dirección de cremallera y las direcciones asistidas eléctrica e hidráulica: gira el volante, pasa baches y resuelve averías.",
+      "modelos": [
+        "taller-suspension",
+        "taller-direccion-electrica",
+        "taller-direccion-hidraulica"
       ]
     }
   ]

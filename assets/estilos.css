@@ -187,3 +187,6 @@ a.tarjeta.sec:hover{transform:translateY(-3px);border-color:var(--naranja)}
 .avatar-prox b{color:var(--texto);font-size:18px}
 .pasos{margin:0;padding-left:22px;display:grid;gap:8px}
 @media (max-width:760px){.como-funciona{grid-template-columns:1fr}}
+.familia .modelos{display:flex;gap:6px;flex-wrap:wrap}
+.familia .modelos a{padding:5px 12px;border-radius:999px;border:1px solid var(--borde);background:var(--panel2);color:var(--texto2);font-weight:700;font-size:13px;text-decoration:none}
+.familia .modelos a:hover,.familia .modelos a:focus-visible{border-color:#ff7a18;color:#ff9a4a}

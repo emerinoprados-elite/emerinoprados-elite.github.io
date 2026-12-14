@@ -181,8 +181,39 @@ def tarjeta(i, r, con_video=False):
 </article>'''
 
 
+def tarjeta_familia(f, miembros, r):
+    """Una tarjeta por sistema (embragues, cajas…) con pestañas a cada modelo, como dentro del simulador."""
+    i = miembros[0]
+    s = SEC[i["seccion"]]
+    vista = RAIZ / "assets" / "vistas" / f'{i["id"]}.webp'
+    img = (f'<a class="vista" href="{r}{i["archivo"]}" aria-label="Practicar con {e(i["titulo"])}">'
+           f'<img src="{r}assets/vistas/{i["id"]}.webp" alt="Simulador: {e(f["titulo"])}" loading="lazy">'
+           f'<span class="vista-btn">▶ Practica ahora</span></a>') if vista.exists() else ""
+    chips = "".join(f'<a href="{r}{m["archivo"]}">{e(m.get("modelo", m["titulo"]))}</a>' for m in miembros)
+    return f'''<article class="tarjeta familia">
+  <h3><span class="em" aria-hidden="true">{f.get("icono", "🛠️")}</span><a href="{r}{i["archivo"]}">{e(f["titulo"])}</a></h3>
+  <div class="etiquetas"><span>{e(s["menu"])}</span><span>{len(miembros)} modelos</span></div>
+  <p>{e(f["descripcion"])}</p>{img}
+  <nav class="modelos" aria-label="Modelos de {e(f["titulo"].lower())}">{chips}</nav>
+  <div class="botones"><a class="btn prim" href="{r}{i["archivo"]}">{e(i.get("boton", "Abrir"))}</a></div>
+</article>'''
+
+
 def rejilla(items, r, con_video=False):
-    return '<div class="rejilla">' + "\n".join(tarjeta(i, r, con_video) for i in items) + "</div>"
+    """Los modelos de una misma familia (contenido.json → familias) salen juntos en una sola tarjeta."""
+    ids = {i["id"]: i for i in items}
+    hecho, partes = set(), []
+    for i in items:
+        if i["id"] in hecho:
+            continue
+        f = next((f for f in D.get("familias", []) if i["id"] in f["modelos"]), None)
+        miembros = [ids[m] for m in f["modelos"] if m in ids] if f else []
+        if len(miembros) > 1:
+            hecho.update(m["id"] for m in miembros)
+            partes.append(tarjeta_familia(f, miembros, r))
+        else:
+            partes.append(tarjeta(i, r, con_video))
+    return '<div class="rejilla">' + "\n".join(partes) + "</div>"
 
 
 def proximamente(s):

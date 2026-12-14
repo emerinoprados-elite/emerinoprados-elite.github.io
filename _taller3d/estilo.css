@@ -18,6 +18,13 @@ button:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
 /* Header / XP */
 .hud{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px;background:var(--bg);border-bottom:1px solid var(--line)}
 .brand{min-width:0;flex:1}
+.hud{flex-wrap:wrap;row-gap:8px}
+.modelos{flex:1 0 100%;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px;padding:0 2px}
+.modelos::-webkit-scrollbar{display:none}
+.modelos a{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);color:var(--muted);text-decoration:none;font-family:var(--f-display);font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.modelos a:hover{border-color:var(--accent);color:var(--fg)}
+@media (min-width:900px){.hud{flex-wrap:nowrap}.modelos{flex:0 1 auto;margin:0}.xp{order:3}}
+.modelos a[aria-current]{border-color:var(--accent);background:rgba(255,122,16,.16);color:var(--accent)}
 .volver{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:18px;font-weight:700}
 .volver:hover{border-color:var(--accent);color:var(--accent)}
 .eyebrow{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
