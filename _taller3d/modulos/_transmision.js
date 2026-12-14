@@ -116,8 +116,12 @@ function mandos(a,dockEl,botones){
   q('#acel').addEventListener('input',e=>{t.thr=e.target.value/100; q('#acelVal').textContent=e.target.value+' %';});
   q('#vol').addEventListener('input',e=>{const v=+e.target.value; t.steer=Math.abs(v)<6?0:v/100;
     q('#volVal').textContent=Math.abs(v)<6?'Recto':(v<0?'Izquierda ':'Derecha ')+Math.abs(v)+' %';});
+  const marcar=()=>dockEl.querySelectorAll('[data-b]').forEach(b=>{const bt=botones.find(x=>x.id===b.dataset.b), on=bt.grupo?t[bt.grupo]===bt.id:!!t[bt.id]; b.setAttribute('aria-pressed',String(on)); b.classList.toggle('on',on);});
+  marcar();
   dockEl.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{
-    const id=b.dataset.b, bt=botones.find(x=>x.id===id); if(bt.antes && bt.antes(!t[id])===false) return; t[id]=!t[id]; b.setAttribute('aria-pressed',String(t[id])); b.classList.toggle('on',t[id]);
+    const id=b.dataset.b, bt=botones.find(x=>x.id===id);
+    if(bt.grupo){ if(t[bt.grupo]===id) return; if(bt.antes && bt.antes(id)===false) return; t[bt.grupo]=id; marcar(); if(bt.toast) a.toast(bt.toast(true)); return; }
+    if(bt.antes && bt.antes(!t[id])===false) return; t[id]=!t[id]; marcar();
     if(bt.toast) a.toast(bt.toast(t[id]));
   }));
 }

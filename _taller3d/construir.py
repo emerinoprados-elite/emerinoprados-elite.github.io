@@ -66,12 +66,12 @@ MODULOS = {
     "tr-4x4": dict(
         carpeta="taller-transmision-4x4",
         archivos=["_engranajes", "_transmision", "transmision_4x4"],
-        titulo="Taller 3D de la transmisión 4x4: transferencia, reductora, diferencial central y árboles",
-        descripcion="Simulador 3D de una transmisión 4x4 permanente: caja de transferencia con reductora y diferencial central bloqueable, árboles delantero y trasero, grupo delantero con palieres homocinéticos y puente trasero. Acelera, gira, bloquea, monta, desmonta y diagnostica averías.",
-        buscar="Simulador 3D educativo de la transmisión de un todoterreno 4x4 permanente: caja de transferencia con reductora epicicloidal, diferencial central bloqueable y cadena a la salida delantera, árboles delantero y trasero con crucetas, grupo delantero con palieres homocinéticos y puente trasero rígido con semiejes. Se ve cómo se reparte el giro en curva, qué pasa con una rueda en hielo y por qué no se bloquea el central en asfalto. Estética de taller nocturno con acento naranja.",
-        eyebrow="🛞 Taller 3D · 4x4 permanente",
+        titulo="Taller 3D de la transmisión 4x4 conectable: 2H, 4H, 4L, transferencia, reductora y bujes libres",
+        descripcion="Simulador 3D de una transmisión 4x4 conectable: caja de transferencia con reductora y acoplamiento 2H/4H/4L, árboles delantero y trasero, grupo delantero con palieres homocinéticos y bujes de rueda libre, y puente trasero. Acelera, gira, cambia de modo, monta, desmonta y diagnostica averías.",
+        buscar="Simulador 3D educativo de la transmisión de un todoterreno 4x4 conectable: caja de transferencia con reductora epicicloidal, manguito de acoplamiento y cadena a la salida delantera, sin diferencial central; modos 2H, 4H y 4L; árboles delantero y trasero con crucetas, grupo delantero con palieres homocinéticos y bujes de rueda libre, y puente trasero rígido con semiejes. Se ve qué gira en cada modo, qué pasa con una rueda en hielo y por qué no se usa el 4H en asfalto. Estética de taller nocturno con acento naranja.",
+        eyebrow="🛞 Taller 3D · 4x4 conectable",
         h1="Transmisión <b>4x4</b>",
-        canvas="Transmisión 4x4 con caja de transferencia en 3D",
+        canvas="Transmisión 4x4 conectable con caja de transferencia en 3D",
     ),
 }
 
