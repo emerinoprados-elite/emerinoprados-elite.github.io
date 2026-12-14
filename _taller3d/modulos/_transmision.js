@@ -120,7 +120,7 @@ function mandos(a,dockEl,botones){
   marcar();
   dockEl.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{
     const id=b.dataset.b, bt=botones.find(x=>x.id===id);
-    if(bt.grupo){ if(t[bt.grupo]===id) return; if(bt.antes && bt.antes(id)===false) return; t[bt.grupo]=id; marcar(); if(bt.toast) a.toast(bt.toast(true)); return; }
+    if(bt.grupo){ if(t[bt.grupo]===id && !bt.repite) return; if(bt.antes && bt.antes(id)===false) return; t[bt.grupo]=id; marcar(); if(bt.toast) a.toast(bt.toast(true)); return; }
     if(bt.antes && bt.antes(!t[id])===false) return; t[id]=!t[id]; marcar();
     if(bt.toast) a.toast(bt.toast(t[id]));
   }));

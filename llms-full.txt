@@ -425,14 +425,15 @@ URL: https://tallerelite.org/taller-vehiculo/
 
 Simulador 3D de un coche completo de tracción delantera: conduce con embrague y cinco marchas, mira el giro llegar del motor a las ruedas, monta el coche en orden y diagnostica averías.
 
-El Taller 3D del coche completo junta todos los sistemas de un turismo de tracción delantera dentro de su carrocería: subchasis, motor transversal, embrague, caja con diferencial, palieres, suspensión McPherson y eje torsional, dirección de cremallera, frenos de disco y de tambor con su circuito y ABS, escape, depósito, batería y ruedas.
+El Taller 3D del coche completo es el último nivel del recorrido de los Talleres 3D: se desbloquea al superar el motor, los embragues, las cajas, las transmisiones, los frenos y la suspensión y dirección. Eliges la configuración (tracción delantera, trasera o 4x4; embrague monodisco, doble embrague o convertidor; caja manual, pilotada o automática; dirección eléctrica o hidráulica; frenos traseros de tambor o de disco), el simulador comprueba que sea compatible y monta el coche con los mismos modelos de embrague y caja de sus talleres, junto con el motor, la suspensión, los frenos, el escape, el depósito, la batería y la carrocería.
 
 Cómo se lee:
 1. Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.
-2. Conducir: pisa el embrague, mete primera, suéltalo y acelera. El coche rueda y el giro se ilumina del motor a las ruedas. Si sueltas el embrague en segunda con el coche parado, o sin acelerar en primera, el motor se cala.
-3. Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.
-4. Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.
-5. Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.
+2. Configurar: pulsa Configurar y elige cada sistema. Si el embrague no casa con la caja (por ejemplo, un monodisco con una caja pilotada), el simulador explica por qué y no deja montarlo.
+3. Conducir: con caja manual, pisa el embrague, mete primera, suéltalo y acelera; con la pilotada o la automática, pon la D y acelera. El suelo pasa por debajo y el giro se ilumina del motor a las ruedas. En el 4x4 eliges 2H, 4H o 4L.
+4. Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.
+5. Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.
+6. Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.
 
 **¿Por qué hay que pisar el embrague para cambiar de marcha?** Para separar el motor de la caja: así los sincronizadores pueden igualar las velocidades y la marcha entra sin rascar.
 
@@ -757,14 +758,15 @@ URL: https://tallerelite.org/taller-vehiculo/
 
 Simulador 3D de un coche completo de tracción delantera: conduce con embrague y cinco marchas, mira el giro llegar del motor a las ruedas, monta el coche en orden y diagnostica averías.
 
-El Taller 3D del coche completo junta todos los sistemas de un turismo de tracción delantera dentro de su carrocería: subchasis, motor transversal, embrague, caja con diferencial, palieres, suspensión McPherson y eje torsional, dirección de cremallera, frenos de disco y de tambor con su circuito y ABS, escape, depósito, batería y ruedas.
+El Taller 3D del coche completo es el último nivel del recorrido de los Talleres 3D: se desbloquea al superar el motor, los embragues, las cajas, las transmisiones, los frenos y la suspensión y dirección. Eliges la configuración (tracción delantera, trasera o 4x4; embrague monodisco, doble embrague o convertidor; caja manual, pilotada o automática; dirección eléctrica o hidráulica; frenos traseros de tambor o de disco), el simulador comprueba que sea compatible y monta el coche con los mismos modelos de embrague y caja de sus talleres, junto con el motor, la suspensión, los frenos, el escape, el depósito, la batería y la carrocería.
 
 Cómo se lee:
 1. Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.
-2. Conducir: pisa el embrague, mete primera, suéltalo y acelera. El coche rueda y el giro se ilumina del motor a las ruedas. Si sueltas el embrague en segunda con el coche parado, o sin acelerar en primera, el motor se cala.
-3. Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.
-4. Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.
-5. Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.
+2. Configurar: pulsa Configurar y elige cada sistema. Si el embrague no casa con la caja (por ejemplo, un monodisco con una caja pilotada), el simulador explica por qué y no deja montarlo.
+3. Conducir: con caja manual, pisa el embrague, mete primera, suéltalo y acelera; con la pilotada o la automática, pon la D y acelera. El suelo pasa por debajo y el giro se ilumina del motor a las ruedas. En el 4x4 eliges 2H, 4H o 4L.
+4. Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.
+5. Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.
+6. Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.
 
 **¿Por qué hay que pisar el embrague para cambiar de marcha?** Para separar el motor de la caja: así los sincronizadores pueden igualar las velocidades y la marcha entra sin rascar.
 

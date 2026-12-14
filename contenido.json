@@ -951,7 +951,7 @@
       "icono": "🚗",
       "seo_titulo": "Taller 3D del coche completo: motor, embrague, caja, transmisión, frenos y suspensión",
       "seo_descripcion": "Simulador 3D de un coche completo de tracción delantera: conduce con embrague y cinco marchas, mira el giro llegar del motor a las ruedas, monta el coche en orden y diagnostica averías.",
-      "descripcion": "Conduce con embrague, cinco marchas, freno y volante y mira el giro llegar del motor a las ruedas; monta el coche en orden y resuelve averías.",
+      "descripcion": "Último nivel del juego: elige embrague, caja, tracción, dirección y frenos, monta tu coche con las piezas de los otros talleres y condúcelo.",
       "archivo": "taller-vehiculo/",
       "fichero": "taller-vehiculo/index.html",
       "seccion": "taller3d",
@@ -963,10 +963,11 @@
       "reto": false,
       "nivel": 2,
       "guia": {
-        "que_es": "El Taller 3D del coche completo junta todos los sistemas de un turismo de tracción delantera dentro de su carrocería: subchasis, motor transversal, embrague, caja con diferencial, palieres, suspensión McPherson y eje torsional, dirección de cremallera, frenos de disco y de tambor con su circuito y ABS, escape, depósito, batería y ruedas.",
+        "que_es": "El Taller 3D del coche completo es el último nivel del recorrido de los Talleres 3D: se desbloquea al superar el motor, los embragues, las cajas, las transmisiones, los frenos y la suspensión y dirección. Eliges la configuración (tracción delantera, trasera o 4x4; embrague monodisco, doble embrague o convertidor; caja manual, pilotada o automática; dirección eléctrica o hidráulica; frenos traseros de tambor o de disco), el simulador comprueba que sea compatible y monta el coche con los mismos modelos de embrague y caja de sus talleres, junto con el motor, la suspensión, los frenos, el escape, el depósito, la batería y la carrocería.",
         "pasos": [
           "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
-          "Conducir: pisa el embrague, mete primera, suéltalo y acelera. El coche rueda y el giro se ilumina del motor a las ruedas. Si sueltas el embrague en segunda con el coche parado, o sin acelerar en primera, el motor se cala.",
+          "Configurar: pulsa Configurar y elige cada sistema. Si el embrague no casa con la caja (por ejemplo, un monodisco con una caja pilotada), el simulador explica por qué y no deja montarlo.",
+          "Conducir: con caja manual, pisa el embrague, mete primera, suéltalo y acelera; con la pilotada o la automática, pon la D y acelera. El suelo pasa por debajo y el giro se ilumina del motor a las ruedas. En el 4x4 eliges 2H, 4H o 4L.",
           "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
           "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
           "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."

@@ -77,7 +77,7 @@
     "@type": "EducationalAudience",
     "educationalRole": "student"
    },
-   "teaches": "El Taller 3D del coche completo junta todos los sistemas de un turismo de tracción delantera dentro de su carrocería: subchasis, motor transversal, embrague, caja con diferencial, palieres, suspensión McPherson y eje torsional, dirección de cremallera, frenos de disco y de tambor con su circuito y ABS, escape, depósito, batería y ruedas",
+   "teaches": "El Taller 3D del coche completo es el último nivel del recorrido de los Talleres 3D: se desbloquea al superar el motor, los embragues, las cajas, las transmisiones, los frenos y la suspensión y dirección",
    "image": "https://tallerelite.org/assets/og/taller-vehiculo.png",
    "author": {
     "@id": "https://tallerelite.org/#autor"
@@ -708,7 +708,7 @@ function mandos(a,dockEl,botones){
   marcar();
   dockEl.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{
     const id=b.dataset.b, bt=botones.find(x=>x.id===id);
-    if(bt.grupo){ if(t[bt.grupo]===id) return; if(bt.antes && bt.antes(id)===false) return; t[bt.grupo]=id; marcar(); if(bt.toast) a.toast(bt.toast(true)); return; }
+    if(bt.grupo){ if(t[bt.grupo]===id && !bt.repite) return; if(bt.antes && bt.antes(id)===false) return; t[bt.grupo]=id; marcar(); if(bt.toast) a.toast(bt.toast(true)); return; }
     if(bt.antes && bt.antes(!t[id])===false) return; t[id]=!t[id]; marcar();
     if(bt.toast) a.toast(bt.toast(t[id]));
   }));
@@ -729,10 +729,1793 @@ const kmh=v=>Math.round(v)+' km/h';
 return {COCHE,cinem,rad,rpmDe,entre,cil,fuelle,rueda,cruceta,diferencial,corona,pinon,mandos,suelo,fmtRpm,kmh};
 })();
 
+/* Conducción común de la caja pilotada de doble embrague (8 marchas + R): mandos, cambio automático y manual,
+   preselección en el eje libre y cruce de presión entre K1 (impares, eje macizo) y K2 (pares y R, eje hueco).
+   Lo usan el taller del doble embrague y el de la caja pilotada. */
+window.DCT=(function(){
+'use strict';
+// Relaciones = dientes de la rueda del secundario / dientes del piñón del primario (suman 55 dientes)
+const REL=[0,45/10,40/15,36/19,32/23,29/26,26/29,23/32,21/34], RR=30/12, FINAL=3.3;
+const rel=g=>g==='R'?RR:(REL[g]||0);
+const tot=g=>rel(g)*FINAL;
+const rpmEje=(v,g)=>g?TRN.rpmDe(v)*tot(g):0;
+const imp=g=>g!=='R' && g%2===1;
+function estado(){ return {thr:.35,v:0,sel:'N',g:0,pre:0,man:false,lenta:false,freno:false,sh:null,rpm:800,p1:0,p2:0,e1:0,e2:0,patina:false}; }
+function cambiar(t,n){ if(n===t.g||t.sh) return; if(imp(n)===imp(t.g)){ t.g=n; return; } t.pre=n; t.sh={de:t.g,a:n,p:0}; }
+
+function mandos(a,dock,t){
+  dock.classList.add('dock-t');
+  dock.innerHTML=`<label for="acel">Acelerador <b id="acelVal">35 %</b></label>
+    <input type="range" id="acel" min="0" max="100" value="35" aria-label="Acelerador">
+    <div class="btns">
+      <button type="button" data-b="R">R</button><button type="button" data-b="N">N</button><button type="button" data-b="D">D</button>
+      <button type="button" data-b="menos" aria-label="Bajar marcha">−</button><button type="button" data-b="mas" aria-label="Subir marcha">+</button>
+      <button type="button" data-b="freno">Freno</button><button type="button" data-b="lenta">Cámara lenta</button>
+    </div>`;
+  const q=s=>dock.querySelector(s);
+  q('#acel').addEventListener('input',e=>{t.thr=e.target.value/100; q('#acelVal').textContent=e.target.value+' %';});
+  const marcar=()=>{[['R',t.sel==='R'],['N',t.sel==='N'],['D',t.sel==='D'],['freno',t.freno],['lenta',t.lenta],['mas',t.man],['menos',t.man]].forEach(([id,on])=>{const b=q(`[data-b="${id}"]`); b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on));});};
+  const pedir=d=>{
+    if(t.sel!=='D'){ a.toast('Pon primero la D.',true); return; }
+    if(t.sh) return;
+    const n=t.g+d; if(n<1||n>8) return;
+    if(d<0 && rpmEje(t.v,n)>6300){ a.toast('La mecatrónica no baja a '+n+'.ª: el motor pasaría de 6300 rpm.',true); return; }
+    t.man=true; cambiar(t,n); a.toast('Modo manual: '+n+'.ª');
+  };
+  dock.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{
+    const id=b.dataset.b;
+    if(id==='N'){ t.sel='N'; t.man=false; t.sh=null; a.toast('Punto muerto: los dos embragues abiertos'); }
+    else if(id==='D'){
+      if(t.sel==='R' && t.v>2){ a.toast('Para el coche antes de pasar de R a D.',true); }
+      else if(t.sel!=='D'){ t.sel='D'; t.g=1; t.pre=2; t.man=false; t.sh=null; a.toast('D: 1.ª metida en el eje impar y 2.ª preseleccionada en el par'); }
+      else if(t.man){ t.man=false; a.toast('Vuelve al modo automático'); } }
+    else if(id==='R'){
+      if(t.sel==='D' && t.v>2){ a.toast('Para el coche antes de meter la R.',true); }
+      else { t.sel='R'; t.g='R'; t.pre=1; t.man=false; t.sh=null; a.toast('R: la marcha atrás va en el eje par, con K2'); } }
+    else if(id==='mas') pedir(1);
+    else if(id==='menos') pedir(-1);
+    else if(id==='freno') t.freno=!t.freno;
+    else if(id==='lenta'){ t.lenta=!t.lenta; a.toast(t.lenta?'Cámara lenta: el cambio dura 5 veces más':'Velocidad normal'); }
+    marcar();
+  }));
+  marcar();
+}
+
+/* Un paso de simulación. Devuelve el tiempo efectivo (con pausa y cámara lenta) */
+function paso(a,t,dt){
+  const est=a.estado, d=dt*est.omega*(t.lenta?.2:1), D=t.sel==='D', marcha=D||t.sel==='R';
+  if(D && !t.man && !t.sh && t.g){
+    const sube=2300+t.thr*3600, baja=1100+t.thr*900;
+    if(t.rpm>sube && t.g<8) cambiar(t,t.g+1);
+    else if(t.rpm<baja && t.g>1 && t.v>2) cambiar(t,t.g-1);
+  }
+  if(D && t.man && !t.sh && t.g>1 && t.rpm<1000 && t.v>2) cambiar(t,t.g-1);
+  if(D && !t.sh && t.g>1 && t.v<2){ t.g=1; t.pre=2; }
+  if(D && !t.sh && t.g){ const n=t.thr>.08?t.g+1:t.g-1; t.pre=t.g===1?2:(t.g===8?7:n); }
+  let p1=0,p2=0,acc=0,libre=!marcha; t.patina=false;
+  if(marcha && t.g){
+    if(t.sh){
+      t.sh.p+=d/.45; const p=Math.min(1,t.sh.p), s=p*p*(3-2*p);
+      if(imp(t.sh.de)){p1=1-s;p2=s;} else {p2=1-s;p1=s;}
+      t.rpm=rpmEje(t.v,t.sh.de)*(1-s)+rpmEje(t.v,t.sh.a)*s;
+      acc=t.thr*tot(t.sh.a)*1.1;
+      if(t.sh.p>=1){ t.g=t.sh.a; t.sh=null; }
+    } else {
+      const rw=rpmEje(t.v,t.g), arranque=(t.g===1||t.g==='R') && rw<1100;
+      if(t.freno && t.v<4) libre=true;
+      else if(arranque){
+        t.patina=true; const k=.35+.5*Math.max(.15,t.thr); if(imp(t.g)) p1=k; else p2=k;
+        t.rpm+=(900+t.thr*1800-t.rpm)*Math.min(1,dt*4);
+        acc=t.thr<.03?(t.v<6?1.5:0):t.thr*tot(t.g)*1.1;
+      } else {
+        if(imp(t.g)) p1=1; else p2=1;
+        t.rpm=rw; const par=rw>6300?0:(rw<1500?.8:1);
+        acc=t.thr*tot(t.g)*1.1*par-(t.thr<.04?tot(t.g)*.03*rw/1000:0);
+      }
+    }
+  }
+  if(libre) t.rpm+=(800+t.thr*5400-t.rpm)*Math.min(1,dt*4);
+  t.p1+=(p1-t.p1)*Math.min(1,dt*12); t.p2+=(p2-t.p2)*Math.min(1,dt*12);
+  const roz=t.v>0?.25+.00045*t.v*t.v:0;
+  t.v=Math.max(0,t.v+(acc-roz-(t.freno&&t.v>0?30:0))*d);
+  // Régimen de cada eje de entrada: el de la marcha que empuja y el de la preseleccionada
+  const sh=t.sh, gImp=!t.g?0:(sh?(imp(sh.de)?sh.de:sh.a):(imp(t.g)?t.g:t.pre)), gPar=!t.g?0:(sh?(imp(sh.de)?sh.a:sh.de):(imp(t.g)?t.pre:t.g));
+  t.e1=marcha?rpmEje(t.v,gImp):(t.p1>.5?t.rpm:0);
+  t.e2=marcha?rpmEje(t.v,gPar):0;
+  if(t.patina){ if(imp(t.g)) t.e1=Math.max(t.e1,t.rpm*t.p1*.6); else t.e2=Math.max(t.e2,t.rpm*t.p2*.6); }
+  t.gImp=gImp; t.gPar=gPar;
+  return d;
+}
+/* Filas comunes del marcador */
+function filas(t){
+  const pc=p=>Math.round(p*100)+' %', sh=t.sh;
+  const nom=g=>g==='R'?'R':g+'.ª';
+  const mar=t.sel==='N'?'N':(sh?nom(sh.de)+' → '+nom(sh.a):nom(t.g)+(t.man?' (M)':''));
+  return [['Velocidad',TRN.kmh(t.v),''],['Motor',TRN.fmtRpm(t.rpm),t.rpm>6000?'bad':t.rpm>5200?'warn':''],
+    ['Marcha',mar,sh?'warn':''],['Preselec.',t.sel==='D'&&!sh&&t.pre?nom(t.pre):'—','cool'],
+    ['K1 impares',pc(t.p1),t.p1>.05&&t.p1<.95?'warn':t.p1>=.95?'ok':''],['K2 pares y R',pc(t.p2),t.p2>.05&&t.p2<.95?'warn':t.p2>=.95?'ok':'']];
+}
+return {REL,RR,FINAL,rel,tot,rpmEje,imp,estado,cambiar,mandos,paso,filas};
+})();
+
+/* Mete el modelo 3D de otro taller (window.MODS[nombre]) dentro de las piezas del coche completo.
+   mapa: pieza del taller → pieza del coche (null = no se dibuja; '*' = el resto). padre(d): grupo donde colgarlo.
+   El taller incrustado se anima con su propio animar(), con el sonido y los avisos apagados. */
+window.INC=(function(){
+'use strict';
+const MUDO={motor(){},tono(){},ruido(){},golpe(){},rascar(){}};
+function crear(a,nombre,mapa,padre){
+  const T=window.MODS[nombre], THREE=a.THREE;
+  const dest=id=>(id in mapa)?mapa[id]:(mapa['*']===undefined?null:mapa['*']);
+  const conts=[], porPieza={}, fuera=new THREE.Group(), vacios={};
+  const cont=d=>{ if(!porPieza[d]){ const g=new THREE.Group(); (padre?padre(d):a.pieces[d].g).add(g); porPieza[d]=g; conts.push(g);} return porPieza[d]; };
+  const sub={THREE,M:a.M,glassMat:a.glassMat,ring:a.ring,AX:a.AX,edges:a.edges,root:fuera,scene:fuera,
+    estado:{running:true,omega:1,assembled:true,mode:'explore',selected:null,xray:true},
+    toast(){},fallo(){},grid:null,setMarcha(){},setPedal(){},
+    pieces:new Proxy({},{get:(o,id)=>{const d=dest(id); return d?a.pieces[d]:(vacios[id]||(vacios[id]={mats:new Set(),glassMeshes:[]}));}}),
+    piece(id){const d=dest(id), g=new THREE.Group(); (d?cont(d):fuera).add(g); return g;},
+    add(id,parent,geo,mat,pos,rot){const d=dest(id); if(d) return a.add(d,parent,geo,mat,pos,rot);
+      const m=new THREE.Mesh(geo,mat); if(pos) m.position.set(...pos); if(rot) m.rotation.set(...rot); parent.add(m); return m;},
+    glass(id,parent,geo,pos,rot,col){const d=dest(id); if(d) return a.glass(d,parent,geo,pos,rot,col); return sub.add(id,parent,geo,a.glassMat(),pos,rot);},
+    lado(id,parent){const g=new THREE.Group(); parent.add(g); return g;}
+  };
+  T.construir(sub);
+  return {T,sub,conts,porPieza};
+}
+/* Posición de un objeto en las coordenadas del taller incrustado */
+function punto(inc,obj){
+  const THREE=inc.sub.THREE; let c=obj; while(c && !inc.conts.includes(c)) c=c.parent;
+  c.updateMatrixWorld(true); const v=obj.getWorldPosition(new THREE.Vector3()); return c.worldToLocal(v);
+}
+/* Caja que encierra lo dibujado (solo las piezas del coche indicadas, o todas), en coordenadas del taller */
+function caja(inc,piezas){
+  const THREE=inc.sub.THREE, b=new THREE.Box3();
+  Object.entries(inc.porPieza).forEach(([d,c])=>{ if(piezas && !piezas.includes(d)) return;
+    c.updateMatrixWorld(true); const inv=new THREE.Matrix4().copy(c.matrixWorld).invert();
+    c.traverse(o=>{ if(o.isMesh){ o.geometry.computeBoundingBox(); b.union(o.geometry.boundingBox.clone().applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv,o.matrixWorld))); } }); });
+  return b;
+}
+/* Coloca el taller: escala s, giro ry (alrededor de Y) y luego rx (alrededor de X), y el punto p del taller en el destino */
+function colocar(inc,s,rx,ry,p,dest){
+  const THREE=inc.sub.THREE, e=new THREE.Euler(rx,ry,0,'XYZ');
+  const q=p.clone().multiplyScalar(s).applyEuler(e);
+  inc.conts.forEach(c=>{ c.scale.setScalar(s); c.rotation.copy(e); c.position.set(dest[0]-q.x,dest[1]-q.y,dest[2]-q.z); });
+}
+/* Pasa un punto del taller a las coordenadas del coche (las de su grupo padre) */
+function aCoche(inc,p){ const c=inc.conts[0]; c.updateMatrix(); return p.clone().applyMatrix4(c.matrix); }
+function cajaCoche(inc,piezas){ const c=inc.conts[0]; c.updateMatrix(); return caja(inc,piezas).applyMatrix4(c.matrix); }
+/* Anima el taller incrustado sin sonido */
+function animar(inc,dt,now){ const s=window.SND; window.SND=MUDO; try{ inc.T.animar(inc.sub,dt,now); } finally { window.SND=s; } }
+return {crear,punto,caja,colocar,aCoche,cajaCoche,animar};
+})();
+
+/* Taller 3D del embrague: embrague monodisco en seco, maza de diafragma y mando hidráulico
+   con bombín exterior y horquilla. Eje del embrague a lo largo de X (mismo criterio que el motor). */
+window.TALLER = {
+clave:'taller3d-embrague-v1',
+textos:{
+  sist:'el embrague', montado:'¡Embrague montado!', desmontado:'¡Embrague desmontado!',
+  intro:'Toca cualquier pieza del embrague, o su nombre arriba, para ver qué hace, cómo es y qué precauciones tomar en el taller. Mueve el pedal de abajo para ver cómo embraga y desembraga.',
+  ayuda:'Pulsa <b>Despiece</b> para separar las piezas y <b>Rayos X</b> para ver dentro de la campana. Con el pedal a medio recorrido verás el <b>punto de fricción</b>: el disco patina y se calienta.',
+  retoMontar:'El embrague está despiezado y solo queda el motor en su sitio.'
+},
+
+/* ---------- Contenido ---------- */
+CAT:{
+  friccion:{label:'Conjunto de fricción',color:'#ff8a1f',risk:'El polvo del disco es nocivo: no lo soples con aire comprimido, aspíralo o límpialo en húmedo y usa mascarilla y guantes. El diafragma guarda mucha fuerza: afloja los tornillos de la maza en cruz y poco a poco.'},
+  caja:{label:'Caja y desembrague',color:'#5fd3e6',risk:'La caja de cambios pesa mucho: bájala y súbela con gato de transmisión, con el coche en elevador o sobre borriquetas, nunca solo sobre el gato. Cuidado con los atrapamientos de manos al acoplarla.'},
+  hidraulico:{label:'Mando hidráulico',color:'#ffd04a',risk:'El líquido de frenos (el mismo del embrague) irrita la piel y los ojos y se come la pintura. Usa guantes de nitrilo y gafas, recoge el líquido y entrégalo como residuo peligroso.'},
+  mando:{label:'Mando del conductor',color:'#c3ccd0',risk:'Trabajas tumbado bajo el salpicadero: cuida la postura y la cabeza. Desconecta la batería antes de tocar el interruptor del pedal y sus conectores.'}
+},
+P:{
+  volante:{name:'Volante motor',cat:'friccion',
+    fn:'Va atornillado al cigüeñal y gira con él. Su cara pulida es una de las dos superficies donde roza el disco, y en su borde lleva la corona del motor de arranque.',
+    dato:'Revisa la cara de fricción: rayas, grietas o manchas azuladas de calor. Si es bimasa no se rectifica: se comprueba su juego según el fabricante y, si está mal, se cambia. Los tornillos suelen ser de un solo uso.'},
+  disco:{name:'Disco de embrague',cat:'friccion',
+    fn:'Va entre el volante y la maza. Lleva forros de fricción en las dos caras, muelles que amortiguan los tirones y un cubo estriado que pasa el giro al eje primario de la caja.',
+    dato:'Se cambia si los forros están gastados, quemados o manchados de aceite. Tiene una cara marcada para el lado del volante o de la caja. Se monta centrado con un útil centrador para que luego entre el eje primario.'},
+  maza:{name:'Plato de presión (maza)',cat:'friccion',
+    fn:'Su carcasa va atornillada al volante y gira con él. Dentro lleva el plato de presión, que aprieta el disco contra el volante para que todo gire junto.',
+    dato:'Se cambia en kit junto con el disco y el cojinete. Revisa la cara del plato (rayas, grietas, puntos de calor). Al montarla, aprieta los tornillos en cruz y poco a poco al par del fabricante.'},
+  diafragma:{name:'Muelle de diafragma',cat:'friccion',
+    fn:'Es un muelle de chapa en forma de plato con lengüetas hacia el centro. En reposo empuja el plato de presión contra el disco; al empujar el centro de las lengüetas, bascula y suelta el plato.',
+    dato:'Las puntas de las lengüetas deben estar todas a la misma altura y sin desgaste. Frente a los antiguos muelles helicoidales, pide menos fuerza en el pedal y aprieta casi igual aunque el disco se gaste.'},
+  cojinete:{name:'Cojinete de empuje',cat:'caja',
+    fn:'También se llama collarín. Al pisar el pedal avanza y empuja el centro del diafragma. Su cara delantera gira con el diafragma mientras lo empuja.',
+    dato:'Se cambia siempre con el kit de embrague. Debe deslizar libre por su guía. Si silba o raspa solo al pisar el pedal, es el cojinete.'},
+  horquilla:{name:'Horquilla',cat:'caja',
+    fn:'Es una palanca que bascula sobre una rótula de la campana. El bombín empuja su extremo exterior y el otro extremo, en forma de horquilla, mueve el cojinete.',
+    dato:'Revisa el desgaste de sus apoyos y de la rótula, y pon un poco de la grasa que indique el fabricante en la rótula. En muchos coches actuales no hay horquilla: se usa un bombín concéntrico dentro de la campana.'},
+  eje:{name:'Eje primario',cat:'caja',
+    fn:'Es el eje de entrada de la caja de cambios. El cubo del disco desliza por sus estrías y su punta se apoya en un cojinete piloto en el cigüeñal.',
+    dato:'Revisa las estrías (desgaste, óxido) y engrásalas con muy poca grasa especial: si sobra, salpica a los forros y el embrague tironea o patina.'},
+  campana:{name:'Campana de la caja',cat:'caja',
+    fn:'Es la parte delantera de la carcasa de la caja de cambios. Envuelve el embrague y une la caja al motor, centrada con casquillos guía.',
+    dato:'Al desmontar o montar la caja no la dejes colgada del eje primario metido en el disco: se deforma el disco. Manchas de aceite en la campana indican fuga por el retén del cigüeñal o del primario; manchas de líquido, el bombín.'},
+  pedal:{name:'Pedal de embrague',cat:'mando',
+    fn:'El conductor lo pisa para desembragar. Su varilla empuja el pistón de la bomba de embrague.',
+    dato:'Lleva un interruptor o sensor de posición: muchos coches solo arrancan con el embrague pisado y lo usan también el start-stop y el control de crucero. En el mando hidráulico el desgaste del disco se compensa solo: no hay que regular holgura.'},
+  bomba:{name:'Bomba de embrague',cat:'hidraulico',
+    fn:'Es el cilindro emisor: el pedal empuja su pistón y manda el líquido a presión hacia el bombín.',
+    dato:'Suele compartir depósito con los frenos (líquido DOT 4 o el que indique el fabricante). Si sus retenes interiores fallan, el pedal se va al fondo sin fuga visible.'},
+  tuberia:{name:'Tubería y latiguillo',cat:'hidraulico',
+    fn:'Llevan el líquido de la bomba al bombín. El tramo flexible absorbe los movimientos del motor.',
+    dato:'Cada vez que se abre el circuito hay que purgar el aire: por gravedad, bombeando con el pedal o con equipo de purga a presión. El líquido absorbe humedad: se cambia según el plan del fabricante, a menudo cada 2 años.'},
+  bombin:{name:'Bombín',cat:'hidraulico',
+    fn:'Es el cilindro receptor. La presión del líquido empuja su pistón y su vástago mueve la horquilla.',
+    dato:'Si pierde por el retén, verás líquido en la campana y bajará el depósito. Lleva un tornillo de purga en la parte alta.'}
+},
+ORDER:['volante','disco','maza','diafragma','cojinete','horquilla','eje','campana','pedal','bomba','tuberia','bombin'],
+
+/* Montaje: pasos y dependencias (el desmontaje es la misma tabla al revés) */
+BUILD_OF:{maza:'mecanismo',diafragma:'mecanismo',eje:'caja',campana:'caja'},
+BUILD:{
+  volante:{name:'Volante motor',pre:[],why:''},
+  disco:{name:'Disco de embrague',pre:['volante'],why:'El disco se apoya en la cara de fricción del volante: primero tiene que estar el volante atornillado al cigüeñal.'},
+  mecanismo:{name:'Maza (plato y diafragma)',pre:['disco'],why:'La maza aprisiona el disco contra el volante. El disco tiene que estar dentro y centrado con el útil antes de apretarla en cruz.'},
+  horquilla:{name:'Horquilla',pre:[],why:''},
+  cojinete:{name:'Cojinete de empuje',pre:['horquilla'],why:'El cojinete se engancha en los extremos de la horquilla y desliza por su guía: primero va la horquilla en su rótula.'},
+  caja:{name:'Caja (campana y eje primario)',pre:['mecanismo','cojinete'],why:'Al acoplar la caja, el eje primario entra por el cubo del disco hasta el cojinete piloto: la maza tiene que estar apretada con el disco centrado. Y la horquilla y el cojinete van montados antes, porque con la caja puesta no se llega a ellos.',
+        whyOut:'La caja tapa el embrague y el cojinete: hasta que no se baja la caja no se llega a ellos.'},
+  bombin:{name:'Bombín',pre:['caja'],why:'El bombín se atornilla a la campana de la caja y su vástago empuja la horquilla: primero tiene que estar la caja acoplada.'},
+  pedal:{name:'Pedal de embrague',pre:[],why:''},
+  bomba:{name:'Bomba de embrague',pre:['pedal'],why:'La varilla de la bomba se une al pedal: primero el pedal en la pedalera.'},
+  tuberia:{name:'Tubería y latiguillo',pre:['bomba','bombin'],why:'La tubería une la bomba con el bombín, así que necesita los dos montados. Después se purga el circuito.',
+        whyOut:'Primero se suelta la tubería (con un recipiente para el líquido): si no, el bombín y la bomba siguen unidos por ella.'}
+},
+
+CASES:[
+  {s:'Al acelerar fuerte en una marcha larga suben las vueltas del motor pero el coche apenas gana velocidad, y huele a quemado.',ok:['disco','maza','diafragma'],
+   hint:'Algo resbala en vez de agarrar.',
+   ex:'El embrague patina: forros gastados o manchados de aceite, o un diafragma que ha perdido fuerza. Se cambia el kit y, si hay aceite, se repara antes la fuga (retén del cigüeñal o del primario).'},
+  {s:'Con el pedal a fondo rascan las marchas al meterlas y el coche quiere avanzar estando parado.',ok:['bombin','bomba','tuberia','disco'],
+   hint:'El embrague no termina de separar el disco.',
+   ex:'No desembraga del todo: aire o fuga en el circuito hidráulico (falta recorrido en el bombín) o un disco alabeado o agarrotado en las estrías del primario.'},
+  {s:'Se oye un silbido o un raspado que aparece al pisar el pedal y desaparece al soltarlo.',ok:['cojinete'],
+   hint:'¿Qué pieza solo trabaja con el pedal pisado?',
+   ex:'Cojinete de empuje gastado: solo gira y trabaja cuando empuja el diafragma. Se cambia junto con el kit.'},
+  {s:'Al salir en primera el coche da tirones y vibra hasta que se suelta del todo el pedal.',ok:['disco','maza','diafragma','volante'],
+   hint:'El agarre no es uniforme mientras el disco va rozando.',
+   ex:'Trepidación: forros con aceite o cristalizados, muelles del disco rotos, lengüetas del diafragma desiguales o un volante dañado. Revisa también los soportes del motor.'},
+  {s:'El pedal se queda abajo o vuelve muy despacio, el depósito de líquido ha bajado y hay manchas húmedas en la campana.',ok:['bombin'],
+   hint:'Mira qué pieza hidráulica está pegada a la campana.',
+   ex:'El retén del bombín pierde líquido. Se cambia el bombín y se purga el circuito.'},
+  {s:'El pedal se va al fondo poco a poco y no hay ninguna fuga a la vista.',ok:['bomba'],
+   hint:'La fuga es por dentro.',
+   ex:'Los retenes interiores de la bomba dejan pasar el líquido de un lado al otro del pistón: no se ve fuga, pero no llega presión al bombín.'},
+  {s:'Traqueteo metálico al arrancar y al parar el motor, y vibración fuerte al acelerar a pocas vueltas.',ok:['volante'],
+   hint:'Hay volantes formados por dos masas con muelles entre ellas.',
+   ex:'Volante bimasa con juego excesivo o muelles rotos. No se repara: se comprueba con el útil o el procedimiento del fabricante y se cambia.'},
+  {s:'Al pisar el embrague y girar la llave no pasa nada, y el start-stop ha dejado de funcionar.',ok:['pedal'],
+   hint:'¿Quién le dice a la centralita que el pedal está pisado?',
+   ex:'Interruptor o sensor de posición del pedal averiado o desajustado: la centralita no sabe que el embrague está pisado y no deja arrancar.'},
+  {s:'Recién cambiado el kit, el embrague tironea y a los pocos días empieza a patinar.',ok:['eje','disco'],
+   hint:'¿Qué se engrasa al montar el embrague?',
+   ex:'Exceso de grasa en las estrías del eje primario: ha salpicado los forros del disco. Hay que cambiar el disco y engrasar con muy poca grasa.'}
+],
+
+/* ---------- Encuadre de cámara ---------- */
+vista:{origen:[-0.1,-1.05,0], suelo:-2.6, az:.75, pol:1.18,
+  centro:[.15,-.15], tam:3.0,
+  despiece:{centro:[2.0,.6], tam:5.6}},
+
+/* ---------- Modelo 3D ---------- */
+construir(a){
+  const {THREE,root,M,piece,add,glass,edges,ring,AX}=a;
+  const R={};  // referencias para la animación
+  a.R=R;
+  const steel=M(0x9aa4aa,.8,.32), steelDark=M(0x6e787e,.75,.4), polish=M(0xd2d9dc,.95,.15);
+
+  /* Motor de referencia (no se monta): bloque de cristal con la brida del cigüeñal */
+  const base=new THREE.Group(); root.add(base);
+  const bGeo=new THREE.BoxGeometry(2.1,2.3,1.6);
+  const bm=new THREE.Mesh(bGeo,new THREE.MeshStandardMaterial({color:0x8fd3e3,transparent:true,opacity:.07,depthWrite:false,side:THREE.DoubleSide}));
+  bm.position.set(-1.4,.25,0); base.add(bm); edges(base,bGeo,[-1.4,.25,0],null,.3);
+  R.crank=new THREE.Group(); R.crank.position.x=-.3; base.add(R.crank);
+  const ck=new THREE.Mesh(new THREE.CylinderGeometry(.17,.17,.5,20),M(0x6e787e,.75,.4)); ck.rotation.set(...AX); ck.position.x=-.05; R.crank.add(ck);
+  const fl=new THREE.Mesh(new THREE.CylinderGeometry(.3,.3,.08,24),M(0x6e787e,.75,.4)); fl.rotation.set(...AX); fl.position.x=.22; R.crank.add(fl);
+
+  /* Volante motor */
+  const gV=piece('volante',[0,0,1.9]);
+  R.fly=new THREE.Group(); gV.add(R.fly);
+  add('volante',R.fly,new THREE.CylinderGeometry(.92,.92,.12,56),M(0x6f797f,.75,.42),[0,0,0],AX);
+  add('volante',R.fly,ring(.42,.8,.012,56),polish,[.064,0,0],AX);
+  const tooth=M(0x59636a,.8,.4);
+  for(let k=0;k<60;k++){const ang=k/60*Math.PI*2; add('volante',R.fly,new THREE.BoxGeometry(.1,.07,.06),tooth,[0,Math.cos(ang)*.95,Math.sin(ang)*.95],[ang,0,0]);}
+  for(let k=0;k<6;k++){const ang=k/6*Math.PI*2; add('volante',R.fly,new THREE.CylinderGeometry(.04,.04,.05,10),steelDark,[.07,Math.cos(ang)*.2,Math.sin(ang)*.2],AX);}
+
+  /* Disco de embrague (gira con el primario) */
+  const gD=piece('disco',[1.0,0,0]);
+  R.disc=new THREE.Group(); R.disc.position.x=.105; gD.add(R.disc);
+  R.lining=M(0x5b4636,.1,.85); R.lining.userData.propio=true;  // se calienta: su brillo lo controla la animación
+  a.pieces.disco.mats.add(R.lining);
+  add('disco',R.disc,ring(.44,.72,.07,56),R.lining,[0,0,0],AX);
+  const hubPlate=M(0xa9b2b7,.8,.3);
+  add('disco',R.disc,ring(.13,.46,.03,40),hubPlate,[0,0,0],AX);
+  add('disco',R.disc,ring(.075,.13,.26,24),M(0x8e989e,.85,.3),[.1,0,0],AX);
+  const springM=M(0x3fae6a,.4,.5);
+  for(let k=0;k<6;k++){const ang=k/6*Math.PI*2+.3; add('disco',R.disc,new THREE.CylinderGeometry(.04,.04,.15,10),springM,[.035,Math.cos(ang)*.29,Math.sin(ang)*.29],[ang+Math.PI/2,0,0]);}
+  for(let k=0;k<16;k++){const ang=k/16*Math.PI*2; add('disco',R.disc,new THREE.BoxGeometry(.075,.28,.012),M(0x3f3128,.1,.9),[0,Math.cos(ang)*.58,Math.sin(ang)*.58],[ang,0,0]);}
+
+  /* Maza: carcasa atornillada al volante + plato de presión */
+  const gM=piece('maza',[1.75,0,0]);
+  R.cover=new THREE.Group(); gM.add(R.cover);
+  const coverM=M(0x8e989e,.75,.38);
+  add('maza',R.cover,ring(.74,.88,.035,56),coverM,[.18,0,0],AX);
+  add('maza',R.cover,ring(.58,.86,.03,56),coverM,[.38,0,0],AX);
+  for(let k=0;k<6;k++){const ang=k/6*Math.PI*2; add('maza',R.cover,new THREE.BoxGeometry(.2,.07,.14),coverM,[.28,Math.cos(ang)*.83,Math.sin(ang)*.83],[ang,0,0]);}
+  for(let k=0;k<6;k++){const ang=(k+.5)/6*Math.PI*2; add('maza',R.cover,new THREE.CylinderGeometry(.035,.035,.06,8),steelDark,[.2,Math.cos(ang)*.81,Math.sin(ang)*.81],AX);}
+  R.plate=new THREE.Group(); R.plate.position.x=.2; R.cover.add(R.plate);
+  add('maza',R.plate,ring(.38,.73,.12,56),M(0xb3bec4,.85,.28),[0,0,0],AX);
+  add('maza',R.plate,ring(.54,.6,.13,48),M(0x9aa4aa,.8,.32),[.12,0,0],AX);
+
+  /* Diafragma: anillo + lengüetas que basculan */
+  const gF=piece('diafragma',[2.25,0,0]);
+  R.diaph=new THREE.Group(); R.diaph.position.x=.40; gF.add(R.diaph);
+  const dM=M(0x4d585e,.8,.35);
+  add('diafragma',R.diaph,ring(.48,.68,.02,48),dM,[0,0,0],AX);
+  R.fingers=[];
+  for(let k=0;k<18;k++){
+    const g=new THREE.Group(); g.rotation.x=k/18*Math.PI*2; R.diaph.add(g);
+    const pv=new THREE.Group(); pv.position.y=.5; g.add(pv);
+    add('diafragma',pv,new THREE.BoxGeometry(.018,.36,.07),dM,[0,-.18,0]);
+    R.fingers.push(pv);
+  }
+
+  /* Cojinete de empuje (sobre la guía) */
+  const gC=piece('cojinete',[2.75,0,0]);
+  R.bear=new THREE.Group(); R.bear.position.x=.485; gC.add(R.bear);
+  add('cojinete',R.bear,ring(.15,.24,.13,32),M(0x2c6fa3,.4,.45),[.04,0,0],AX);
+  R.bearIn=new THREE.Group(); R.bear.add(R.bearIn);
+  add('cojinete',R.bearIn,ring(.12,.2,.05,32),M(0xc9d1d5,.9,.2),[-.05,0,0],AX);
+  add('cojinete',R.bearIn,new THREE.BoxGeometry(.051,.03,.05),M(0x59636a,.8,.4),[-.05,.16,0]);
+
+  /* Horquilla: palanca que bascula sobre una rótula en la parte baja de la campana */
+  const gH=piece('horquilla',[2.6,.2,1.3]);
+  R.fork=new THREE.Group(); R.fork.position.set(.63,-.8,0); gH.add(R.fork);
+  const fM=M(0x7d6b4f,.7,.45);
+  add('horquilla',R.fork,new THREE.SphereGeometry(.08,14,10),steel,[0,0,0]);
+  add('horquilla',R.fork,new THREE.BoxGeometry(.07,.5,.12),fM,[0,.25,0]);
+  add('horquilla',R.fork,new THREE.BoxGeometry(.07,.08,.62),fM,[0,.5,0]);
+  [-.28,.28].forEach(z=>add('horquilla',R.fork,new THREE.BoxGeometry(.07,.62,.07),fM,[0,.8,z]));
+  add('horquilla',R.fork,new THREE.BoxGeometry(.07,.08,.62),fM,[0,1.1,0]);
+  add('horquilla',R.fork,new THREE.BoxGeometry(.07,1.05,.12),fM,[0,1.6,0]);
+  add('horquilla',R.fork,new THREE.CylinderGeometry(.06,.06,.08,12),steel,[0,2.1,0],AX);
+
+  /* Caja: campana de cristal + guía del cojinete + cuerpo de la caja (pieza "campana") */
+  const gK=piece('campana',[3.6,0,0]);
+  const cone=new THREE.LatheGeometry([[1.25,0],[1.2,.35],[1.0,1.05],[.95,1.4]].map(p=>new THREE.Vector2(p[0],p[1])),40);
+  glass('campana',gK,cone,[-.12,0,0],[0,0,-Math.PI/2],0x7a868c);
+  [[1.25,-.12],[1.0,.93],[.95,1.28]].forEach(([r,x])=>{const c=new THREE.EllipseCurve(0,0,r,r,0,Math.PI*2); const l=new THREE.Line(new THREE.BufferGeometry().setFromPoints(c.getPoints(60).map(p=>new THREE.Vector3(x,p.x,p.y))),new THREE.LineBasicMaterial({color:0x5fd3e6,transparent:true,opacity:.5})); gK.add(l);});
+  const body=new THREE.BoxGeometry(1.35,1.7,1.5);
+  glass('campana',gK,body,[1.95,-.15,0],null,0x7a868c); edges(gK,body,[1.95,-.15,0]);
+  add('campana',gK,new THREE.CylinderGeometry(.1,.11,.93,20),M(0x8e989e,.75,.4),[.935,0,0],AX);
+  add('campana',gK,new THREE.CylinderGeometry(.08,.1,.1,12),steelDark,[.71,-.84,0]);
+
+  /* Eje primario (gira con el disco) */
+  const gE=piece('eje',[4.3,0,0]);
+  R.shaft=new THREE.Group(); gE.add(R.shaft);
+  add('eje',R.shaft,new THREE.CylinderGeometry(.065,.065,2.55,16),steel,[1.27,0,0],AX);
+  for(let k=0;k<8;k++){const ang=k/8*Math.PI*2; add('eje',R.shaft,new THREE.BoxGeometry(.32,.02,.02),steelDark,[.15,Math.cos(ang)*.07,Math.sin(ang)*.07],[ang,0,0]);}
+  // Piñones de salida con dientes y marcas: se ve claro si el primario gira (embragado) o está quieto (desembragado)
+  const gearM=M(0xd9a441,.6,.35), markM=M(0xf2f5f7,.3,.4), markD=M(0x1e2428,.3,.6);
+  [[1.7,24,.16],[2.05,18,.14],[2.35,13,.12]].forEach(([x,z,w])=>{
+    add('eje',R.shaft,ENG.gearGeo(z,.03,w,.06),gearM,[x,0,0]);
+    const r=.03*z/2;
+    add('eje',R.shaft,new THREE.BoxGeometry(w+.012,r*.9,.05),markM,[x,r*.45,0]);
+    add('eje',R.shaft,new THREE.BoxGeometry(w+.01,r*.6,.035),markD,[x,-r*.5,0]);
+  });
+  add('eje',R.shaft,new THREE.BoxGeometry(2.0,.02,.03),markM,[1.35,.066,0]);
+
+  /* Bombín sobre la campana, empujando el extremo de la horquilla */
+  const gB=piece('bombin',[3.6,.6,0]);
+  const bY=1.3;
+  add('bombin',gB,new THREE.CylinderGeometry(.11,.11,.42,18),M(0x9aa5ab,.7,.35),[1.27,bY,0],AX);
+  add('bombin',gB,new THREE.CylinderGeometry(.03,.03,.12,8),M(0x2fa36a,.4,.5),[1.36,bY+.14,0]);
+  add('bombin',gB,new THREE.BoxGeometry(.06,.3,.06),M(0x9aa5ab,.7,.35),[1.3,bY-.22,0]);
+  R.rod=new THREE.Group(); gB.add(R.rod);
+  add('bombin',R.rod,new THREE.CylinderGeometry(.025,.025,.4,8),steel,[.865,bY,0],AX);
+
+  /* Pedal, bomba y tubería (en el coche están lejos: aquí van encima de la caja) */
+  const gP=piece('pedal',[3.4,1.3,0]);
+  R.pedal=new THREE.Group(); R.pedal.position.set(2.6,3.35,0); gP.add(R.pedal);
+  const pM=M(0x3d474d,.6,.5);
+  add('pedal',R.pedal,new THREE.CylinderGeometry(.05,.05,.4,12),steel,[0,0,0],[Math.PI/2,0,0]);
+  add('pedal',R.pedal,new THREE.BoxGeometry(.07,1.25,.07),pM,[0,-.62,0]);
+  add('pedal',R.pedal,new THREE.BoxGeometry(.1,.22,.36),M(0x1e2428,.2,.9),[-.03,-1.28,0]);
+  add('pedal',R.pedal,new THREE.BoxGeometry(.12,.1,.1),M(0xe24c3a,.3,.5),[.12,-.05,.12]);
+
+  const gBo=piece('bomba',[3.4,1.3,0]);
+  const mY=3.0;
+  add('bomba',gBo,new THREE.CylinderGeometry(.095,.095,.55,18),M(0x9aa5ab,.7,.35),[2.05,mY,0],AX);
+  add('bomba',gBo,new THREE.CylinderGeometry(.11,.11,.2,18),new THREE.MeshStandardMaterial({color:0xffd04a,transparent:true,opacity:.55,roughness:.3}),[2.05,mY+.22,0]);
+  R.push=new THREE.Group(); gBo.add(R.push);
+  add('bomba',R.push,new THREE.CylinderGeometry(.022,.022,.3,8),steel,[2.43,mY,0],AX);
+
+  const gT=piece('tuberia',[3.5,.9,.5]);
+  R.pipe=new THREE.CatmullRomCurve3([[1.78,mY,0],[1.62,2.85,.1],[1.7,2.1,.3],[1.62,1.6,.25],[1.5,bY,0]].map(p=>new THREE.Vector3(...p)));
+  add('tuberia',gT,new THREE.TubeGeometry(R.pipe,60,.025,6,false),M(0x2b3237,.3,.6));
+  R.drops=[];
+  const dropM=new THREE.MeshBasicMaterial({color:0xffd04a,transparent:true,opacity:0});
+  for(let k=0;k<10;k++){const d=new THREE.Mesh(new THREE.SphereGeometry(.035,8,6),dropM); gT.add(d); R.drops.push(d);}
+  R.dropM=dropM;
+
+  /* Estado del sistema */
+  a.emb={pedal:0,pedalT:0,we:0,wp:0,thE:0,thP:0,heat:0,flow:0,u:0};
+},
+
+/* ---------- Mandos: pedal de embrague ---------- */
+mandos(a,dock){
+  dock.innerHTML=`<label for="pedal">Pedal de embrague <b id="pedalVal">0 %</b></label>
+    <input type="range" id="pedal" min="0" max="100" value="0" aria-label="Recorrido del pedal de embrague">
+    <button id="pisar" type="button" title="Mantén pulsado para pisar a fondo">Pisar</button>`;
+  const s=dock.querySelector('#pedal'), out=dock.querySelector('#pedalVal'), pisar=dock.querySelector('#pisar');
+  const set=v=>{a.emb.pedalT=v; s.value=Math.round(v*100); out.textContent=Math.round(v*100)+' %';};
+  s.addEventListener('input',()=>set(s.value/100));
+  pisar.addEventListener('pointerdown',e=>{e.preventDefault(); set(1); pisar.classList.add('on');});
+  const up=()=>{if(pisar.classList.contains('on')){set(0); pisar.classList.remove('on');}};
+  pisar.addEventListener('pointerup',up); pisar.addEventListener('pointerleave',up); pisar.addEventListener('pointercancel',up);
+  a.setPedal=set;
+},
+
+/* ---------- Funcionamiento ---------- */
+animar(a,dt){
+  const R=a.R, e=a.emb, est=a.estado;
+  const sm=(x0,x1,x)=>{const t=Math.min(1,Math.max(0,(x-x0)/(x1-x0))); return t*t*(3-2*t);};
+  // Pedal (con inercia suave) y su recorrido útil tras la holgura inicial
+  const p0=e.pedal; e.pedal+=(e.pedalT-e.pedal)*Math.min(1,dt*7);
+  const vp=(e.pedal-p0)/Math.max(dt,1e-3);
+  const q=Math.min(1,Math.max(0,(e.pedal-.08)/.92));
+  const s=.1*q;                                    // avance del cojinete
+  const F=1-sm(.3,.72,q);                          // fuerza de apriete del diafragma (1 = embragado)
+  const gap=.045*sm(.55,.9,q);                      // separación del plato
+  // Mando: pedal → bomba → (líquido) → bombín → horquilla → cojinete → diafragma
+  const g=e.pedal*.42; R.pedal.rotation.z=-g;
+  R.push.position.x=-.35*Math.sin(g);
+  const beta=Math.asin(s/.8); R.fork.rotation.z=beta;
+  R.rod.position.x=-2.1*Math.sin(beta);
+  R.bear.position.x=.485-s;
+  const fa=Math.asin(Math.min(.99,s/.36)); R.fingers.forEach(f=>f.rotation.z=-fa);
+  R.plate.position.x=.2+gap;
+  R.disc.position.x=.105+gap*.45;
+  // Giro: motor (volante, maza, diafragma) y primario (disco, eje) acoplados por fricción
+  const W=2.4;                                      // 1 = 1500 rpm en el marcador
+  const we=W*est.omega; e.we=we;
+  if(F>.985) e.wp=we;
+  else { e.wp+=((6*F)*(we-e.wp)-1.4*e.wp)*dt; if(e.wp<0) e.wp=0; }
+  const slip=Math.abs(we-e.wp);
+  e.heat=Math.min(1,Math.max(0,e.heat+((F>.02&&F<.985&&we>.1)?F*slip/we*2.6:0)*dt-.08*dt));
+  e.thE+=we*dt; e.thP+=e.wp*dt;
+  R.crank.rotation.x=e.thE; R.fly.rotation.x=e.thE; R.cover.rotation.x=e.thE; R.diaph.rotation.x=e.thE;
+  R.disc.rotation.x=e.thP; R.shaft.rotation.x=e.thP;
+  R.bearIn.rotation.x= s>.004 ? e.thE : R.bearIn.rotation.x;
+  // Forros al rojo cuando patina
+  if(est.selected!=='disco'){R.lining.emissive.setHex(0xff4a10); R.lining.emissiveIntensity=e.heat*1.4;}
+  else {R.lining.emissive.setHex(0xff7a10); R.lining.emissiveIntensity=.4;}
+  // Gotas de líquido por la tubería mientras el pedal se mueve
+  e.flow+=(Math.min(1,Math.abs(vp)*.8)-e.flow)*Math.min(1,dt*6);
+  e.u+=vp*dt*.9;
+  R.dropM.opacity=e.flow*.9;
+  R.drops.forEach((d,k)=>{const u=((k/R.drops.length+e.u)%1+1)%1; d.position.copy(R.pipe.getPointAt(u));});
+  SND.motor(we/W*1500,.15,we>.05);
+  SND.ruido('fric',700,(F>.02&&F<.985&&we>.1)?.05*Math.min(1,slip/we):0,1.5);
+  SND.tono('coj',3200,s>.004&&we>.1?.01:0,'sine');
+  // Marcador
+  const rpm=w=>Math.round(w/W*1500/10)*10+' rpm';
+  let st, k;
+  if(est.omega<.05){st='Motor parado'; k='';}
+  else if(F>.985){st='Embragado'; k='ok';}
+  else if(F<.02){st='Desembragado'; k='cool';}
+  else {st='Patinando'; k='warn';}
+  const rows=[['Motor',rpm(we),''],['Primario',rpm(e.wp),''],['Estado',st,k]];
+  if(e.heat>.25) rows.push(['Disco',e.heat>.7?'¡Muy caliente!':'Calentándose',e.heat>.7?'bad':'warn']);
+  return rows;
+}
+};
+
+window.MODS=window.MODS||{}; window.MODS['embrague']=window.TALLER;
+
+/* Taller 3D del doble embrague (caja pilotada DCT): dos embragues multidisco en baño de aceite, uno dentro del otro.
+   K1 mueve el eje macizo (marchas impares) y K2 el eje hueco (marchas pares). La mecatrónica preselecciona la
+   siguiente marcha en el eje libre y cambia pasando el par de un embrague al otro sin cortar la tracción.
+   Eje del embrague a lo largo de X: motor en −X, caja en +X. */
+window.TALLER = {
+clave:'taller3d-doble-embrague-v1',
+textos:{
+  sist:'el doble embrague', montado:'¡Doble embrague montado!', desmontado:'¡Doble embrague desmontado!',
+  intro:'Doble embrague de una caja pilotada: dos embragues de discos en aceite, uno dentro del otro. K1 mueve el eje de las marchas impares y K2 el de las pares. Pon D y acelera: verás que el eje libre ya lleva metida la marcha siguiente y que el cambio es pasar el par de un embrague al otro.',
+  ayuda:'Activa <b>Cámara lenta</b> para ver el cruce de los dos embragues en cada cambio. Con <b>+</b> y <b>−</b> cambias tú (modo manual) y con <b>R</b> metes la marcha atrás, que va con K2. Pulsa <b>Despiece</b> para separar los paquetes de discos y <b>Rayos X</b> para ver dentro.',
+  retoMontar:'Solo quedan la campana de la caja y el volante bimasa en el motor.'
+},
+
+CAT:{
+  embragues:{label:'Embragues',color:'#ff8a1f',risk:'El módulo de embrague pesa y se monta con útiles del fabricante que fijan su posición axial: sin ellos queda mal ajustado. No separes los paquetes de discos a mano.'},
+  ejes:{label:'Ejes de entrada',color:'#5fd3e6',risk:'Al sacar los ejes sale aceite de la caja: recógelo como residuo peligroso. Cambia los retenes cada vez que se desmontan.'},
+  control:{label:'Mecatrónica y aceite',color:'#ffd04a',risk:'Desconecta la batería antes de soltar la mecatrónica y protégela de la electricidad estática. Usa solo el aceite que indica el fabricante y llena con el motor en marcha y a la temperatura indicada.'},
+  motor:{label:'Lado del motor',color:'#c3ccd0',risk:'Caja apoyada en gato de transmisiones y motor sujeto antes de separarlos. Los tornillos del volante bimasa son de un solo uso.'}
+},
+P:{
+  campana:{name:'Campana y carcasa de la caja',cat:'motor',
+    fn:'Envuelve el doble embrague y une la caja al motor. En este tipo de embrague todo trabaja en baño de aceite, que refrigera los discos.',
+    dato:'Aquí es la referencia. Una mancha de aceite entre el motor y la caja indica un retén de los ejes o de la tapa del embrague.'},
+  volanteBimasa:{name:'Volante bimasa',cat:'motor',
+    fn:'Va atornillado al cigüeñal. Sus dos masas, unidas por muelles en arco, absorben las vibraciones del motor antes de que lleguen a los embragues.',
+    dato:'Gastado, traquetea al arrancar y al parar el motor. No se repara: se mide su juego con el procedimiento del fabricante y se cambia.'},
+  arrastre:{name:'Carcasa de arrastre',cat:'embragues',
+    fn:'Recibe el giro del volante y lo lleva a los discos de acero de los dos embragues. Gira siempre con el motor.',
+    dato:'Se une al volante bimasa por un dentado. Con holgura en ese dentado se oye un clac al pasar de acelerar a soltar.'},
+  k1:{name:'Embrague K1 (impares)',cat:'embragues',
+    fn:'Paquete interior de discos: unos giran con el motor y otros con el eje macizo. Al apretarlo, mueve las marchas 1, 3, 5 y 7.',
+    dato:'Es el que arranca el coche, porque la 1.ª es impar: por eso suele ser el que más se calienta y se gasta. La centralita adapta su punto de agarre.'},
+  k2:{name:'Embrague K2 (pares)',cat:'embragues',
+    fn:'Paquete exterior de discos que mueve el eje hueco: marchas 2, 4, 6, 8 y la marcha atrás.',
+    dato:'Si un embrague falla, la caja entra en modo de emergencia usando solo las marchas del otro.'},
+  pistones:{name:'Pistones de mando',cat:'embragues',
+    fn:'Un pistón anular para cada embrague. El aceite a presión de la mecatrónica lo empuja y aprieta su paquete de discos; un muelle lo devuelve al soltar.',
+    dato:'Con la presión justa, el embrague patina lo necesario para arrancar suave. Si una junta del pistón pierde, ese embrague patina.'},
+  eje1:{name:'Eje primario macizo (impares)',cat:'ejes',
+    fn:'Eje interior, unido a K1. Lleva los piñones de las marchas impares.',
+    dato:'Pasa por dentro del eje hueco. Su sensor de régimen le dice a la mecatrónica a qué velocidad gira.'},
+  eje2:{name:'Eje primario hueco (pares)',cat:'ejes',
+    fn:'Eje exterior, unido a K2. Lleva los piñones de las marchas pares y de la marcha atrás. Gira alrededor del eje macizo.',
+    dato:'Entre los dos ejes hay rodamientos de agujas y retenes: si fallan, pasa aceite de un lado al otro o se oye un zumbido.'},
+  sensores:{name:'Sensores de régimen',cat:'control',
+    fn:'Uno en cada eje de entrada. La mecatrónica compara su giro con el del motor para saber cuánto patina cada embrague.',
+    dato:'Si una señal falla, la caja no sabe qué pasa en ese eje y se queda en las marchas del otro, con el testigo encendido.'},
+  bomba:{name:'Bomba de aceite',cat:'control',
+    fn:'La mueve el motor. Da el aceite a presión para los pistones de los embragues y para refrigerar los discos.',
+    dato:'Con el aceite viejo o el filtro obstruido baja la presión: los cambios se vuelven lentos o bruscos.'},
+  mecatronica:{name:'Mecatrónica',cat:'control',
+    fn:'Centralita y bloque de electroválvulas en una sola pieza. Decide la marcha, preselecciona la siguiente en el eje libre y reparte la presión entre K1 y K2 durante el cambio.',
+    dato:'Después de cambiarla, o de cambiar los embragues, hay que hacer el aprendizaje de los puntos de agarre con el equipo de diagnosis.'}
+},
+ORDER:['campana','volanteBimasa','arrastre','k1','k2','pistones','eje1','eje2','sensores','bomba','mecatronica'],
+BASE:['campana','volanteBimasa'],
+BUILD:{
+  eje1:{name:'Eje primario macizo',pre:[],why:''},
+  eje2:{name:'Eje primario hueco',pre:['eje1'],why:'El eje hueco se monta sobre el macizo: primero tiene que estar el eje macizo.',
+    whyOut:'El eje hueco rodea al macizo: hasta que no sale el hueco, el macizo no sale.'},
+  pistones:{name:'Pistones de mando',pre:['eje2'],why:'Los pistones y sus pasos de aceite van en el cubo central, sobre los ejes de entrada.',
+    whyOut:'Los pistones van sobre los ejes de entrada.'},
+  k1:{name:'Embrague K1',pre:['pistones'],why:'El paquete de K1 se apoya en su pistón y se estría en el eje macizo.',
+    whyOut:'K1 está apoyado en su pistón.'},
+  k2:{name:'Embrague K2',pre:['k1'],why:'K2 es el paquete exterior: rodea a K1, así que va después.',
+    whyOut:'K2 rodea a K1: primero sale K2.'},
+  arrastre:{name:'Carcasa de arrastre',pre:['k2'],why:'La carcasa cierra los dos paquetes de discos: tienen que estar los dos dentro. Luego se mide su posición con el útil antes de unir la caja al motor.',
+    whyOut:'La carcasa de arrastre tapa los dos embragues.'},
+  sensores:{name:'Sensores de régimen',pre:['eje1','eje2'],why:'Cada sensor lee el dentado de su eje: tienen que estar los dos ejes.',
+    whyOut:'Los sensores leen el dentado de los ejes: se sacan antes para no dañarlos.'},
+  bomba:{name:'Bomba de aceite',pre:[],why:''},
+  mecatronica:{name:'Mecatrónica',pre:['pistones','bomba','sensores'],why:'La mecatrónica recibe el aceite de la bomba, lo manda a los pistones y se enchufa a los sensores: van antes.',
+    whyOut:'La mecatrónica está conectada a la bomba, a los pistones y a los sensores.',
+    ok:'Después hay que hacer el aprendizaje de los puntos de agarre con el equipo de diagnosis.'}
+},
+CASES:[
+  {s:'Al arrancar desde parado el coche tiembla y el motor sube de vueltas, y en 3.ª también patina; en 2.ª y 4.ª va bien.',ok:['k1'],
+   hint:'Falla solo en las marchas impares.',
+   ex:'Embrague K1 gastado o patinando: mueve la 1.ª, la 3.ª, la 5.ª y la 7.ª. Antes de cambiarlo, prueba el aprendizaje de los puntos de agarre.'},
+  {s:'Al pasar a 2.ª, 4.ª o 6.ª el motor se embala un momento; las impares entran perfectas.',ok:['k2'],
+   hint:'Falla solo en las marchas pares.',
+   ex:'Embrague K2 patinando: mueve las marchas pares y la marcha atrás.'},
+  {s:'Testigo de la caja encendido: solo entran 1.ª y 3.ª, sin marcha atrás. La diagnosis marca la señal del eje de las marchas pares.',ok:['sensores'],
+   hint:'La mecatrónica no sabe a qué velocidad gira un eje.',
+   ex:'Sensor de régimen del eje hueco averiado: sin esa señal, la caja anula las marchas pares y funciona en modo de emergencia.'},
+  {s:'Cambios lentos y bruscos, sobre todo en frío, y un zumbido que sube con las vueltas del motor.',ok:['bomba'],
+   hint:'A los pistones no les llega bien el aceite a presión.',
+   ex:'Presión de aceite baja: bomba gastada o filtro obstruido. Revisa también el nivel y el estado del aceite.'},
+  {s:'Tras cambiar el kit de embragues, el coche da tirones al arrancar y engancha de golpe.',ok:['mecatronica'],
+   hint:'Las piezas son nuevas, pero ¿quién decide cuánto apretar?',
+   ex:'Falta el aprendizaje de los puntos de agarre: la mecatrónica sigue con los valores del embrague viejo. Se hace con el equipo de diagnosis.'},
+  {s:'Traqueteo metálico al arrancar y al parar el motor, y vibración a pocas vueltas.',ok:['volanteBimasa'],
+   hint:'Hay una pieza con dos masas y muelles.',
+   ex:'Volante bimasa con juego excesivo. Se comprueba con el procedimiento del fabricante y se cambia.'},
+  {s:'Clac metálico entre el motor y la caja cada vez que pasas de acelerar a soltar el acelerador.',ok:['arrastre','volanteBimasa'],
+   hint:'Algo tiene holgura entre el motor y los embragues.',
+   ex:'Dentado entre el volante bimasa y la carcasa de arrastre gastado: la holgura golpea al cambiar el sentido del par.'},
+  {s:'K1 patina aunque es nuevo y la presión que manda la mecatrónica es correcta.',ok:['pistones'],
+   hint:'La presión sale bien pero no llega a apretar los discos.',
+   ex:'Junta del pistón de K1 dañada al montar: se escapa el aceite y el paquete no se aprieta del todo.'}
+],
+
+vista:{origen:[-.5,0,0], suelo:-1.0, az:.75, pol:1.18,
+  centro:[0,.05], tam:2.3,
+  despiece:{centro:[.3,.55], tam:3.7}},
+
+construir(a){
+  const {THREE,M,piece,add,glass,edges,ring,AX}=a;
+  const R={}; a.R=R;
+  const G=ENG.brillos(a); R.G=G;
+  const steel=M(0x9aa4aa,.8,.32), dark=M(0x59636a,.7,.4), cil=TRN.cil;
+  const pos=(g,v)=>{const o=new THREE.Group(); o.position.set(...v); g.add(o); return o;};
+  const marca=(id,g,r,x,mat)=>add(id,g,new THREE.BoxGeometry(.03,.05,.05),mat||M(0xf2f2f2,.2,.5),[x,r,0]);
+
+  /* Campana y carcasa (cristal) */
+  const gC=piece('campana',[0,0,-1.8]);
+  const cg=new THREE.CylinderGeometry(.8,.8,.95,40,1,true); cg.rotateZ(Math.PI/2);
+  glass('campana',gC,cg,[.02,0,0]); edges(gC,new THREE.CylinderGeometry(.8,.8,.95,24,1,true).rotateZ(Math.PI/2),[.02,0,0],null,.25);
+  const bx=new THREE.BoxGeometry(1.4,1.2,1.0); glass('campana',gC,bx,[1.18,-.05,0]); edges(gC,bx,[1.18,-.05,0],null,.3);
+
+  /* Volante bimasa (gira con el motor) */
+  const gV=piece('volanteBimasa',[-1.9,0,0]);
+  R.vol=pos(gV,[-.55,0,0]);
+  add('volanteBimasa',R.vol,ring(.12,.66,.06,48),M(0x8e989e,.75,.38),[0,0,0],AX);
+  add('volanteBimasa',R.vol,ring(.2,.6,.05,48),M(0x6e787e,.75,.4),[.08,0,0],AX);
+  [0,Math.PI].forEach(t0=>{const tg=new THREE.TorusGeometry(.48,.035,8,24,Math.PI*.8); tg.rotateY(Math.PI/2); const m=add('volanteBimasa',R.vol,tg,M(0xff8a1f,.4,.45),[.04,0,0]); m.rotation.x=t0+.3;});
+  marca('volanteBimasa',R.vol,.62,-.04);
+
+  /* Carcasa de arrastre: tambor exterior, tambor interior y tapa (giran con el motor) */
+  const gA=piece('arrastre',[-1.25,0,0]);
+  R.arr=pos(gA,[0,0,0]);
+  const t1=new THREE.CylinderGeometry(.64,.64,.5,40,1,true); t1.rotateZ(Math.PI/2);
+  add('arrastre',R.arr,t1,M(0x8fd3e3,.2,.3,{transparent:true,opacity:.22,side:THREE.DoubleSide,depthWrite:false}),[-.05,0,0]);
+  edges(R.arr,new THREE.CylinderGeometry(.64,.64,.5,20,1,true).rotateZ(Math.PI/2),[-.05,0,0],null,.35);
+  add('arrastre',R.arr,ring(.08,.66,.04,48),M(0x8e989e,.7,.4),[-.32,0,0],AX);
+  const t2=new THREE.CylinderGeometry(.385,.385,.4,32,1,true); t2.rotateZ(Math.PI/2);
+  add('arrastre',R.arr,t2,M(0x8fd3e3,.2,.3,{transparent:true,opacity:.18,side:THREE.DoubleSide,depthWrite:false}),[-.1,0,0]);
+  marca('arrastre',R.arr,.66,-.05);
+
+  /* Paquetes de discos: los de acero giran con el motor y los de fricción con su eje */
+  const XS=[-.2,-.155,-.11,-.065,-.02,.025,.07];
+  const pack=(id,rIn,rOut,col)=>{
+    const ext=new THREE.Group(), int=new THREE.Group(), gp=piece(id,id==='k1'?[-.15,0,0]:[-.7,0,0]);
+    gp.add(ext); gp.add(int);
+    const fr=G.mat(id,col,.3,.7);
+    XS.forEach((x,j)=>{ if(j%2===0){ add(id,ext,ring(rIn+.02,rOut,.022,40),M(0xc8d0d4,.85,.3),[x,0,0],AX); marca(id,ext,rOut-.01,x,M(0x22282c,.3,.6)); }
+      else { add(id,int,ring(rIn,rOut-.02,.03,40),fr,[x,0,0],AX); marca(id,int,rIn+.03,x,M(0xf2f2f2,.2,.5)); } });
+    // portadiscos interior, unido a su eje
+    const c=new THREE.CylinderGeometry(rIn-.01,rIn-.01,.34,28,1,true); c.rotateZ(Math.PI/2);
+    add(id,int,c,M(0x6e787e,.7,.4,{side:THREE.DoubleSide}),[-.06,0,0]);
+    return {gp,ext,int,fr};
+  };
+  R.k1=pack('k1',.2,.36,0xc9b27a);
+  R.k2=pack('k2',.4,.6,0x9fd4e0);
+  add('k1',R.k1.int,ring(.05,.2,.03,28),M(0x6e787e,.7,.4),[.26,0,0],AX);
+  add('k2',R.k2.int,ring(.09,.4,.03,36),M(0x6e787e,.7,.4),[.36,0,0],AX);
+
+  /* Pistones anulares, detrás de cada paquete */
+  const gP=piece('pistones',[.4,0,0]);
+  R.p1M=M(0xd9a441,.6,.4); R.p2M=M(0x5fd3e6,.5,.4);
+  R.p1=pos(gP,[.14,0,0]); add('pistones',R.p1,ring(.21,.36,.035,36),R.p1M,[0,0,0],AX);
+  R.p2=pos(gP,[.14,0,0]); add('pistones',R.p2,ring(.41,.6,.035,40),R.p2M,[0,0,0],AX);
+  add('pistones',gP,ring(.09,.2,.1,28),dark,[.2,0,0],AX);
+
+  /* Ejes de entrada */
+  const gE1=piece('eje1',[1.0,1.7,0]);
+  R.e1=pos(gE1,[0,0,0]); R.e1M=G.mat('eje1',0xd9a441);
+  add('eje1',R.e1,cil(.045,1.55,12),steel,[1.0,0,0],AX);
+  add('eje1',R.e1,ENG.gearGeo(14,.03,.08,.04),R.e1M,[1.45,0,0],[0,Math.PI/2,0]);
+  add('eje1',R.e1,ENG.gearGeo(20,.03,.08,.04),R.e1M,[1.66,0,0],[0,Math.PI/2,0]);
+  marca('eje1',R.e1,.045,1.2);
+  const gE2=piece('eje2',[.6,.95,0]);
+  R.e2=pos(gE2,[0,0,0]); R.e2M=G.mat('eje2',0x5fd3e6);
+  add('eje2',R.e2,cil(.09,.85,16),M(0x8e989e,.75,.35),[.76,0,0],AX);
+  add('eje2',R.e2,ENG.gearGeo(18,.03,.08,.08),R.e2M,[.82,0,0],[0,Math.PI/2,0]);
+  add('eje2',R.e2,ENG.gearGeo(26,.03,.08,.08),R.e2M,[1.06,0,0],[0,Math.PI/2,0]);
+  marca('eje2',R.e2,.09,.6);
+
+  /* Sensores de régimen: uno apunta a cada eje */
+  const gS=piece('sensores',[1.5,.9,0]);
+  const sm=M(0x22282c,.3,.6);
+  [[1.45,.34],[1.06,.5]].forEach(([x,y])=>{add('sensores',gS,cil(.03,.22,10),sm,[x,y+.11,0]); add('sensores',gS,new THREE.BoxGeometry(.06,.06,.08),M(0xffd04a,.3,.5),[x,y+.24,0]);});
+
+  /* Bomba de aceite, movida por el motor */
+  const gB=piece('bomba',[.2,-.3,1.0]);
+  add('bomba',gB,new THREE.BoxGeometry(.34,.26,.34),M(0x6e787e,.6,.45),[.45,-.85,.3]);
+  R.bo=pos(gB,[.45,-.85,.48]); add('bomba',R.bo,ENG.gearGeo(10,.03,.04,.02),M(0xb8c0c4,.8,.3),[0,0,0]);
+
+  /* Mecatrónica: centralita y electroválvulas, con los conductos a los pistones */
+  const gM=piece('mecatronica',[1.3,-.2,.6]);
+  add('mecatronica',gM,new THREE.BoxGeometry(.9,.18,.6),M(0x2b3238,.4,.5),[1.2,-.78,-.15]);
+  add('mecatronica',gM,new THREE.BoxGeometry(.3,.1,.2),M(0x14181b,.2,.6),[1.5,-.91,-.15]);
+  for(let k=0;k<5;k++) add('mecatronica',gM,cil(.035,.14,10),M(0xb8c0c4,.8,.3),[.9+k*.14,-.92,.05]);
+  R.l1M=M(0xd9a441,.6,.4); R.l2M=M(0x5fd3e6,.5,.4);
+  const tubo=(pts,mat)=>add('mecatronica',gM,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>new THREE.Vector3(...p))),24,.022,6),mat);
+  tubo([[.9,-.7,-.2],[.5,-.55,-.1],[.25,-.3,0],[.18,-.25,0]],R.l1M);
+  tubo([[1.0,-.7,-.35],[.55,-.75,-.25],[.2,-.68,-.05],[.16,-.55,0]],R.l2M);
+
+  a.dc=Object.assign(DCT.estado(),{th:{m:0,e1:0,e2:0}});
+},
+
+mandos(a,dock){ DCT.mandos(a,dock,a.dc); },
+
+animar(a,dt,now){
+  const R=a.R, t=a.dc, est=a.estado, th=t.th;
+  const d=DCT.paso(a,t,dt), e1=t.e1, e2=t.e2;
+  th.m+=TRN.rad(t.rpm)*d*.5; th.e1+=TRN.rad(e1)*d*.5; th.e2+=TRN.rad(e2)*d*.5;
+  R.vol.rotation.x=th.m; R.arr.rotation.x=th.m; R.k1.ext.rotation.x=th.m; R.k2.ext.rotation.x=th.m; R.bo.rotation.z=th.m*2;
+  R.k1.int.rotation.x=th.e1; R.e1.rotation.x=th.e1; R.k2.int.rotation.x=th.e2; R.e2.rotation.x=th.e2;
+  SND.motor(t.rpm,t.thr,est.omega>.3);
+  SND.tono('eng',Math.max(e1,e2)/60*20,Math.min(.02,Math.max(e1,e2)/4000*.02)*est.omega,'triangle');
+  SND.ruido('fric',900,(t.p1>.05&&t.p1<.95||t.p2>.05&&t.p2<.95)?.03:0,2);
+  // Pistones: avanzan con la presión y se iluminan
+  R.p1.position.x=.14-.035*t.p1; R.p2.position.x=.14-.035*t.p2;
+  [[R.p1M,R.l1M,t.p1,0xff8a1f,'k1'],[R.p2M,R.l2M,t.p2,0x5fd3e6,'k2']].forEach(([pm,lm,p,c])=>{pm.emissive.setHex(c); pm.emissiveIntensity=p*.6; lm.emissive.setHex(c); lm.emissiveIntensity=p*.7;});
+  if(est.selected==='pistones'){R.p1M.emissiveIntensity=R.p2M.emissiveIntensity=.5;}
+  // Flujo del par
+  const f=new Set();
+  if(t.p1>.3 && t.thr>.03){ f.add(R.k1.fr); f.add(R.e1M); }
+  if(t.p2>.3 && t.thr>.03){ f.add(R.k2.fr); f.add(R.e2M); }
+  R.G.update(f,now);
+  const rows=DCT.filas(t);
+  return rows;
+}
+};
+
+
+window.MODS=window.MODS||{}; window.MODS['doble_embrague']=window.TALLER;
+
+/* Taller 3D de la caja simplificada: dos ejes (primario y secundario) con el diferencial incorporado
+   (transeje de tracción delantera), 6 marchas + R,
+   todas sincronizadas (sincronizadores en el secundario; la R con piñón intermedio siempre engranado).
+   Ejes a lo largo de X; primario en (y=0,z=0), secundario debajo. */
+window.TALLER = {
+clave:'taller3d-caja-dos-ejes-v1',
+textos:{
+  sist:'la caja simplificada', montado:'¡Caja montada!', desmontado:'¡Caja desmontada!',
+  intro:'Caja simplificada de dos ejes: el giro entra por el primario y sale por el secundario, que con su piñón de ataque mueve la corona del diferencial que va dentro de la misma carcasa. Toca cualquier pieza para ver qué hace. Cambia de marcha con la palanca de abajo: los piñones que transmiten el par se iluminan.',
+  ayuda:'Pulsa <b>Despiece</b> para separar las piezas y <b>Rayos X</b> para ver la carcasa por dentro. Al meter una marcha verás el <b>sincronizador</b> igualar velocidades antes de engranar. La <b>R</b> también está sincronizada, pero su sincronizador no la deja entrar con el coche en marcha hacia delante.',
+  retoMontar:'La caja está despiezada y solo queda la semicarcasa en su sitio.'
+},
+
+CAT:{
+  ejes:{label:'Ejes y piñones',color:'#ff8a1f',risk:'Los piñones tienen cantos vivos y pesan: usa guantes. Al calentar o prensar rodamientos y piñones usa la prensa y los extractores adecuados, gafas y nada de martillazos directos.'},
+  mando:{label:'Mando del cambio',color:'#5fd3e6',risk:'Las bolas y muelles del enclavamiento saltan al sacar las barras: tápalas con la mano o un trapo y usa gafas. No pierdas ninguna bola.'},
+  carcasa:{label:'Carcasa y estanqueidad',color:'#c3ccd0',risk:'La caja pesa mucho: bájala con gato de transmisión. El aceite usado es residuo peligroso: recógelo en su bidón. Los productos de junta líquida irritan: guantes de nitrilo.'},
+  electrico:{label:'Eléctrico',color:'#ffd04a',risk:'Desconecta la batería antes de tocar el contactor y su conector.'}
+},
+P:{
+  carcasa:{name:'Carcasa de la caja',cat:'carcasa',
+    fn:'Es la caja de aluminio que sujeta los ejes con sus rodamientos y guarda el aceite. En esta caja aloja también el diferencial, así que el mismo aceite lubrica cambio y diferencial.',
+    dato:'Se une en dos mitades con junta líquida. Revisa grietas, roscas y los alojamientos de los rodamientos. El nivel de aceite se comprueba por el tapón de llenado, con el coche horizontal.'},
+  tapa:{name:'Tapa trasera',cat:'carcasa',
+    fn:'Cierra la caja por el extremo donde van la 6ª, la marcha atrás y sus sincronizadores.',
+    dato:'Se sella con junta líquida o junta de papel según el fabricante. Aprieta sus tornillos en cruz y al par indicado.'},
+  primario:{name:'Eje primario',cat:'ejes',
+    fn:'Recibe el giro del motor a través del embrague y lleva los piñones conductores de todas las marchas, fijos al eje. También lleva el piñón de marcha atrás.',
+    dato:'Revisa los dientes (picados, desconchados), las estrías del embrague y las pistas de los rodamientos. Un piñón dañado obliga a cambiar el eje y su pareja del secundario.'},
+  secundario:{name:'Eje secundario',cat:'ejes',
+    fn:'Es el eje de salida. Lleva los piñones locos y los sincronizadores, y en su extremo el piñón de ataque que mueve la corona del diferencial.',
+    dato:'Revisa las pistas de las jaulas de agujas y del piñón de ataque. El piñón de ataque y la corona se cambian siempre juntos, porque van emparejados.'},
+  pinones:{name:'Piñones locos',cat:'ejes',
+    fn:'Son los piñones del secundario de 1ª a 6ª y el de marcha atrás. Están siempre engranados con su pareja del primario y giran libres sobre jaulas de agujas hasta que su sincronizador los une al eje.',
+    dato:'Cada uno lleva a un lado su corona de dientes de acoplamiento y el cono para el anillo sincronizador. Revisa dientes, conos y jaulas de agujas.'},
+  diferencial:{name:'Diferencial',cat:'ejes',
+    fn:'Va dentro de la misma carcasa. El piñón de ataque del secundario mueve la corona, atornillada a la caja de satélites; los satélites reparten el giro a los dos planetarios, que mueven los palieres. En curva deja que cada rueda gire a distinta velocidad.',
+    dato:'La corona y el piñón de ataque van emparejados y se cambian juntos. Revisa los dientes de satélites y planetarios, sus arandelas de empuje y los rodamientos de la caja de satélites, que suelen llevar precarga.'},
+  sincros:{name:'Sincronizadores',cat:'mando',
+    fn:'Cada uno tiene un buje fijo al eje, un desplazable que mueve la horquilla y dos anillos de bronce. Al meter la marcha, el anillo frena o acelera el piñón por rozamiento hasta igualar velocidades y entonces el desplazable engrana.',
+    dato:'El anillo se mide contra su cono: si la holgura entre ambos (con el anillo apretado) baja del mínimo del fabricante, se cambia. Un anillo gastado hace que la marcha rasque. Hay cuatro: 1ª-2ª, 3ª-4ª, 5ª-6ª y marcha atrás. Las marchas cortas suelen llevar sincronizadores dobles o triples, con más anillos, porque tienen que igualar más diferencia de velocidad.'},
+  rodamientos:{name:'Rodamientos',cat:'ejes',
+    fn:'Sujetan los ejes a la carcasa y les dejan girar con poco rozamiento, soportando los empujes de los piñones.',
+    dato:'Se montan a presión con útil, empujando por la pista que va forzada. Si zumban o tienen holgura, se cambian. Muchos fabricantes piden cambiar los que se desmontan.'},
+  horquillas:{name:'Horquillas',cat:'mando',
+    fn:'Abrazan la ranura de cada desplazable y lo mueven a un lado o al otro para meter la marcha.',
+    dato:'Mide el espesor de sus patines y su holgura en la ranura del desplazable. Una horquilla gastada o torcida hace que la marcha se salga.'},
+  barras:{name:'Barras selectoras',cat:'mando',
+    fn:'Llevan las horquillas. La palanca elige una barra (plano de la H) y la desplaza (marcha).',
+    dato:'Llevan el enclavamiento: bolas y muelles que fijan cada barra en su posición y bloqueos que impiden meter dos marchas a la vez.'},
+  marchaAtras:{name:'Piñón intermedio de marcha atrás',cat:'ejes',
+    fn:'Gira en su propio eje y está siempre engranado entre el piñón de R del primario y el piñón loco de R del secundario. Por eso el piñón de R del secundario gira al revés que los demás.',
+    dato:'En esta caja la R está sincronizada, así que entra suave con el coche parado. Con el coche moviéndose hacia delante el anillo la bloquea: hay que parar del todo. Revisa su eje y su casquillo.'},
+  reten:{name:'Retenes',cat:'carcasa',
+    fn:'Cierran el paso del aceite donde los ejes salen de la caja: el primario hacia el embrague y los palieres hacia las ruedas.',
+    dato:'Se montan con útil, con el labio hacia el aceite y lubricado. Si al desmontar se toca un retén, se cambia.'},
+  contactor:{name:'Contactor de marcha atrás',cat:'electrico',
+    fn:'Es un interruptor roscado en la carcasa. Cuando se mete la R, la barra lo empuja y enciende las luces de marcha atrás.',
+    dato:'Se comprueba con el polímetro: continuidad solo con la R metida. Lleva arandela de estanqueidad.'},
+  palanca:{name:'Palanca y timonería',cat:'mando',
+    fn:'El conductor mueve la palanca en H: un movimiento elige la barra (de lado) y el otro mete la marcha (adelante o atrás). En los turismos suele llegar a la caja por dos cables.',
+    dato:'Se regula con la caja en punto muerto. Unos cables gastados o mal regulados hacen que las marchas entren duras o que no entre alguna.'}
+},
+ORDER:['carcasa','primario','secundario','pinones','sincros','diferencial','rodamientos','horquillas','barras','marchaAtras','tapa','reten','contactor','palanca'],
+BASE:['carcasa'],
+BUILD:{
+  primario:{name:'Eje primario',pre:[],why:''},
+  secundario:{name:'Eje secundario',pre:[],why:''},
+  pinones:{name:'Piñones locos',pre:['secundario'],why:'Los piñones locos van sobre el secundario con sus jaulas de agujas: primero tiene que estar el eje.'},
+  sincros:{name:'Sincronizadores',pre:['pinones'],why:'Cada sincronizador va entre dos piñones locos, con sus anillos apoyados en los conos de los piñones: los piñones van antes.'},
+  rodamientos:{name:'Rodamientos',pre:['primario','sincros'],why:'Los rodamientos se montan a presión en los extremos de los ejes ya armados, con todos sus piñones y sincronizadores.'},
+  horquillas:{name:'Horquillas',pre:['sincros'],why:'Cada horquilla se encaja en la ranura de su desplazable: primero tienen que estar los sincronizadores.'},
+  barras:{name:'Barras selectoras',pre:['horquillas'],why:'Las barras pasan por las horquillas y llevan el enclavamiento de bolas y muelles: van después de las horquillas.'},
+  marchaAtras:{name:'Piñón de marcha atrás',pre:[],why:''},
+  diferencial:{name:'Diferencial',pre:[],why:''},
+  tapa:{name:'Tapa trasera',pre:['rodamientos','barras','marchaAtras','diferencial'],why:'La tapa cierra la caja: todo lo de dentro (ejes con rodamientos, barras con horquillas, piñón de marcha atrás y diferencial) tiene que estar montado.',
+        whyOut:'Mientras la tapa esté puesta no se llega a nada de dentro de la caja.'},
+  reten:{name:'Retenes',pre:['tapa'],why:'Los retenes se montan al final, con la caja cerrada y los ejes en su sitio, para no dañar el labio.'},
+  contactor:{name:'Contactor de marcha atrás',pre:['barras','tapa'],why:'El contactor se rosca en la carcasa cerrada y su palpador toca la barra de la marcha atrás.'},
+  palanca:{name:'Palanca y timonería',pre:['tapa'],why:'La timonería se une a la caja ya cerrada y se regula en punto muerto.',
+        whyOut:'Primero se suelta la timonería de la palanca.'}
+},
+CASES:[
+  {s:'Al meter 2ª deprisa, sobre todo en frío, rasca, aunque el embrague desembraga bien.',ok:['sincros'],
+   hint:'¿Qué pieza iguala las velocidades antes de engranar?',
+   ex:'El anillo sincronizador de 2ª está gastado: ya no frena bien el piñón y los dientes chocan antes de igualar velocidades. Se cambia el anillo y se revisa el cono del piñón.'},
+  {s:'La 3ª se sale sola al soltar el acelerador y retener con el motor.',ok:['sincros','horquillas','barras'],
+   hint:'Algo no mantiene el desplazable en su sitio.',
+   ex:'Dientes de acoplamiento gastados en cono, horquilla gastada o torcida, o el muelle y la bola del enclavamiento de esa barra sin fuerza.'},
+  {s:'Zumbido con el coche parado en punto muerto y el embrague suelto; desaparece al pisar el embrague.',ok:['rodamientos'],
+   hint:'Al pisar el embrague, ¿qué eje deja de girar?',
+   ex:'Rodamiento del eje primario: con el embrague suelto el primario gira aunque no haya marcha; al pisar se para y el ruido desaparece.'},
+  {s:'Silbido que solo aparece en 6ª y cambia con la velocidad.',ok:['pinones','primario'],
+   hint:'Solo pasa en una marcha: busca su pareja de piñones.',
+   ex:'El par de piñones de 6ª está desgastado (piñón del primario y piñón loco del secundario). Se cambian los dos.'},
+  {s:'Hay una mancha de aceite en la unión entre motor y caja, y el embrague empieza a patinar.',ok:['reten'],
+   hint:'El aceite sale por donde un eje atraviesa la carcasa hacia el embrague.',
+   ex:'El retén del eje primario pierde aceite hacia la campana y mancha el disco de embrague. Se cambia el retén, y también el disco si está empapado.'},
+  {s:'Zumbido que sube con la velocidad del coche en todas las marchas, al acelerar y al retener.',ok:['diferencial','secundario'],
+   hint:'Depende de la velocidad del coche, no de la marcha: busca lo que gira siempre con las ruedas.',
+   ex:'Piñón de ataque y corona desgastados o mal reglados, o rodamientos del diferencial. Como el diferencial va dentro de la caja, se oye como si fuera la caja.'},
+  {s:'Chasquidos desde la caja al girar en curvas cerradas a poca velocidad, que no se oyen en recta.',ok:['diferencial'],
+   hint:'Solo pasa cuando las dos ruedas giran a distinta velocidad.',
+   ex:'Satélites, planetarios o sus arandelas de empuje gastados: en recta no se mueven entre ellos, en curva sí.'},
+  {s:'Al meter la marcha atrás no se encienden las luces de marcha atrás, aunque las lámparas están bien.',ok:['contactor'],
+   hint:'¿Quién avisa de que la R está metida?',
+   ex:'El contactor de marcha atrás no cierra el circuito. Se comprueba con el polímetro y se cambia.'},
+  {s:'La marcha atrás rasca al meterla aunque el coche esté parado y el embrague desembrague bien.',ok:['sincros'],
+   hint:'En esta caja la R también iguala velocidades antes de engranar.',
+   ex:'El anillo sincronizador de la marcha atrás está gastado. Se cambia el anillo y se revisa el cono del piñón loco de R.'},
+  {s:'Ruido que solo se oye en marcha atrás.',ok:['marchaAtras','pinones'],
+   hint:'La R tiene un piñón más en la cadena.',
+   ex:'Piñón intermedio de marcha atrás o su casquillo gastados, o el piñón loco de R dañado.'},
+  {s:'Todas las marchas entran duras y alguna no entra, con el motor parado.',ok:['palanca'],
+   hint:'Con el motor parado no influye el embrague: mira el mando desde la palanca.',
+   ex:'Cables o timonería gastados, agarrotados o mal regulados. Se revisan y se regulan en punto muerto.'},
+  {s:'Tras una reparación, la caja se bloquea: el coche no se mueve y la palanca no sale de la marcha.',ok:['barras'],
+   hint:'Hay un mecanismo que impide meter dos marchas a la vez.',
+   ex:'Falta o está mal montado el enclavamiento de las barras (bolas o bloqueos): se han metido dos marchas a la vez.'}
+],
+
+vista:{origen:[-1.1,.7,0], suelo:-3.0, az:.78, pol:1.12,
+  centro:[0,-.3], tam:3.4,
+  despiece:{centro:[.2,-.6], tam:5.2}},
+
+construir(a){
+  const {THREE,M,piece,add,glass,edges,ring,AX}=a;
+  const R={}; a.R=R;
+  const m=.032, D=m*52/2, W=.14;
+  const G=ENG.brillos(a); R.G=G;
+  const steel=M(0x9aa4aa,.8,.32), steelDark=M(0x6e787e,.75,.4);
+  // Planos de cada marcha (x), dientes primario:secundario y sincronizadores
+  const MX={'1':.2,'2':.76,'3':1.04,'4':1.58,'5':1.86,'6':2.4,'R':2.68};
+  const SX={s12:.48,s34:1.31,s56:2.13,sR:2.94};
+  const Z={'1':[11,41],'2':[17,35],'3':[21,31],'4':[24,28],'5':[27,25],'6':[29,23],'R':[11,36]};
+  const SIDE={'1':1,'2':-1,'3':1,'4':-1,'5':1,'6':-1,'R':1};
+  Object.assign(R,{Z,D,MX,SX});
+  const pos=(g,v)=>{const o=new THREE.Group(); o.position.set(v[0]||0,v[1]||0,v[2]||0); g.add(o); return o;};
+
+  /* Carcasa (semicarcasa de cristal, base) y tapa trasera */
+  const gC=piece('carcasa',[0,0,0]);
+  const b1=new THREE.BoxGeometry(2.0,2.3,1.65); glass('carcasa',gC,b1,[.45,-.45,-.05]); edges(gC,b1,[.45,-.45,-.05]);
+  const gT=piece('tapa',[2.4,0,0]);
+  const b2=new THREE.BoxGeometry(1.75,2.3,1.65); glass('tapa',gT,b2,[2.33,-.45,-.05]); edges(gT,b2,[2.33,-.45,-.05]);
+
+  /* Primario: piñones fijos de 1ª a 6ª y piñón de R */
+  const gP=piece('primario',[0,1.5,0]);
+  R.prim=new THREE.Group(); gP.add(R.prim);
+  add('primario',R.prim,new THREE.CylinderGeometry(.075,.075,4.1,18),steel,[1.05,0,0],AX);
+  for(let k=0;k<10;k++){const ang=k/10*Math.PI*2; add('primario',R.prim,new THREE.BoxGeometry(.4,.02,.02),steelDark,[-.8,Math.cos(ang)*.08,Math.sin(ang)*.08],[ang,0,0]);}
+  R.pm={};
+  for(const g in MX){R.pm[g]=G.mat('primario',0xb8c0c4); add('primario',R.prim,ENG.gearGeo(Z[g][0],m,g==='R'?.12:W),R.pm[g],[MX[g],0,0]);}
+
+  /* Secundario con piñón de ataque */
+  const gS=piece('secundario',[0,-1.5,0]);
+  const sPos=pos(gS,[0,-D,0]); R.sec=new THREE.Group(); sPos.add(R.sec);
+  add('secundario',R.sec,new THREE.CylinderGeometry(.07,.07,3.55,18),steel,[1.32,0,0],AX);
+  R.ataqueM=G.mat('secundario',0xb8c0c4);
+  add('secundario',R.sec,ENG.gearGeo(14,.04,.16),R.ataqueM,[-.2,0,0]);
+
+  /* Piñones locos (giran libres sobre jaulas de agujas hasta que su sincronizador los une al eje) */
+  const gL=piece('pinones',[0,-1.5,1.6]);
+  const lPos=pos(gL,[0,-D,0]); R.loose={}; R.sm={};
+  for(const g in MX){ R.sm[g]=G.mat('pinones',0x9fb0b8); R.loose[g]=ENG.loco(a,'pinones',lPos,MX[g],Z[g==='R'?'R':g][1],m,g==='R'?.12:W,SIDE[g],R.sm[g]); }
+
+  /* Sincronizadores (giran con el secundario) */
+  const gY=piece('sincros',[0,-1.5,2.7]);
+  const yPos=pos(gY,[0,-D,0]); R.hub=new THREE.Group(); yPos.add(R.hub); R.sleeve={}; R.slM={};
+  for(const n in SX){ R.slM[n]=G.mat('sincros',0x6f8fa8,.7,.35); R.sleeve[n]=ENG.sincro(a,'sincros',R.hub,SX[n],n==='sR'?[-1]:[-1,1],R.slM[n]); }
+
+  /* Piñón intermedio de marcha atrás, siempre engranado */
+  const a1=11*m/2+16*m/2, b1d=36*m/2+16*m/2;
+  const yI=(b1d*b1d-a1*a1-D*D)/(2*D), zI=Math.sqrt(a1*a1-yI*yI);
+  R.idlerYZ=[yI,zI];
+  const gR=piece('marchaAtras',[0,.6,1.7]);
+  const iPos=pos(gR,[MX.R,yI,zI]);
+  add('marchaAtras',iPos,new THREE.CylinderGeometry(.04,.04,.4,10),steelDark,[0,0,0],AX);
+  R.idler=new THREE.Group(); iPos.add(R.idler);
+  R.idM=G.mat('marchaAtras',0x9fb0b8);
+  add('marchaAtras',R.idler,ENG.gearGeo(16,m,.12,.045),R.idM);
+
+  /* Rodamientos */
+  const gB=piece('rodamientos',[0,0,-1.9]);
+  [[-.42,0],[3.1,0],[-.42,-D],[3.1,-D]].forEach(([x,y])=>{
+    add('rodamientos',gB,ring(.08,.17,.11,28),M(0x2c6fa3,.4,.45),[x,y,0],AX);
+    add('rodamientos',gB,ring(.09,.16,.112,28),M(0xc9d1d5,.9,.2),[x,y,0],AX);
+  });
+
+  /* Barras selectoras y horquillas (lado -z) */
+  const BAR={s12:-.2,s34:-.36,s56:-.52,sR:-.68}, BZ=-.68;
+  const gBa=piece('barras',[0,.4,-2.3]); const gH=piece('horquillas',[0,.2,-1.4]);
+  R.bar={}; R.fork={};
+  const fM=M(0x7d6b4f,.7,.45); a.pieces.horquillas.mats.add(fM);
+  for(const n in BAR){
+    const br=new THREE.Group(); gBa.add(br); R.bar[n]=br;
+    add('barras',br,new THREE.CylinderGeometry(.03,.03,3.4,10),steel,[1.35,BAR[n],BZ],AX);
+    add('barras',br,new THREE.BoxGeometry(.06,.06,.08),steelDark,[-.2,BAR[n],BZ+.06]);
+    const fk=new THREE.Group(); fk.position.x=SX[n]; gH.add(fk); R.fork[n]=fk;
+    const arc=new THREE.Mesh(new THREE.TorusGeometry(.32,.022,6,24,Math.PI),fM);
+    arc.rotation.set(0,Math.PI/2,Math.PI/2); arc.position.y=-D; arc.userData.piece='horquillas'; fk.add(arc);
+    const p1=new THREE.Vector3(0,-D,-.32), p2=new THREE.Vector3(0,BAR[n],BZ);
+    const len=p1.distanceTo(p2), mid=p1.clone().add(p2).multiplyScalar(.5);
+    const arm=add('horquillas',fk,new THREE.BoxGeometry(.05,len,.05),fM,[0,mid.y,mid.z]);
+    arm.rotation.x=Math.atan2(p2.z-p1.z,p2.y-p1.y);
+    add('horquillas',fk,new THREE.CylinderGeometry(.05,.05,.12,12),fM,[0,BAR[n],BZ],AX);
+  }
+
+  /* Retenes: primario y salidas de palier */
+  const gRt=piece('reten',[-1.3,0,0]);
+  const rub=M(0x8a2c22,.1,.8);
+  add('reten',gRt,ring(.075,.16,.06,28),rub,[-.62,0,0],AX);
+  /* Diferencial incorporado: corona, caja de satélites, satélites, planetarios y salidas a palieres */
+  const cY=-D-.7, cZ=-Math.sqrt(Math.pow(14*.04/2+52*.04/2,2)-.49);
+  const bD=new THREE.BoxGeometry(1.5,2.3,2.3); glass('carcasa',gC,bD,[.05,cY,cZ]); edges(gC,bD,[.05,cY,cZ]);
+  const gDf=piece('diferencial',[0,-1.0,-1.6]);
+  const dP=pos(gDf,[-.2,cY,cZ]); R.cor=new THREE.Group(); dP.add(R.cor);
+  R.corM=G.mat('diferencial',0xb8c0c4);
+  add('diferencial',R.cor,ENG.gearGeo(52,.04,.16,.62),R.corM);
+  const hM=M(0x8e989e,.75,.38);
+  add('diferencial',R.cor,ring(.3,.62,.04,40),hM,[.1,0,0],AX);
+  [.06,.44].forEach(x=>add('diferencial',R.cor,ring(.26,.33,.05,32),hM,[x,0,0],AX));
+  [-1,1].forEach(sd=>add('diferencial',R.cor,new THREE.BoxGeometry(.4,.06,.06),hM,[.25,0,sd*.3]));
+  add('diferencial',R.cor,new THREE.CylinderGeometry(.035,.035,.62,10),steel,[.25,0,0]);
+  const satM=M(0xd9a441,.6,.35), plaM=M(0xe0b45a,.6,.35);
+  [-1,1].forEach(sd=>{
+    add('diferencial',R.cor,new THREE.CylinderGeometry(.07,.13,.1,18),satM,[.25,sd*.17,0],[sd>0?0:Math.PI,0,0]);
+    add('diferencial',R.cor,new THREE.CylinderGeometry(.08,.15,.1,20),plaM,[.25+sd*.16,0,0],[0,0,sd>0?Math.PI/2:-Math.PI/2]);
+  });
+  add('diferencial',dP,new THREE.CylinderGeometry(.065,.065,1.0,14),steel,[-.35,0,0],AX);
+  add('diferencial',dP,new THREE.CylinderGeometry(.065,.065,1.0,14),steel,[.85,0,0],AX);
+  R.corA=Math.atan2(cZ,cY+D);
+  add('reten',gRt,ring(.07,.16,.06,28),rub,[-.72,cY,cZ],AX);
+  add('reten',gRt,ring(.07,.16,.06,28),rub,[.82,cY,cZ],AX);
+
+  /* Contactor de marcha atrás, junto a la barra de R */
+  const gK=piece('contactor',[.9,0,-1.4]);
+  add('contactor',gK,new THREE.CylinderGeometry(.06,.06,.3,12),M(0x9aa5ab,.7,.35),[3.0,BAR.sR,BZ-.28],[Math.PI/2,0,0]);
+  add('contactor',gK,new THREE.BoxGeometry(.14,.12,.12),M(0x1e2428,.2,.8),[3.0,BAR.sR,BZ-.48]);
+
+  /* Palanca sobre la caja */
+  const gPa=piece('palanca',[0,1.5,0]);
+  R.lever=new THREE.Group(); R.lever.position.set(1.2,.95,-.2); gPa.add(R.lever);
+  add('palanca',gPa,new THREE.BoxGeometry(.4,.08,.4),M(0x3d474d,.6,.5),[1.2,.92,-.2]);
+  add('palanca',R.lever,new THREE.SphereGeometry(.07,14,10),steel,[0,0,0]);
+  add('palanca',R.lever,new THREE.CylinderGeometry(.03,.03,.85,10),steel,[0,.42,0]);
+  add('palanca',R.lever,new THREE.SphereGeometry(.11,16,12),M(0x1e2428,.2,.7),[0,.88,0]);
+  add('palanca',gPa,new THREE.CylinderGeometry(.025,.025,.9,8),steelDark,[1.2,.5,-.2]);
+
+  const rel=g=>Z[g][1]/Z[g][0];
+  R.cambio=new ENG.Cambio({sincro:true,selectores:['s12','s34','s56','sR'],marchas:{
+    '1':{sel:'s12',lado:-1,rel:rel('1'),palanca:[-1,-.6]}, '2':{sel:'s12',lado:1,rel:rel('2'),palanca:[1,-.6]},
+    '3':{sel:'s34',lado:-1,rel:rel('3'),palanca:[-1,0]}, '4':{sel:'s34',lado:1,rel:rel('4'),palanca:[1,0]},
+    '5':{sel:'s56',lado:-1,rel:rel('5'),palanca:[-1,.6]}, '6':{sel:'s56',lado:1,rel:rel('6'),palanca:[1,.6]},
+    'R':{sel:'sR',lado:-1,rel:-rel('R'),palanca:[-1,-1.2]}}});
+  R.selOf={'1':'s12','2':'s12','3':'s34','4':'s34','5':'s56','6':'s56','R':'sR'};
+  a.cj={thP:0,thS:0,wp:0,ws:0,crunch:0};
+},
+
+mandos(a,dock){
+  const R=a.R;
+  a.setMarcha=ENG.dock(a,dock,[['R','1','3','5'],['','2','4','6']],g=>{R.cambio.pedir(g); a.setMarcha(g);});
+  a.setMarcha('N');
+},
+
+animar(a,dt,now){
+  const R=a.R, c=a.cj, est=a.estado, cb=R.cambio, D=R.D, Z=R.Z;
+  const W=2.4, we=W*est.omega, dist=.13;
+  cb.update(dt,{
+    antes:g=>{ if(g==='R' && c.ws>.12){ a.toast('La R no entra: para el coche',true); c.crunch=1.4; a.setMarcha('N'); return false; }
+               if(g!=='R' && c.ws<-.12){ a.toast('Para el coche antes de meter una marcha adelante',true); c.crunch=1.4; a.setMarcha('N'); return false; } },
+    sincro:(g,d)=>{ const t=c.ws*cb.cfg.marchas[g].rel; c.wp+=(t-c.wp)*Math.min(1,d*14); }
+  });
+  // Embrague automático: suelto en marcha o en punto muerto, pisado mientras se cambia
+  const quieto=cb.fase==='quieto';
+  if(quieto){ c.wp+=(we-c.wp)*Math.min(1,dt*2.2); if(cb.cur!=='N') c.ws=c.wp/cb.cfg.marchas[cb.cur].rel; }
+  else if(!cb.sync) c.wp+=(0-c.wp)*Math.min(1,dt*.7);
+  if(!quieto||cb.cur==='N') c.ws*=Math.exp(-dt/7);
+  c.thP+=c.wp*dt;
+  R.prim.rotation.x=c.thP;
+  for(const g in R.loose) if(g!=='R') R.loose[g].rotation.x=ENG.fase(c.thP,Z[g][0],Z[g][1],Math.PI);
+  const [yI,zI]=R.idlerYZ;
+  const thI=ENG.fase(c.thP,11,16,Math.atan2(zI,yI)); R.idler.rotation.x=thI;
+  R.loose.R.rotation.x=ENG.fase(thI,16,36,Math.atan2(-zI,-D-yI));
+  if(quieto && cb.cur!=='N') c.thS=R.loose[cb.cur].rotation.x; else c.thS+=c.ws*dt;
+  R.sec.rotation.x=c.thS; R.hub.rotation.x=c.thS;
+  R.cor.rotation.x=ENG.fase(c.thS,14,52,R.corA);
+  for(const n in R.SX){ const x=R.SX[n]+cb.sel[n]*dist; R.sleeve[n].position.x=x; R.fork[n].position.x=x; R.bar[n].position.x=cb.sel[n]*dist; }
+  R.lever.rotation.z=-cb.lev[0]*.32; R.lever.rotation.x=cb.lev[1]*.3;
+  const f=new Set();
+  if(quieto && cb.cur!=='N' && we>.05){
+    const g=cb.cur; f.add(R.pm[g]); f.add(R.sm[g]); f.add(R.slM[R.selOf[g]]); f.add(R.ataqueM); f.add(R.corM);
+    if(g==='R') f.add(R.idM);
+  }
+  R.G.update(f,now);
+  if(quieto && R.shown!==cb.cur){R.shown=cb.cur; a.setMarcha(cb.cur);}
+  if(c.crunch>1.3 && !c.sono){SND.rascar(); c.sono=true;} if(c.crunch<=0) c.sono=false;
+  SND.motor(we/W*1500,.15,we>.05);
+  SND.tono('eng',Math.abs(c.wp)/W*1500/60*17,Math.min(.022,Math.abs(c.wp)/W*.014),'triangle');
+  SND.ruido('sinc',1800,cb.sync?.025:0,4);
+  c.crunch=Math.max(0,c.crunch-dt);
+  const mg=cb.cur, rel=mg==='N'?null:cb.cfg.marchas[mg].rel;
+  const rows=[['Marcha',quieto?(mg==='N'?'Punto muerto':(mg==='R'?'Marcha atrás':mg+'ª')):'Cambiando…',quieto?(mg==='N'?'':'ok'):'cool'],
+    ['Relación',rel?ENG.coma(Math.abs(rel))+' : 1':'—',''],
+    ['Primario',ENG.rpm(c.wp,W),''],['Secundario',ENG.rpm(c.ws,W),'']];
+  if(cb.sync) rows.push(['Sincronizador','Igualando','warn']);
+  if(c.crunch>0) rows.push(['Sincronizador','Bloquea','bad']);
+  return rows;
+}
+};
+
+window.MODS=window.MODS||{}; window.MODS['caja_dos_ejes']=window.TALLER;
+
+/* Taller 3D de la caja de cambios de ejes paralelos: tres ejes (primario, intermediario y secundario),
+   sin diferencial dentro (va aparte, en el puente trasero o en un grupo independiente);
+   6 marchas sincronizadas con 4ª directa y marcha atrás sincronizada con piñón intermedio.
+   Primario y secundario en y=0, intermediario debajo. */
+window.TALLER = {
+clave:'taller3d-caja-tres-ejes-v1',
+textos:{
+  sist:'la caja de cambios', montado:'¡Caja montada!', desmontado:'¡Caja desmontada!',
+  intro:'Caja de ejes paralelos de tres ejes: el primario mueve al intermediario por la toma constante y el intermediario mueve los piñones del secundario, que sale en línea con el primario. No lleva el diferencial dentro. Cambia de marcha con la palanca: los piñones que transmiten el par se iluminan.',
+  ayuda:'Fíjate en que el <b>intermediario</b> gira siempre. En <b>4ª (directa)</b> el sincronizador une el primario con el secundario, la relación es 1 : 1 y el intermediario gira sin carga. En 5ª y 6ª el secundario gira más rápido que el motor (superdirectas).',
+  retoMontar:'La caja está despiezada y solo queda la carcasa en su sitio.'
+},
+CAT:{
+  ejes:{label:'Ejes y piñones',color:'#ff8a1f',risk:'Los piñones tienen cantos vivos y pesan: usa guantes. Para sacar y meter rodamientos y piñones usa la prensa y los extractores, con gafas.'},
+  mando:{label:'Mando del cambio',color:'#5fd3e6',risk:'Las bolas y muelles del enclavamiento y las chavetas de los sincronizadores saltan al desmontar: tápalos y usa gafas.'},
+  carcasa:{label:'Carcasa',color:'#c3ccd0',risk:'La caja pesa mucho: muévela con grúa o gato de transmisión. El aceite usado es residuo peligroso.'}
+},
+P:{
+  carcasa:{name:'Carcasa',cat:'carcasa',
+    fn:'Sujeta los tres ejes con sus rodamientos y guarda el aceite que lubrica piñones y sincronizadores.',
+    dato:'Revisa grietas y alojamientos de rodamientos. El nivel de aceite llega al borde del tapón de llenado.'},
+  primario:{name:'Eje primario',cat:'ejes',
+    fn:'Recibe el giro del embrague. Su piñón de toma constante está siempre engranado con el intermediario y lleva al lado la corona de acoplamiento de la 4ª directa.',
+    dato:'Su punta entra en el secundario con un cojinete de agujas: los dos ejes están en línea pero giran a distinta velocidad salvo en directa.'},
+  intermediario:{name:'Eje intermediario',cat:'ejes',
+    fn:'Es un tren de piñones fijos que gira siempre que gira el primario. Cada uno de sus piñones está siempre engranado con un piñón loco del secundario.',
+    dato:'También se llama tren fijo. Como en directa gira sin carga, un ruido que desaparece en 4ª apunta a él o a la toma constante.'},
+  secundario:{name:'Eje secundario',cat:'ejes',
+    fn:'Es el eje de salida, en línea con el primario. Lleva los piñones locos y los bujes de los sincronizadores.',
+    dato:'Revisa las pistas de las jaulas de agujas y las estrías de los bujes. Su brida trasera va al árbol de transmisión y de ahí al diferencial, que en esta caja va fuera.'},
+  pinones:{name:'Piñones locos',cat:'ejes',
+    fn:'Son los piñones del secundario: 1ª, 2ª, 3ª, 5ª, 6ª y marcha atrás. Giran libres sobre jaulas de agujas hasta que su sincronizador los une al eje.',
+    dato:'Cada uno lleva su cono de sincronización y su corona de dientes de acoplamiento. Revisa dientes, conos y jaulas.'},
+  sincros:{name:'Sincronizadores',cat:'mando',
+    fn:'Cada uno tiene un buje fijo al eje, tres chavetas, un desplazable y anillos de bronce. Al meter la marcha, el anillo roza contra el cono del piñón hasta igualar velocidades; entonces el desplazable pasa y engrana con los dientes de acoplamiento.',
+    dato:'Hay cuatro: 3ª-4ª (el de 4ª acopla con el primario), 1ª-2ª, marcha atrás y 5ª-6ª. Mide la holgura entre anillo y cono: si baja del mínimo, la marcha rasca.'},
+  marchaAtras:{name:'Piñón intermedio de marcha atrás',cat:'ejes',
+    fn:'Gira en su propio eje, siempre engranado entre el piñón de R del intermediario y el piñón loco de R del secundario, e invierte el giro.',
+    dato:'Revisa su eje y su casquillo. La R está sincronizada, pero su anillo no la deja entrar con el coche rodando hacia delante.'},
+  horquillas:{name:'Horquillas y barras',cat:'mando',
+    fn:'Cada horquilla abraza la garganta de un desplazable y lo mueve. Van sujetas a las barras selectoras, que mueve la palanca.',
+    dato:'Las barras llevan bolas y muelles para fijar cada posición y un enclavamiento para que no entren dos marchas a la vez. Mide el desgaste de los patines de las horquillas.'},
+  rodamientos:{name:'Rodamientos',cat:'ejes',
+    fn:'Sujetan los ejes en la carcasa y les dejan girar con poco rozamiento.',
+    dato:'Se montan a presión con útil. Un zumbido en punto muerto con el embrague suelto suele ser del primario o del intermediario.'},
+  palanca:{name:'Palanca de cambios',cat:'mando',
+    fn:'Con un movimiento elige la barra (de lado) y con el otro mete la marcha (adelante o atrás).',
+    dato:'En esta caja va directa sobre la tapa, como en muchos coches de propulsión trasera y camiones. Revisa la rótula y su guardapolvo.'}
+},
+ORDER:['carcasa','primario','intermediario','secundario','pinones','sincros','marchaAtras','horquillas','rodamientos','palanca'],
+BASE:['carcasa'],
+BUILD:{
+  intermediario:{name:'Eje intermediario',pre:[],why:''},
+  marchaAtras:{name:'Piñón intermedio de marcha atrás',pre:['intermediario'],why:'El piñón intermedio de R está siempre engranado con el piñón de R del intermediario: primero va el intermediario.'},
+  primario:{name:'Eje primario',pre:['intermediario'],why:'La toma constante del primario engrana con el intermediario: el intermediario tiene que estar ya en la carcasa.'},
+  secundario:{name:'Eje secundario',pre:[],why:''},
+  pinones:{name:'Piñones locos',pre:['secundario'],why:'Los piñones locos van sobre el secundario con sus jaulas de agujas: primero el eje.'},
+  sincros:{name:'Sincronizadores',pre:['pinones'],why:'Cada sincronizador va entre dos piñones, con sus anillos apoyados en los conos: los piñones van antes.'},
+  rodamientos:{name:'Rodamientos y tapas',pre:['primario','sincros'],why:'Los rodamientos y sus tapas fijan en la carcasa los ejes ya armados, con la punta del primario metida en el secundario.',
+        whyOut:'Mientras los rodamientos y sus tapas sujeten los ejes, no sale nada de dentro.'},
+  horquillas:{name:'Horquillas y barras',pre:['sincros'],why:'Cada horquilla abraza la garganta de su desplazable: los sincronizadores tienen que estar ya en el secundario.'},
+  palanca:{name:'Palanca de cambios',pre:['horquillas','rodamientos'],why:'La palanca va sobre la tapa, con la caja cerrada, y mueve las barras y las horquillas.'}
+},
+CASES:[
+  {s:'Al meter 2ª deprisa rasca, aunque el embrague desembraga bien.',ok:['sincros'],
+   hint:'¿Qué pieza iguala las velocidades antes de engranar?',
+   ex:'Anillo sincronizador de 2ª gastado: ya no iguala la velocidad del piñón y los dientes chocan. Se cambia el anillo y se revisa el cono.'},
+  {s:'La 4ª se sale sola al soltar el acelerador.',ok:['sincros','horquillas','primario'],
+   hint:'La directa se hace con dientes de acoplamiento en el primario.',
+   ex:'Dientes de acoplamiento del desplazable de 3ª-4ª o de la corona del primario gastados en cono, o la horquilla y el muelle de su barra sin fuerza.'},
+  {s:'Hay ruido en todas las marchas menos en 4ª.',ok:['intermediario','primario'],
+   hint:'En 4ª hay un eje que gira sin transmitir par.',
+   ex:'En directa el par pasa del primario al secundario sin tocar el intermediario. Si el ruido desaparece en 4ª, revisa el intermediario y la toma constante.'},
+  {s:'Solo hace ruido en marcha atrás.',ok:['marchaAtras','pinones'],
+   hint:'La R tiene un piñón más en la cadena.',
+   ex:'Piñón intermedio de marcha atrás o su casquillo gastados, o el piñón loco de R dañado.'},
+  {s:'En punto muerto, con el motor en marcha y el embrague suelto, se oye un zumbido.',ok:['rodamientos'],
+   hint:'En punto muerto el primario y el intermediario siguen girando.',
+   ex:'Rodamientos del primario o del intermediario: giran aunque no haya marcha. Si al pisar el embrague el ruido se va, es casi seguro.'},
+  {s:'Tras una reparación, al meter 1ª el coche no se mueve y la palanca se queda dura.',ok:['horquillas'],
+   hint:'Hay un mecanismo en las barras que impide meter dos marchas.',
+   ex:'Enclavamiento de las barras roto o mal montado: hay dos marchas metidas a la vez y la caja se bloquea.'},
+  {s:'Silbido que solo aparece en 6ª y cambia con la velocidad.',ok:['pinones','intermediario'],
+   hint:'Solo pasa en una marcha: busca su pareja de piñones.',
+   ex:'Par de piñones de 6ª (piñón loco del secundario y piñón del intermediario) desgastado. Se cambian juntos.'}
+],
+vista:{origen:[-1.4,.2,0], suelo:-2.6, az:.72, pol:1.15,
+  centro:[0,0], tam:3.0,
+  despiece:{centro:[0,0], tam:4.6}},
+
+construir(a){
+  const {THREE,M,piece,add,glass,edges,ring,AX}=a;
+  const R={}; a.R=R;
+  const m=.032, D=m*48/2, W=.14;
+  const G=ENG.brillos(a); R.G=G;
+  const steel=M(0x9aa4aa,.8,.32), steelDark=M(0x6e787e,.75,.4);
+  const pos=(g,v)=>{const o=new THREE.Group(); o.position.set(...v); g.add(o); return o;};
+  // Dientes intermediario:secundario y plano de cada marcha; toma constante 17:31
+  const Z={'1':[17,31],'2':[22,26],'3':[27,21],'5':[33,15],'6':[35,13],'R':[15,26]};
+  const MX={'3':.9,'2':1.2,'1':1.75,'R':2.05,'5':2.6,'6':3.14};
+  const SIDE={'3':-1,'2':1,'1':-1,'R':1,'5':1,'6':-1};
+  const SX={s34:.62,s12:1.475,sR:2.3,s56:2.87};
+  Object.assign(R,{Z,D,MX,SX});
+  // Piñón intermedio de R (15 dientes): distancia al secundario y al intermediario
+  const aL=26*m/2+15*m/2, bL=15*m/2+15*m/2;
+  const yL=(bL*bL-aL*aL-D*D)/(2*D), zL=Math.sqrt(aL*aL-yL*yL);
+  R.L=[yL,zL];
+
+  const gC=piece('carcasa',[0,0,0]);
+  const bx=new THREE.BoxGeometry(4.05,2.35,1.5); glass('carcasa',gC,bx,[1.575,-.2,0]); edges(gC,bx,[1.575,-.2,0]);
+
+  /* Primario: toma constante y corona de la directa */
+  const gP=piece('primario',[-1.6,0,0]);
+  R.prim=new THREE.Group(); gP.add(R.prim);
+  add('primario',R.prim,new THREE.CylinderGeometry(.075,.075,1.5,16),steel,[-.27,0,0],AX);
+  for(let k=0;k<10;k++){const ang=k/10*Math.PI*2; add('primario',R.prim,new THREE.BoxGeometry(.4,.02,.02),steelDark,[-.8,Math.cos(ang)*.08,Math.sin(ang)*.08],[ang,0,0]);}
+  R.pT=G.mat('primario',0xb8c0c4); add('primario',R.prim,ENG.gearGeo(17,m,W),R.pT,[.3,0,0]);
+  R.pD=G.mat('primario',0xa9b2b7); add('primario',R.prim,ENG.gearGeo(40,.011,.035,.08),R.pD,[.41,0,0]);
+  const cone=new THREE.Mesh(new THREE.CylinderGeometry(.15,.175,.05,28,1,true),M(0x8e989e,.85,.25)); cone.rotation.z=-Math.PI/2; cone.position.x=.46; R.prim.add(cone);
+
+  /* Intermediario (tren fijo) */
+  const gI=piece('intermediario',[0,-1.5,0]);
+  const iP=pos(gI,[0,-D,0]); R.int=new THREE.Group(); iP.add(R.int);
+  add('intermediario',R.int,new THREE.CylinderGeometry(.07,.07,3.2,16),steel,[1.72,0,0],AX);
+  R.iM={T:G.mat('intermediario',0xb8c0c4)};
+  add('intermediario',R.int,ENG.gearGeo(31,m,W),R.iM.T,[.3,0,0]);
+  for(const g in MX){R.iM[g]=G.mat('intermediario',0xb8c0c4); add('intermediario',R.int,ENG.gearGeo(Z[g][0],m,g==='R'?.12:W),R.iM[g],[MX[g],0,0]);}
+
+  /* Secundario con brida de salida */
+  const gS=piece('secundario',[0,1.5,0]);
+  R.sec=new THREE.Group(); gS.add(R.sec);
+  add('secundario',R.sec,new THREE.CylinderGeometry(.075,.075,3.0,16),steel,[1.95,0,0],AX);
+  add('secundario',R.sec,new THREE.CylinderGeometry(.22,.22,.06,6),steelDark,[3.5,0,0],AX);
+
+  /* Piñones locos del secundario */
+  const gL=piece('pinones',[0,.4,1.7]);
+  R.loose={}; R.sm={};
+  for(const g in MX){ R.sm[g]=G.mat('pinones',0x9fb0b8); R.loose[g]=ENG.loco(a,'pinones',gL,MX[g],Z[g][1],m,g==='R'?.12:W,SIDE[g],R.sm[g]); }
+
+  /* Sincronizadores (giran con el secundario) */
+  const gY=piece('sincros',[0,.4,2.6]);
+  R.hub=new THREE.Group(); gY.add(R.hub); R.sleeve={}; R.slM={};
+  for(const n in SX){ R.slM[n]=G.mat('sincros',0x6f8fa8,.7,.35); R.sleeve[n]=ENG.sincro(a,'sincros',R.hub,SX[n],n==='sR'?[-1]:[-1,1],R.slM[n]); }
+
+  /* Piñón intermedio de marcha atrás */
+  const gR=piece('marchaAtras',[0,0,1.6]);
+  const lP=pos(gR,[MX.R,yL,zL]);
+  add('marchaAtras',lP,new THREE.CylinderGeometry(.04,.04,.4,10),steelDark,[0,0,0],AX);
+  R.loco=new THREE.Group(); lP.add(R.loco);
+  R.lM=G.mat('marchaAtras',0x9fb0b8); add('marchaAtras',R.loco,ENG.gearGeo(15,m,.12,.045),R.lM);
+
+  /* Barras y horquillas (encima) */
+  const gH=piece('horquillas',[0,1.3,-1.4]);
+  const fM=M(0x7d6b4f,.7,.45); a.pieces.horquillas.mats.add(fM);
+  const BZ={s34:-.24,s12:-.08,sR:.08,s56:.24};
+  R.bar={};
+  for(const n in SX){
+    const br=new THREE.Group(); gH.add(br); R.bar[n]=br;
+    add('horquillas',br,new THREE.CylinderGeometry(.03,.03,3.6,10),steel,[1.75,.8,BZ[n]],AX);
+    const fk=new THREE.Group(); fk.position.x=SX[n]; br.add(fk);
+    const arc=new THREE.Mesh(new THREE.TorusGeometry(.32,.022,6,24,Math.PI),fM); arc.rotation.set(0,Math.PI/2,0); arc.userData.piece='horquillas'; fk.add(arc);
+    const p1=new THREE.Vector3(0,.32,0), p2=new THREE.Vector3(0,.8,BZ[n]);
+    const len=p1.distanceTo(p2), mid=p1.clone().add(p2).multiplyScalar(.5);
+    const arm=add('horquillas',fk,new THREE.BoxGeometry(.05,len,.05),fM,[0,mid.y,mid.z]);
+    arm.rotation.x=Math.atan2(p2.z-p1.z,p2.y-p1.y);
+  }
+
+  /* Rodamientos */
+  const gB=piece('rodamientos',[0,0,-1.9]);
+  [[-.3,0],[3.35,0],[.12,-D],[3.33,-D]].forEach(([x,y])=>{
+    add('rodamientos',gB,ring(.08,.17,.11,28),M(0x2c6fa3,.4,.45),[x,y,0],AX);
+    add('rodamientos',gB,ring(.09,.16,.112,28),M(0xc9d1d5,.9,.2),[x,y,0],AX);
+  });
+
+  /* Palanca directa sobre la tapa */
+  const gPa=piece('palanca',[0,1.5,0]);
+  add('palanca',gPa,new THREE.BoxGeometry(.4,.06,.4),M(0x3d474d,.6,.5),[1.6,.97,0]);
+  R.lever=new THREE.Group(); R.lever.position.set(1.6,1.0,0); gPa.add(R.lever);
+  add('palanca',R.lever,new THREE.SphereGeometry(.07,14,10),steel,[0,0,0]);
+  add('palanca',R.lever,new THREE.CylinderGeometry(.03,.03,.8,10),steel,[0,.4,0]);
+  add('palanca',R.lever,new THREE.SphereGeometry(.11,16,12),M(0x1e2428,.2,.7),[0,.82,0]);
+
+  const tc=31/17, rel=g=>tc*Z[g][1]/Z[g][0];
+  R.cambio=new ENG.Cambio({sincro:true,selectores:['s34','s12','sR','s56'],marchas:{
+    '1':{sel:'s12',lado:1,rel:rel('1'),palanca:[-1,-.6]}, '2':{sel:'s12',lado:-1,rel:rel('2'),palanca:[1,-.6]},
+    '3':{sel:'s34',lado:1,rel:rel('3'),palanca:[-1,0]}, '4':{sel:'s34',lado:-1,rel:1,palanca:[1,0]},
+    '5':{sel:'s56',lado:-1,rel:rel('5'),palanca:[-1,.6]}, '6':{sel:'s56',lado:1,rel:rel('6'),palanca:[1,.6]},
+    'R':{sel:'sR',lado:-1,rel:-rel('R'),palanca:[-1,-1.2]}}});
+  R.selOf={'1':'s12','2':'s12','3':'s34','4':'s34','5':'s56','6':'s56','R':'sR'};
+  a.cj={thP:0,thS:0,wp:0,ws:0,crunch:0};
+},
+
+mandos(a,dock){
+  const R=a.R;
+  a.setMarcha=ENG.dock(a,dock,[['R','1','3','5'],['','2','4','6']],g=>{R.cambio.pedir(g); a.setMarcha(g);});
+  a.setMarcha('N');
+},
+
+animar(a,dt,now){
+  const R=a.R, c=a.cj, est=a.estado, cb=R.cambio, D=R.D, Z=R.Z;
+  const W=2.4, we=W*est.omega, dist=.13;
+  cb.update(dt,{
+    antes:g=>{ if(g==='R' && c.ws>.12){ a.toast('La R no entra: para el coche',true); c.crunch=1.4; a.setMarcha('N'); return false; }
+               if(g!=='R' && c.ws<-.12){ a.toast('Para el coche antes de meter una marcha adelante',true); c.crunch=1.4; a.setMarcha('N'); return false; } },
+    sincro:(g,d)=>{ const t=c.ws*cb.cfg.marchas[g].rel; c.wp+=(t-c.wp)*Math.min(1,d*14); }
+  });
+  const quieto=cb.fase==='quieto';
+  if(quieto){ c.wp+=(we-c.wp)*Math.min(1,dt*2.2); if(cb.cur!=='N') c.ws=c.wp/cb.cfg.marchas[cb.cur].rel; }
+  else if(!cb.sync) c.wp+=(0-c.wp)*Math.min(1,dt*.7);
+  if(!quieto||cb.cur==='N') c.ws*=Math.exp(-dt/7);
+  c.thP+=c.wp*dt;
+  R.prim.rotation.x=c.thP;
+  const thI=ENG.fase(c.thP,17,31,Math.PI); R.int.rotation.x=thI;
+  const [yL,zL]=R.L;
+  const thL=ENG.fase(thI,15,15,Math.atan2(zL,yL+D)); R.loco.rotation.x=thL;
+  for(const g in R.loose){
+    R.loose[g].rotation.x = g==='R' ? ENG.fase(thL,15,26,Math.atan2(-zL,-yL)) : ENG.fase(thI,Z[g][0],Z[g][1],0);
+  }
+  if(quieto && cb.cur==='4') c.thS=c.thP;
+  else if(quieto && cb.cur!=='N') c.thS=R.loose[cb.cur].rotation.x;
+  else c.thS+=c.ws*dt;
+  R.sec.rotation.x=c.thS; R.hub.rotation.x=c.thS;
+  for(const n in R.SX){ const x=R.SX[n]+cb.sel[n]*dist; R.sleeve[n].position.x=x; R.bar[n].position.x=cb.sel[n]*dist; }
+  R.lever.rotation.z=-cb.lev[0]*.32; R.lever.rotation.x=cb.lev[1]*.3;
+  const f=new Set();
+  if(quieto && cb.cur!=='N' && we>.05){
+    const g=cb.cur; f.add(R.slM[R.selOf[g]]);
+    if(g==='4') f.add(R.pD);
+    else { f.add(R.pT); f.add(R.iM.T); f.add(R.iM[g]); f.add(R.sm[g]); if(g==='R') f.add(R.lM); }
+  }
+  R.G.update(f,now);
+  if(quieto && R.shown!==cb.cur){R.shown=cb.cur; a.setMarcha(cb.cur);}
+  if(c.crunch>1.3 && !c.sono){SND.rascar(); c.sono=true;} if(c.crunch<=0) c.sono=false;
+  SND.motor(we/W*1500,.15,we>.05);
+  SND.tono('eng',Math.abs(c.wp)/W*1500/60*17,Math.min(.022,Math.abs(c.wp)/W*.014),'triangle');
+  SND.ruido('sinc',1800,cb.sync?.025:0,4);
+  c.crunch=Math.max(0,c.crunch-dt);
+  const mg=cb.cur, rel=mg==='N'?null:cb.cfg.marchas[mg].rel;
+  const rows=[['Marcha',quieto?(mg==='N'?'Punto muerto':(mg==='R'?'Marcha atrás':mg+'ª'+(mg==='4'?' (directa)':''))):'Cambiando…',quieto?(mg==='N'?'':'ok'):'cool'],
+    ['Relación',rel?ENG.coma(Math.abs(rel))+' : 1':'—',''],
+    ['Primario',ENG.rpm(c.wp,W),''],['Intermediario',ENG.rpm(-c.wp*17/31,W),''],['Secundario',ENG.rpm(c.ws,W),'']];
+  if(cb.sync) rows.push(['Sincronizador','Igualando','warn']);
+  if(c.crunch>0) rows.push(['Sincronizador','Bloquea','bad']);
+  return rows;
+}
+};
+
+window.MODS=window.MODS||{}; window.MODS['caja_tres_ejes']=window.TALLER;
+
+/* Taller 3D de la caja pilotada de doble embrague de 8 marchas (DCT): dos primarios concéntricos (macizo para las
+   impares, hueco para las pares y la R), un secundario con las ruedas locas y cuatro sincronizadores más el de la R,
+   horquillas movidas por la mecatrónica, eje de reenvío de la R y diferencial. Eje de la caja a lo largo de X. */
+window.TALLER = {
+clave:'taller3d-caja-dct-v1',
+textos:{
+  sist:'la caja pilotada', montado:'¡Caja pilotada montada!', desmontado:'¡Caja pilotada desmontada!',
+  intro:'Caja de cambios pilotada de doble embrague con 8 marchas. El primario macizo lleva las marchas impares y el hueco las pares y la R. Pon D y acelera: verás dos marchas metidas a la vez, la que empuja y la preseleccionada en el otro primario, y cómo el cambio pasa el par de un embrague al otro.',
+  ayuda:'Con <b>Cámara lenta</b> ves los desplazables moverse antes del cambio. Con <b>+</b> y <b>−</b> cambias tú y con <b>R</b> metes la marcha atrás. Pulsa <b>Despiece</b> para separar los ejes y <b>Rayos X</b> para ver dentro de la carcasa.',
+  retoMontar:'Solo quedan la carcasa y el doble embrague.'
+},
+CAT:{
+  ejes:{label:'Ejes y ruedas',color:'#ff8a1f',risk:'Los ejes con sus ruedas pesan: sácalos con el útil del fabricante y apóyalos en madera, no en el suelo. Las ruedas y los rodamientos se calan en prensa, nunca a golpes.'},
+  mando:{label:'Sincronizadores y mando',color:'#5fd3e6',risk:'Desconecta la batería antes de soltar la mecatrónica. Antes de desmontar las horquillas marca su posición: después hay que hacer el aprendizaje con la diagnosis.'},
+  salida:{label:'Diferencial y carcasa',color:'#c3ccd0',risk:'Recoge el aceite de la caja como residuo peligroso y usa el que indica el fabricante: las cajas pilotadas son muy sensibles al tipo de aceite.'}
+},
+P:{
+  carcasa:{name:'Carcasa',cat:'salida',
+    fn:'Envuelve los ejes, sujeta sus rodamientos y guarda el aceite. En una caja transversal lleva dentro también el diferencial.',
+    dato:'Aquí es la referencia. Las dos mitades se cierran con sellador y los tornillos se aprietan en el orden del fabricante.'},
+  dobleEmbrague:{name:'Doble embrague',cat:'salida',
+    fn:'K1 mueve el primario macizo y K2 el primario hueco. Tiene su propio taller 3D, con los dos paquetes de discos por dentro.',
+    dato:'Aquí es la referencia. Pulsa la pestaña Doble embrague, en la familia de embragues, para verlo en detalle.'},
+  primarioMacizo:{name:'Primario macizo (impares)',cat:'ejes',
+    fn:'Eje interior, unido a K1. Lleva fijos los piñones de 1.ª, 3.ª, 5.ª y 7.ª, que están siempre engranados con sus ruedas del secundario.',
+    dato:'Pasa por dentro del primario hueco, con rodamientos de agujas entre los dos.'},
+  primarioHueco:{name:'Primario hueco (pares y R)',cat:'ejes',
+    fn:'Eje exterior, unido a K2. Lleva los piñones de 2.ª, 4.ª, 6.ª, 8.ª y el de la marcha atrás.',
+    dato:'Gira alrededor del macizo. Si sus rodamientos de agujas se gastan, se oye un zumbido en todas las marchas pares.'},
+  secundario:{name:'Secundario y piñón de salida',cat:'ejes',
+    fn:'Eje de salida. Las ruedas de cada marcha giran locas sobre él hasta que un sincronizador las une. En su extremo lleva el piñón que mueve la corona del diferencial.',
+    dato:'En las cajas reales suele haber dos secundarios para que la caja sea más corta; aquí hay uno para verlo mejor.'},
+  ruedasImpares:{name:'Ruedas locas impares',cat:'ejes',
+    fn:'Ruedas de 1.ª, 3.ª, 5.ª y 7.ª en el secundario. Giran siempre, movidas por el primario macizo, aunque su marcha no esté metida.',
+    dato:'Una rueda con dientes picados zumba solo en su marcha. Giran sobre rodamientos de agujas.'},
+  ruedasPares:{name:'Ruedas locas pares y R',cat:'ejes',
+    fn:'Ruedas de 2.ª, 4.ª, 6.ª, 8.ª y marcha atrás en el secundario, movidas por el primario hueco.',
+    dato:'La de la R gira al revés porque recibe el giro a través del eje de reenvío.'},
+  ejeReenvio:{name:'Eje de reenvío de la R',cat:'ejes',
+    fn:'Rueda intermedia entre el piñón de R del primario hueco y su rueda del secundario. Invierte el sentido de giro.',
+    dato:'Si sus dientes o su casquillo se gastan, solo hace ruido en marcha atrás.'},
+  sincronizadores:{name:'Sincronizadores',cat:'mando',
+    fn:'Cuatro dobles (1.ª-3.ª, 5.ª-7.ª, 2.ª-4.ª, 6.ª-8.ª) y uno para la R. El desplazable iguala la velocidad de la rueda con el eje y la une a él. Cada par es de marchas del mismo primario, así siempre puede haber una impar y una par metidas a la vez.',
+    dato:'Como la marcha se preselecciona sin carga, se gastan poco. Si uno falla, la caja anula esas marchas.'},
+  actuadores:{name:'Horquillas y actuadores',cat:'mando',
+    fn:'Cada desplazable lo mueve una horquilla con un pistón hidráulico, mandado por la mecatrónica. No hay palanca unida a la caja: el selector solo envía una señal.',
+    dato:'Un imán en cada horquilla le dice a la mecatrónica dónde está el desplazable. Tras repararlas se hace el aprendizaje de posiciones.'},
+  mecatronica:{name:'Mecatrónica',cat:'mando',
+    fn:'Centralita y bloque de electroválvulas. Elige la marcha, preselecciona la siguiente moviendo su horquilla y cruza la presión de K1 y K2 durante el cambio.',
+    dato:'Se cambia completa y después se hacen los aprendizajes de horquillas y embragues con la diagnosis.'},
+  diferencial:{name:'Corona y diferencial',cat:'salida',
+    fn:'La corona recibe el giro del piñón del secundario y el diferencial lo reparte entre las dos ruedas.',
+    dato:'Su zumbido sube con la velocidad del coche y no cambia al cambiar de marcha: así se distingue de las ruedas de la caja.'}
+},
+ORDER:['carcasa','dobleEmbrague','primarioMacizo','primarioHueco','secundario','ruedasImpares','ruedasPares','ejeReenvio','sincronizadores','actuadores','mecatronica','diferencial'],
+BASE:['carcasa','dobleEmbrague'],
+BUILD:{
+  primarioMacizo:{name:'Primario macizo',pre:[],why:''},
+  primarioHueco:{name:'Primario hueco',pre:['primarioMacizo'],why:'El primario hueco se monta sobre el macizo: primero el macizo.',
+    whyOut:'El hueco rodea al macizo: primero sale el hueco.'},
+  secundario:{name:'Secundario',pre:[],why:''},
+  ruedasImpares:{name:'Ruedas locas impares',pre:['secundario'],why:'Las ruedas locas giran sobre el secundario: primero el eje.',
+    whyOut:'Las ruedas impares van en el secundario.'},
+  ruedasPares:{name:'Ruedas locas pares y R',pre:['secundario'],why:'Las ruedas locas giran sobre el secundario: primero el eje.',
+    whyOut:'Las ruedas pares van en el secundario.'},
+  sincronizadores:{name:'Sincronizadores',pre:['ruedasImpares','ruedasPares'],why:'Cada sincronizador va entre sus dos ruedas y las sujeta en el eje: tienen que estar las ruedas.',
+    whyOut:'Los sincronizadores sujetan las ruedas locas en el eje.'},
+  ejeReenvio:{name:'Eje de reenvío de la R',pre:['primarioHueco','ruedasPares'],why:'La rueda de reenvío engrana a la vez con el piñón de R del primario hueco y con su rueda del secundario: van antes los dos.',
+    whyOut:'El reenvío engrana con el primario hueco y con la rueda de R.'},
+  actuadores:{name:'Horquillas y actuadores',pre:['sincronizadores'],why:'Cada horquilla se encaja en la garganta de su desplazable: primero los sincronizadores.',
+    whyOut:'Las horquillas están encajadas en los desplazables.'},
+  mecatronica:{name:'Mecatrónica',pre:['actuadores'],why:'La mecatrónica manda el aceite a los actuadores de las horquillas: tienen que estar montados.',
+    whyOut:'La mecatrónica está conectada a los actuadores.',
+    ok:'Después se hace el aprendizaje de horquillas y embragues con el equipo de diagnosis.'},
+  diferencial:{name:'Corona y diferencial',pre:['secundario'],why:'La corona engrana con el piñón del secundario: primero el secundario.',
+    whyOut:'La corona engrana con el piñón del secundario.'}
+},
+CASES:[
+  {s:'Testigo de la caja encendido: la diagnosis dice que el desplazable de 1.ª-3.ª no llega a su sitio. La caja arranca en 2.ª.',ok:['actuadores'],
+   hint:'¿Qué mueve los desplazables?',
+   ex:'Horquilla o actuador de 1.ª-3.ª agarrotado, o su imán de posición suelto. La mecatrónica anula esas marchas y sale en 2.ª.'},
+  {s:'Zumbido que solo aparece en 5.ª y sube con la velocidad.',ok:['ruedasImpares'],
+   hint:'Solo en una marcha concreta.',
+   ex:'Rueda o piñón de 5.ª con los dientes picados, o su rodamiento de agujas. Se abre la caja y se cambia la pareja.'},
+  {s:'Ruido de engranajes solo en marcha atrás.',ok:['ejeReenvio'],
+   hint:'¿Qué pieza solo trabaja en R?',
+   ex:'Rueda de reenvío o su casquillo gastados.'},
+  {s:'Zumbido que sube con la velocidad del coche y suena igual en todas las marchas.',ok:['diferencial'],
+   hint:'Si no cambia con la marcha, está después de la caja.',
+   ex:'Corona y piñón de salida o rodamientos del diferencial. Al no cambiar con la marcha, no son las ruedas de la caja.'},
+  {s:'Ruido de rodamiento en 2.ª, 4.ª, 6.ª y 8.ª; las impares suenan bien.',ok:['primarioHueco'],
+   hint:'Todas las pares comparten un eje.',
+   ex:'Rodamientos del primario hueco o los de agujas entre los dos primarios.'},
+  {s:'La caja tarda en meter la 6.ª y a veces se oye un roce antes del cambio.',ok:['sincronizadores'],
+   hint:'Algo tiene que igualar la velocidad de la rueda antes de unirla al eje.',
+   ex:'Sincronizador de 6.ª-8.ª gastado: le cuesta igualar velocidades al preseleccionar la marcha.'},
+  {s:'Tras cambiar la mecatrónica, los cambios son bruscos y tardan.',ok:['mecatronica'],
+   hint:'La pieza es nueva, pero no conoce esta caja.',
+   ex:'Falta el aprendizaje de horquillas y embragues con la diagnosis.'}
+],
+
+vista:{origen:[-1.2,.45,0], suelo:-1.35, az:.3, pol:1.15,
+  centro:[0,-.1], tam:2.5,
+  despiece:{centro:[0,-.2], tam:4.6}},
+
+construir(a){
+  const {THREE,M,piece,add,glass,edges,ring,AX}=a;
+  const R={}; a.R=R; const G=ENG.brillos(a); R.G=G;
+  const steel=M(0x9aa4aa,.8,.32), dark=M(0x59636a,.7,.4), cil=TRN.cil;
+  const pos=(g,v)=>{const o=new THREE.Group(); o.position.set(...v); g.add(o); return o;};
+  const m=.02, YS=-.55, RY=Math.PI/2;
+  const ZD={1:[10,45],2:[15,40],3:[19,36],4:[23,32],5:[26,29],6:[29,26],7:[32,23],8:[34,21]};
+  const XG={8:.42,6:.62,4:.9,2:1.1,1:1.62,3:1.82,5:2.1,7:2.3,R:1.32};
+  R.XG=XG; R.ZD=ZD;
+
+  /* Carcasa */
+  const gC=piece('carcasa',[0,0,-2.4]);
+  const bx=new THREE.BoxGeometry(2.6,1.55,1.25); glass('carcasa',gC,bx,[1.25,-.45,0]); edges(gC,bx,[1.25,-.45,0],null,.3);
+  const dz=new THREE.CylinderGeometry(.7,.7,.6,32); dz.rotateZ(Math.PI/2); glass('carcasa',gC,dz,[.3,-1.2,0]);
+
+  /* Doble embrague (referencia) */
+  const gE=piece('dobleEmbrague',[-1.3,0,0]);
+  R.emb1=pos(gE,[0,0,0]); R.emb2=pos(gE,[0,0,0]);
+  add('dobleEmbrague',R.emb2,cil(.55,.28,36),M(0x5fd3e6,.4,.45,{transparent:true,opacity:.55}),[-.2,0,0],AX);
+  add('dobleEmbrague',R.emb1,cil(.34,.3,32),M(0xd9a441,.5,.4),[-.2,0,0],AX);
+  add('dobleEmbrague',R.emb2,new THREE.BoxGeometry(.04,.08,.08),M(0xf2f2f2,.2,.5),[-.05,.55,0]);
+  add('dobleEmbrague',R.emb1,new THREE.BoxGeometry(.04,.06,.06),M(0xf2f2f2,.2,.5),[-.04,.34,0]);
+
+  /* Primarios */
+  const gPM=piece('primarioMacizo',[.5,1.9,0]);
+  R.pm=pos(gPM,[0,0,0]); R.pmM=G.mat('primarioMacizo',0xd9a441); R.inM={};
+  add('primarioMacizo',R.pm,cil(.045,2.45,12),steel,[1.2,0,0],AX);
+  [1,3,5,7].forEach(g=>{R.inM[g]=G.mat('primarioMacizo',0xd9a441); add('primarioMacizo',R.pm,ENG.gearGeo(ZD[g][0],m,.08,.05),R.inM[g],[XG[g],0,0],[0,RY,0]);});
+  const gPH=piece('primarioHueco',[0,1.05,0]);
+  R.ph=pos(gPH,[0,0,0]);
+  add('primarioHueco',R.ph,cil(.09,1.28,16),M(0x8e989e,.75,.35),[.8,0,0],AX);
+  [2,4,6,8].forEach(g=>{R.inM[g]=G.mat('primarioHueco',0x5fd3e6); add('primarioHueco',R.ph,ENG.gearGeo(ZD[g][0],m,.08,.1),R.inM[g],[XG[g],0,0],[0,RY,0]);});
+  R.inM.R=G.mat('primarioHueco',0x5fd3e6); add('primarioHueco',R.ph,ENG.gearGeo(12,m,.08,.1),R.inM.R,[XG.R,0,0],[0,RY,0]);
+
+  /* Secundario con el piñón de salida */
+  const gS=piece('secundario',[0,-1.0,0]);
+  R.sec=pos(gS,[0,YS,0]); R.secM=G.mat('secundario',0xb8c0c4);
+  add('secundario',R.sec,cil(.05,2.45,12),steel,[1.25,0,0],AX);
+  add('secundario',R.sec,ENG.gearGeo(10,m*1.5,.1,.05),R.secM,[.12,0,0],[0,RY,0]);
+  add('secundario',R.sec,new THREE.BoxGeometry(.03,.06,.06),M(0xf2f2f2,.2,.5),[.3,.05,0]);
+
+  /* Ruedas locas */
+  R.loca={}; R.outM={};
+  const gRI=piece('ruedasImpares',[.7,-1.9,0]), gRP=piece('ruedasPares',[-.5,-1.9,0]);
+  [1,3,5,7,2,4,6,8].forEach(g=>{const id=g%2?'ruedasImpares':'ruedasPares', gp=g%2?gRI:gRP;
+    const o=pos(gp,[XG[g],YS,0]); R.loca[g]=o; R.outM[g]=G.mat(id,g%2?0xe0b45a:0x8fd3e3);
+    add(id,o,ENG.gearGeo(ZD[g][1],m,.08,.06),R.outM[g],[0,0,0],[0,RY,0]);
+    add(id,o,new THREE.BoxGeometry(.03,.05,.05),M(0xf2f2f2,.2,.5),[0,m*ZD[g][1]/2-.05,0]);});
+  R.loca.R=pos(gRP,[XG.R,YS,0]); R.outM.R=G.mat('ruedasPares',0x8fd3e3);
+  add('ruedasPares',R.loca.R,ENG.gearGeo(30,m,.08,.06),R.outM.R,[0,0,0],[0,RY,0]);
+
+  /* Eje de reenvío de la R */
+  const gRe=piece('ejeReenvio',[-.3,-.2,1.3]);
+  R.reY=-.154; R.reZ=.234;
+  R.re=pos(gRe,[XG.R,R.reY,R.reZ]); R.reM=G.mat('ejeReenvio',0x9aa4aa);
+  add('ejeReenvio',R.re,ENG.gearGeo(16,m,.08,.03),R.reM,[0,0,0],[0,RY,0]);
+  add('ejeReenvio',gRe,cil(.025,.3,8),steel,[XG.R,R.reY,R.reZ],AX);
+
+  /* Sincronizadores: buje en el secundario y desplazable que se mueve hacia su rueda */
+  const gSy=piece('sincronizadores',[0,-1.0,1.4]);
+  R.sinc=[];
+  const SY=[{x:1.72,a:1,b:3},{x:2.2,a:5,b:7},{x:1.0,a:4,b:2},{x:.52,a:8,b:6},{x:1.42,a:'R',b:null}];
+  SY.forEach(s=>{
+    const hub=pos(gSy,[s.x,YS,0]); add('sincronizadores',hub,ring(.05,.1,.05,20),dark,[0,0,0],AX);
+    const sl=pos(gSy,[s.x,YS,0]); const mt=G.mat('sincronizadores',0x5fd3e6,.6,.4);
+    add('sincronizadores',sl,ring(.1,.14,.06,28),mt,[0,0,0],AX);
+    add('sincronizadores',sl,ring(.12,.15,.02,28),dark,[0,0,0],AX);
+    R.sinc.push({...s,hub,sl,mt,off:0});});
+
+  /* Horquillas y actuadores, al lado del secundario */
+  const gA=piece('actuadores',[0,-1.0,-1.3]);
+  R.hor=SY.map(s=>{const g=pos(gA,[s.x,YS,0]);
+    add('actuadores',g,new THREE.BoxGeometry(.03,.05,.24),M(0xb8c0c4,.8,.3),[0,0,-.27]);
+    add('actuadores',g,new THREE.BoxGeometry(.03,.3,.04),M(0xb8c0c4,.8,.3),[0,-.0,-.15]);
+    add('actuadores',gA,cil(.02,.34,8),steel,[s.x,YS,-.42],AX);
+    add('actuadores',gA,cil(.045,.12,12),M(0xffd04a,.4,.5),[s.x+.2,YS,-.42],AX);
+    return g;});
+
+  /* Mecatrónica */
+  const gMe=piece('mecatronica',[0,-.4,-2.1]);
+  add('mecatronica',gMe,new THREE.BoxGeometry(1.9,.16,.4),M(0x2b3238,.4,.5),[1.35,YS-.05,-.78]);
+  add('mecatronica',gMe,new THREE.BoxGeometry(.34,.1,.22),M(0x14181b,.2,.6),[2.1,YS+.08,-.78]);
+  for(let k=0;k<8;k++) add('mecatronica',gMe,cil(.03,.12,10),M(0xb8c0c4,.8,.3),[.6+k*.2,YS+.09,-.7]);
+
+  /* Corona y diferencial */
+  const gD=piece('diferencial',[-1.0,-1.3,0]);
+  const dP=pos(gD,[.12,YS-.75,0]);
+  R.dif=TRN.diferencial(a,'diferencial',dP,.9);
+  R.corM=G.mat('diferencial',0xb8c0c4);
+  add('diferencial',R.dif.caja,ENG.gearGeo(40,m*1.5,.1,.3),R.corM,[0,0,0],[0,RY,0]);
+
+  a.dc=Object.assign(DCT.estado(),{th:{m:0,e1:0,e2:0,o:0}});
+},
+
+mandos(a,dock){ DCT.mandos(a,dock,a.dc); },
+
+animar(a,dt,now){
+  const R=a.R, t=a.dc, est=a.estado, th=t.th, ZD=R.ZD;
+  const d=DCT.paso(a,t,dt);
+  const atras=t.g==='R';
+  const out=TRN.rpmDe(t.v)*DCT.FINAL*(atras?-1:1);
+  th.m+=TRN.rad(t.rpm)*d*.5; th.e1+=TRN.rad(t.e1)*d*.5; th.e2+=TRN.rad(t.e2)*d*.5; th.o+=TRN.rad(out)*d*.5;
+  R.emb1.rotation.x=th.e1; R.emb2.rotation.x=th.e2;
+  R.pm.rotation.x=th.e1; R.ph.rotation.x=th.e2;
+  // Ruedas locas: siempre movidas por su primario, engranadas en fase
+  [1,2,3,4,5,6,7,8].forEach(g=>{R.loca[g].rotation.x=ENG.fase(g%2?th.e1:th.e2,ZD[g][0],ZD[g][1],Math.PI);});
+  const a1=Math.atan2(R.reZ,R.reY), a2=Math.atan2(-R.reZ,-.55-R.reY);
+  R.re.rotation.x=ENG.fase(th.e2,12,16,a1);
+  R.loca.R.rotation.x=ENG.fase(R.re.rotation.x,16,30,a2);
+  R.sec.rotation.x=th.o; R.dif.caja.rotation.x=ENG.fase(th.o,10,40,Math.PI);
+  R.dif.pl.i.rotation.x=R.dif.caja.rotation.x; R.dif.pl.d.rotation.x=R.dif.caja.rotation.x;
+  // Desplazables: hacia la marcha metida (la que empuja y la preseleccionada)
+  const metidas=new Set(); if(t.sel!=='N'){ if(t.g) metidas.add(t.g); if(t.pre) metidas.add(t.pre); if(t.sh){metidas.add(t.sh.de); metidas.add(t.sh.a);} }
+  R.sinc.forEach((s,k)=>{
+    const obj=metidas.has(s.a)?(R.XG[s.a]<s.x?-1:1):(s.b&&metidas.has(s.b)?(R.XG[s.b]<s.x?-1:1):0);
+    s.off+=(obj*.045-s.off)*Math.min(1,d*8);
+    s.sl.position.x=s.x+s.off; R.hor[k].position.x=s.x+s.off;
+    s.sl.rotation.x=th.o; s.hub.rotation.x=th.o;
+  });
+  // Flujo del par: la pareja que empuja, su primario, el secundario y el diferencial
+  const f=new Set();
+  if(t.sel!=='N' && t.thr>.03 && t.g){
+    const act=t.sh?[t.sh.de,t.sh.a]:[t.g];
+    act.forEach(g=>{ f.add(R.inM[g]); f.add(R.outM[g]); if(g==='R') f.add(R.reM); f.add(DCT.imp(g)?R.pmM:R.inM[g]); });
+    f.add(R.secM); f.add(R.corM);
+    R.sinc.forEach(s=>{ if(act.includes(s.a)||act.includes(s.b)) f.add(s.mt); });
+  }
+  R.G.update(f,now);
+  SND.motor(t.rpm,t.thr,est.omega>.3);
+  SND.tono('eng',Math.max(t.e1,t.e2)/60*24,Math.min(.022,Math.max(t.e1,t.e2)/4000*.02)*est.omega,'triangle');
+  SND.tono('dif',Math.abs(out)/60*40,Math.min(.015,t.v/100*.015)*est.omega,'sine');
+  const rows=DCT.filas(t);
+  rows.push(['Secundario',TRN.fmtRpm(out)+(atras?' (atrás)':''),'']);
+  return rows;
+}
+};
+
+window.MODS=window.MODS||{}; window.MODS['caja_dct']=window.TALLER;
+
+/* Taller 3D de la caja automática de convertidor: convertidor de par (impulsor, turbina, estator con rueda libre y
+   embrague de anulación), bomba, tres trenes epicicloidales en serie con sus embragues y frenos multidisco, cuerpo de
+   válvulas, eje de salida y trinquete de aparcamiento. 4 marchas y R. Eje a lo largo de X: motor en −X. */
+window.TALLER = {
+clave:'taller3d-caja-auto-v1',
+textos:{
+  sist:'la caja automática', montado:'¡Caja automática montada!', desmontado:'¡Caja automática desmontada!',
+  intro:'Caja automática con convertidor de par y trenes epicicloidales. No hay pedal de embrague: el convertidor une el motor y la caja con aceite, y las marchas salen de frenar o unir piezas de los trenes con embragues y frenos de discos. Pon D y acelera: verás qué elementos se aplican en cada marcha.',
+  ayuda:'Con el freno pisado en D el coche está parado y el motor no se cala: el convertidor patina. Acelera desde parado y mira cómo el convertidor <b>multiplica el par</b>; a velocidad se <b>anula</b> y gira todo junto. Activa <b>Cámara lenta</b> para ver los cambios.',
+  retoMontar:'Solo queda la carcasa de la caja.'
+},
+CAT:{
+  conv:{label:'Convertidor de par',color:'#ff8a1f',risk:'El convertidor pesa y está lleno de aceite: sácalo recto y en horizontal, con bandeja. Al montarlo, gíralo hasta notar que engrana con la bomba: si no entra del todo, al atornillar la caja se rompe la bomba.'},
+  trenes:{label:'Trenes y elementos',color:'#5fd3e6',risk:'Los paquetes de discos se montan en orden y empapados en el aceite de la caja. Mide la holgura de cada paquete con galgas: si no es la correcta, patina o cambia a golpes.'},
+  mando:{label:'Mando hidráulico',color:'#ffd04a',risk:'Desconecta la batería antes de soltar el cuerpo de válvulas. Trabaja muy limpio: una mota de suciedad agarrota una válvula. Usa solo el aceite que indica el fabricante.'},
+  salida:{label:'Carcasa y salida',color:'#c3ccd0',risk:'Pon calzos a las ruedas: con la caja abierta el trinquete de aparcamiento no sujeta el coche.'}
+},
+P:{
+  carcasa:{name:'Carcasa',cat:'salida',fn:'Envuelve la caja, guarda el aceite y sujeta los discos de los frenos, que van estriados en ella.',dato:'Aquí es la referencia. El nivel de aceite se revisa en caliente y con el motor en marcha, según el fabricante.'},
+  impulsor:{name:'Impulsor (bomba del convertidor)',cat:'conv',fn:'Va soldado a la tapa del convertidor y gira con el motor. Sus álabes lanzan el aceite hacia la turbina.',dato:'Con su buje mueve también la bomba de aceite de la caja.'},
+  turbina:{name:'Turbina',cat:'conv',fn:'Recibe el aceite que lanza el impulsor y gira con él. Está unida al eje de entrada de la caja. Con el coche parado y una marcha metida, la turbina está quieta y el impulsor gira: por eso el motor no se cala.',dato:'La diferencia de giro entre impulsor y turbina es el deslizamiento del convertidor.'},
+  estator:{name:'Estator (reactor)',cat:'conv',fn:'Rueda de álabes entre turbina e impulsor, montada sobre una rueda libre. A pocas vueltas de la turbina se queda quieto y desvía el aceite: así el convertidor multiplica el par hasta unas dos veces. Cuando la turbina se acerca al impulsor, gira libre.',dato:'Con la rueda libre patinando, el coche arranca muy flojo pero a velocidad va bien. Agarrotada, el coche corre poco y el aceite se calienta.'},
+  anulacion:{name:'Embrague de anulación',cat:'conv',fn:'Disco que une la turbina con la tapa del convertidor a velocidad de crucero. Así se acaba el deslizamiento y se ahorra combustible.',dato:'Si no cierra, a 100 km/h el motor va unas 300 rpm más alto y el aceite se calienta. Si no abre, el motor se cala al parar.'},
+  bombaAceite:{name:'Bomba de aceite',cat:'mando',fn:'La mueve el impulsor. Da la presión para aplicar embragues y frenos, para el convertidor y para lubricar.',dato:'Gastada, los cambios tardan y la caja tarda en coger la D o la R en frío. Zumba con el motor, incluso en P.'},
+  trenA:{name:'Tren epicicloidal A',cat:'trenes',fn:'Planetario, satélites, portasatélites y corona. Entra por la corona y sale por el portasatélites. Con el planetario frenado reduce (×1,7); con el embrague que lo une al portasatélites va directo.',dato:'Si una pieza del tren se frena o se une a otra, cambia la relación: así salen las marchas sin desplazar ruedas.'},
+  trenB:{name:'Tren epicicloidal B',cat:'trenes',fn:'Igual que el A pero con otra relación (×1,35). Recibe en su corona lo que sale del tren A.',dato:'Combinando A y B, reduciendo o directos, salen las cuatro marchas.'},
+  trenC:{name:'Tren epicicloidal C (marcha atrás)',cat:'trenes',fn:'Entra por el planetario y sale por la corona. Con su embrague va directo; con el portasatélites frenado, la corona gira al revés: la marcha atrás.',dato:'En marcha atrás el par es alto: si su freno patina, la R falla la primera.'},
+  embragues:{name:'Embragues multidisco',cat:'trenes',fn:'Tres paquetes de discos en aceite, uno por tren. Al aplicarlos con presión unen dos piezas del tren y lo hacen girar en bloque (directo).',dato:'Tabla: EA en 3.ª, 4.ª y R; EB en 2.ª y 4.ª; EC en todas las marchas adelante.'},
+  frenos:{name:'Frenos multidisco',cat:'trenes',fn:'Tres paquetes de discos que sujetan una pieza de cada tren contra la carcasa.',dato:'Tabla: FA en 1.ª y 2.ª; FB en 1.ª, 3.ª y R; FC solo en R.'},
+  cuerpoValvulas:{name:'Cuerpo de válvulas',cat:'mando',fn:'Bloque con las válvulas y electroválvulas que mandan la presión a cada embrague y freno. La centralita decide cuándo cambiar según velocidad y acelerador.',dato:'Con una electroválvula averiada, la caja entra en modo de emergencia (a menudo en 3.ª fija). Tras repararlo se reinician las adaptaciones.'},
+  ejeSalida:{name:'Eje de salida',cat:'salida',fn:'Unido a la corona del tren C. Lleva la rueda dentada del aparcamiento y va hacia el diferencial.',dato:'Su retén trasero es un punto típico de fuga de aceite.'},
+  aparcamiento:{name:'Trinquete de aparcamiento',cat:'salida',fn:'Uñeta que entra en la rueda dentada del eje de salida al poner la P y bloquea las ruedas.',dato:'No es un freno: con el coche en movimiento no entra y salta. En cuesta, pon primero el freno de mano y luego la P.'}
+},
+ORDER:['carcasa','impulsor','turbina','estator','anulacion','bombaAceite','trenA','trenB','trenC','embragues','frenos','cuerpoValvulas','ejeSalida','aparcamiento'],
+BASE:['carcasa'],
+BUILD_OF:{impulsor:'convertidor',turbina:'convertidor',estator:'convertidor',anulacion:'convertidor'},
+BUILD:{
+  ejeSalida:{name:'Eje de salida',pre:[],why:''},
+  aparcamiento:{name:'Trinquete de aparcamiento',pre:['ejeSalida'],why:'El trinquete entra en la rueda dentada del eje de salida: primero el eje.',whyOut:'El trinquete está encajado en la rueda del eje de salida.'},
+  trenC:{name:'Tren epicicloidal C',pre:['ejeSalida'],why:'La corona del tren C va unida al eje de salida: primero el eje.',whyOut:'El tren C está unido al eje de salida.'},
+  trenB:{name:'Tren epicicloidal B',pre:['trenC'],why:'El portasatélites del B mueve el planetario del C: los trenes se montan desde atrás hacia delante.',whyOut:'El tren B está encajado en el C.'},
+  trenA:{name:'Tren epicicloidal A',pre:['trenB'],why:'El portasatélites del A mueve la corona del B: primero el B.',whyOut:'El tren A está encajado en el B.'},
+  embragues:{name:'Embragues multidisco',pre:['trenA'],why:'Cada paquete une dos piezas de su tren: tienen que estar los tres trenes.',whyOut:'Los embragues unen piezas de los trenes.'},
+  frenos:{name:'Frenos multidisco',pre:['embragues'],why:'Los frenos van por fuera, estriados en la carcasa, rodeando a los embragues.',whyOut:'Los frenos rodean a los embragues.'},
+  bombaAceite:{name:'Bomba de aceite',pre:['frenos'],why:'La bomba cierra la caja por delante y lleva los conductos a los elementos: va después de ellos.',whyOut:'La bomba cierra la caja por delante.'},
+  cuerpoValvulas:{name:'Cuerpo de válvulas',pre:['embragues','frenos','bombaAceite'],why:'El cuerpo de válvulas reparte la presión de la bomba a embragues y frenos: tienen que estar todos.',whyOut:'El cuerpo de válvulas está conectado a la bomba, los embragues y los frenos.'},
+  convertidor:{name:'Convertidor de par',pre:['bombaAceite'],why:'El convertidor es una unidad cerrada que se mete girándola hasta que engrana con la bomba: primero la bomba.',whyOut:'El convertidor tapa la bomba por delante.',ok:'Gíralo hasta notar dos o tres «clics»: el último es cuando engrana con la bomba.'}
+},
+CASES:[
+  {s:'Patina en 3.ª, en 4.ª y en marcha atrás; 1.ª y 2.ª van bien.',ok:['embragues'],hint:'Busca en la tabla el elemento que se aplica justo en esas tres.',ex:'Embrague EA gastado o con su pistón perdiendo: es el único común a 3.ª, 4.ª y R.'},
+  {s:'No hay marcha atrás; todas las marchas adelante van bien.',ok:['frenos'],hint:'¿Qué elemento solo trabaja en R?',ex:'Freno FC (portasatélites del tren C) patinando o sin presión.'},
+  {s:'A 100 km/h en llano el motor va 300 rpm más alto de lo normal y la caja se calienta.',ok:['anulacion'],hint:'A esa velocidad el convertidor no debería deslizar.',ex:'El embrague de anulación no cierra: el convertidor sigue patinando a velocidad de crucero.'},
+  {s:'Arranca muy flojo desde parado, como si tirara poco, pero a partir de 50 km/h va normal.',ok:['estator'],hint:'¿Qué multiplica el par a pocas vueltas?',ex:'Rueda libre del estator patinando: el convertidor ya no multiplica el par al arrancar. Se cambia el convertidor.'},
+  {s:'Cambios bruscos y la caja se queda fija en 3.ª; la diagnosis marca una electroválvula.',ok:['cuerpoValvulas'],hint:'¿Quién manda la presión a cada elemento?',ex:'Electroválvula del cuerpo de válvulas averiada: la caja entra en modo de emergencia.'},
+  {s:'Con la P puesta, en una cuesta, el coche se mueve un poco y se oye un clac.',ok:['aparcamiento'],hint:'¿Qué bloquea la caja en P?',ex:'Trinquete o rueda de aparcamiento gastados: la uñeta salta. Usa siempre el freno de mano.'},
+  {s:'Zumbido que sube con las vueltas del motor incluso en P, y en frío la D tarda en entrar.',ok:['bombaAceite'],hint:'Suena aunque el coche esté parado: gira con el motor.',ex:'Bomba de aceite gastada: da poca presión. Revisa antes el nivel y el filtro.'}
+],
+
+vista:{origen:[-.3,.25,0], suelo:-1.0, az:-.5, pol:1.16,
+  centro:[0,-.05], tam:2.4,
+  despiece:{centro:[0,.6], tam:4.8}},
+
+construir(a){
+  const {THREE,M,piece,add,glass,edges,ring,AX}=a;
+  const R={}; a.R=R; const G=ENG.brillos(a); R.G=G;
+  const steel=M(0x9aa4aa,.8,.32), dark=M(0x59636a,.7,.4), cil=TRN.cil, RY=Math.PI/2, m=.018;
+  const pos=(g,v)=>{const o=new THREE.Group(); o.position.set(...v); g.add(o); return o;};
+  const marca=(id,g,r,x)=>add(id,g,new THREE.BoxGeometry(.03,.05,.05),M(0xf2f2f2,.2,.5),[x,r,0]);
+  const XC=-1.25;
+  /* media rosca del convertidor: lado −1 (hacia el motor) o +1 */
+  const mediaRosca=(lado)=>{const pts=[]; for(let i=0;i<=16;i++){const t=-Math.PI/2+i/16*Math.PI; pts.push(new THREE.Vector2(.38+.15*Math.sin(t),lado*.15*Math.cos(t)));}
+    const g=new THREE.LatheGeometry(pts,40); g.rotateZ(-Math.PI/2); return g;};
+  const alabes=(id,g,lado,mat)=>{for(let k=0;k<12;k++){const t=k/12*Math.PI*2; add(id,g,new THREE.BoxGeometry(.13,.14,.01),mat,[lado*.07,Math.cos(t)*.38,Math.sin(t)*.38],[t,0,0]);}};
+
+  /* Carcasa */
+  const gC=piece('carcasa',[0,0,-2.2]);
+  const cg=new THREE.CylinderGeometry(.75,.75,1.0,36,1,true); cg.rotateZ(Math.PI/2); glass('carcasa',gC,cg,[XC,0,0]);
+  const bx=new THREE.CylinderGeometry(.68,.68,2.4,36,1,true); bx.rotateZ(Math.PI/2); glass('carcasa',gC,bx,[.55,0,0]); edges(gC,new THREE.CylinderGeometry(.68,.68,2.4,18,1,true).rotateZ(Math.PI/2),[.55,0,0],null,.25);
+
+  /* Convertidor */
+  const gI=piece('impulsor',[-.9,0,0]); R.imp=pos(gI,[XC,0,0]); R.impM=G.mat('impulsor',0x8e989e);
+  add('impulsor',R.imp,mediaRosca(1),R.impM,[.02,0,0]); alabes('impulsor',R.imp,1,M(0xb8c0c4,.8,.3));
+  const tapa=new THREE.CylinderGeometry(.56,.56,.42,40,1,true); tapa.rotateZ(Math.PI/2);
+  add('impulsor',R.imp,tapa,M(0x8fd3e3,.2,.3,{transparent:true,opacity:.16,side:THREE.DoubleSide,depthWrite:false}),[-.12,0,0]);
+  add('impulsor',R.imp,ring(.06,.56,.03,40),M(0x8fd3e3,.2,.3,{transparent:true,opacity:.2,side:THREE.DoubleSide,depthWrite:false}),[-.33,0,0],AX);
+  marca('impulsor',R.imp,.55,.0);
+  const gT=piece('turbina',[-1.5,1.1,0]); R.tur=pos(gT,[XC,0,0]); R.turM=G.mat('turbina',0xd9a441);
+  add('turbina',R.tur,mediaRosca(-1),R.turM,[-.02,0,0]); alabes('turbina',R.tur,-1,M(0xe0b45a,.6,.35)); marca('turbina',R.tur,.52,-.1);
+  const gE=piece('estator',[-1.2,-1.0,0]); R.est=pos(gE,[XC,0,0]); R.estM=G.mat('estator',0x5fd3e6);
+  add('estator',R.est,ring(.1,.24,.06,28),R.estM,[0,0,0],AX);
+  for(let k=0;k<9;k++){const t=k/9*Math.PI*2; add('estator',R.est,new THREE.BoxGeometry(.06,.1,.015),R.estM,[0,Math.cos(t)*.29,Math.sin(t)*.29],[t,.5,0]);}
+  const gL=piece('anulacion',[-2.2,0,0]); R.anu=pos(gL,[XC-.26,0,0]); R.anuM=G.mat('anulacion',0xc9b27a,.3,.7);
+  add('anulacion',R.anu,ring(.08,.5,.03,40),R.anuM,[0,0,0],AX); marca('anulacion',R.anu,.48,0);
+  R.anuX=XC-.26;
+
+  /* Bomba de aceite */
+  const gB=piece('bombaAceite',[-.6,1.2,0]);
+  add('bombaAceite',gB,cil(.5,.14,32),M(0x6e787e,.6,.45),[-.6,0,0],AX);
+  R.bo=pos(gB,[-.6,0,0]); add('bombaAceite',R.bo,ENG.gearGeo(14,.03,.16,.06),M(0xb8c0c4,.8,.3),[0,0,0],[0,RY,0]);
+
+  /* Trenes epicicloidales: planetario, satélites, portasatélites y corona */
+  const TR={A:{x:-.15,zs:28,zp:6,zr:40,col:0xff8a1f},B:{x:.45,zs:14,zp:13,zr:40,col:0x5fd3e6},C:{x:1.05,zs:20,zp:10,zr:40,col:0xd2d9dc}};
+  R.tr={};
+  Object.entries(TR).forEach(([k,s])=>{
+    const id='tren'+k, g=piece(id,k==='A'?[-.1,1.5,0]:k==='B'?[.2,2.2,0]:[.5,2.9,0]);
+    const sun=pos(g,[s.x,0,0]), car=pos(g,[s.x,0,0]), rng=pos(g,[s.x,0,0]);
+    const sm=G.mat(id,s.col), pm=G.mat(id,0xb8c0c4), rm=G.mat(id,0x8e989e);
+    add(id,sun,ENG.gearGeo(s.zs,m,.1,.04),sm,[0,0,0],[0,RY,0]); marca(id,sun,m*s.zs/2-.04,.06);
+    const rP=m*(s.zs+s.zp)/2, sats=[];
+    add(id,car,ring(.05,rP+.02,.02,28),dark,[.08,0,0],AX);
+    for(let j=0;j<3;j++){const t=j/3*Math.PI*2, p=pos(car,[0,Math.cos(t)*rP,Math.sin(t)*rP]);
+      add(id,p,ENG.gearGeo(s.zp,m,.1,.01),pm,[0,0,0],[0,RY,0]); add(id,p,new THREE.BoxGeometry(.03,.02,.02),M(0xf2f2f2,.2,.5),[.06,m*s.zp/2-.02,0]); sats.push(p);}
+    const rIn=m*s.zr/2;
+    add(id,rng,ring(rIn+.012,rIn+.06,.1,48),rm,[0,0,0],AX);
+    for(let j=0;j<s.zr;j++){const t=j/s.zr*Math.PI*2; add(id,rng,new THREE.BoxGeometry(.1,.022,.014),rm,[0,Math.cos(t)*(rIn+.006),Math.sin(t)*(rIn+.006)],[t,0,0]);}
+    marca(id,rng,rIn+.06,.06);
+    R.tr[k]={...s,sun,car,rng,sats,sm,pm,rm,thS:0,thC:0,thR:0,thP:0};
+  });
+  // uniones: entrada a la corona A, portasatélites A → corona B, portasatélites B → planetario C, corona C → salida
+  add('trenA',R.tr.A.rng,ring(.05,.43,.02,36),dark,[-.08,0,0],AX);
+  add('trenB',R.tr.B.rng,new THREE.CylinderGeometry(.43,.43,.5,36,1,true).rotateZ(Math.PI/2),M(0x6e787e,.6,.45,{side:THREE.DoubleSide,transparent:true,opacity:.35,depthWrite:false}),[-.3,0,0]);
+  add('trenC',R.tr.C.sun,cil(.04,.6,10),steel,[-.3,0,0],AX);
+
+  /* Embragues y frenos: un paquete de discos de cada en cada tren */
+  R.el={};
+  const gEm=piece('embragues',[0,-1.3,.9]), gFr=piece('frenos',[0,-1.3,-1.0]);
+  Object.entries(TR).forEach(([k,s])=>{
+    const ce=pos(gEm,[s.x+.17,0,0]), me=M(0x5fd3e6,.5,.45); me.emissive=new THREE.Color(0x5fd3e6);
+    for(let j=0;j<4;j++) add('embragues',ce,ring(.26,.33,.012,36),j%2?me:M(0xc8d0d4,.85,.3),[j*.022,0,0],AX);
+    const cf=pos(gFr,[s.x-.17,0,0]), mf=M(0xff8a1f,.5,.45); mf.emissive=new THREE.Color(0xff6a00);
+    for(let j=0;j<4;j++) add('frenos',cf,ring(.52,.62,.012,40),j%2?mf:M(0xc8d0d4,.85,.3),[j*.022,0,0],AX);
+    R.el['E'+k]={g:ce,m:me,p:0}; R.el['F'+k]={g:cf,m:mf,p:0};
+  });
+
+  /* Eje de salida con la rueda de aparcamiento, y el trinquete */
+  const gS=piece('ejeSalida',[1.3,0,0]);
+  R.sal=pos(gS,[0,0,0]); R.salM=G.mat('ejeSalida',0xb8c0c4);
+  add('ejeSalida',R.sal,cil(.05,.9,12),steel,[1.55,0,0],AX);
+  add('ejeSalida',R.sal,ring(.05,.43,.02,36),dark,[1.13,0,0],AX);
+  add('ejeSalida',R.sal,ENG.gearGeo(18,.025,.08,.05),R.salM,[1.55,0,0],[0,RY,0]); marca('ejeSalida',R.sal,.2,1.6);
+  const gP=piece('aparcamiento',[1.3,.9,0]);
+  R.tri=pos(gP,[1.55,.5,0]); add('aparcamiento',R.tri,new THREE.BoxGeometry(.07,.28,.06),M(0xff8a1f,.4,.45),[0,-.12,0]);
+  add('aparcamiento',gP,cil(.02,.2,8),steel,[1.55,.5,0],AX);
+
+  /* Cuerpo de válvulas */
+  const gV=piece('cuerpoValvulas',[0,-1.1,0]);
+  add('cuerpoValvulas',gV,new THREE.BoxGeometry(1.6,.18,.6),M(0x6e787e,.6,.45),[.4,-.82,0]);
+  for(let k=0;k<6;k++) add('cuerpoValvulas',gV,cil(.035,.22,10),M(0x2b3238,.4,.5),[-.2+k*.25,-.72,.3],[Math.PI/2,0,0]);
+  add('cuerpoValvulas',gV,new THREE.BoxGeometry(.25,.1,.16),M(0x14181b,.2,.6),[1.05,-.7,-.15]);
+
+  a.at={thr:.35,v:0,sel:'P',g:1,sh:null,freno:false,lenta:false,rpm:750,wt:0,lock:0,tr:1,th:{e:0,t:0,st:0,o:0}};
+},
+
+mandos(a,dock){
+  const t=a.at;
+  dock.classList.add('dock-t');
+  dock.innerHTML=`<label for="acel">Acelerador <b id="acelVal">35 %</b></label>
+    <input type="range" id="acel" min="0" max="100" value="35" aria-label="Acelerador">
+    <div class="btns">${['P','R','N','D'].map(s=>`<button type="button" data-s="${s}">${s}</button>`).join('')}
+      <button type="button" data-b="freno">Freno</button><button type="button" data-b="lenta">Cámara lenta</button></div>`;
+  const q=s=>dock.querySelector(s);
+  q('#acel').addEventListener('input',e=>{t.thr=e.target.value/100; q('#acelVal').textContent=e.target.value+' %';});
+  const marcar=()=>{dock.querySelectorAll('[data-s]').forEach(b=>{const on=b.dataset.s===t.sel; b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on));});
+    [['freno',t.freno],['lenta',t.lenta]].forEach(([id,on])=>{const b=q(`[data-b="${id}"]`); b.classList.toggle('on',on); b.setAttribute('aria-pressed',String(on));});};
+  dock.querySelectorAll('[data-s]').forEach(b=>b.addEventListener('click',()=>{
+    const s=b.dataset.s;
+    if((s==='P'||s==='R'||(t.sel==='R'&&s==='D')) && t.v>3){ a.toast(s==='P'?'La P no entra en marcha: el trinquete saltaría. Para el coche.':'Para el coche antes de cambiar de sentido.',true); return; }
+    if((s==='D'||s==='R') && !t.freno && t.sel!=='D' && t.sel!=='R' && t.v<1) a.toast('Consejo: pisa el freno al meter D o R desde parado.');
+    t.sel=s; t.sh=null; if(s==='D') t.g=1;
+    a.toast({P:'P: trinquete de aparcamiento metido',R:'R: EA, FB y FC aplicados',N:'N: la salida queda libre',D:'D: 1.ª con FA, FB y EC'}[s]);
+    marcar();}));
+  dock.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{
+    const id=b.dataset.b; if(id==='freno') t.freno=!t.freno; else { t.lenta=!t.lenta; a.toast(t.lenta?'Cámara lenta':'Velocidad normal'); } marcar();}));
+  marcar();
+},
+
+animar(a,dt,now){
+  const R=a.R, t=a.at, est=a.estado, th=t.th, TRs=R.tr;
+  const d=dt*est.omega*(t.lenta?.2:1);
+  // Tabla de elementos aplicados y relaciones de cada tren
+  const TAB={1:['FA','FB','EC'],2:['FA','EB','EC'],3:['EA','FB','EC'],4:['EA','EB','EC'],R:['EA','FB','FC'],N:['FA','FB'],P:['FA','FB']};
+  const rd=s=>(s.zs+s.zr)/s.zr;
+  const rel=g=>{const e=TAB[g]; let r=1; if(e.includes('FA')) r*=rd(TRs.A); if(e.includes('FB')) r*=rd(TRs.B); if(e.includes('FC')) r*=-TRs.C.zr/TRs.C.zs; return r;};
+  const FINAL=4.4;
+  // Cambio automático según velocidad y acelerador
+  if(t.sel==='D' && !t.sh){
+    const sube=[0,14+32*t.thr,30+48*t.thr,46+60*t.thr][t.g], baja=[0,0,8+18*t.thr,22+30*t.thr,36+40*t.thr][t.g];
+    if(t.g<4 && t.v>sube) t.sh={de:t.g,a:t.g+1,p:0}; else if(t.g>1 && t.v<baja) t.sh={de:t.g,a:t.g-1,p:0};
+  }
+  const gNow=t.sel==='D'?t.g:t.sel;
+  let aplic=new Set(TAB[gNow]||[]);
+  let rT=(t.sel==='D'||t.sel==='R')?rel(gNow)*FINAL:0;
+  if(t.sh){ t.sh.p+=d/.5; const s=Math.min(1,t.sh.p), r0=rel(t.sh.de), r1=rel(t.sh.a); rT=(r0+(r1-r0)*s)*FINAL;
+    aplic=new Set([...TAB[t.sh.de].filter(e=>TAB[t.sh.a].includes(e)||s<.5),...TAB[t.sh.a].filter(e=>s>.35)]);
+    if(t.sh.p>=1){ t.g=t.sh.a; t.sh=null; } }
+  const wo=TRN.rpmDe(t.v)*(t.sel==='R'?-1:1);
+  const enMarcha=(t.sel==='D'||t.sel==='R');
+  const wtGear=enMarcha?Math.abs(wo)*Math.abs(rT):0;
+  // Convertidor: deslizamiento, multiplicación de par y anulación
+  const lockT=(t.sel==='D' && t.g>=3 && t.v>55 && t.thr<.75 && !t.sh)?1:0; t.lock+=(lockT-t.lock)*Math.min(1,dt*3);
+  const base=750+t.thr*2000;
+  if(enMarcha){ t.wt=wtGear; const libre=Math.max(base,t.wt*(1.04+.12*t.thr)); t.rpm+=((t.wt*t.lock+libre*(1-t.lock))-t.rpm)*Math.min(1,dt*5); }
+  else { t.rpm+=(750+t.thr*5000-t.rpm)*Math.min(1,dt*4); t.wt+=(t.rpm*.92-t.wt)*Math.min(1,dt*2); }
+  const sr=t.rpm>1?t.wt/t.rpm:0;
+  t.tr=t.lock>.5?1:1+1.1*Math.max(0,1-sr/.85);
+  let acc=0;
+  if(enMarcha){ const par=t.rpm>6000?0:1; acc=t.thr*Math.abs(rT)*t.tr*.75*par; if(t.thr<.03 && t.v<8 && !t.freno) acc=1.3; if(t.thr<.03 && t.v>=8) acc=-Math.abs(rT)*.05; }
+  const roz=t.v>0?.25+.00045*t.v*t.v:0;
+  t.v=Math.max(0,t.v+(acc-roz-(t.freno&&t.v>0?30:0))*d);
+  if(t.sel==='P') t.v=Math.max(0,t.v-30*d);
+  // Giro de cada pieza (fórmula de Willis en cada tren)
+  const W=(s,{sun,car,ring})=>{ if(sun==null) sun=(car*(s.zs+s.zr)-ring*s.zr)/s.zs; else if(car==null) car=(sun*s.zs+ring*s.zr)/(s.zs+s.zr); else if(ring==null) ring=(car*(s.zs+s.zr)-sun*s.zs)/s.zr; return {sun,car,ring}; };
+  let wA,wB,wC;
+  if(enMarcha||t.sh){
+    const E=aplic;
+    wC=E.has('EC')?{sun:wo,car:wo,ring:wo}:(E.has('FC')?W(TRs.C,{car:0,ring:wo}):{sun:0,car:0,ring:wo});
+    wB=E.has('EB')?{sun:wC.sun,car:wC.sun,ring:wC.sun}:W(TRs.B,{sun:0,car:wC.sun});
+    wA=E.has('EA')?{sun:wB.ring,car:wB.ring,ring:wB.ring}:W(TRs.A,{sun:0,car:wB.ring});
+  } else {
+    wA=W(TRs.A,{sun:0,ring:t.wt}); wB=W(TRs.B,{sun:0,ring:wA.car});
+    wC=t.sel==='P'?W(TRs.C,{sun:wB.car,ring:0}):W(TRs.C,{sun:wB.car,ring:wo});
+  }
+  const k=d*.5;
+  [['A',wA],['B',wB],['C',wC]].forEach(([n,w])=>{const s=TRs[n];
+    s.thS+=TRN.rad(w.sun)*k; s.thC+=TRN.rad(w.car)*k; s.thR+=TRN.rad(w.ring)*k; s.thP+=TRN.rad((w.ring-w.car)*s.zr/s.zp)*k;
+    s.sun.rotation.x=s.thS; s.car.rotation.x=s.thC; s.rng.rotation.x=s.thR; s.sats.forEach(p=>p.rotation.x=s.thP);});
+  th.e+=TRN.rad(t.rpm)*k; th.t+=TRN.rad(t.wt)*k; th.o+=TRN.rad(wo)*k;
+  R.imp.rotation.x=th.e; R.bo.rotation.x=th.e; R.tur.rotation.x=th.t;
+  R.anu.rotation.x=t.lock>.5?th.e:th.t; R.anu.position.x=R.anuX-.03*t.lock;
+  const libreEst=sr>.85; if(libreEst) th.st+=TRN.rad(t.wt)*k; R.est.rotation.x=th.st;
+  R.sal.rotation.x=th.o;
+  R.tri.rotation.z+=(((t.sel==='P')?0:.5)-R.tri.rotation.z)*Math.min(1,dt*6);
+  // Elementos aplicados: se iluminan y se aprietan
+  Object.entries(R.el).forEach(([n,e])=>{e.p+=((aplic.has(n)?1:0)-e.p)*Math.min(1,d*10); e.m.emissiveIntensity=e.p*.7; e.g.position.x=(e.g.userData.x0??(e.g.userData.x0=e.g.position.x))-(n[0]==='E'?-.015:.015)*e.p;});
+  if(est.selected==='embragues') Object.keys(R.el).forEach(n=>{if(n[0]==='E') R.el[n].m.emissiveIntensity=.5;});
+  if(est.selected==='frenos') Object.keys(R.el).forEach(n=>{if(n[0]==='F') R.el[n].m.emissiveIntensity=.5;});
+  // Flujo del par
+  const f=new Set();
+  if(enMarcha && t.thr>.03){ f.add(R.impM); f.add(R.turM); if(!libreEst&&t.lock<.5) f.add(R.estM); if(t.lock>.5) f.add(R.anuM);
+    ['A','B','C'].forEach(n=>{const s=TRs[n]; f.add(s.rm); f.add(s.pm); if(!(aplic.has('F'+n)&&n!=='C')) f.add(s.sm);}); f.add(R.salM); }
+  R.G.update(f,now);
+  SND.motor(t.rpm,t.thr,est.omega>.3);
+  SND.tono('bomba',t.rpm/60*7,Math.min(.012,t.rpm/6000*.012)*est.omega,'triangle');
+  SND.tono('planet',Math.abs(wo*Math.abs(rT))/60*28,Math.min(.018,t.v/100*.018)*est.omega,'sine');
+  const nom={1:'1.ª',2:'2.ª',3:'3.ª',4:'4.ª'};
+  const mar=t.sel==='D'?(t.sh?nom[t.sh.de]+' → '+nom[t.sh.a]:'D · '+nom[t.g]):t.sel;
+  const desl=Math.round(Math.max(0,1-sr)*100);
+  return [['Velocidad',TRN.kmh(t.v),''],['Motor',TRN.fmtRpm(t.rpm),t.rpm>5800?'bad':''],['Selector',mar,t.sh?'warn':''],
+    ['Turbina',TRN.fmtRpm(t.wt),''],
+    ['Convertidor',t.lock>.5?'Anulado':(enMarcha?'Desliza '+desl+' %':'Libre'),t.lock>.5?'ok':(desl>40&&enMarcha?'warn':'')],
+    ['Par ×',t.tr.toFixed(2).replace('.',','),t.tr>1.3?'warn':''],
+    ['Aplicados',[...aplic].sort().join(' · ')||'—','cool']];
+}
+};
+
+window.MODS=window.MODS||{}; window.MODS['caja_auto']=window.TALLER;
+
 /* Taller 3D del vehículo completo: un turismo de tracción delantera con motor transversal, embrague, caja con
    diferencial, palieres, suspensión McPherson delante y eje torsional detrás, dirección de cremallera, frenos de
    disco delante y de tambor detrás con su circuito, escape, depósito, batería y ruedas, todo dentro de la carrocería.
    X transversal (+X izquierda, lado del conductor), Y arriba, Z hacia delante. */
+/* Configuración elegida en el configurador (se guarda en este navegador) */
+window.COCHE_CFG=(function(){
+  const def={emb:'mono',caja:'manual',trac:'del',dir:'elec',fren:'tambor'};
+  let c={}; try{c=JSON.parse(localStorage.getItem('taller3d-vehiculo-config')||'{}')||{};}catch(e){}
+  return Object.assign({},def,c);
+})();
 window.TALLER = {
 clave:'taller3d-vehiculo-v1',
 textos:{
@@ -921,9 +2704,14 @@ construir(a){
     add('subchasis',gS,new THREE.BoxGeometry(.18,.18,.18),dark,[k*.9,-.05,ZF+.55]);});
   add('subchasis',gS,new THREE.BoxGeometry(.12,.1,.42),dark,[-.25,-.05,ZF-.45]);
 
-  /* Motor transversal, con pistones y cigüeñal visibles con Rayos X */
-  const gM=piece('motor',[-1.5,1.5,1.3]);
-  const XM=-.38, YC=.32, ZM=2.25;
+  /* Motor: transversal (tracción delantera) o longitudinal (trasera y 4x4), con pistones y cigüeñal visibles con Rayos X */
+  const CFG=window.COCHE_CFG, LONG=CFG.trac!=='del'; R.cfg=CFG; R.LONG=LONG;
+  const XM=-.38, YC=.32, ZM=2.25, ZL=1.92;
+  // Todo el grupo motopropulsor se dibuja en transversal; en longitudinal se gira 90° alrededor de Y
+  const PT={}, aT=p=>LONG?[p[2]-ZM,p[1],ZL-p[0]]:p;  R.aT=aT;
+  const pt=(id,ex)=>{const g=piece(id,ex), t=new THREE.Group(); g.add(t); if(LONG){ t.rotation.y=Math.PI/2; t.position.set(-ZM,0,ZL);} PT[id]=t; return t;};
+  const gM=pt('motor',LONG?[0,1.8,1.5]:[-1.5,1.5,1.3]);
+
   const bM=new THREE.BoxGeometry(1.1,.95,.72); glass('motor',gM,bM,[XM,.72,ZM]); edges(gM,bM,[XM,.72,ZM],null,.3);
   const cul=new THREE.BoxGeometry(1.06,.22,.62); add('motor',gM,cul,M(0xb8c0c4,.75,.35),[XM,1.29,ZM]);
   add('motor',gM,new THREE.BoxGeometry(.9,.08,.36),M(0x2b3238,.3,.6),[XM,1.44,ZM]);
@@ -941,51 +2729,114 @@ construir(a){
   add('motor',R.polea,new THREE.BoxGeometry(.065,.04,.2),steel,[0,.07,0]);
   add('motor',gM,new THREE.BoxGeometry(.14,.22,.18),rub,[XM-.6,.95,ZM-.1]);
 
-  /* Embrague: volante motor, disco y maza entre el motor y la caja */
-  const gE=piece('embrague',[.2,1.0,2.9]);
-  const XE=.27;
-  R.vol=pos(gE,[XE,YC,ZM]); R.volM=G.mat('embrague',0x8e989e);
-  add('embrague',R.vol,ring(.06,.33,.07,40),R.volM,[0,0,0],AX);
-  add('embrague',R.vol,ENG.gearGeo(60,.011,.04,.3),dark,[-.02,0,0],[0,Math.PI/2,0]);
-  add('embrague',R.vol,new THREE.BoxGeometry(.075,.06,.16),steel,[0,.27,0]);
-  R.disco=pos(gE,[XE+.07,YC,ZM]); R.discoM=G.mat('embrague',0xc9b27a,.3,.7);
-  add('embrague',R.disco,ring(.07,.27,.03,36),R.discoM,[0,0,0],AX);
-  add('embrague',R.disco,new THREE.BoxGeometry(.035,.05,.14),dark,[0,.2,0]);
-  R.maza=pos(gE,[XE+.14,YC,ZM]);
-  add('embrague',R.maza,ring(.12,.31,.07,36),M(0x6e787e,.75,.4),[0,0,0],AX);
-  for(let k=0;k<6;k++){const t=k/6*Math.PI*2; add('embrague',R.maza,new THREE.BoxGeometry(.04,.12,.04),steel,[.05,Math.cos(t)*.17,Math.sin(t)*.17],[t,0,0]);}
+  /* Embrague y caja: los mismos modelos de sus talleres, a escala y en línea con el cigüeñal */
+  const gE=pt('embrague',LONG?[1.8,1.2,.5]:[.2,1.0,2.9]);
+  const gK=pt('caja',LONG?[-1.9,1.1,-.6]:[1.5,1.0,2.4]);
+  const padre=d=>PT[d];
+  let incE, incK;
+  if(CFG.caja==='auto'){
+    incE=incK=INC.crear(a,'caja_auto',{impulsor:'embrague',turbina:'embrague',estator:'embrague',anulacion:'embrague','*':'caja'},padre);
+    incK.sub.estado=a.estado;
+  } else {
+    incE=CFG.caja==='dct'?INC.crear(a,'doble_embrague',{volanteBimasa:'embrague',arrastre:'embrague',k1:'embrague',k2:'embrague',pistones:'embrague'},padre)
+                         :INC.crear(a,'embrague',{volante:'embrague',disco:'embrague',maza:'embrague',diafragma:'embrague',cojinete:'embrague',horquilla:'embrague'},padre);
+    incK=CFG.caja==='dct'?INC.crear(a,'caja_dct',{dobleEmbrague:null,diferencial:LONG?null:'caja','*':'caja'},padre)
+                         :INC.crear(a,LONG?'caja_tres_ejes':'caja_dos_ejes',{palanca:null,'*':'caja'},padre);
+    if(CFG.caja==='dct'){ incE.sub.estado=a.estado; incK.sub.estado=a.estado; incE.sub.dc=incK.sub.dc; }
+  }
+  R.incE=incE; R.incK=incK;
+  const mover=(inc,dx)=>inc.conts.forEach(c=>c.position.x+=dx);
+  const eR=incE.sub.R;
+  const aE=INC.punto(incE, CFG.caja==='auto'?eR.imp:CFG.caja==='dct'?eR.vol:eR.fly);
+  const bE=INC.caja(incE,['embrague']), bT=INC.caja(incE);
+  const sE=CFG.caja==='auto'?Math.min(.62/(bE.max.y-bE.min.y),(LONG?1.6:1.0)/(bT.max.x-bT.min.x)):(CFG.caja==='dct'?.5:.62)/(bE.max.y-bE.min.y);
+  INC.colocar(incE,sE,0,0,aE,[0,YC,ZM]);
+  let bc=INC.cajaCoche(incE,['embrague']); mover(incE,.2-bc.min.x); bc=INC.cajaCoche(incE,['embrague']);
+  R.xE=bc.max.x;
+  const kR=incK.sub.R;
+  if(incK!==incE){
+    const aK=INC.punto(incK, CFG.caja==='dct'?kR.pm:kR.prim);
+    let sK, rx=0; const b=INC.caja(incK), largo=b.max.x-b.min.x;
+    if(!LONG){ const bK=INC.punto(incK, CFG.caja==='dct'?kR.dif.caja:kR.cor), my=bK.y-aK.y, mz=bK.z-aK.z, ty=-YC, tz=ZF-ZM;
+      sK=Math.min(Math.hypot(ty,tz)/Math.hypot(my,mz),(1.1-R.xE)/largo); rx=Math.atan2(tz,ty)-Math.atan2(mz,my); }
+    else sK=Math.min(.9/(b.max.y-b.min.y),1.2/largo);
+    INC.colocar(incK,sK,rx,0,aK,[0,YC,ZM]);
+    const bk=INC.cajaCoche(incK); mover(incK,R.xE-.04-bk.min.x);
+    if(!LONG){ const pd=INC.aCoche(incK,INC.punto(incK,CFG.caja==='dct'?kR.dif.caja:kR.cor)); R.xDif=pd.x; R.yDif=pd.y; R.zDif=pd.z; }
+  }
+  const bK=INC.cajaCoche(incK); R.xFin=bK.max.x;
+  if(window.DEPURAR) console.log('CAJA', JSON.stringify({sE, xE:R.xE, bK:[bK.min,bK.max], xDif:R.xDif}));
+  // Salida de la caja: árbol de transmisión (longitudinal) o diferencial delantero propio (automática transversal)
+  const salida=CFG.caja==='dct'?kR.sec:CFG.caja==='auto'?kR.sal:kR.sec;
+  R.salidaP=INC.aCoche(incK,INC.punto(incK,salida));
+  if(!LONG && CFG.caja==='auto'){
+    const xG=Math.min(R.xFin-.06,.78); R.xDif=xG; R.yDif=0; R.zDif=ZF;
+    R.salG=pos(gK,[xG,YC,ZM]); R.salGM=G.mat('caja',0xb8c0c4);
+    add('caja',R.salG,ENG.gearGeo(12,.0167,.06,.02),R.salGM,[0,0,0],[0,Math.PI/2,0]);
+    const dP=pos(gK,[xG,0,ZF]); R.dif=TRN.diferencial(a,'caja',dP,.7); R.corM=G.mat('caja',0xb8c0c4);
+    add('caja',R.dif.caja,ENG.gearGeo(30,.0167,.06,.15),R.corM,[0,0,0],[0,Math.PI/2,0]);
+  }
 
-  /* Caja de cambios con el diferencial dentro */
-  const gK=piece('caja',[1.5,1.0,2.4]);
-  const XK=.78;
-  const bK=new THREE.BoxGeometry(.72,.98,.78); glass('caja',gK,bK,[XK,.32,2.22]); edges(gK,bK,[XK,.32,2.22]);
-  R.prim=pos(gK,[0,YC,ZM]); R.primM=G.mat('caja',0x9aa4aa);
-  add('caja',R.prim,cil(.03,.72,10),R.primM,[XK-.06,0,0],AX);
-  [[.55,22],[.7,17],[.84,13]].forEach(([x,z])=>add('caja',R.prim,ENG.gearGeo(z,.018,.06,.02),R.primM,[x,0,0],[0,Math.PI/2,0]));
-  // secundario con el piñón de ataque
-  R.sec=pos(gK,[0,.2,2.42]); R.secM=G.mat('caja',0xb8c0c4);
-  add('caja',R.sec,cil(.03,.6,10),R.secM,[XK,0,0],AX);
-  add('caja',R.sec,ENG.gearGeo(12,.016,.07,.02),R.secM,[.5,0,0],[0,Math.PI/2,0]);
-  // diferencial con corona
-  const dP=pos(gK,[.62,0,ZF]);
-  R.dif=TRN.diferencial(a,'caja',dP,.75);
-  R.corM=G.mat('caja',0xb8c0c4);
-  add('caja',R.dif.caja,ENG.gearGeo(36,.016,.06,.15),R.corM,[-.12,0,0],[0,Math.PI/2,0]);
-  add('caja',gK,new THREE.BoxGeometry(.08,.3,.06),dark,[XK+.1,.95,2.0]);
+  /* Grupo (diferencial con corona y piñón de ataque), como en el taller de la transmisión 4x4 */
+  R.GR=3.9;
+  const grupo=(id,g,x,z,dir,carcasa)=>{
+    const o={};
+    if(carcasa){const sg=new THREE.SphereGeometry(.36,22,14); sg.scale(1,.95,.85); glass(id,g,sg,[x,0,z]); edges(g,sg,[x,0,z],null,.25);
+      glass(id,g,cil(.11,.28,18),[x,0,z+dir*.48],[Math.PI/2,0,0]);}
+    const tp=TRN.entre(g,[x,0,z+dir*.2],[x,0,z+dir*.62]); o.pin=tp.spin; o.pinM=G.mat(id,0xb8c0c4);
+    TRN.pinon(a,id,tp.spin,.06,.09,.11,10,o.pinM);
+    add(id,tp.spin,cil(.12,.04,24),dark,[.42,0,0],AX);
+    const dP=pos(g,[x,0,z]); o.dif=TRN.diferencial(a,id,dP,.9); o.corM=G.mat(id,0xb8c0c4);
+    TRN.corona(a,id,pos(o.dif.caja,[.13,0,0]),.2,.31,39,o.corM,1);
+    return o;
+  };
+  const arbol=(id,g,p1,p2,lista,mat)=>{const e=TRN.entre(g,p1,p2); lista.push(e.spin);
+    add(id,e.spin,cil(.045,e.len-.3,14),mat,[e.len/2,0,0],AX);
+    TRN.cruceta(a,id,pos(e.spin,[.08,0,0]),steel,dark); TRN.cruceta(a,id,pos(e.spin,[e.len-.08,0,0]),steel,dark); return e;};
 
-  /* Palieres: del diferencial a cada mangueta, con sus juntas y fuelles */
-  const gP=piece('palieres',[0,-.2,1.2]);
-  R.palM={i:G.mat('palieres',0x9aa4aa),d:G.mat('palieres',0x9aa4aa)};
-  [['i','fi',.78],['d','fd',.46]].forEach(([l,k,x0])=>{const s=L('palieres',gP,SG[l],.5), sg=SG[l];
-    const sp=pos(s,[0,0,ZF]); R.spin[k].push(sp);
-    const x1=sg*(XP-.18), len=Math.abs(x1-x0);
-    add('palieres',sp,cil(.04,len,10),R.palM[l],[(x0+x1)/2,0,0],AX);
-    add('palieres',sp,cil(.1,.14,18),dark,[x0+sg*.07,0,0],AX);
-    TRN.fuelle(a,'palieres',sp,sg>0?x0+.14:x0-.32,.18,sg>0?.09:.04,sg>0?.04:.09,rub);
-    TRN.fuelle(a,'palieres',sp,sg>0?x1-.2:x1+.02,.18,sg>0?.04:.1,sg>0?.1:.04,rub);
-    if(l==='d') add('palieres',sp,ring(.05,.1,.07,20),steel,[-.1,0,0],AX);
-    const pv=piv(s,l); R.spin[k].push(pos(pv,[0,0,0]));
-    const b=new THREE.SphereGeometry(.11,16,12); add('palieres',R.spin[k][R.spin[k].length-1],b,dark,[sg*.02,0,0]);});
+  /* Palieres delanteros (tracción delantera y 4x4), con el grupo delantero propio en el 4x4 */
+  R.pal={i:[],d:[]};
+  if(CFG.trac==='4x4'){ R.xDif=.34; R.yDif=0; R.zDif=ZF; }
+  if(CFG.trac!=='tras'){
+    const gP=piece('palieres',LONG?[0,-.1,1.6]:[0,-.2,1.2]);
+    R.palM={i:G.mat('palieres',0x9aa4aa),d:G.mat('palieres',0x9aa4aa)};
+    [['i',R.xDif+.16],['d',R.xDif-.16]].forEach(([l,x0])=>{const s=L('palieres',gP,SG[l],.5), sg=SG[l];
+      // del planetario (donde quede el diferencial) a la rueda, con su ángulo
+      const x1=sg*(XP-.18), e=TRN.entre(s,[x0,R.yDif,R.zDif],[x1,0,ZF]), sp=e.spin, len=e.len; R.pal[l].push(sp);
+      add('palieres',sp,cil(.04,len,10),R.palM[l],[len/2,0,0],AX);
+      add('palieres',sp,cil(.1,.14,18),dark,[.07,0,0],AX);
+      TRN.fuelle(a,'palieres',sp,.14,.18,.09,.04,rub);
+      TRN.fuelle(a,'palieres',sp,len-.2,.18,.04,.1,rub);
+      const pv=piv(s,l), ext=pos(pv,[0,0,0]); R.pal[l].push(ext);
+      add('palieres',ext,new THREE.SphereGeometry(.11,16,12),dark,[sg*.02,0,0]);});
+    if(CFG.trac==='4x4') R.difD=grupo('palieres',gP,R.xDif,ZF,-1,true);
+  }
+
+  /* Árbol de transmisión, transferencia y puente trasero (propulsión trasera y 4x4) */
+  if(LONG){
+    const sp=R.salidaP, x0=sp.z-ZM, y0=sp.y, z0=ZL-R.xFin-.02;
+    let zA=z0;
+    if(CFG.trac==='4x4'){
+      const gTf=piece('transfer',[-2.2,.9,-.6]);
+      const bx=new THREE.BoxGeometry(.5,.62,.5); glass('transfer',gTf,bx,[x0+.1,y0-.18,z0-.25]); edges(gTf,bx,[x0+.1,y0-.18,z0-.25],null,.4);
+      R.tfM=G.mat('transfer',0xb8c0c4);
+      R.tf1=pos(gTf,[x0,y0,z0-.25]); add('transfer',R.tf1,ENG.gearGeo(20,.012,.07,.03),R.tfM,[0,0,0],[0,Math.PI/2,Math.PI/2]);
+      R.tf2=pos(gTf,[R.xDif,y0-.42,z0-.25]); add('transfer',R.tf2,ENG.gearGeo(20,.012,.07,.03),R.tfM,[0,0,0],[0,Math.PI/2,Math.PI/2]);
+      add('transfer',gTf,new THREE.BoxGeometry(.03,.5,.13),M(0x6e787e,.7,.4),[(x0+R.xDif)/2,y0-.21,z0-.25],[0,0,Math.atan2(R.xDif-x0,.42)]);
+      R.mangT=pos(gTf,[x0,y0,z0-.1]); add('transfer',R.mangT,cil(.07,.08,16),M(0xd9a441,.6,.35),[0,0,0],[Math.PI/2,0,0]);
+      zA=z0-.5;
+      const gAD=piece('cardanDel',[1.6,.2,1.0]); R.arbD=[]; R.arbDM=G.mat('cardanDel',0x9aa4aa);
+      arbol('cardanDel',gAD,[R.xDif,y0-.42,z0-.22],[R.xDif,0,ZF-.64],R.arbD,R.arbDM);
+    }
+    const gA=piece('cardan',[2.4,.4,-.8]); R.arbT=[]; R.arbM=G.mat('cardan',0x9aa4aa);
+    arbol('cardan',gA,[x0,y0,zA],[0,0,ZR+.64],R.arbT,R.arbM);
+    const gPT=piece('puente',[0,1.0,-3.0]);
+    R.difT=grupo('puente',gPT,0,ZR,1,true);
+    R.semi={i:[],d:[]};
+    [['i',1],['d',-1]].forEach(([l,k])=>{glass('puente',gPT,cil(.09,1.0,18),[k*.75,0,ZR],AX);
+      const g=pos(gPT,[0,0,ZR]); R.semi[l].push(g); add('puente',g,cil(.035,1.1,10),steel,[k*.68,0,0],AX);
+      add('puente',g,cil(.13,.05,22),dark,[k*1.22,0,0],AX);});
+  }
 
   /* Suspensión delantera McPherson */
   const gSD=piece('suspDel',[0,.6,0]);
@@ -1023,6 +2874,20 @@ construir(a){
   [0,2.1,-2.1].forEach(t=>add('direccion',R.volante,new THREE.BoxGeometry(.03,.3,.05),vm,[0,Math.cos(t)*.15,Math.sin(t)*.15],[t,0,0]));
   add('direccion',R.volante,new THREE.BoxGeometry(.04,.06,.06),M(0xff8a1f,.3,.5),[0,.3,0]);
   R.brazo={i:null,d:null};
+  // Asistencia: motor eléctrico en la columna, o bomba hidráulica movida por el motor con su depósito
+  R.asisM=M(0x5fd3e6,.5,.4); a.pieces.direccion.mats.add(R.asisM);
+  if(CFG.dir==='hidr'){
+    const pB=aT([XM-.55,.55,ZM+.42]), pD=aT([XM-.75,1.15,ZM+.3]);
+    add('direccion',gD,cil(.1,.16,18),R.asisM,pB,LONG?[0,0,0]:AX);
+    add('direccion',gD,cil(.09,.2,16),M(0xe8e0c8,.1,.6,{transparent:true,opacity:.8}),pD);
+    tubo('direccion',gD,[pD,[pD[0]*.6+pB[0]*.4,(pD[1]+pB[1])/2,pD[2]],pB],.022,rub,12);
+    tubo('direccion',gD,[pB,[pB[0]*.5+.3,.1,(pB[2]+ZK)/2],[.45,YK+.08,ZK]],.022,rub,24);
+    tubo('direccion',gD,[[.35,YK+.08,ZK],[.1,.25,(pD[2]+ZK)/2],pD],.02,rub,24);
+    add('direccion',gD,new THREE.BoxGeometry(.16,.14,.14),R.asisM,[.5,YK,ZK]);
+  } else {
+    add('direccion',gD,cil(.075,.2,16),R.asisM,[.8,.92,.95],AX);
+    add('direccion',gD,new THREE.BoxGeometry(.12,.14,.16),M(0x2b3238,.3,.6),[.68,.94,.95]);
+  }
 
   /* Frenos delanteros: disco y pinza en cada mangueta */
   const gFD=piece('frenosDel',[0,.3,0]);
@@ -1036,7 +2901,7 @@ construir(a){
 
   /* Eje trasero torsional con muelles y amortiguadores */
   const gT=piece('suspTras',[0,-.1,-2.6]);
-  add('suspTras',gT,new THREE.BoxGeometry(2.2,.14,.12),cM,[0,-.02,ZR+.35]);
+  if(!LONG) add('suspTras',gT,new THREE.BoxGeometry(2.2,.14,.12),cM,[0,-.02,ZR+.35]);
   ['i','d'].forEach(l=>{const sg=SG[l], s=L('suspTras',gT,sg,.8);
     barra('suspTras',s,[sg*1.05,.05,ZR+1.05],[sg*1.2,0,ZR],.06,cM);
     add('suspTras',s,new THREE.BoxGeometry(.16,.16,.16),rub,[sg*1.05,.05,ZR+1.05]);
@@ -1049,10 +2914,16 @@ construir(a){
   R.tamM=M(0x7c868c,.7,.45);
   ['i','d'].forEach(l=>{const sg=SG[l], s=L('frenosTras',gFT,sg,1.0), k=l==='i'?'ti':'td';
     const sp=pos(s,[sg*XP,0,ZR]); R.spin[k].push(sp);
-    add('frenosTras',sp,cil(.27,.16,28),R.tamM,[sg*.2,0,0],AX);
-    add('frenosTras',sp,cil(.1,.18,16),dark,[sg*.24,0,0],AX);
-    for(let j=0;j<6;j++){const t=j/6*Math.PI*2; add('frenosTras',sp,new THREE.BoxGeometry(.13,.03,.03),dark,[sg*.2,Math.cos(t)*.27,Math.sin(t)*.27],[t,0,0]);}
-    add('frenosTras',s,cil(.28,.03,28),cM,[sg*(XP+.1),0,ZR],AX);});
+    if(CFG.fren==='disco'){
+      add('frenosTras',sp,ring(.08,.26,.03,40),R.discM,[sg*.22,0,0],AX);
+      const pz=pos(s,[sg*(XP+.22),0,ZR]); pz.rotation.x=1.0;
+      add('frenosTras',pz,new THREE.BoxGeometry(.16,.11,.18),M(0xd23a2a,.5,.45),[0,.24,0]);
+    } else {
+      add('frenosTras',sp,cil(.27,.16,28),R.tamM,[sg*.2,0,0],AX);
+      add('frenosTras',sp,cil(.1,.18,16),dark,[sg*.24,0,0],AX);
+      for(let j=0;j<6;j++){const t=j/6*Math.PI*2; add('frenosTras',sp,new THREE.BoxGeometry(.13,.03,.03),dark,[sg*.2,Math.cos(t)*.27,Math.sin(t)*.27],[t,0,0]);}
+      add('frenosTras',s,cil(.28,.03,28),cM,[sg*(XP+.1),0,ZR],AX);
+    }});
 
   /* Circuito de frenos: pedal, servofreno, bomba, ABS y tuberías */
   const gCF=piece('circuitoFreno',[0,1.9,-.6]);
@@ -1073,15 +2944,16 @@ construir(a){
   /* Escape */
   const gX=piece('escape',[-2.1,-.1,-.9]);
   const exM=M(0x8a7f72,.6,.5);
-  tubo('escape',gX,[[-.38,.85,ZM+.38],[-.38,.35,ZM+.55],[-.32,-.22,ZM+.45],[-.25,-.3,1.5],[-.45,-.32,.4],[-.62,-.3,-.6],[-.62,-.3,-2.2],[-.62,-.28,-3.55]],.045,exM,80);
-  add('escape',gX,cil(.13,.5,20),exM,[-.27,-.3,1.25],[Math.PI/2,0,0]);
+  if(LONG) tubo('escape',gX,[[-.38,.85,2.3],[-.5,.4,2.2],[-.55,-.2,1.9],[-.55,-.3,1.2],[-.6,-.3,.4],[-.62,-.3,-.6],[-.62,-.3,-2.2],[-.62,-.28,-3.55]],.045,exM,80);
+  else tubo('escape',gX,[[-.38,.85,ZM+.38],[-.38,.35,ZM+.55],[-.32,-.22,ZM+.45],[-.25,-.3,1.5],[-.45,-.32,.4],[-.62,-.3,-.6],[-.62,-.3,-2.2],[-.62,-.28,-3.55]],.045,exM,80);
+  add('escape',gX,cil(.13,.5,20),exM,LONG?[-.56,-.3,1.0]:[-.27,-.3,1.25],[Math.PI/2,0,0]);
   add('escape',gX,new THREE.BoxGeometry(.32,.18,.5),exM,[-.55,-.3,-.2]);
   const sil=new THREE.CylinderGeometry(.22,.22,.75,24); sil.scale(1.4,1,.65); sil.rotateX(Math.PI/2);
   add('escape',gX,sil,exM,[-.62,-.26,-2.85]);
 
   /* Depósito de combustible */
   const gDp=piece('deposito',[2.0,-.1,-.9]);
-  const dg=new THREE.BoxGeometry(1.3,.34,.7); add('deposito',gDp,dg,M(0x2b3238,.1,.7),[.32,.02,-1.15]);
+  const dg=new THREE.BoxGeometry(LONG?.78:1.3,.34,.7); add('deposito',gDp,dg,M(0x2b3238,.1,.7),[LONG?.56:.32,.02,-1.15]);
   add('deposito',gDp,cil(.06,.22,12),M(0x2b3238,.1,.7),[.95,.25,-1.35]);
   tubo('deposito',gDp,[[.95,.3,-1.35],[1.3,.55,-1.7],[1.62,.8,-1.75]],.035,rub,16);
   add('deposito',gDp,cil(.09,.06,16),M(0x9ad06a,.3,.5),[.2,.22,-1.15]);
@@ -1100,69 +2972,120 @@ construir(a){
     const r2=pos(s,[sg*XP,0,ZR]); R.spin[l==='i'?'ti':'td'].push(r2);
     TRN.rueda(a,'ruedas',pos(r2,[sg*.34,0,0]),.5,.36,sg);});
 
-  a.tr={thr:.3,steer:0,s:0,v:0,rpm:800,on:true,marcha:'N',emb:false,freno:false,patina:false,acc:0,rp:0,
-        th:{fi:0,fd:0,ti:0,td:0,c:0,m:0,p:0,cz:0}};
+  // Estado de la conducción: el de la caja elegida (la pilotada y la automática traen su propia simulación)
+  const base={thr:.3,steer:0,s:0,v:0,rpm:800,on:true,freno:false,acc:0,rp:0,modo4:'2H'};
+  if(CFG.caja==='dct'){ a.tr=Object.assign(incK.sub.dc,base); }
+  else if(CFG.caja==='auto'){ a.tr=Object.assign(incK.sub.at,base); }
+  else a.tr=Object.assign(base,{marcha:'N',emb:false,patina:false});
+  R.th={fi:0,fd:0,ti:0,td:0,c:0,m:0,cd:0,cf:0}; R.suelo={};
+  R.k4=()=>CFG.trac==='4x4'&&a.tr.modo4==='4L'?2.6:1;
 },
 
 mandos(a,dock){
-  const t=a.tr, REL=TALLER_REL;
-  const gear=id=>({id,label:id==='N'?'N':id+'ª',grupo:'marcha',
-    antes:()=>{ if(!t.emb){ a.toast('Pisa el embrague para cambiar de marcha.',true); return false; } },
-    toast:()=>id==='N'?'Punto muerto':'Metida la '+id+'ª: suelta el embrague poco a poco'});
-  TRN.mandos(a,dock,[
-    {id:'emb',label:'Embrague pisado',antes:v=>{
-      if(v){ if(!t.on){ t.on=true; t.rpm=800; t.arr=true; } return; }
-      const r=REL[t.marcha]||0, rr=TRN.rpmDe(t.v)*r;
-      if(r && rr>6500){ a.toast('En '+t.marcha+'ª a '+Math.round(t.v)+' km/h el motor pasaría de 6500 rpm: mete una marcha más larga.',true); return false; }
-    },toast:v=>{ if(v && t.arr){ t.arr=false; return 'Embrague pisado: el motor arranca de nuevo'; } return v?'Embrague pisado: el motor queda separado de la caja':'Embrague suelto'; }},
-    gear('N'),gear('1'),gear('2'),gear('3'),gear('4'),gear('5'),
-    {id:'freno',label:'Freno pisado',toast:v=>v?'Frenando':'Freno suelto'}
-  ]);
+  const t=a.tr, R=a.R, CFG=R.cfg, REL=TALLER_REL;
+  let bot=[];
+  if(CFG.caja==='manual'){
+    const gear=id=>({id,label:id==='N'?'N':id+'ª',grupo:'marcha',
+      antes:()=>{ if(!t.emb){ a.toast('Pisa el embrague para cambiar de marcha.',true); return false; } },
+      toast:()=>id==='N'?'Punto muerto':'Metida la '+id+'ª: suelta el embrague poco a poco'});
+    bot=[{id:'emb',label:'Embrague pisado',antes:v=>{
+        if(v){ if(!t.on){ t.on=true; t.rpm=800; t.arr=true; } return; }
+        const r=(REL[t.marcha]||0)*R.k4(), rr=TRN.rpmDe(t.v)*r;
+        if(r && rr>6500){ a.toast('En '+t.marcha+'ª a '+Math.round(t.v)+' km/h el motor pasaría de 6500 rpm: mete una marcha más larga.',true); return false; }
+      },toast:v=>{ if(v && t.arr){ t.arr=false; return 'Embrague pisado: el motor arranca de nuevo'; } return v?'Embrague pisado: el motor queda separado de la caja':'Embrague suelto'; }},
+      gear('N'),gear('1'),gear('2'),gear('3'),gear('4'),gear('5')];
+  } else if(CFG.caja==='dct'){
+    const pedir=d=>{ if(t.sel!=='D'){ a.toast('Pon primero la D.',true); return false; } if(t.sh) return false;
+      const n=t.g+d; if(n<1||n>8) return false;
+      if(d<0 && DCT.rpmEje(t.v*R.k4(),n)>6300){ a.toast('La mecatrónica no baja a '+n+'.ª: el motor pasaría de 6300 rpm.',true); return false; }
+      t.man=true; DCT.cambiar(t,n); a.toast('Modo manual: '+n+'.ª (pulsa D para volver al automático)'); return false; };
+    bot=[{id:'R',grupo:'sel',label:'R',antes:()=>{ if(t.sel==='D'&&t.v>2){ a.toast('Para el coche antes de meter la R.',true); return false; } t.g='R'; t.pre=1; t.man=false; t.sh=null; },toast:()=>'R: la marcha atrás va en el eje par, con K2'},
+      {id:'N',grupo:'sel',label:'N',antes:()=>{ t.man=false; t.sh=null; },toast:()=>'Punto muerto: los dos embragues abiertos'},
+      {id:'D',grupo:'sel',label:'D',repite:true,antes:()=>{ if(t.sel==='D'){ if(t.man){ t.man=false; a.toast('Vuelve al modo automático'); } return false; }
+        if(t.sel==='R'&&t.v>2){ a.toast('Para el coche antes de pasar de R a D.',true); return false; } t.g=1; t.pre=2; t.man=false; t.sh=null; },toast:()=>'D: 1.ª en el eje impar y 2.ª preseleccionada en el par'},
+      {id:'menos',label:'−',antes:()=>pedir(-1)},{id:'mas',label:'+',antes:()=>pedir(1)}];
+  } else {
+    bot=['P','R','N','D'].map(sl=>({id:sl,grupo:'sel',label:sl,antes:()=>{
+      if((sl==='P'||sl==='R'||(t.sel==='R'&&sl==='D')) && t.v>3){ a.toast(sl==='P'?'La P no entra en marcha: el trinquete saltaría. Para el coche.':'Para el coche antes de cambiar de sentido.',true); return false; }
+      t.sh=null; if(sl==='D') t.g=1; },
+      toast:()=>({P:'P: trinquete de aparcamiento metido',R:'R: marcha atrás',N:'N: la salida queda libre',D:'D: la caja cambia sola'}[sl])}));
+  }
+  if(CFG.trac==='4x4'){
+    const chk=id=>{ if((id==='4L'||t.modo4==='4L') && t.v>3){ a.toast('Para el coche para meter o sacar la 4L',true); return false; } };
+    bot=bot.concat([{id:'2H',grupo:'modo4',label:'2H',antes:chk,toast:()=>'2H: solo empuja el eje trasero'},
+      {id:'4H',grupo:'modo4',label:'4H',antes:chk,toast:()=>'4H: los dos ejes unidos, solo en firme deslizante'},
+      {id:'4L',grupo:'modo4',label:'4L',antes:chk,toast:()=>'4L: reductora ×2,6 y los dos ejes unidos'}]);
+  }
+  bot.push({id:'freno',label:'Freno pisado',toast:v=>v?'Frenando':'Freno suelto'});
+  TRN.mandos(a,dock,bot);
 },
 
 animar(a,dt,now){
-  const R=a.R, t=a.tr, est=a.estado, th=t.th, REL=TALLER_REL;
+  const R=a.R, t=a.tr, est=a.estado, th=R.th, CFG=R.cfg, REL=TALLER_REL, K4=R.k4();
   const d=dt*est.omega;
-  const r=REL[t.marcha]||0, wr=TRN.rpmDe(t.v);
-  const unido=r>0 && !t.emb && t.on;
-  let acc=0; t.patina=false;
-  if(unido){
-    const rw=wr*r;
-    if(rw<850){
-      if(t.marcha==='1' && t.thr>=.12){ t.patina=true; t.rpm+=(1000+t.thr*1800-t.rpm)*Math.min(1,dt*4); acc=t.thr*r*1.3; }
-      else if(est.omega>.5){ t.on=false; a.toast(t.freno?'Motor calado: al frenar hasta parar hay que pisar el embrague.':t.marcha==='1'?'Motor calado: en primera hay que acelerar un poco al soltar el embrague.':'Motor calado: a esta velocidad la '+t.marcha+'ª es demasiado larga y el motor baja de 850 rpm. Pisa el embrague para arrancar y mete una marcha más corta.',true); }
+  let unido=false, marcha='', embr='', embK='';
+  /* ---------- Motor, embrague y caja ---------- */
+  if(CFG.caja==='manual'){
+    const r=(REL[t.marcha]||0)*K4, wr=TRN.rpmDe(t.v);
+    unido=r>0 && !t.emb && t.on;
+    let acc=0; t.patina=false;
+    if(unido){
+      const rw=wr*r;
+      if(rw<850){
+        if(t.marcha==='1' && t.thr>=.12){ t.patina=true; t.rpm+=(1000+t.thr*1800-t.rpm)*Math.min(1,dt*4); acc=t.thr*r*1.3; }
+        else if(est.omega>.5){ t.on=false; a.toast(t.freno?'Motor calado: al frenar hasta parar hay que pisar el embrague.':t.marcha==='1'?'Motor calado: en primera hay que acelerar un poco al soltar el embrague.':'Motor calado: a esta velocidad la '+t.marcha+'ª es demasiado larga y el motor baja de 850 rpm. Pisa el embrague para arrancar y mete una marcha más corta.',true); }
+      } else { t.rpm=rw; const par=rw>6200?0:(rw<1500?.75:1); acc=t.thr*r*1.3*par-(t.thr<.05?r*.035*rw/1000:0); }
+    } else t.rpm+=((t.on?800+t.thr*5400:0)-t.rpm)*Math.min(1,dt*(t.on?4:2));
+    const roz=t.v>0?.25+.00045*t.v*t.v:0, fr=t.freno?30:0;
+    t.acc=acc-roz-(t.v>0?fr:0); t.v=Math.max(0,t.v+t.acc*d);
+    const c=TRN.rpmDe(t.v)*(REL[t.marcha]||0)*K4/((REL[t.marcha]||1));   // giro del secundario (rpm de rueda × grupo)
+    t.rp=r>0?(unido||t.patina?TRN.rpmDe(t.v)*r:(t.emb?t.rp*Math.max(0,1-dt*1.4):t.rpm)):(t.emb||!t.on?t.rp*Math.max(0,1-dt*1.4):t.rpm);
+    // los talleres incrustados giran con el régimen del motor y del primario
+    const sE=R.incE.sub, sK=R.incK.sub;
+    sE.estado.omega=(t.on?t.rpm:0)/1500*est.omega; sE.emb.pedalT=t.emb?1:0; INC.animar(R.incE,dt,now);
+    sK.estado.omega=Math.abs(t.rp)/1500*est.omega;
+    if(R.marchaK!==t.marcha){ R.marchaK=t.marcha; sK.R.cambio.pedir(t.marcha); }
+    INC.animar(R.incK,dt,now);
+    marcha=t.marcha==='N'?'Punto muerto':t.marcha+'ª'; embr=t.emb?'Pisado':t.patina?'Patinando':'Suelto'; embK=t.patina?'warn':t.emb?'cool':'';
+  } else {
+    // pilotada y automática: su propia simulación, con la velocidad que ve la caja (×2,6 en 4L)
+    t.v*=K4;
+    if(CFG.caja==='dct'){
+      INC.animar(R.incK,dt,now);
+      const paso=DCT.paso; DCT.paso=()=>dt*est.omega*(t.lenta?.2:1); try{ INC.animar(R.incE,dt,now); } finally { DCT.paso=paso; }
+      const nom=g=>g==='R'?'R':g+'.ª';
+      marcha=t.sel==='N'?'N':(t.sh?nom(t.sh.de)+' → '+nom(t.sh.a):'D · '+nom(t.g)+(t.man?' (M)':'')); if(t.sel==='R') marcha='R';
+      embr=t.p1>t.p2?'K1 '+Math.round(t.p1*100)+' %':'K2 '+Math.round(t.p2*100)+' %'; embK=(t.p1>.05&&t.p1<.95)||(t.p2>.05&&t.p2<.95)?'warn':'ok';
+      unido=t.sel!=='N' && (t.p1>.5||t.p2>.5);
     } else {
-      t.rpm=rw;
-      const par=rw>6200?0:(rw<1500?.75:1);
-      acc=t.thr*r*1.3*par - (t.thr<.05?r*.035*rw/1000:0);
+      INC.animar(R.incK,dt,now);
+      marcha=t.sel==='D'?(t.sh?t.sh.de+'.ª → '+t.sh.a+'.ª':'D · '+t.g+'.ª'):t.sel;
+      embr=t.lock>.5?'Anulado':((t.sel==='D'||t.sel==='R')?'Desliza '+Math.round(Math.max(0,1-(t.rpm>1?t.wt/t.rpm:0))*100)+' %':'Libre'); embK=t.lock>.5?'ok':'';
+      unido=t.sel==='D'||t.sel==='R';
     }
-  } else t.rpm+=((t.on?800+t.thr*5400:0)-t.rpm)*Math.min(1,dt*(t.on?4:2));
-  const roz=t.v>0?.25+.00045*t.v*t.v:0, fr=t.freno?30:0;
-  t.acc=acc-roz-(t.v>0?fr:0);
-  t.v=Math.max(0,t.v+t.acc*d);
+    t.v/=K4;
+  }
+  /* ---------- Ruedas, suelo y dirección ---------- */
   t.s+=(t.steer-t.s)*Math.min(1,dt*4);
-  const w=TRN.cinem(t.v,t.s);
-  ['fi','fd','ti','td'].forEach(k=>{th[k]+=TRN.rad(w[k])*d; R.spin[k].forEach(g=>g.rotation.x=th[k]);});
+  const w=TRN.cinem(t.v,t.s), atras=t.sel==='R'||t.marcha==='R';
+  ['fi','fd','ti','td'].forEach(k=>{th[k]+=TRN.rad(w[k])*d*(atras?-1:1); R.spin[k].forEach(g=>g.rotation.x=th[k]);});
   R.piv.i.forEach(g=>g.rotation.y=w.ai); R.piv.d.forEach(g=>g.rotation.y=w.ad);
-  // el suelo pasa por debajo: el coche rueda (1 unidad del dibujo = 0,62 m)
-  const ds=TRN.rad((w.ti+w.td)/2)*d*.5;
-  if(ds>0){ R.yaw=(R.yaw||0)+(isFinite(w.Rc)?ds/(w.Rc/.62)*Math.sign(t.s):0);
-    const g=a.grid, cy=Math.cos(R.yaw), sy=Math.sin(R.yaw);
-    // avance del suelo en sus propios ejes, recortado a una cuadrícula para que no se acabe nunca
-    R.lx=(R.lx||0)+ds*sy; R.lz=(R.lz||0)-ds*cy;
-    R.lx=((R.lx%1)+1)%1; R.lz=((R.lz%1)+1)%1;
-    g.rotation.y=R.yaw; g.position.x=R.lx*cy+R.lz*sy; g.position.z=-R.lx*sy+R.lz*cy; }
-  // diferencial y caja
-  const c=(w.fi+w.fd)/2; th.c+=TRN.rad(c)*d;
-  R.dif.caja.rotation.x=th.c; R.dif.pl.i.rotation.x=th.fi; R.dif.pl.d.rotation.x=th.fd;
-  const sat=(th.fi-th.fd)/2*1.6; R.dif.sats.forEach((g,j)=>g.rotation.y=j?sat:-sat);
-  R.sec.rotation.x=-th.c*3;
-  t.rp=r>0?c*r:(t.emb||!t.on?t.rp*Math.max(0,1-dt*1.4):t.rpm);
-  th.p+=TRN.rad(t.rp)*d*.5; R.prim.rotation.x=th.p;
-  // motor y embrague
+  TRN.suelo(a,R.suelo,w,d*(atras?-1:1),t.s);
+  // grupos y árboles de transmisión
+  const x4=CFG.trac==='4x4' && t.modo4!=='2H';
+  const cF=(w.fi+w.fd)/2, cT=(w.ti+w.td)/2;
+  if(R.dif){ th.c+=TRN.rad(cF)*d; R.dif.caja.rotation.x=th.c; R.dif.pl.i.rotation.x=th.fi; R.dif.pl.d.rotation.x=th.fd;
+    const sat=(th.fi-th.fd)/2*1.6; R.dif.sats.forEach((g,j)=>g.rotation.y=j?sat:-sat);
+    if(R.salG) R.salG.rotation.x=-th.c*2.5; }
+  if(R.pal) ['i','d'].forEach(l=>R.pal[l].forEach(g=>g.rotation.x=(CFG.trac==='4x4'&&!x4)?0:th[l==='i'?'fi':'fd']));
+  if(R.difT){ th.cd+=TRN.rad(cT*R.GR)*d; R.arbT.forEach(g=>g.rotation.x=th.cd); R.difT.pin.rotation.x=th.cd;
+    R.difT.dif.caja.rotation.x=th.cd/R.GR; R.difT.dif.pl.i.rotation.x=th.ti; R.difT.dif.pl.d.rotation.x=th.td;
+    const st=(th.ti-th.td)/2*1.6; R.difT.dif.sats.forEach((g,j)=>g.rotation.y=j?st:-st); R.semi.i.forEach(g=>g.rotation.x=th.ti); R.semi.d.forEach(g=>g.rotation.x=th.td); }
+  if(R.difD){ if(x4) th.cf+=TRN.rad(cF*R.GR)*d; R.arbD.forEach(g=>g.rotation.x=th.cf); R.difD.pin.rotation.x=th.cf;
+    R.difD.dif.caja.rotation.x=th.cf/R.GR; if(x4){ R.difD.dif.pl.i.rotation.x=th.fi; R.difD.dif.pl.d.rotation.x=th.fd; } }
+  // motor
   th.m+=TRN.rad(t.rpm)*d*.5;
-  R.cig.rotation.x=th.m; R.polea.rotation.x=th.m; R.vol.rotation.x=th.m; R.maza.rotation.x=th.m;
-  R.disco.rotation.x=th.p;
+  R.cig.rotation.x=th.m; R.polea.rotation.x=th.m;
   R.pist.forEach(p=>p.g.position.y=.82+Math.cos(th.m+p.f)*.06);
   // dirección
   const sh=t.s*.17; R.crem.position.x=sh;
@@ -1174,6 +3097,9 @@ animar(a,dt,now){
     const dv=p1.clone().sub(p0), len=dv.length(), b=R.bie[l];
     b.b.position.copy(p0); b.b.quaternion.setFromUnitVectors(new THREE.Vector3(1,0,0),dv.normalize());
     b.m.scale.y=len; b.m.position.x=len/2; b.ro.position.x=len;});
+  const asist=CFG.dir==='hidr'?(t.on?Math.min(.8,.45+t.rpm/8000):0):Math.max(.3,Math.min(.85,.85-t.v/200));
+  const giroVol=Math.abs(t.steer-t.s);
+  if(R.asisM){ R.asisM.emissive.setHex(0x5fd3e6); R.asisM.emissiveIntensity=est.selected==='direccion'?.4:(CFG.dir==='hidr'?(t.on?.25:0):Math.min(.7,giroVol*6)); }
   // frenos
   R.temp+=((t.freno&&t.v>1?Math.min(1,t.v/80):0)*.5*d) - R.temp*.12*d; R.temp=Math.max(0,Math.min(1,R.temp));
   R.discM.emissive.setHex(est.selected==='frenosDel'?0xff7a10:0xff3a08); R.discM.emissiveIntensity=est.selected==='frenosDel'?.4:R.temp*1.2;
@@ -1181,27 +3107,167 @@ animar(a,dt,now){
   if(est.selected==='circuitoFreno') R.lineM.emissiveIntensity=.4;
   R.pedal.rotation.x+=((t.freno?.35:0)-R.pedal.rotation.x)*Math.min(1,dt*8);
   // la carrocería se hunde al frenar y se inclina en las curvas
-  const cab=Math.max(-.035,Math.min(.035,-t.acc*.0012)), bal=Math.max(-.035,Math.min(.035,t.s*t.v*t.v*.000004));
+  const accV=t.acc!=null?t.acc:0;
+  const cab=Math.max(-.035,Math.min(.035,-accV*.0012-(t.freno&&t.v>1?.03:0))), bal=Math.max(-.035,Math.min(.035,t.s*t.v*t.v*.000004));
   R.gC.rotation.x+=(cab-R.gC.rotation.x)*Math.min(1,dt*3); R.gC.rotation.z+=(bal-R.gC.rotation.z)*Math.min(1,dt*3);
-  SND.motor(t.rpm,t.thr,t.on&&est.omega>.3);
-  SND.tono('dif',c/60*36,Math.min(.025,t.v/100*.02)*est.omega,'triangle');
+  // sonido
+  SND.motor(t.rpm,t.thr,t.on!==false&&est.omega>.3);
+  SND.tono('dif',cF/60*36,Math.min(.025,t.v/100*.02)*est.omega,'triangle');
   SND.ruido('freno',2600,t.freno&&t.v>1?Math.min(.06,t.v/60*.05):0,6);
-  // flujo del par
+  if(CFG.dir==='hidr') SND.tono('bombaDir',t.rpm/60*9,t.on?.006+giroVol*.05:0,'sawtooth'); else SND.tono('eps',900,Math.min(.02,giroVol*.2),'square');
+  // flujo del par por el motor, los palieres y los árboles
   const f=new Set();
-  if(t.on) f.add(R.cigM), f.add(R.volM);
-  if(unido && t.thr>.04){ f.add(R.discoM); f.add(R.primM); f.add(R.secM); f.add(R.corM); f.add(R.palM.i); f.add(R.palM.d); }
+  if(t.on!==false) f.add(R.cigM);
+  if(unido && t.thr>.04){ if(R.palM){ f.add(R.palM.i); f.add(R.palM.d); } if(R.corM) f.add(R.corM); if(R.salGM) f.add(R.salGM); if(R.arbM) f.add(R.arbM); if(x4 && R.arbDM) f.add(R.arbDM); }
   R.G.update(f,now);
-  const rows=[['Velocidad',TRN.kmh(t.v),''],
-    ['Motor',t.on?TRN.fmtRpm(t.rpm):'Calado',!t.on?'bad':t.rpm>6000?'bad':t.rpm>5000?'warn':''],
-    ['Marcha',t.marcha==='N'?'Punto muerto':t.marcha+'ª',''],
-    ['Embrague',t.emb?'Pisado':t.patina?'Patinando':'Suelto',t.patina?'warn':t.emb?'cool':''],
-    ['Frenos',t.freno?'Frenando':'Sueltos',t.freno?'warn':'']];
+  const rows=[['Velocidad',TRN.kmh(t.v)+(atras?' atrás':''),''],
+    ['Motor',t.on===false?'Calado':TRN.fmtRpm(t.rpm),t.on===false?'bad':t.rpm>6000?'bad':t.rpm>5000?'warn':''],
+    [CFG.caja==='auto'?'Selector':'Marcha',marcha,''],
+    [CFG.caja==='auto'?'Convertidor':(CFG.caja==='dct'?'Doble embrague':'Embrague'),embr,embK]];
+  if(CFG.trac==='4x4') rows.push(['Tracción',t.modo4==='4L'?'4L · reductora':t.modo4,x4?'warn':'ok']);
+  rows.push(['Asistencia',asist>0?Math.round(asist*100)+' %'+(CFG.dir==='hidr'?' (bomba)':' (motor eléctrico)'):'Sin asistencia: motor parado',asist>0?'cool':'bad']);
+  rows.push(['Frenos',t.freno?'Frenando':'Sueltos',t.freno?'warn':'']);
   if(R.temp>.55) rows.push(['Discos','Muy calientes','bad']);
   return rows;
 }
 };
 /* Relación total de cada marcha (caja × grupo final) */
 window.TALLER_REL={N:0,'1':3.6*4.1,'2':2.1*4.1,'3':1.4*4.1,'4':1.05*4.1,'5':.85*4.1};
+
+/* ---------- El coche según la configuración elegida: nombres, textos, orden de montaje y averías ---------- */
+(function(){
+  const T=window.TALLER, C=window.COCHE_CFG, P=T.P, B=T.BUILD, LONG=C.trac!=='del';
+  const quitar=id=>{ delete P[id]; delete B[id]; T.ORDER=T.ORDER.filter(x=>x!==id);
+    Object.values(B).forEach(b=>{b.pre=b.pre.filter(x=>x!==id);}); T.CASES=T.CASES.filter(c=>!c.ok.includes(id)); };
+  const poner=(id,p,b,tras)=>{ P[id]=p; B[id]=b; const i=T.ORDER.indexOf(tras); T.ORDER.splice(i+1,0,id); };
+  const nombre=(id,n)=>{ P[id].name=n; if(B[id]) B[id].name=n; };
+  const TR={del:'tracción delantera',tras:'propulsión trasera','4x4':'tracción 4x4 conectable'}[C.trac];
+  const CJ={manual:'caja manual de 5 marchas',dct:'caja pilotada de doble embrague y 8 marchas',auto:'caja automática de 4 marchas'}[C.caja];
+  T.textos.intro='Tu coche: motor '+(LONG?'longitudinal':'transversal')+', '+CJ+', '+TR+', dirección '+(C.dir==='hidr'?'hidráulica':'eléctrica')+' y frenos traseros de '+(C.fren==='disco'?'disco':'tambor')+'. El embrague y la caja son los mismos modelos de sus talleres 3D. Toca cualquier pieza para ver qué hace, móntalo y después condúcelo con los mandos de abajo.';
+  if(C.caja!=='manual') T.textos.ayuda=(C.caja==='dct'?'Pon la <b>D</b> y acelera: la caja cambia sola y preselecciona la siguiente marcha. Con <b>−</b> y <b>+</b> cambias tú.':'Pon la <b>D</b> y acelera: el convertidor deja arrancar sin pedal de embrague y la caja cambia sola.')+' Pulsa <b>Despiece</b> para separar los sistemas y <b>Rayos X</b> para ver dentro de la carrocería.';
+  P.motor.fn='Motor de gasolina de cuatro cilindros, montado '+(LONG?'en línea con el coche (longitudinal), con la caja detrás':'de lado (transversal), con la caja al lado')+'. Convierte la energía del combustible en giro del cigüeñal. Con Rayos X verás subir y bajar los pistones.';
+  if(C.caja==='dct'){
+    nombre('embrague','Doble embrague');
+    P.embrague.fn='Dos embragues de discos en baño de aceite, uno dentro del otro: K1 mueve el primario macizo (marchas impares) y K2 el hueco (pares y R). Al cambiar, uno se abre mientras el otro se cierra.';
+    P.embrague.dato='No hay pedal: la mecatrónica los abre y cierra con presión de aceite. Es el mismo modelo de su taller 3D.';
+    nombre('caja','Caja pilotada de 8 marchas'+(LONG?'':' y diferencial'));
+    P.caja.fn='Caja de doble embrague: dos primarios concéntricos y un secundario. Mientras rueda en una marcha, la siguiente ya está metida en el otro eje: el cambio se hace sin cortar el empuje.';
+    P.caja.dato='La mecatrónica mueve las horquillas y los embragues. Es el mismo modelo de su taller 3D.';
+    B.caja.why='La caja se acopla al motor con sus dos primarios metidos en el doble embrague: primero el doble embrague, centrado.';
+  } else if(C.caja==='auto'){
+    nombre('embrague','Convertidor de par');
+    P.embrague.fn='Sustituye al embrague: el impulsor, unido al motor, lanza aceite contra la turbina, que mueve la caja. El estator devuelve el aceite y multiplica el par al arrancar; el embrague de anulación lo une todo a velocidad constante.';
+    P.embrague.dato='Por eso el coche no se cala al parar con una marcha puesta. Es el mismo modelo de su taller 3D.';
+    B.embrague.why='El convertidor se atornilla a la placa de arrastre del cigüeñal: tiene que estar el motor.';
+    nombre('caja','Caja automática de 4 marchas');
+    P.caja.fn='Tres trenes epicicloidales con embragues y frenos multidisco. El cuerpo de válvulas aplica en cada marcha los elementos que tocan y cambia solo según la velocidad y el acelerador.';
+    P.caja.dato='El aceite (ATF) se revisa en caliente y con el motor en marcha en muchas cajas. Es el mismo modelo de su taller 3D.';
+    B.caja.why='La caja se monta con el eje de la turbina metido en el convertidor: primero el convertidor, bien encajado en la bomba.';
+  } else {
+    P.embrague.dato='Al arrancar en primera el disco patina un momento mientras sueltas el pedal: si patina siempre, está gastado. Es el mismo modelo de su taller 3D.';
+    if(LONG){ nombre('caja','Caja de cambios de ejes paralelos'); P.caja.fn='Caja manual de tres ejes: primario, intermediario y secundario, con el secundario en línea con el primario. Reduce el giro del motor según la marcha y lo saca por detrás hacia el árbol de transmisión.'; P.caja.dato='En cuarta pasa directa, sin engranajes: relación 1:1. Es el mismo modelo de su taller 3D.'; }
+    else P.caja.dato='En primera el motor da unas 15 vueltas por cada vuelta de rueda. Es el mismo modelo de su taller 3D, la caja simplificada.';
+  }
+  if(C.trac!=='del'){
+    if(C.trac==='tras') quitar('palieres');
+    else { nombre('palieres','Grupo delantero y palieres'); P.palieres.fn='Diferencial delantero con su piñón y corona, y los palieres con junta homocinética. En 2H no reciben par; en 4H y 4L mueven las ruedas delanteras.';
+      B.palieres.why='Los palieres entran en el grupo delantero y en los bujes: hace falta la suspensión delantera.'; B.palieres.pre=['suspDel']; }
+    const cat='motor';
+    poner('puente',{name:'Puente trasero y diferencial',cat,fn:'Carcasa rígida con el grupo cónico (piñón de ataque y corona) y el diferencial, y los semiejes hasta las ruedas. Gira el movimiento 90° y lo reduce unas cuatro veces.',dato:'Su aceite es específico para grupos hipoides. Un zumbido que cambia al acelerar y al retener suele ser el piñón o sus rodamientos.'},
+      {name:'Puente trasero y diferencial',pre:['suspTras'],why:'El puente se sujeta a los muelles y brazos de la suspensión trasera: primero la suspensión.',whyOut:'El puente está sujeto a la suspensión y unido al árbol de transmisión.'},'caja');
+    poner('cardan',{name:'Árbol de transmisión',cat,fn:'Árbol con dos crucetas que lleva el giro de la salida de la caja'+(C.trac==='4x4'?' (por la transferencia)':'')+' al piñón de ataque del puente trasero.',dato:'Se equilibra de fábrica: marca su posición antes de desmontarlo. Las crucetas con holgura dan un golpe al acelerar y soltar.'},
+      {name:'Árbol de transmisión',pre:[C.trac==='4x4'?'transfer':'caja','puente'],why:'El árbol se atornilla por delante a la salida de la '+(C.trac==='4x4'?'transferencia':'caja')+' y por detrás al piñón del puente: tienen que estar los dos.',whyOut:'El árbol une la caja con el puente.'},'puente');
+    if(C.trac==='4x4'){
+      poner('transfer',{name:'Caja de transferencia',cat,fn:'Detrás de la caja de cambios. En 2H pasa el giro solo al árbol trasero; en 4H une por una cadena el árbol delantero; en 4L mete además la reductora (×2,6). No tiene diferencial central.',dato:'La 4L se mete parado y en punto muerto. El 4H solo en firme deslizante: en asfalto seco la transmisión se tensa en las curvas.'},
+        {name:'Caja de transferencia',pre:['caja'],why:'La transferencia se atornilla detrás de la caja, con su eje de entrada en la salida de la caja: primero la caja.',whyOut:'La transferencia está atornillada detrás de la caja.'},'caja');
+      poner('cardanDel',{name:'Árbol delantero',cat,fn:'Árbol corto que lleva el giro de la transferencia al grupo delantero. En 2H está parado.',dato:'Las crucetas del árbol delantero trabajan con más ángulo: revísalas en cada mantenimiento.'},
+        {name:'Árbol delantero',pre:['transfer','palieres'],why:'Une la salida delantera de la transferencia con el piñón del grupo delantero: tienen que estar los dos.',whyOut:'El árbol delantero une la transferencia con el grupo delantero.'},'cardan');
+      T.CASES.push({s:'En curvas cerradas sobre asfalto seco el coche se resiste, rechinan las ruedas y la transmisión da golpes.',ok:['transfer'],hint:'¿En qué modo va la transferencia?',ex:'Va en 4H sobre asfalto: sin diferencial central, los dos ejes giran igual y la transmisión se tensa. En firme seco se circula en 2H.'});
+    }
+    nombre('suspTras','Suspensión trasera de puente rígido');
+    P.suspTras.fn='Muelles, amortiguadores y brazos que sujetan el puente trasero. Las dos ruedas van unidas por el puente: si una sube, inclina a la otra.';
+    T.CASES.push({s:'Vibración en el piso que aumenta con la velocidad y un golpe seco al acelerar y soltar.',ok:['cardan'],hint:'Algo largo que gira bajo el coche.',ex:'Crucetas del árbol de transmisión con holgura o árbol desequilibrado. Se revisan moviéndolo con la mano.'});
+    T.CASES.push({s:'Zumbido detrás que cambia al acelerar y al retener, sobre todo a 80 km/h.',ok:['puente'],hint:'Un engranaje cónico detrás.',ex:'Piñón de ataque y corona o sus rodamientos gastados, a menudo por falta de aceite en el puente.'});
+    B.ruedas.pre=B.ruedas.pre.filter(x=>x!=='palieres').concat(['puente']);
+    T.CASES=T.CASES.filter(c=>!c.ok.includes('palieres')||C.trac==='4x4');
+  }
+  if(C.dir==='hidr'){ nombre('direccion','Dirección asistida hidráulica');
+    P.direccion.fn='Volante, columna y cremallera con un cilindro hidráulico. Una bomba movida por la correa del motor manda aceite a presión, y la válvula de la columna lo envía al lado que ayuda a girar.';
+    P.direccion.dato='Con el motor parado no hay asistencia y el volante pesa mucho. Revisa el nivel del depósito y la correa.';
+    T.CASES.push({s:'El volante está duro al aparcar y se oye un chirrido al girarlo a tope.',ok:['direccion'],hint:'¿Qué da la fuerza en esta dirección?',ex:'Falta de aceite en el depósito de la dirección o correa que patina: la bomba no da presión. Revisa fugas, nivel y correa.'});
+  } else { nombre('direccion','Dirección asistida eléctrica');
+    P.direccion.fn='Volante, columna y cremallera con un motor eléctrico en la columna. Un sensor de par mide la fuerza en el volante y la centralita ayuda más en parado que a alta velocidad.';
+    P.direccion.dato='No gasta potencia del motor cuando vas recto. Tras cambiar la batería o la cremallera, a veces hay que calibrar el sensor de ángulo.';
+    T.CASES.push({s:'Se enciende el testigo de la dirección y el volante se pone duro de repente, también en marcha.',ok:['direccion'],hint:'Una ayuda eléctrica que deja de funcionar.',ex:'Fallo del sensor de par, del motor de asistencia o de su alimentación. Se diagnostica con el equipo: la dirección sigue funcionando, pero sin ayuda.'});
+  }
+  if(C.fren==='disco'){ nombre('frenosTras','Frenos traseros de disco');
+    P.frenosTras.fn='Discos macizos con pinza flotante. Atrás frenan menos que delante porque al frenar el peso se va hacia delante.';
+    P.frenosTras.dato='Muchos llevan el freno de mano en la pinza, eléctrico o por cable: para recoger el pistón hay que usar el útil o el equipo de diagnosis.';
+    B.frenosTras.name=P.frenosTras.name;
+  }
+})();
+
+/* Configurador del coche completo: eliges cada sistema, se comprueba que sean compatibles y el coche se
+   construye con esas piezas (se recarga la página). Si no hay configuración guardada, se abre al entrar. */
+(function(){
+  const CLAVE='taller3d-vehiculo-config';
+  const G=[
+    ['trac','Tracción',[['del','Delantera','Motor transversal y palieres'],['tras','Trasera','Motor longitudinal, árbol y puente'],['4x4','4x4 conectable','Transferencia con 2H, 4H y 4L']]],
+    ['emb','Embrague',[['mono','Monodisco','Con pedal de embrague'],['doble','Doble embrague','En aceite, sin pedal'],['conv','Convertidor de par','Hidráulico, sin pedal']]],
+    ['caja','Caja de cambios',[['manual','Manual','5 marchas'],['dct','Pilotada','8 marchas, doble embrague'],['auto','Automática','4 marchas, trenes epicicloidales']]],
+    ['dir','Dirección',[['elec','Eléctrica','Motor en la columna'],['hidr','Hidráulica','Bomba movida por el motor']]],
+    ['fren','Frenos traseros',[['tambor','Tambor','Zapatas y bombín'],['disco','Disco','Pinza flotante']]]
+  ];
+  const PAR={mono:'manual',doble:'dct',conv:'auto'};
+  function fallo(c){
+    if(PAR[c.emb]===c.caja) return '';
+    if(c.caja==='dct') return 'La caja pilotada tiene dos primarios, uno para las marchas impares y otro para las pares: necesita un doble embrague, uno para cada eje.';
+    if(c.caja==='auto') return 'La caja automática no lleva embrague de fricción: el motor se une a la caja por el convertidor de par, que deja parar el coche con una marcha puesta.';
+    if(c.emb==='doble') return 'El doble embrague lo abre y cierra la mecatrónica de una caja pilotada de dos primarios. Una caja manual tiene un solo primario: necesita un embrague monodisco con pedal.';
+    return 'El convertidor de par trabaja con una caja automática de trenes epicicloidales. Una caja manual necesita un embrague monodisco con pedal para cambiar de marcha.';
+  }
+  let guardada=null; try{guardada=JSON.parse(localStorage.getItem(CLAVE)||'null');}catch(e){}
+  const st=document.createElement('style');
+  st.textContent=`#config{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(8,10,14,.84);backdrop-filter:blur(5px);padding:14px;overflow:auto}
+#config[hidden]{display:none}
+#config .caja{max-width:640px;width:100%;background:#151a22;border:1px solid #2a3240;border-radius:18px;padding:18px;color:#e8edf4;font:15px/1.4 system-ui,sans-serif}
+#config h2{margin:0 0 4px;font-size:21px}#config>div>p{margin:0 0 12px;color:#9aa6b6}
+#config fieldset{border:0;margin:0 0 10px;padding:0}#config legend{font-weight:700;margin-bottom:6px;font-size:14px;color:#ff9a4a;text-transform:uppercase;letter-spacing:.04em}
+#config .ops{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:6px}
+#config label{display:block;padding:8px 10px;border-radius:12px;background:#1c232e;border:1px solid #2a3240;cursor:pointer}
+#config label small{display:block;color:#9aa6b6;font-size:12px}
+#config input{position:absolute;opacity:0;pointer-events:none}
+#config input:checked+label{border-color:#ff7a18;background:rgba(255,122,24,.12)}
+#config input:focus-visible+label{outline:2px solid #ff7a18}
+#config .aviso{min-height:20px;margin:6px 0 10px;font-size:14px}#config .aviso.mal{color:#ff8b7a}#config .aviso.bien{color:#4ade80}
+#config .bts{display:flex;gap:8px;flex-wrap:wrap}#config button{flex:1;min-width:150px;padding:11px 14px;border-radius:12px;border:0;font:600 15px system-ui;cursor:pointer}
+#config .montar{background:#ff7a18;color:#111}#config button:disabled{opacity:.4;cursor:not-allowed}#config .ver,#config .cerrar{background:#2a3240;color:#e8edf4}`;
+  document.head.appendChild(st);
+  const d=document.createElement('div'); d.id='config'; d.setAttribute('role','dialog'); d.setAttribute('aria-modal','true'); d.setAttribute('aria-labelledby','configT');
+  const c=Object.assign({},window.COCHE_CFG);
+  d.innerHTML=`<div class="caja"><h2 id="configT">🚗 Configura tu coche</h2>
+<p>Elige cada sistema. Tienen que ser compatibles entre sí: el embrague con su caja. Después lo montas pieza a pieza y lo conduces.</p>
+${G.map(([k,t,ops])=>`<fieldset><legend>${t}</legend><div class="ops">${ops.map(([v,n,s])=>`<input type="radio" name="${k}" id="cf-${k}-${v}" value="${v}"${c[k]===v?' checked':''}><label for="cf-${k}-${v}">${n}<small>${s}</small></label>`).join('')}</div></fieldset>`).join('')}
+<div class="aviso" role="status"></div>
+<div class="bts"><button type="button" class="montar">Montar este coche</button><button type="button" class="ver">Verlo montado</button>${guardada?'<button type="button" class="cerrar">Cancelar</button>':''}</div></div>`;
+  document.body.appendChild(d);
+  const av=d.querySelector('.aviso'), bm=d.querySelector('.montar'), bv=d.querySelector('.ver');
+  const leer=()=>{G.forEach(([k])=>{c[k]=d.querySelector(`input[name="${k}"]:checked`).value;});};
+  const pinta=()=>{leer(); const f=fallo(c); av.textContent=f||'✓ Configuración compatible.'; av.className='aviso '+(f?'mal':'bien'); bm.disabled=bv.disabled=!!f;};
+  d.addEventListener('change',pinta); pinta();
+  const ir=montar=>{ if(fallo(c)) return; localStorage.setItem(CLAVE,JSON.stringify(c)); if(montar) sessionStorage.setItem('taller3d-vehiculo-montar','1'); location.reload(); };
+  bm.onclick=()=>ir(true); bv.onclick=()=>ir(false);
+  const bc=d.querySelector('.cerrar'); if(bc) bc.onclick=()=>{d.hidden=true;};
+  d.hidden=!!guardada;
+  // Botón para volver a abrirlo
+  const tools=document.querySelector('.tools');
+  if(tools){ const b=document.createElement('button'); b.className='tool'; b.id='btnConfig'; b.type='button';
+    b.innerHTML='<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="2.4"/><path d="M8 1.5v2M8 12.5v2M1.5 8h2M12.5 8h2M3.4 3.4l1.4 1.4M11.2 11.2l1.4 1.4M3.4 12.6l1.4-1.4M11.2 4.8l1.4-1.4"/></svg>Configurar';
+    b.onclick=()=>{d.hidden=false;}; tools.insertBefore(b,tools.firstChild); }
+  // Tras elegir «Montar este coche», empieza en el modo Montar
+  if(sessionStorage.getItem('taller3d-vehiculo-montar')){ sessionStorage.removeItem('taller3d-vehiculo-montar');
+    setTimeout(()=>{const t=document.querySelector('.tab[data-mode="build"]'); if(t) t.click();},400); }
+})();
 
 /* Nivel 7: el coche completo se desbloquea al superar los seis sistemas. Se puede entrar en modo libre. */
 (function(){
