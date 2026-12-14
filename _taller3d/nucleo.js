@@ -68,6 +68,10 @@ const AX=[0,0,Math.PI/2];  // cilindros y anillos con el eje a lo largo de X
 const api={THREE,root,scene,M,glassMat,piece,add,glass,edges,ring,AX,pieces,
   estado:{running:true,omega:0,assembled:true,mode:'explore',selected:null,xray:true},
   toast:(m,b)=>toast(m,b)};
+api.fallo=(id,t,d)=>{mistake(id,t,d); renderChips(); renderPane();};
+/* Despiece lateral: un subgrupo de la pieza que, además del despiece común, se aparta hacia su lado (k = ±1) */
+const LADOS=[];
+api.lado=(id,parent,k,dx)=>{const g=new THREE.Group(); parent.add(g); LADOS.push({pc:pieces[id],g,k,dx}); return g;};
 T.construir(api);
 
 /* ---------- Cámara ---------- */
@@ -182,6 +186,7 @@ function renderChips(){
 }
 
 function setMode(m){
+  if(T.cancelarPaso) T.cancelarPaso(api);
   mode=m; selected=null; api.estado.mode=m;
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.mode===m)));
   clearInterval(build.timer);
@@ -219,7 +224,7 @@ function renderPane(){
     if(!build.on && !build.done){
       pane.innerHTML=un
        ? `<h2>Reto: desmonta ${esc(TXT.sist)}</h2>
-          <p class="lead">${esc(TXT.sist.charAt(0).toUpperCase()+TXT.sist.slice(1))} está montado. Quita las piezas en un orden posible: si una pieza todavía está sujeta por otra, cuenta como error, resta 5 XP y te explica qué hay que quitar antes.</p>
+          <p class="lead">${esc(TXT.sist.charAt(0).toUpperCase()+TXT.sist.slice(1))} está montad${TXT.sist.startsWith('la ')?'a':'o'}. Quita las piezas en un orden posible: si una pieza todavía está sujeta por otra, cuenta como error, resta 5 XP y te explica qué hay que quitar antes.</p>
           <div class="stats"><div><b>${nB}</b>pasos</div><div><b>+40</b>XP al terminar</div><div><b>+30</b>bonus sin errores</div>${save.bestUn?`<div><b>${fmt(save.bestUn)}</b>tu mejor tiempo</div>`:''}</div>
           <button class="btn" id="startBuild">Empezar desmontaje</button>`
        : `<h2>Reto: monta ${esc(TXT.sist)}</h2>
@@ -272,10 +277,16 @@ function onPiece(id){
       if(missing.length){
         mistake(id,'Todavía no va '+nameOf(b)+'.',BUILD[b].why);
       } else {
-        build.placed.add(b);
-        ORDER.filter(x=>bid(x)===b).forEach(x=>pieces[x].eT=0);
-        build.msg={good:true,t:BUILD[b].name+': en su sitio.',d:''};
-        if(build.placed.size===BUILD_IDS.length) finishBuild();
+        const colocar=()=>{
+          build.placed.add(b);
+          ORDER.filter(x=>bid(x)===b).forEach(x=>pieces[x].eT=0);
+          build.msg={good:true,t:BUILD[b].name+': en su sitio.',d:BUILD[b].ok||''};
+          if(build.placed.size===BUILD_IDS.length) finishBuild();
+          frameTarget(); renderChips(); renderPane();
+        };
+        // Un paso puede tener su propio minijuego (p. ej. apretar tornillos en cruz): llama a colocar() al acabar
+        if(T.paso && T.paso(api,b,colocar)===false) return;
+        colocar(); return;
       }
     } else {
       if(!build.placed.has(b)) return;
@@ -317,6 +328,7 @@ function flashWrong(id){
 }
 
 function startBuild(un){
+  if(T.cancelarPaso) T.cancelarPaso(api);
   build.on=true; build.done=false; build.un=un; build.errors=0; build.msg=null; build.time=0; build.t0=performance.now();
   build.placed=un?new Set(BUILD_IDS):new Set();
   setRunning(false); selected=null; setHighlight();
@@ -375,6 +387,7 @@ function loop(now){
   view.cx+=(viewT.cx-view.cx)*k; view.cy+=(viewT.cy-view.cy)*k; view.size+=(viewT.size-view.size)*k;
   let maxE=0;
   for(const id in pieces){const pc=pieces[id]; pc.e+=(pc.eT-pc.e)*Math.min(1,dt*5); pc.g.position.copy(pc.ex).multiplyScalar(pc.e); maxE=Math.max(maxE,pc.e);}
+  LADOS.forEach(o=>o.g.position.x=o.k*o.dx*o.pc.e);
   est.assembled=maxE<.02;
   const rows=T.animar(api,dt,now/1000);
   if(rows && est.assembled){
