@@ -280,7 +280,12 @@ def pagina_seccion(s):
     url = WEB + s["id"] + "/"
     apps = [i for i in items if i.get("pantalla_completa")]
     resto = [i for i in items if not i.get("pantalla_completa")]
-    contenido = ("".join(incrustado(i) for i in apps) + (rejilla(resto, "../", con_video="vista") if resto else "")) if items else proximamente(s)
+    if s.get("tarjetas"):
+        # Como los simuladores de medida: tarjetas con su vista; las guías de las apps a pantalla completa van debajo, en su sección principal
+        propias = [i for i in apps if i["seccion"] == s["id"]]
+        contenido = rejilla(items, "../", con_video="vista") + "".join(guia_app(i) for i in propias) if items else proximamente(s)
+    else:
+        contenido = ("".join(incrustado(i) for i in apps) + (rejilla(resto, "../", con_video="vista") if resto else "")) if items else proximamente(s)
     extra = ""
     if s["id"] == "cursos":
         contenido = como_funciona() + acceso_cursos() + tarjetas_cursos()
@@ -512,6 +517,22 @@ def guia_html(i):
 </article>
 {JS_COMPARTIR}
 <!-- guia:fin -->'''
+
+
+def guia_app(i):
+    """Guía de una app a pantalla completa (texto que leen buscadores e IA), sin el marco incrustado."""
+    g = i["guia"]
+    pasos = "".join(f"<li>{e(p)}</li>" for p in g.get("pasos", []))
+    faq = "".join(f"<details><summary>{e(q['p'])}</summary><p>{e(q['r'])}</p></details>" for q in g.get("preguntas", []))
+    return f'''
+  <section class="seccion texto guia-sec" id="guia-{i["id"]}">
+    <h2>{i.get("icono", "")} {e(i["titulo"])}: qué es y cómo se usa</h2>
+    <p>{e(g["que_es"])}</p>
+    <h3>Cómo se usa</h3>
+    <ol>{pasos}</ol>
+    {"<h3>Preguntas frecuentes</h3>" + faq if faq else ""}
+    <div class="botones"><a class="btn prim" href="../{i["archivo"]}">{e(i.get("boton", "Abrir"))}</a></div>
+  </section>'''
 
 
 def procesar_herramienta(i):

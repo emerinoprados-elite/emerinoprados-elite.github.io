@@ -101,8 +101,8 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "Mecánica",
-     "item": "https://tallerelite.org/mecanica/"
+     "name": "Simuladores 3D",
+     "item": "https://tallerelite.org/taller3d/"
     },
     {
      "@type": "ListItem",
@@ -275,6 +275,21 @@ button:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
 .dock-h .hgrid button,.dock-h .neutro{min-height:34px;padding:0 6px;font-size:15px}
 .dock-h .neutro{align-self:stretch;width:44px}
 @media (max-width:420px){.dock-h{width:200px}.dock-h .hgrid button,.dock-h .neutro{min-height:30px;font-size:14px}.toast{font-size:14px;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}}
+.dock-t{grid-template-columns:1fr;gap:0 8px}
+.dock-t input[type=range]{height:24px}
+.dock-t .btns{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.dock-t .btns:empty{display:none}
+.dock-t .btns button{min-height:32px;padding:0 8px;font-size:12px;flex:1 1 auto}
+@media (max-width:420px){.dock-t{width:200px}.dock-t label{font-size:11.5px}.dock-t input[type=range]{height:20px}.dock-t .btns button{min-height:28px;font-size:11px;padding:0 6px}}
+@media (max-width:420px){.dock-t{width:calc(100% - 20px);grid-template-columns:1fr 1fr;gap:0 10px}
+ .dock-t label{grid-column:auto;grid-row:1}.dock-t input[type=range]{grid-row:2}.dock-t .btns{grid-column:1 / -1;grid-row:3}}
+.cruz{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:rgba(8,16,20,.55);backdrop-filter:blur(2px)}
+.cruz .caja{display:grid;justify-items:center;gap:8px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(19,39,48,.95);max-width:300px;text-align:center}
+.cruz p{margin:0;font-size:14px;line-height:1.35}
+.cruz .llanta{position:relative;width:170px;height:170px;border-radius:50%;border:10px solid #22272b;background:radial-gradient(circle,#59636a 0 22%,#b8c0c4 23% 62%,#8e989e 63%)}
+.cruz .llanta button{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid var(--line);background:var(--panel-2);font-family:var(--f-mono);font-size:13px;cursor:pointer}
+.cruz .llanta button.ok{border-color:var(--ok);color:var(--ok)}
+.cruz small{color:var(--muted);font-size:12px}
 
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
@@ -768,6 +783,10 @@ const AX=[0,0,Math.PI/2];  // cilindros y anillos con el eje a lo largo de X
 const api={THREE,root,scene,M,glassMat,piece,add,glass,edges,ring,AX,pieces,
   estado:{running:true,omega:0,assembled:true,mode:'explore',selected:null,xray:true},
   toast:(m,b)=>toast(m,b)};
+api.fallo=(id,t,d)=>{mistake(id,t,d); renderChips(); renderPane();};
+/* Despiece lateral: un subgrupo de la pieza que, además del despiece común, se aparta hacia su lado (k = ±1) */
+const LADOS=[];
+api.lado=(id,parent,k,dx)=>{const g=new THREE.Group(); parent.add(g); LADOS.push({pc:pieces[id],g,k,dx}); return g;};
 T.construir(api);
 
 /* ---------- Cámara ---------- */
@@ -882,6 +901,7 @@ function renderChips(){
 }
 
 function setMode(m){
+  if(T.cancelarPaso) T.cancelarPaso(api);
   mode=m; selected=null; api.estado.mode=m;
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.mode===m)));
   clearInterval(build.timer);
@@ -919,7 +939,7 @@ function renderPane(){
     if(!build.on && !build.done){
       pane.innerHTML=un
        ? `<h2>Reto: desmonta ${esc(TXT.sist)}</h2>
-          <p class="lead">${esc(TXT.sist.charAt(0).toUpperCase()+TXT.sist.slice(1))} está montado. Quita las piezas en un orden posible: si una pieza todavía está sujeta por otra, cuenta como error, resta 5 XP y te explica qué hay que quitar antes.</p>
+          <p class="lead">${esc(TXT.sist.charAt(0).toUpperCase()+TXT.sist.slice(1))} está montad${TXT.sist.startsWith('la ')?'a':'o'}. Quita las piezas en un orden posible: si una pieza todavía está sujeta por otra, cuenta como error, resta 5 XP y te explica qué hay que quitar antes.</p>
           <div class="stats"><div><b>${nB}</b>pasos</div><div><b>+40</b>XP al terminar</div><div><b>+30</b>bonus sin errores</div>${save.bestUn?`<div><b>${fmt(save.bestUn)}</b>tu mejor tiempo</div>`:''}</div>
           <button class="btn" id="startBuild">Empezar desmontaje</button>`
        : `<h2>Reto: monta ${esc(TXT.sist)}</h2>
@@ -972,10 +992,16 @@ function onPiece(id){
       if(missing.length){
         mistake(id,'Todavía no va '+nameOf(b)+'.',BUILD[b].why);
       } else {
-        build.placed.add(b);
-        ORDER.filter(x=>bid(x)===b).forEach(x=>pieces[x].eT=0);
-        build.msg={good:true,t:BUILD[b].name+': en su sitio.',d:''};
-        if(build.placed.size===BUILD_IDS.length) finishBuild();
+        const colocar=()=>{
+          build.placed.add(b);
+          ORDER.filter(x=>bid(x)===b).forEach(x=>pieces[x].eT=0);
+          build.msg={good:true,t:BUILD[b].name+': en su sitio.',d:BUILD[b].ok||''};
+          if(build.placed.size===BUILD_IDS.length) finishBuild();
+          frameTarget(); renderChips(); renderPane();
+        };
+        // Un paso puede tener su propio minijuego (p. ej. apretar tornillos en cruz): llama a colocar() al acabar
+        if(T.paso && T.paso(api,b,colocar)===false) return;
+        colocar(); return;
       }
     } else {
       if(!build.placed.has(b)) return;
@@ -1017,6 +1043,7 @@ function flashWrong(id){
 }
 
 function startBuild(un){
+  if(T.cancelarPaso) T.cancelarPaso(api);
   build.on=true; build.done=false; build.un=un; build.errors=0; build.msg=null; build.time=0; build.t0=performance.now();
   build.placed=un?new Set(BUILD_IDS):new Set();
   setRunning(false); selected=null; setHighlight();
@@ -1075,6 +1102,7 @@ function loop(now){
   view.cx+=(viewT.cx-view.cx)*k; view.cy+=(viewT.cy-view.cy)*k; view.size+=(viewT.size-view.size)*k;
   let maxE=0;
   for(const id in pieces){const pc=pieces[id]; pc.e+=(pc.eT-pc.e)*Math.min(1,dt*5); pc.g.position.copy(pc.ex).multiplyScalar(pc.e); maxE=Math.max(maxE,pc.e);}
+  LADOS.forEach(o=>o.g.position.x=o.k*o.dx*o.pc.e);
   est.assembled=maxE<.02;
   const rows=T.animar(api,dt,now/1000);
   if(rows && est.assembled){

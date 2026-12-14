@@ -29,6 +29,16 @@
       "intro": "Aprende metrología de taller con instrumentos que se mueven como los de verdad. Ábrelos, muévelos y lee la medida; cuando lo tengas claro, pasa al modo reto con piezas al azar, suma puntos, sube de nivel y gana insignias. Todos funcionan desde el móvil o el ordenador, sin registro y también sin conexión."
     },
     {
+      "id": "taller3d",
+      "menu": "Taller 3D",
+      "titulo": "Simuladores 3D",
+      "icono": "🛠️",
+      "seo_titulo": "Simuladores 3D del automóvil: motor, embrague, caja, transmisión, frenos y suspensión",
+      "resumen": "Talleres 3D del automóvil para explorar, montar, desmontar y diagnosticar: motor, embrague, cajas de cambios, transmisiones de tracción delantera, propulsión y 4x4, frenos con ABS y suspensión con dirección.",
+      "intro": "Los sistemas del coche en 3D, pieza a pieza. Gira el modelo, toca cada pieza para ver qué hace y qué precauciones tomar, despiézalo con rayos X, móntalo y desmóntalo en el orden correcto y resuelve averías reales de taller. Subes de nivel y tu progreso se guarda en este dispositivo. Funcionan desde el móvil o el ordenador, sin registro.",
+      "tarjetas": true
+    },
+    {
       "id": "averias",
       "menu": "Averías",
       "titulo": "Simulador de averías",
@@ -42,9 +52,10 @@
       "menu": "Mecánica",
       "titulo": "Mecánica",
       "icono": "🔧",
-      "seo_titulo": "Mecánica del automóvil interactiva: motor, embrague, caja de cambios, despiece y montaje en 3D",
-      "resumen": "Mecánica del automóvil con simuladores 3D interactivos: el motor de combustión, el embrague y la caja de cambios, su despiece, montaje, desmontaje y averías, y más sistemas del vehículo.",
-      "intro": "Mecánica del automóvil para verla y practicarla, sistema a sistema: el motor de combustión de gasolina de cuatro tiempos, el embrague y dos cajas de cambios de 6 marchas (de ejes paralelos y simplificada con diferencial), en talleres 3D para explorar sus piezas, montarlas y desmontarlas en orden y diagnosticar averías. Irán llegando la transmisión, los frenos y la suspensión, con los vídeos del canal."
+      "seo_titulo": "Mecánica del automóvil interactiva: motor, embrague, caja, transmisión, frenos y suspensión en 3D",
+      "resumen": "Mecánica del automóvil con simuladores 3D interactivos: motor, embrague, cajas de cambios, transmisiones, frenos y suspensión, con despiece, montaje, desmontaje y averías.",
+      "intro": "Mecánica del automóvil para verla y practicarla, sistema a sistema: el motor de combustión, el embrague, dos cajas de cambios de 6 marchas, las transmisiones de tracción delantera, propulsión trasera y 4x4, los frenos con ABS y la suspensión con la dirección. Son talleres 3D para explorar sus piezas, montarlas y desmontarlas en orden y diagnosticar averías. También los tienes todos juntos en Simuladores 3D.",
+      "tarjetas": true
     },
     {
       "id": "electricidad",
@@ -307,7 +318,7 @@
     },
     {
       "id": "taller-motor",
-      "seccion": "mecanica",
+      "seccion": "taller3d",
       "titulo": "Taller 3D del motor",
       "seo_titulo": "Taller 3D del motor: despiece, montaje y averías del motor de combustión",
       "seo_descripcion": "Simulador 3D del motor de combustión: explora sus 12 piezas, móntalo en el orden correcto y diagnostica averías reales de taller como la junta de culata o la correa de distribución.",
@@ -351,11 +362,14 @@
             "r": "Cigüeñal, conjunto biela-pistón, cárter y junta de culata; la culata se monta con las válvulas ya colocadas, después el árbol de levas y la correa de distribución, que necesita el cigüeñal y el árbol de levas ya montados. El volante de inercia se atornilla al extremo del cigüeñal."
           }
         ]
-      }
+      },
+      "otras_secciones": [
+        "mecanica"
+      ]
     },
     {
       "id": "taller-embrague",
-      "seccion": "mecanica",
+      "seccion": "taller3d",
       "titulo": "Taller 3D del embrague",
       "seo_titulo": "Taller 3D del embrague: funcionamiento, montaje, desmontaje y averías del embrague",
       "seo_descripcion": "Simulador 3D del embrague: pisa el pedal y mira cómo el diafragma libera el disco y cuándo patina, monta y desmonta sus 12 piezas en orden y diagnostica averías reales de taller.",
@@ -394,7 +408,10 @@
             "r": "Volante motor, disco centrado con el útil, maza apretada en cruz y poco a poco; en la caja, horquilla y cojinete de empuje; después se acopla la caja, se monta el bombín y se une con la tubería a la bomba del pedal. Al final se purga el circuito."
           }
         ]
-      }
+      },
+      "otras_secciones": [
+        "mecanica"
+      ]
     },
     {
       "id": "taller-caja-cambios",
@@ -404,7 +421,7 @@
       "descripcion": "Caja de ejes paralelos de tres ejes: cambia de marcha y mira cómo el primario, el intermediario y el secundario transmiten el par, móntala, desmóntala y resuelve averías.",
       "archivo": "taller-caja-cambios/",
       "fichero": "taller-caja-cambios/index.html",
-      "seccion": "mecanica",
+      "seccion": "taller3d",
       "icono": "⚙️",
       "pantalla_completa": true,
       "boton": "Abrir el taller 3D",
@@ -437,7 +454,10 @@
             "r": "Porque en 4ª el par no pasa por el intermediario ni por la toma constante. Si el ruido desaparece en directa, suelen ser esos piñones o sus rodamientos."
           }
         ]
-      }
+      },
+      "otras_secciones": [
+        "mecanica"
+      ]
     },
     {
       "id": "taller-caja-simplificada",
@@ -447,7 +467,7 @@
       "descripcion": "Caja simplificada de dos ejes con el diferencial dentro: cambia de marcha, sigue el par hasta la corona, móntala, desmóntala y resuelve averías.",
       "archivo": "taller-caja-simplificada/",
       "fichero": "taller-caja-simplificada/index.html",
-      "seccion": "mecanica",
+      "seccion": "taller3d",
       "icono": "⚙️",
       "pantalla_completa": true,
       "boton": "Abrir el taller 3D",
@@ -478,6 +498,219 @@
           {
             "p": "¿Por qué rasca la marcha atrás con el coche parado?",
             "r": "En esta caja la R también va sincronizada. Si rasca con el embrague bien, lo normal es un anillo sincronizador de R gastado."
+          }
+        ]
+      },
+      "otras_secciones": [
+        "mecanica"
+      ]
+    },
+    {
+      "id": "taller-transmision-delantera",
+      "titulo": "Taller 3D de la transmisión de tracción delantera",
+      "icono": "🛞",
+      "seo_titulo": "Taller 3D de la transmisión de tracción delantera: palieres, homocinéticas y diferencial",
+      "seo_descripcion": "Simulador 3D de la tracción delantera: diferencial en la caja, palieres con junta trípode y homocinética, fuelles, semieje intermedio, bujes y ruedas. Acelera, gira, monta, desmonta y diagnostica averías.",
+      "descripcion": "Acelera y gira el volante para ver el diferencial y las homocinéticas trabajar; móntala, desmóntala y resuelve averías.",
+      "archivo": "taller-transmision-delantera/",
+      "fichero": "taller-transmision-delantera/index.html",
+      "seccion": "taller3d",
+      "otras_secciones": [
+        "mecanica"
+      ],
+      "pantalla_completa": true,
+      "boton": "Abrir el taller 3D",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D de la tracción delantera es un simulador de la transmisión de un turismo con motor transversal: el diferencial va dentro de la caja y dos palieres llevan el giro a las ruedas delanteras, que además giran con la dirección. Cada palier tiene una junta trípode en el lado de la caja y una junta homocinética en el lado de la rueda, protegidas por fuelles, y en el lado derecho un semieje intermedio iguala la longitud de los dos.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: mueve el acelerador y el volante. En curva verás girar los satélites y cada rueda a su velocidad. Con la rueda en hielo, el diferencial abierto manda el giro a la rueda que patina y el coche no avanza.",
+          "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué hace clac-clac la rueda al girar acelerando?",
+            "r": "Porque la junta homocinética exterior está gastada, casi siempre después de romperse su fuelle y entrar suciedad."
+          },
+          {
+            "p": "¿Para qué sirve el semieje intermedio?",
+            "r": "Para que los dos palieres tengan la misma longitud y el mismo ángulo. Así el volante no tira hacia un lado al acelerar fuerte."
+          },
+          {
+            "p": "¿Por qué una rueda patina y la otra no empuja?",
+            "r": "Porque el diferencial abierto reparte el par a partes iguales: si una rueda no agarra, la otra tampoco recibe par."
+          }
+        ]
+      }
+    },
+    {
+      "id": "taller-transmision-trasera",
+      "titulo": "Taller 3D de la transmisión de propulsión trasera",
+      "icono": "🛞",
+      "seo_titulo": "Taller 3D de la propulsión trasera: árbol de transmisión, crucetas y puente trasero",
+      "seo_descripcion": "Simulador 3D de la propulsión trasera: árbol de transmisión con junta deslizante, crucetas y soporte central, puente con piñón de ataque, corona y diferencial, semiejes y ruedas.",
+      "descripcion": "Sigue el giro desde la caja por el árbol y las crucetas hasta el puente trasero; móntala, desmóntala y resuelve averías.",
+      "archivo": "taller-transmision-trasera/",
+      "fichero": "taller-transmision-trasera/index.html",
+      "seccion": "taller3d",
+      "otras_secciones": [
+        "mecanica"
+      ],
+      "pantalla_completa": true,
+      "boton": "Abrir el taller 3D",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D de la propulsión trasera es un simulador de la transmisión de un coche con motor y caja longitudinales: el árbol de transmisión, en dos tramos con junta deslizante, tres crucetas y soporte central, lleva el giro al puente trasero. Allí el piñón de ataque y la corona giran el movimiento 90° y lo reducen, y el diferencial lo reparte a los semiejes.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: mueve el acelerador y el volante. Verás que el árbol gira casi cuatro veces más deprisa que las ruedas y, en curva, los satélites girando. Prueba la rueda en hielo.",
+          "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Qué es un golpe seco bajo el coche al soltar el embrague?",
+            "r": "Suele ser holgura en las crucetas del árbol: al cambiar el sentido del par, la holgura se cierra de golpe."
+          },
+          {
+            "p": "¿Por qué aúlla el puente trasero?",
+            "r": "Por desgaste o mal reglaje del piñón de ataque y la corona. Se cambian juntos y se reglan con la huella de contacto."
+          },
+          {
+            "p": "¿Para qué sirve el soporte central?",
+            "r": "Sujeta el árbol por el medio para que no vibre. Si su goma se rompe, el árbol vibra al acelerar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "taller-transmision-4x4",
+      "titulo": "Taller 3D de la transmisión 4x4",
+      "icono": "🛞",
+      "seo_titulo": "Taller 3D de la transmisión 4x4: caja de transferencia, 2H, 4H, 4L y bujes libres",
+      "seo_descripcion": "Simulador 3D de una transmisión 4x4 conectable: caja de transferencia con reductora, modos 2H, 4H y 4L, árboles delantero y trasero, grupo delantero, bujes de rueda libre y puente trasero.",
+      "descripcion": "Cambia entre 2H, 4H y 4L y mira qué gira en cada modo y por qué no se usa el 4H en asfalto; móntala, desmóntala y resuelve averías.",
+      "archivo": "taller-transmision-4x4/",
+      "fichero": "taller-transmision-4x4/index.html",
+      "seccion": "taller3d",
+      "otras_secciones": [
+        "mecanica"
+      ],
+      "pantalla_completa": true,
+      "boton": "Abrir el taller 3D",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D de la transmisión 4x4 es un simulador de un todoterreno de tracción total conectable. En 2H solo empuja el eje trasero; en 4H la caja de transferencia une el árbol delantero al trasero por un manguito y una cadena, y los bujes de rueda libre acoplan las ruedas delanteras; en 4L entra además la reductora, que multiplica el par por 2,6. No hay diferencial central.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: elige 2H, 4H o 4L, acelera y gira. En 4H sobre asfalto, al girar, la transmisión se tensa porque no hay diferencial central. Con la rueda en hielo, en 2H el coche no avanza y en 4H sale.",
+          "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué no se debe circular en 4H por asfalto seco?",
+            "r": "Porque sin diferencial central los dos árboles giran igual, y en curva el eje delantero necesita girar más deprisa. La diferencia tensa la transmisión y arrastra los neumáticos."
+          },
+          {
+            "p": "¿Cuándo se mete la 4L?",
+            "r": "Con el coche parado y la caja en punto muerto, porque la reductora no lleva sincronizador."
+          },
+          {
+            "p": "¿Para qué sirven los bujes de rueda libre?",
+            "r": "En 2H desacoplan las ruedas delanteras de los palieres, de modo que el eje delantero no gira. Así hay menos desgaste y menos consumo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "taller-frenos",
+      "titulo": "Taller 3D de frenos y ruedas",
+      "icono": "🛑",
+      "seo_titulo": "Taller 3D de frenos: disco, pinza, pastillas, circuito hidráulico y ABS",
+      "seo_descripcion": "Simulador 3D del freno de disco y la rueda: pedal, servofreno, bomba, grupo ABS, tuberías, latiguillo, pinza, pastillas, disco, sensor ABS y apriete de tornillos en cruz.",
+      "descripcion": "Pisa el freno, mira calentarse el disco y actuar el ABS en hielo; monta la rueda apretando en cruz y resuelve averías.",
+      "archivo": "taller-frenos/",
+      "fichero": "taller-frenos/index.html",
+      "seccion": "taller3d",
+      "otras_secciones": [
+        "mecanica"
+      ],
+      "pantalla_completa": true,
+      "boton": "Abrir el taller 3D",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D de frenos y ruedas es un simulador del freno de disco de una rueda delantera con todo su circuito: pedal, servofreno, bomba de freno con depósito, grupo hidráulico del ABS, tuberías, latiguillo, pinza flotante con su pistón, pastillas, soporte, disco ventilado, sensor del ABS con su anillo fónico, rueda y tornillos.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Frenar: pisa el pedal o mantén pulsado Frenar. El pistón aprieta las pastillas y el disco se calienta. Activa Hielo y frena a fondo: con ABS la rueda sigue girando y sin ABS se bloquea. Al montar la rueda, aprieta los tornillos en cruz.",
+          "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué vibra el volante al frenar?",
+            "r": "Normalmente porque el disco está alabeado o tiene espesor desigual. Se mide con reloj comparador y micrómetro."
+          },
+          {
+            "p": "¿Qué significa un pedal esponjoso?",
+            "r": "Que hay aire en el circuito o un latiguillo que se hincha. Hay que purgar el circuito."
+          },
+          {
+            "p": "¿Por qué se aprietan los tornillos de rueda en cruz?",
+            "r": "Para que la llanta asiente plana contra el buje. Apretados seguidos, la llanta puede quedar torcida y vibrar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "taller-suspension",
+      "titulo": "Taller 3D de suspensión y dirección",
+      "icono": "🛞",
+      "seo_titulo": "Taller 3D de suspensión McPherson y dirección de cremallera",
+      "seo_descripcion": "Simulador 3D de la suspensión McPherson y la dirección de cremallera: trapecio, rótula, amortiguador, muelle, copela, mangueta, estabilizadora, bieletas, cremallera, rótulas de dirección, columna y volante.",
+      "descripcion": "Gira el volante para ver los ángulos de cada rueda y pasa baches con amortiguadores buenos y gastados; móntala, desmóntala y resuelve averías.",
+      "archivo": "taller-suspension/",
+      "fichero": "taller-suspension/index.html",
+      "seccion": "taller3d",
+      "otras_secciones": [
+        "mecanica"
+      ],
+      "pantalla_completa": true,
+      "boton": "Abrir el taller 3D",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D de suspensión y dirección es un simulador del eje delantero de un turismo con suspensión McPherson y dirección de cremallera: trapecios con silentblocks, rótulas, amortiguadores con muelle y copela, manguetas, barra estabilizadora con bieletas, cremallera con bieletas y rótulas de dirección, columna y volante.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Probar: gira el volante y mira cómo la rueda de dentro gira más que la de fuera. Pulsa Bache para ver el muelle comprimirse y el amortiguador frenar el rebote; con el amortiguador gastado, la rueda rebota. Con un bache de un lado, la estabilizadora se retuerce.",
+          "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Cómo sé si los amortiguadores están gastados?",
+            "r": "El coche rebota varias veces después de un bache, se hunde al frenar y frena peor. Se cambian por parejas."
+          },
+          {
+            "p": "¿Qué es el golpeteo seco en firme irregular?",
+            "r": "Suele venir de las bieletas de la barra estabilizadora con holgura en sus rótulas."
+          },
+          {
+            "p": "¿Por qué se gasta el neumático por un borde?",
+            "r": "Por la convergencia mal ajustada o por una rótula de dirección con holgura. Hay que revisar y alinear."
           }
         ]
       }

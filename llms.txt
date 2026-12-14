@@ -27,15 +27,35 @@ Calibre (pie de rey), micrómetros centesimal y milesimal y reloj comparador int
 - [Micrómetro milesimal (0,001 mm)](https://tallerelite.org/instrumentos/micrometro-milesimal.html): Simulador de micrómetro de 0,001 mm con nonio. Aprende a leer cilindro, tambor y nonio hasta la micra y ponte a prueba con piezas al azar. Vídeo: https://www.youtube.com/watch?v=Mvob1TLmi-Y
 - [Reloj comparador (cilindros del motor)](https://tallerelite.org/instrumentos/reloj-comparador.html): Simulador de alesómetro con reloj comparador de 0,01 mm. Pon el reloj a cero, mide los cilindros a tres alturas y dos ejes, calcula ovalización y conicidad y decide si rectificar o encamisar.
 
+## Simuladores 3D
+
+Talleres 3D del automóvil para explorar, montar, desmontar y diagnosticar: motor, embrague, cajas de cambios, transmisiones de tracción delantera, propulsión y 4x4, frenos con ABS y suspensión con dirección.
+
+- [Simuladores 3D: ver todo](https://tallerelite.org/taller3d/)
+- [Taller 3D del motor](https://tallerelite.org/taller-motor/): Simulador 3D del motor de combustión: explora sus 12 piezas, móntalo en el orden correcto y diagnostica averías reales de taller como la junta de culata o la correa de distribución. Vídeo: https://www.youtube.com/watch?v=MhGTzdtuEnA
+- [Taller 3D del embrague](https://tallerelite.org/taller-embrague/): Simulador 3D del embrague: pisa el pedal y mira cómo el diafragma libera el disco y cuándo patina, monta y desmonta sus 12 piezas en orden y diagnostica averías reales de taller.
+- [Taller 3D de la caja de cambios](https://tallerelite.org/taller-caja-cambios/): Simulador 3D de una caja de cambios de tres ejes: primario, intermediario y secundario, 6 marchas y R sincronizadas. Cambia de marcha, mira el par y los sincronizadores, monta, desmonta y diagnostica averías.
+- [Taller 3D de la caja simplificada](https://tallerelite.org/taller-caja-simplificada/): Simulador 3D de una caja de cambios simplificada de dos ejes con el diferencial incorporado: 6 marchas y R sincronizadas, piñón de ataque y corona. Cambia de marcha, monta, desmonta y diagnostica averías.
+- [Taller 3D de la transmisión de tracción delantera](https://tallerelite.org/taller-transmision-delantera/): Simulador 3D de la tracción delantera: diferencial en la caja, palieres con junta trípode y homocinética, fuelles, semieje intermedio, bujes y ruedas. Acelera, gira, monta, desmonta y diagnostica averías.
+- [Taller 3D de la transmisión de propulsión trasera](https://tallerelite.org/taller-transmision-trasera/): Simulador 3D de la propulsión trasera: árbol de transmisión con junta deslizante, crucetas y soporte central, puente con piñón de ataque, corona y diferencial, semiejes y ruedas.
+- [Taller 3D de la transmisión 4x4](https://tallerelite.org/taller-transmision-4x4/): Simulador 3D de una transmisión 4x4 conectable: caja de transferencia con reductora, modos 2H, 4H y 4L, árboles delantero y trasero, grupo delantero, bujes de rueda libre y puente trasero.
+- [Taller 3D de frenos y ruedas](https://tallerelite.org/taller-frenos/): Simulador 3D del freno de disco y la rueda: pedal, servofreno, bomba, grupo ABS, tuberías, latiguillo, pinza, pastillas, disco, sensor ABS y apriete de tornillos en cruz.
+- [Taller 3D de suspensión y dirección](https://tallerelite.org/taller-suspension/): Simulador 3D de la suspensión McPherson y la dirección de cremallera: trapecio, rótula, amortiguador, muelle, copela, mangueta, estabilizadora, bieletas, cremallera, rótulas de dirección, columna y volante.
+
 ## Mecánica
 
-Mecánica del automóvil con simuladores 3D interactivos: el motor de combustión, el embrague y la caja de cambios, su despiece, montaje, desmontaje y averías, y más sistemas del vehículo.
+Mecánica del automóvil con simuladores 3D interactivos: motor, embrague, cajas de cambios, transmisiones, frenos y suspensión, con despiece, montaje, desmontaje y averías.
 
 - [Mecánica: ver todo](https://tallerelite.org/mecanica/)
 - [Taller 3D del motor](https://tallerelite.org/taller-motor/): Simulador 3D del motor de combustión: explora sus 12 piezas, móntalo en el orden correcto y diagnostica averías reales de taller como la junta de culata o la correa de distribución. Vídeo: https://www.youtube.com/watch?v=MhGTzdtuEnA
 - [Taller 3D del embrague](https://tallerelite.org/taller-embrague/): Simulador 3D del embrague: pisa el pedal y mira cómo el diafragma libera el disco y cuándo patina, monta y desmonta sus 12 piezas en orden y diagnostica averías reales de taller.
 - [Taller 3D de la caja de cambios](https://tallerelite.org/taller-caja-cambios/): Simulador 3D de una caja de cambios de tres ejes: primario, intermediario y secundario, 6 marchas y R sincronizadas. Cambia de marcha, mira el par y los sincronizadores, monta, desmonta y diagnostica averías.
 - [Taller 3D de la caja simplificada](https://tallerelite.org/taller-caja-simplificada/): Simulador 3D de una caja de cambios simplificada de dos ejes con el diferencial incorporado: 6 marchas y R sincronizadas, piñón de ataque y corona. Cambia de marcha, monta, desmonta y diagnostica averías.
+- [Taller 3D de la transmisión de tracción delantera](https://tallerelite.org/taller-transmision-delantera/): Simulador 3D de la tracción delantera: diferencial en la caja, palieres con junta trípode y homocinética, fuelles, semieje intermedio, bujes y ruedas. Acelera, gira, monta, desmonta y diagnostica averías.
+- [Taller 3D de la transmisión de propulsión trasera](https://tallerelite.org/taller-transmision-trasera/): Simulador 3D de la propulsión trasera: árbol de transmisión con junta deslizante, crucetas y soporte central, puente con piñón de ataque, corona y diferencial, semiejes y ruedas.
+- [Taller 3D de la transmisión 4x4](https://tallerelite.org/taller-transmision-4x4/): Simulador 3D de una transmisión 4x4 conectable: caja de transferencia con reductora, modos 2H, 4H y 4L, árboles delantero y trasero, grupo delantero, bujes de rueda libre y puente trasero.
+- [Taller 3D de frenos y ruedas](https://tallerelite.org/taller-frenos/): Simulador 3D del freno de disco y la rueda: pedal, servofreno, bomba, grupo ABS, tuberías, latiguillo, pinza, pastillas, disco, sensor ABS y apriete de tornillos en cruz.
+- [Taller 3D de suspensión y dirección](https://tallerelite.org/taller-suspension/): Simulador 3D de la suspensión McPherson y la dirección de cremallera: trapecio, rótula, amortiguador, muelle, copela, mangueta, estabilizadora, bieletas, cremallera, rótulas de dirección, columna y volante.
 
 ## Electricidad
 
