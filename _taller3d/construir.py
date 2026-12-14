@@ -43,6 +43,36 @@ MODULOS = {
         h1="Taller 3D <b>caja simplificada</b>",
         canvas="Caja de cambios simplificada de dos ejes con diferencial en 3D",
     ),
+    "tr-delantera": dict(
+        carpeta="taller-transmision-delantera",
+        archivos=["_engranajes", "_transmision", "transmision_delantera"],
+        titulo="Taller 3D de la transmisión de tracción delantera: palieres, homocinéticas, bujes y diferencial",
+        descripcion="Simulador 3D de la transmisión de un coche de tracción delantera: diferencial en la caja, palieres con juntas trípode y homocinéticas, semieje intermedio, bujes y ruedas. Acelera, gira el volante, monta, desmonta y diagnostica averías.",
+        buscar="Simulador 3D educativo de la transmisión de tracción delantera: diferencial abierto dentro del transeje, palieres con junta trípode y junta homocinética, fuelles, semieje intermedio, rodamientos de rueda, bujes y ruedas que giran con el volante. Se acelera, se gira y se ve cómo trabaja el diferencial en curva y con una rueda en hielo. Estética de taller nocturno con acento naranja.",
+        eyebrow="🛞 Taller 3D · Tracción delantera",
+        h1="Transmisión <b>delantera</b>",
+        canvas="Transmisión de tracción delantera en 3D",
+    ),
+    "tr-trasera": dict(
+        carpeta="taller-transmision-trasera",
+        archivos=["_engranajes", "_transmision", "transmision_trasera"],
+        titulo="Taller 3D de la transmisión de propulsión trasera: árbol, crucetas, grupo cónico y diferencial",
+        descripcion="Simulador 3D de la transmisión de un coche de propulsión trasera: árbol de transmisión con crucetas y soporte central, puente trasero con piñón de ataque, corona y diferencial, semiejes y ruedas. Acelera, gira, monta, desmonta y diagnostica averías.",
+        buscar="Simulador 3D educativo de la transmisión de propulsión trasera: motor y caja longitudinales, árbol de transmisión en dos tramos con junta deslizante, crucetas y soporte central, puente trasero rígido con grupo cónico (piñón de ataque y corona), diferencial abierto, semiejes y ruedas. Se acelera, se gira el volante y se ve el diferencial en curva y con una rueda en hielo. Estética de taller nocturno con acento naranja.",
+        eyebrow="🛞 Taller 3D · Propulsión trasera",
+        h1="Transmisión <b>trasera</b>",
+        canvas="Transmisión de propulsión trasera en 3D",
+    ),
+    "tr-4x4": dict(
+        carpeta="taller-transmision-4x4",
+        archivos=["_engranajes", "_transmision", "transmision_4x4"],
+        titulo="Taller 3D de la transmisión 4x4: transferencia, reductora, diferencial central y árboles",
+        descripcion="Simulador 3D de una transmisión 4x4 permanente: caja de transferencia con reductora y diferencial central bloqueable, árboles delantero y trasero, grupo delantero con palieres homocinéticos y puente trasero. Acelera, gira, bloquea, monta, desmonta y diagnostica averías.",
+        buscar="Simulador 3D educativo de la transmisión de un todoterreno 4x4 permanente: caja de transferencia con reductora epicicloidal, diferencial central bloqueable y cadena a la salida delantera, árboles delantero y trasero con crucetas, grupo delantero con palieres homocinéticos y puente trasero rígido con semiejes. Se ve cómo se reparte el giro en curva, qué pasa con una rueda en hielo y por qué no se bloquea el central en asfalto. Estética de taller nocturno con acento naranja.",
+        eyebrow="🛞 Taller 3D · 4x4 permanente",
+        h1="Transmisión <b>4x4</b>",
+        canvas="Transmisión 4x4 con caja de transferencia en 3D",
+    ),
 }
 
 

@@ -219,7 +219,7 @@ function renderPane(){
     if(!build.on && !build.done){
       pane.innerHTML=un
        ? `<h2>Reto: desmonta ${esc(TXT.sist)}</h2>
-          <p class="lead">${esc(TXT.sist.charAt(0).toUpperCase()+TXT.sist.slice(1))} está montado. Quita las piezas en un orden posible: si una pieza todavía está sujeta por otra, cuenta como error, resta 5 XP y te explica qué hay que quitar antes.</p>
+          <p class="lead">${esc(TXT.sist.charAt(0).toUpperCase()+TXT.sist.slice(1))} está montad${TXT.sist.startsWith('la ')?'a':'o'}. Quita las piezas en un orden posible: si una pieza todavía está sujeta por otra, cuenta como error, resta 5 XP y te explica qué hay que quitar antes.</p>
           <div class="stats"><div><b>${nB}</b>pasos</div><div><b>+40</b>XP al terminar</div><div><b>+30</b>bonus sin errores</div>${save.bestUn?`<div><b>${fmt(save.bestUn)}</b>tu mejor tiempo</div>`:''}</div>
           <button class="btn" id="startBuild">Empezar desmontaje</button>`
        : `<h2>Reto: monta ${esc(TXT.sist)}</h2>

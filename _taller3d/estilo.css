@@ -117,3 +117,11 @@ button:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
 .dock-h .hgrid button,.dock-h .neutro{min-height:34px;padding:0 6px;font-size:15px}
 .dock-h .neutro{align-self:stretch;width:44px}
 @media (max-width:420px){.dock-h{width:200px}.dock-h .hgrid button,.dock-h .neutro{min-height:30px;font-size:14px}.toast{font-size:14px;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}}
+.dock-t{grid-template-columns:1fr;gap:0 8px}
+.dock-t input[type=range]{height:24px}
+.dock-t .btns{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}
+.dock-t .btns:empty{display:none}
+.dock-t .btns button{min-height:32px;padding:0 8px;font-size:12px;flex:1 1 auto}
+@media (max-width:420px){.dock-t{width:200px}.dock-t label{font-size:11.5px}.dock-t input[type=range]{height:20px}.dock-t .btns button{min-height:28px;font-size:11px;padding:0 6px}}
+@media (max-width:420px){.dock-t{width:calc(100% - 20px);grid-template-columns:1fr 1fr;gap:0 10px}
+ .dock-t label{grid-column:auto;grid-row:1}.dock-t input[type=range]{grid-row:2}.dock-t .btns{grid-column:1 / -1;grid-row:3}}
