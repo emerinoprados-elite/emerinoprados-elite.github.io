@@ -68,6 +68,7 @@ const AX=[0,0,Math.PI/2];  // cilindros y anillos con el eje a lo largo de X
 const api={THREE,root,scene,M,glassMat,piece,add,glass,edges,ring,AX,pieces,
   estado:{running:true,omega:0,assembled:true,mode:'explore',selected:null,xray:true},
   toast:(m,b)=>toast(m,b)};
+api.fallo=(id,t,d)=>{mistake(id,t,d); renderChips(); renderPane();};
 T.construir(api);
 
 /* ---------- Cámara ---------- */
@@ -182,6 +183,7 @@ function renderChips(){
 }
 
 function setMode(m){
+  if(T.cancelarPaso) T.cancelarPaso(api);
   mode=m; selected=null; api.estado.mode=m;
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.mode===m)));
   clearInterval(build.timer);
@@ -272,10 +274,16 @@ function onPiece(id){
       if(missing.length){
         mistake(id,'Todavía no va '+nameOf(b)+'.',BUILD[b].why);
       } else {
-        build.placed.add(b);
-        ORDER.filter(x=>bid(x)===b).forEach(x=>pieces[x].eT=0);
-        build.msg={good:true,t:BUILD[b].name+': en su sitio.',d:''};
-        if(build.placed.size===BUILD_IDS.length) finishBuild();
+        const colocar=()=>{
+          build.placed.add(b);
+          ORDER.filter(x=>bid(x)===b).forEach(x=>pieces[x].eT=0);
+          build.msg={good:true,t:BUILD[b].name+': en su sitio.',d:BUILD[b].ok||''};
+          if(build.placed.size===BUILD_IDS.length) finishBuild();
+          frameTarget(); renderChips(); renderPane();
+        };
+        // Un paso puede tener su propio minijuego (p. ej. apretar tornillos en cruz): llama a colocar() al acabar
+        if(T.paso && T.paso(api,b,colocar)===false) return;
+        colocar(); return;
       }
     } else {
       if(!build.placed.has(b)) return;
@@ -317,6 +325,7 @@ function flashWrong(id){
 }
 
 function startBuild(un){
+  if(T.cancelarPaso) T.cancelarPaso(api);
   build.on=true; build.done=false; build.un=un; build.errors=0; build.msg=null; build.time=0; build.t0=performance.now();
   build.placed=un?new Set(BUILD_IDS):new Set();
   setRunning(false); selected=null; setHighlight();

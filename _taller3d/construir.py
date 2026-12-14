@@ -73,6 +73,16 @@ MODULOS = {
         h1="Transmisión <b>4x4</b>",
         canvas="Transmisión 4x4 conectable con caja de transferencia en 3D",
     ),
+    "frenos": dict(
+        carpeta="taller-frenos",
+        archivos=["_transmision", "frenos"],
+        titulo="Taller 3D de frenos y ruedas: disco, pinza, pastillas, circuito hidráulico y ABS",
+        descripcion="Simulador 3D del freno de disco y la rueda: pedal, servofreno, bomba, grupo ABS, tuberías, latiguillo, pinza flotante, pastillas, disco, sensor ABS y apriete de tornillos en cruz. Frena, mira el ABS actuar, monta, desmonta y diagnostica averías.",
+        buscar="Simulador 3D educativo de frenos y ruedas: freno de disco ventilado con pinza flotante, pastillas y soporte, latiguillo, tuberías, bomba de freno con depósito, servofreno y pedal, grupo hidráulico del ABS con sensor y anillo fónico, rueda y tornillos que se aprietan en cruz. Se frena con el pedal, el disco se calienta y en hielo se ve la diferencia entre frenar con ABS y sin ABS. Estética de taller nocturno con acento naranja.",
+        eyebrow="🛞 Taller 3D · Frenos y ruedas",
+        h1="Taller 3D <b>frenos</b>",
+        canvas="Freno de disco, circuito hidráulico y ABS en 3D",
+    ),
 }
 
 

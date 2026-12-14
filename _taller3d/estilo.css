@@ -125,3 +125,10 @@ button:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
 @media (max-width:420px){.dock-t{width:200px}.dock-t label{font-size:11.5px}.dock-t input[type=range]{height:20px}.dock-t .btns button{min-height:28px;font-size:11px;padding:0 6px}}
 @media (max-width:420px){.dock-t{width:calc(100% - 20px);grid-template-columns:1fr 1fr;gap:0 10px}
  .dock-t label{grid-column:auto;grid-row:1}.dock-t input[type=range]{grid-row:2}.dock-t .btns{grid-column:1 / -1;grid-row:3}}
+.cruz{position:absolute;inset:0;z-index:4;display:grid;place-items:center;background:rgba(8,16,20,.55);backdrop-filter:blur(2px)}
+.cruz .caja{display:grid;justify-items:center;gap:8px;padding:14px 16px;border-radius:14px;border:1px solid var(--line);background:rgba(19,39,48,.95);max-width:300px;text-align:center}
+.cruz p{margin:0;font-size:14px;line-height:1.35}
+.cruz .llanta{position:relative;width:170px;height:170px;border-radius:50%;border:10px solid #22272b;background:radial-gradient(circle,#59636a 0 22%,#b8c0c4 23% 62%,#8e989e 63%)}
+.cruz .llanta button{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid var(--line);background:var(--panel-2);font-family:var(--f-mono);font-size:13px;cursor:pointer}
+.cruz .llanta button.ok{border-color:var(--ok);color:var(--ok)}
+.cruz small{color:var(--muted);font-size:12px}
