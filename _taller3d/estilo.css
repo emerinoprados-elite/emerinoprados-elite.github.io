@@ -112,3 +112,8 @@ button:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
 .brand{overflow:hidden}
 .brand h1{font-size:clamp(17px,4.9vw,26px)}
 @media (max-width:420px){.bar{width:92px} .hud{gap:8px;padding:10px 12px} .dock{width:215px;padding:4px 8px 6px} .dock button{min-height:34px;padding:0 10px}}
+.dock-h{grid-template-columns:1fr auto;width:min(230px,calc(100% - 20px))}
+.dock-h .hgrid{display:grid;gap:4px}
+.dock-h .hgrid button,.dock-h .neutro{min-height:34px;padding:0 6px;font-size:15px}
+.dock-h .neutro{align-self:stretch;width:44px}
+@media (max-width:420px){.dock-h{width:200px}.dock-h .hgrid button,.dock-h .neutro{min-height:30px;font-size:14px}.toast{font-size:14px;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}}

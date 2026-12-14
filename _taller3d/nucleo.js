@@ -66,7 +66,8 @@ function ring(rIn,rOut,thick,seg){
 const AX=[0,0,Math.PI/2];  // cilindros y anillos con el eje a lo largo de X
 
 const api={THREE,root,scene,M,glassMat,piece,add,glass,edges,ring,AX,pieces,
-  estado:{running:true,omega:0,assembled:true,mode:'explore',selected:null,xray:true}};
+  estado:{running:true,omega:0,assembled:true,mode:'explore',selected:null,xray:true},
+  toast:(m,b)=>toast(m,b)};
 T.construir(api);
 
 /* ---------- Cámara ---------- */

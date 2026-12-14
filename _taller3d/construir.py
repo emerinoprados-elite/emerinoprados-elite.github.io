@@ -23,6 +23,26 @@ MODULOS = {
         canvas="Embrague de un turismo en 3D",
         buscar="Simulador 3D educativo de un embrague de coche. Se gira el modelo, se pisa el pedal para ver cómo el diafragma libera el disco y cómo patina en el punto de fricción, se monta y desmonta pieza a pieza y se diagnostican averías de taller. Estética de taller nocturno con acento naranja, al estilo de un videojuego.",
     ),
+    "caja": dict(
+        carpeta="taller-caja-cambios",
+        archivos=["_engranajes", "caja"],
+        titulo="Taller 3D de la caja de cambios: ejes paralelos, sincronizadores, montaje y averías",
+        descripcion="Simulador 3D de una caja de cambios manual de ejes paralelos de 5 marchas y marcha atrás: cambia de marcha y mira el flujo de par, los sincronizadores y las relaciones, monta y desmonta sus piezas y diagnostica averías.",
+        buscar="Simulador 3D educativo de una caja de cambios manual de turismo, de ejes paralelos con cinco marchas y marcha atrás. Se cambia de marcha con una palanca en H y se ve qué piñones transmiten el par, cómo actúan los sincronizadores y la relación de cada marcha; se monta, se desmonta y se diagnostican averías. Estética de taller nocturno con acento naranja.",
+        eyebrow="⚙️ Manual de 5 marchas · Ejes paralelos",
+        h1="Taller 3D <b>caja de cambios</b>",
+        canvas="Caja de cambios de ejes paralelos en 3D",
+    ),
+    "caja-simple": dict(
+        carpeta="taller-caja-simplificada",
+        archivos=["_engranajes", "caja_simple"],
+        titulo="Taller 3D de la caja de cambios simplificada: tres ejes y piñones desplazables",
+        descripcion="Simulador 3D de una caja de cambios simplificada de tres ejes con 3 marchas y marcha atrás: mira cómo se mueven los piñones desplazables, por qué rasca sin sincronizador y cómo se monta.",
+        buscar="Simulador 3D educativo de una caja de cambios didáctica de tres ejes, primario, intermediario y secundario, con piñones desplazables, tres marchas y marcha atrás. Se cambia de marcha, se ve el flujo de par y la relación, se aprende por qué rasca sin sincronizador, se monta y se desmonta. Estética de taller nocturno con acento naranja.",
+        eyebrow="⚙️ Didáctica · Tres ejes · Sin sincronizar",
+        h1="Taller 3D <b>caja simplificada</b>",
+        canvas="Caja de cambios simplificada de tres ejes en 3D",
+    ),
 }
 
 
@@ -38,7 +58,7 @@ def construir(nombre):
         "{{CANVAS}}": m["canvas"],
         "{{CSS}}": (AQUI / "estilo.css").read_text(encoding="utf-8"),
         "{{THREE}}": (AQUI / "three-r128.js").read_text(encoding="utf-8"),
-        "{{MODULO}}": (AQUI / "modulos" / f"{nombre}.js").read_text(encoding="utf-8"),
+        "{{MODULO}}": "\n".join((AQUI / "modulos" / f"{f}.js").read_text(encoding="utf-8") for f in m.get("archivos", [nombre])),
         "{{NUCLEO}}": (AQUI / "nucleo.js").read_text(encoding="utf-8"),
     }
     html = plantilla

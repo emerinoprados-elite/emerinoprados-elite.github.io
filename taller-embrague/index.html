@@ -270,6 +270,11 @@ button:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
 .brand{overflow:hidden}
 .brand h1{font-size:clamp(17px,4.9vw,26px)}
 @media (max-width:420px){.bar{width:92px} .hud{gap:8px;padding:10px 12px} .dock{width:215px;padding:4px 8px 6px} .dock button{min-height:34px;padding:0 10px}}
+.dock-h{grid-template-columns:1fr auto;width:min(230px,calc(100% - 20px))}
+.dock-h .hgrid{display:grid;gap:4px}
+.dock-h .hgrid button,.dock-h .neutro{min-height:34px;padding:0 6px;font-size:15px}
+.dock-h .neutro{align-self:stretch;width:44px}
+@media (max-width:420px){.dock-h{width:200px}.dock-h .hgrid button,.dock-h .neutro{min-height:30px;font-size:14px}.toast{font-size:14px;max-width:calc(100% - 24px);overflow:hidden;text-overflow:ellipsis}}
 
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
@@ -711,7 +716,8 @@ function ring(rIn,rOut,thick,seg){
 const AX=[0,0,Math.PI/2];  // cilindros y anillos con el eje a lo largo de X
 
 const api={THREE,root,scene,M,glassMat,piece,add,glass,edges,ring,AX,pieces,
-  estado:{running:true,omega:0,assembled:true,mode:'explore',selected:null,xray:true}};
+  estado:{running:true,omega:0,assembled:true,mode:'explore',selected:null,xray:true},
+  toast:(m,b)=>toast(m,b)};
 T.construir(api);
 
 /* ---------- Cámara ---------- */
