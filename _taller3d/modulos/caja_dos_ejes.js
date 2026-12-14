@@ -1,11 +1,12 @@
-/* Taller 3D de la caja de cambios: manual de ejes paralelos (primario y secundario), 6 marchas + R,
+/* Taller 3D de la caja simplificada: dos ejes (primario y secundario) con el diferencial incorporado
+   (transeje de tracción delantera), 6 marchas + R,
    todas sincronizadas (sincronizadores en el secundario; la R con piñón intermedio siempre engranado).
    Ejes a lo largo de X; primario en (y=0,z=0), secundario debajo. */
 window.TALLER = {
-clave:'taller3d-caja-v2',
+clave:'taller3d-caja-dos-ejes-v1',
 textos:{
-  sist:'la caja de cambios', montado:'¡Caja montada!', desmontado:'¡Caja desmontada!',
-  intro:'Toca cualquier pieza de la caja, o su nombre arriba, para ver qué hace, cómo es y qué precauciones tomar en el taller. Cambia de marcha con la palanca de abajo: los piñones que transmiten el par se iluminan.',
+  sist:'la caja simplificada', montado:'¡Caja montada!', desmontado:'¡Caja desmontada!',
+  intro:'Caja simplificada de dos ejes: el giro entra por el primario y sale por el secundario, que con su piñón de ataque mueve la corona del diferencial que va dentro de la misma carcasa. Toca cualquier pieza para ver qué hace. Cambia de marcha con la palanca de abajo: los piñones que transmiten el par se iluminan.',
   ayuda:'Pulsa <b>Despiece</b> para separar las piezas y <b>Rayos X</b> para ver la carcasa por dentro. Al meter una marcha verás el <b>sincronizador</b> igualar velocidades antes de engranar. La <b>R</b> también está sincronizada, pero su sincronizador no la deja entrar con el coche en marcha hacia delante.',
   retoMontar:'La caja está despiezada y solo queda la semicarcasa en su sitio.'
 },
@@ -18,7 +19,7 @@ CAT:{
 },
 P:{
   carcasa:{name:'Carcasa de la caja',cat:'carcasa',
-    fn:'Es la caja de aluminio que sujeta los ejes con sus rodamientos y guarda el aceite. En los turismos de tracción delantera también aloja el diferencial.',
+    fn:'Es la caja de aluminio que sujeta los ejes con sus rodamientos y guarda el aceite. En esta caja aloja también el diferencial, así que el mismo aceite lubrica cambio y diferencial.',
     dato:'Se une en dos mitades con junta líquida. Revisa grietas, roscas y los alojamientos de los rodamientos. El nivel de aceite se comprueba por el tapón de llenado, con el coche horizontal.'},
   tapa:{name:'Tapa trasera',cat:'carcasa',
     fn:'Cierra la caja por el extremo donde van la 6ª, la marcha atrás y sus sincronizadores.',
@@ -32,6 +33,9 @@ P:{
   pinones:{name:'Piñones locos',cat:'ejes',
     fn:'Son los piñones del secundario de 1ª a 6ª y el de marcha atrás. Están siempre engranados con su pareja del primario y giran libres sobre jaulas de agujas hasta que su sincronizador los une al eje.',
     dato:'Cada uno lleva a un lado su corona de dientes de acoplamiento y el cono para el anillo sincronizador. Revisa dientes, conos y jaulas de agujas.'},
+  diferencial:{name:'Diferencial',cat:'ejes',
+    fn:'Va dentro de la misma carcasa. El piñón de ataque del secundario mueve la corona, atornillada a la caja de satélites; los satélites reparten el giro a los dos planetarios, que mueven los palieres. En curva deja que cada rueda gire a distinta velocidad.',
+    dato:'La corona y el piñón de ataque van emparejados y se cambian juntos. Revisa los dientes de satélites y planetarios, sus arandelas de empuje y los rodamientos de la caja de satélites, que suelen llevar precarga.'},
   sincros:{name:'Sincronizadores',cat:'mando',
     fn:'Cada uno tiene un buje fijo al eje, un desplazable que mueve la horquilla y dos anillos de bronce. Al meter la marcha, el anillo frena o acelera el piñón por rozamiento hasta igualar velocidades y entonces el desplazable engrana.',
     dato:'El anillo se mide contra su cono: si la holgura entre ambos (con el anillo apretado) baja del mínimo del fabricante, se cambia. Un anillo gastado hace que la marcha rasque. Hay cuatro: 1ª-2ª, 3ª-4ª, 5ª-6ª y marcha atrás. Las marchas cortas suelen llevar sincronizadores dobles o triples, con más anillos, porque tienen que igualar más diferencia de velocidad.'},
@@ -57,7 +61,7 @@ P:{
     fn:'El conductor mueve la palanca en H: un movimiento elige la barra (de lado) y el otro mete la marcha (adelante o atrás). En los turismos suele llegar a la caja por dos cables.',
     dato:'Se regula con la caja en punto muerto. Unos cables gastados o mal regulados hacen que las marchas entren duras o que no entre alguna.'}
 },
-ORDER:['carcasa','primario','secundario','pinones','sincros','rodamientos','horquillas','barras','marchaAtras','tapa','reten','contactor','palanca'],
+ORDER:['carcasa','primario','secundario','pinones','sincros','diferencial','rodamientos','horquillas','barras','marchaAtras','tapa','reten','contactor','palanca'],
 BASE:['carcasa'],
 BUILD:{
   primario:{name:'Eje primario',pre:[],why:''},
@@ -68,7 +72,8 @@ BUILD:{
   horquillas:{name:'Horquillas',pre:['sincros'],why:'Cada horquilla se encaja en la ranura de su desplazable: primero tienen que estar los sincronizadores.'},
   barras:{name:'Barras selectoras',pre:['horquillas'],why:'Las barras pasan por las horquillas y llevan el enclavamiento de bolas y muelles: van después de las horquillas.'},
   marchaAtras:{name:'Piñón de marcha atrás',pre:[],why:''},
-  tapa:{name:'Tapa trasera',pre:['rodamientos','barras','marchaAtras'],why:'La tapa cierra la caja: todo lo de dentro (ejes con rodamientos, barras con horquillas y piñón de marcha atrás) tiene que estar montado.',
+  diferencial:{name:'Diferencial',pre:[],why:''},
+  tapa:{name:'Tapa trasera',pre:['rodamientos','barras','marchaAtras','diferencial'],why:'La tapa cierra la caja: todo lo de dentro (ejes con rodamientos, barras con horquillas, piñón de marcha atrás y diferencial) tiene que estar montado.',
         whyOut:'Mientras la tapa esté puesta no se llega a nada de dentro de la caja.'},
   reten:{name:'Retenes',pre:['tapa'],why:'Los retenes se montan al final, con la caja cerrada y los ejes en su sitio, para no dañar el labio.'},
   contactor:{name:'Contactor de marcha atrás',pre:['barras','tapa'],why:'El contactor se rosca en la carcasa cerrada y su palpador toca la barra de la marcha atrás.'},
@@ -91,6 +96,12 @@ CASES:[
   {s:'Hay una mancha de aceite en la unión entre motor y caja, y el embrague empieza a patinar.',ok:['reten'],
    hint:'El aceite sale por donde un eje atraviesa la carcasa hacia el embrague.',
    ex:'El retén del eje primario pierde aceite hacia la campana y mancha el disco de embrague. Se cambia el retén, y también el disco si está empapado.'},
+  {s:'Zumbido que sube con la velocidad del coche en todas las marchas, al acelerar y al retener.',ok:['diferencial','secundario'],
+   hint:'Depende de la velocidad del coche, no de la marcha: busca lo que gira siempre con las ruedas.',
+   ex:'Piñón de ataque y corona desgastados o mal reglados, o rodamientos del diferencial. Como el diferencial va dentro de la caja, se oye como si fuera la caja.'},
+  {s:'Chasquidos desde la caja al girar en curvas cerradas a poca velocidad, que no se oyen en recta.',ok:['diferencial'],
+   hint:'Solo pasa cuando las dos ruedas giran a distinta velocidad.',
+   ex:'Satélites, planetarios o sus arandelas de empuje gastados: en recta no se mueven entre ellos, en curva sí.'},
   {s:'Al meter la marcha atrás no se encienden las luces de marcha atrás, aunque las lámparas están bien.',ok:['contactor'],
    hint:'¿Quién avisa de que la R está metida?',
    ex:'El contactor de marcha atrás no cierra el circuito. Se comprueba con el polímetro y se cambia.'},
@@ -108,12 +119,12 @@ CASES:[
    ex:'Falta o está mal montado el enclavamiento de las barras (bolas o bloqueos): se han metido dos marchas a la vez.'}
 ],
 
-vista:{origen:[-1.1,.4,0], suelo:-2.9, az:.78, pol:1.12,
-  centro:[0,-.05], tam:3.2,
-  despiece:{centro:[.2,-.3], tam:4.9}},
+vista:{origen:[-1.1,.7,0], suelo:-3.0, az:.78, pol:1.12,
+  centro:[0,-.3], tam:3.4,
+  despiece:{centro:[.2,-.6], tam:5.2}},
 
 construir(a){
-  const {THREE,root,M,piece,add,glass,edges,ring,AX}=a;
+  const {THREE,M,piece,add,glass,edges,ring,AX}=a;
   const R={}; a.R=R;
   const m=.032, D=m*52/2, W=.14;
   const G=ENG.brillos(a); R.G=G;
@@ -194,16 +205,32 @@ construir(a){
     add('horquillas',fk,new THREE.CylinderGeometry(.05,.05,.12,12),fM,[0,BAR[n],BZ],AX);
   }
 
-  /* Retenes y diferencial de referencia (el diferencial es del módulo de transmisión) */
+  /* Retenes: primario y salidas de palier */
   const gRt=piece('reten',[-1.3,0,0]);
   const rub=M(0x8a2c22,.1,.8);
   add('reten',gRt,ring(.075,.16,.06,28),rub,[-.62,0,0],AX);
+  /* Diferencial incorporado: corona, caja de satélites, satélites, planetarios y salidas a palieres */
   const cY=-D-.7, cZ=-Math.sqrt(Math.pow(14*.04/2+52*.04/2,2)-.49);
-  R.cor=new THREE.Group(); R.cor.position.set(-.2,cY,cZ); root.add(R.cor);
-  const ghost=new THREE.MeshStandardMaterial({color:0x8fd3e3,transparent:true,opacity:.18,depthWrite:false,metalness:.2,roughness:.3});
-  R.cor.add(new THREE.Mesh(ENG.gearGeo(52,.04,.16,.75),ghost));
+  const bD=new THREE.BoxGeometry(1.5,2.3,2.3); glass('carcasa',gC,bD,[.05,cY,cZ]); edges(gC,bD,[.05,cY,cZ]);
+  const gDf=piece('diferencial',[0,-1.0,-1.6]);
+  const dP=pos(gDf,[-.2,cY,cZ]); R.cor=new THREE.Group(); dP.add(R.cor);
+  R.corM=G.mat('diferencial',0xb8c0c4);
+  add('diferencial',R.cor,ENG.gearGeo(52,.04,.16,.62),R.corM);
+  const hM=M(0x8e989e,.75,.38);
+  add('diferencial',R.cor,ring(.3,.62,.04,40),hM,[.1,0,0],AX);
+  [.06,.44].forEach(x=>add('diferencial',R.cor,ring(.26,.33,.05,32),hM,[x,0,0],AX));
+  [-1,1].forEach(sd=>add('diferencial',R.cor,new THREE.BoxGeometry(.4,.06,.06),hM,[.25,0,sd*.3]));
+  add('diferencial',R.cor,new THREE.CylinderGeometry(.035,.035,.62,10),steel,[.25,0,0]);
+  const satM=M(0xd9a441,.6,.35), plaM=M(0xe0b45a,.6,.35);
+  [-1,1].forEach(sd=>{
+    add('diferencial',R.cor,new THREE.CylinderGeometry(.07,.13,.1,18),satM,[.25,sd*.17,0],[sd>0?0:Math.PI,0,0]);
+    add('diferencial',R.cor,new THREE.CylinderGeometry(.08,.15,.1,20),plaM,[.25+sd*.16,0,0],[0,0,sd>0?Math.PI/2:-Math.PI/2]);
+  });
+  add('diferencial',dP,new THREE.CylinderGeometry(.065,.065,1.0,14),steel,[-.35,0,0],AX);
+  add('diferencial',dP,new THREE.CylinderGeometry(.065,.065,1.0,14),steel,[.85,0,0],AX);
   R.corA=Math.atan2(cZ,cY+D);
-  add('reten',gRt,ring(.12,.22,.06,28),rub,[-.55,cY,cZ],AX);
+  add('reten',gRt,ring(.07,.16,.06,28),rub,[-.72,cY,cZ],AX);
+  add('reten',gRt,ring(.07,.16,.06,28),rub,[.82,cY,cZ],AX);
 
   /* Contactor de marcha atrás, junto a la barra de R */
   const gK=piece('contactor',[.9,0,-1.4]);
@@ -261,7 +288,7 @@ animar(a,dt,now){
   R.lever.rotation.z=-cb.lev[0]*.32; R.lever.rotation.x=cb.lev[1]*.3;
   const f=new Set();
   if(quieto && cb.cur!=='N' && we>.05){
-    const g=cb.cur; f.add(R.pm[g]); f.add(R.sm[g]); f.add(R.slM[R.selOf[g]]); f.add(R.ataqueM);
+    const g=cb.cur; f.add(R.pm[g]); f.add(R.sm[g]); f.add(R.slM[R.selOf[g]]); f.add(R.ataqueM); f.add(R.corM);
     if(g==='R') f.add(R.idM);
   }
   R.G.update(f,now);

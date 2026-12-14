@@ -1,11 +1,12 @@
-/* Taller 3D de la caja simplificada: caja de tres ejes (primario, intermediario y secundario) en línea,
+/* Taller 3D de la caja de cambios de ejes paralelos: tres ejes (primario, intermediario y secundario),
+   sin diferencial dentro (va aparte, en el puente trasero o en un grupo independiente);
    6 marchas sincronizadas con 4ª directa y marcha atrás sincronizada con piñón intermedio.
    Primario y secundario en y=0, intermediario debajo. */
 window.TALLER = {
-clave:'taller3d-caja-simple-v2',
+clave:'taller3d-caja-tres-ejes-v1',
 textos:{
-  sist:'la caja de tres ejes', montado:'¡Caja montada!', desmontado:'¡Caja desmontada!',
-  intro:'La caja de tres ejes es la forma más clara de entender un cambio de marchas: el primario mueve al intermediario por la toma constante y el intermediario mueve los piñones del secundario. Cambia de marcha con la palanca: los piñones que transmiten el par se iluminan.',
+  sist:'la caja de cambios', montado:'¡Caja montada!', desmontado:'¡Caja desmontada!',
+  intro:'Caja de ejes paralelos de tres ejes: el primario mueve al intermediario por la toma constante y el intermediario mueve los piñones del secundario, que sale en línea con el primario. No lleva el diferencial dentro. Cambia de marcha con la palanca: los piñones que transmiten el par se iluminan.',
   ayuda:'Fíjate en que el <b>intermediario</b> gira siempre. En <b>4ª (directa)</b> el sincronizador une el primario con el secundario, la relación es 1 : 1 y el intermediario gira sin carga. En 5ª y 6ª el secundario gira más rápido que el motor (superdirectas).',
   retoMontar:'La caja está despiezada y solo queda la carcasa en su sitio.'
 },
@@ -26,7 +27,7 @@ P:{
     dato:'También se llama tren fijo. Como en directa gira sin carga, un ruido que desaparece en 4ª apunta a él o a la toma constante.'},
   secundario:{name:'Eje secundario',cat:'ejes',
     fn:'Es el eje de salida, en línea con el primario. Lleva los piñones locos y los bujes de los sincronizadores.',
-    dato:'Revisa las pistas de las jaulas de agujas y las estrías de los bujes. Su brida trasera va al árbol de transmisión.'},
+    dato:'Revisa las pistas de las jaulas de agujas y las estrías de los bujes. Su brida trasera va al árbol de transmisión y de ahí al diferencial, que en esta caja va fuera.'},
   pinones:{name:'Piñones locos',cat:'ejes',
     fn:'Son los piñones del secundario: 1ª, 2ª, 3ª, 5ª, 6ª y marcha atrás. Giran libres sobre jaulas de agujas hasta que su sincronizador los une al eje.',
     dato:'Cada uno lleva su cono de sincronización y su corona de dientes de acoplamiento. Revisa dientes, conos y jaulas.'},
