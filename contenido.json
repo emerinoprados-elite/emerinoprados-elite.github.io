@@ -595,6 +595,49 @@
       }
     },
     {
+      "id": "taller-caja-automatica",
+      "titulo": "Taller 3D de la caja automática",
+      "icono": "⚙️",
+      "modelo": "Automática",
+      "seo_titulo": "Taller 3D de la caja automática: convertidor de par y trenes epicicloidales",
+      "seo_descripcion": "Simulador 3D de una caja automática: convertidor de par con estator y embrague de anulación, trenes epicicloidales, embragues y frenos multidisco, cuerpo de válvulas y trinquete de aparcamiento. Conduce con P, R, N y D.",
+      "descripcion": "Conduce con P, R, N y D: mira deslizar y multiplicar el par al convertidor, qué embragues y frenos se aplican en cada marcha y cómo se anula a velocidad.",
+      "archivo": "taller-caja-automatica/",
+      "fichero": "taller-caja-automatica/index.html",
+      "seccion": "taller3d",
+      "otras_secciones": [
+        "mecanica"
+      ],
+      "pantalla_completa": true,
+      "boton": "Abrir el taller 3D",
+      "reto": false,
+      "nivel": 3,
+      "guia": {
+        "que_es": "El Taller 3D de la caja automática es un simulador de una caja de 4 marchas y marcha atrás con convertidor de par: impulsor, turbina, estator con rueda libre y embrague de anulación, bomba de aceite, tres trenes epicicloidales en serie con sus embragues y frenos multidisco, cuerpo de válvulas, eje de salida y trinquete de aparcamiento.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: pisa el freno, pon D y suelta el freno. Acelera y mira el deslizamiento del convertidor, cuánto multiplica el par y qué elementos se aplican en cada marcha. A velocidad de crucero el convertidor se anula.",
+          "Montar: empieza con la caja despiezada y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué no se cala el motor parado en D?",
+            "r": "Porque el convertidor une motor y caja con aceite: con el coche parado la turbina está quieta y el impulsor gira con el motor, deslizando."
+          },
+          {
+            "p": "¿Cómo salen las marchas sin desplazar ruedas?",
+            "r": "Frenando o uniendo piezas de los trenes epicicloidales con frenos y embragues multidisco. Cada combinación da una relación distinta."
+          },
+          {
+            "p": "¿Para qué sirve el embrague de anulación?",
+            "r": "Para unir la turbina con el motor a velocidad de crucero y acabar con el deslizamiento del convertidor: se gasta menos combustible y el aceite se calienta menos."
+          }
+        ]
+      }
+    },
+    {
       "id": "taller-transmision-delantera",
       "titulo": "Taller 3D de la transmisión de tracción delantera",
       "icono": "🛞",
@@ -1030,7 +1073,7 @@
       "id": "cajas",
       "titulo": "Cajas de cambio",
       "icono": "⚙️",
-      "descripcion": "Caja de ejes paralelos, caja simplificada con diferencial y caja pilotada de doble embrague de 8 marchas: cambia de marcha, sigue el giro por dentro, desmóntalas y resuelve averías.",
+      "descripcion": "Caja de ejes paralelos, caja simplificada con diferencial, caja pilotada de doble embrague de 8 marchas y caja automática de convertidor: cambia de marcha, sigue el giro por dentro, desmóntalas y resuelve averías.",
       "modelos": [
         "taller-caja-cambios",
         "taller-caja-simplificada",

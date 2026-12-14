@@ -23,7 +23,7 @@ button:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
 .modelos::-webkit-scrollbar{display:none}
 .modelos a{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel-2);color:var(--muted);text-decoration:none;font-family:var(--f-display);font-weight:600;font-size:13px;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 .modelos a:hover{border-color:var(--accent);color:var(--fg)}
-@media (min-width:900px){.hud{flex-wrap:nowrap}.modelos{flex:0 1 auto;margin:0}.xp{order:3}}
+
 .modelos a[aria-current]{border-color:var(--accent);background:rgba(255,122,16,.16);color:var(--accent)}
 .volver{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:10px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:18px;font-weight:700}
 .volver:hover{border-color:var(--accent);color:var(--accent)}

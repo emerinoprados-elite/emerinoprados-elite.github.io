@@ -114,6 +114,16 @@ MODULOS = {
         h1="Caja <b>pilotada</b>",
         canvas="Caja de cambios pilotada de doble embrague de 8 marchas en 3D",
     ),
+    "caja-auto": dict(
+        carpeta="taller-caja-automatica",
+        archivos=["_engranajes", "_transmision", "caja_auto"],
+        titulo="Taller 3D de la caja automática: convertidor de par, trenes epicicloidales, embragues y frenos",
+        descripcion="Simulador 3D de una caja automática de convertidor: impulsor, turbina, estator, embrague de anulación, bomba, tres trenes epicicloidales con sus embragues y frenos multidisco, cuerpo de válvulas, eje de salida y trinquete de aparcamiento. Usa P, R, N y D, monta, desmonta y diagnostica averías.",
+        buscar="Simulador 3D educativo de una caja de cambios automática con convertidor de par (impulsor, turbina, estator con rueda libre y embrague de anulación), bomba de aceite, trenes epicicloidales con planetario, satélites, portasatélites y corona, embragues y frenos multidisco, cuerpo de válvulas, eje de salida y trinquete de aparcamiento. Se conduce con P, R, N y D y se ve el deslizamiento del convertidor, la multiplicación de par y qué elementos se aplican en cada marcha. Estética de taller nocturno con acento naranja.",
+        eyebrow="⚙️ Taller 3D · Caja automática",
+        h1="Caja <b>automática</b>",
+        canvas="Caja de cambios automática con convertidor de par y trenes epicicloidales en 3D",
+    ),
     "vehiculo": dict(
         carpeta="taller-vehiculo",
         archivos=["_engranajes", "_transmision", "vehiculo"],
