@@ -413,6 +413,14 @@ animar(a,dt,now){
   const w=TRN.cinem(t.v,t.s);
   ['fi','fd','ti','td'].forEach(k=>{th[k]+=TRN.rad(w[k])*d; R.spin[k].forEach(g=>g.rotation.x=th[k]);});
   R.piv.i.forEach(g=>g.rotation.y=w.ai); R.piv.d.forEach(g=>g.rotation.y=w.ad);
+  // el suelo pasa por debajo: el coche rueda (1 unidad del dibujo = 0,62 m)
+  const ds=TRN.rad((w.ti+w.td)/2)*d*.5;
+  if(ds>0){ R.yaw=(R.yaw||0)+(isFinite(w.Rc)?ds/(w.Rc/.62)*Math.sign(t.s):0);
+    const g=a.grid, cy=Math.cos(R.yaw), sy=Math.sin(R.yaw);
+    // avance del suelo en sus propios ejes, recortado a una cuadrícula para que no se acabe nunca
+    R.lx=(R.lx||0)+ds*sy; R.lz=(R.lz||0)-ds*cy;
+    R.lx=((R.lx%1)+1)%1; R.lz=((R.lz%1)+1)%1;
+    g.rotation.y=R.yaw; g.position.x=R.lx*cy+R.lz*sy; g.position.z=-R.lx*sy+R.lz*cy; }
   // diferencial y caja
   const c=(w.fi+w.fd)/2; th.c+=TRN.rad(c)*d;
   R.dif.caja.rotation.x=th.c; R.dif.pl.i.rotation.x=th.fi; R.dif.pl.d.rotation.x=th.fd;

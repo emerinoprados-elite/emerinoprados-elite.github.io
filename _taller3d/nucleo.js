@@ -67,7 +67,7 @@ const AX=[0,0,Math.PI/2];  // cilindros y anillos con el eje a lo largo de X
 
 const api={THREE,root,scene,M,glassMat,piece,add,glass,edges,ring,AX,pieces,
   estado:{running:true,omega:0,assembled:true,mode:'explore',selected:null,xray:true},
-  toast:(m,b)=>toast(m,b)};
+  toast:(m,b)=>toast(m,b), grid};
 api.fallo=(id,t,d)=>{mistake(id,t,d); renderChips(); renderPane();};
 /* Despiece lateral: un subgrupo de la pieza que, además del despiece común, se aparta hacia su lado (k = ±1) */
 const LADOS=[];
