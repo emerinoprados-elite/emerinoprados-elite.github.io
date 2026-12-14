@@ -245,8 +245,8 @@ mandos(a,dock){
   q('#volS').addEventListener('input',e=>{const v=+e.target.value; su.volT=Math.abs(v)<4?0:v/100;
     q('#volSV').textContent=Math.abs(v)<4?'Recto':(v<0?'Izquierda ':'Derecha ')+Math.round(Math.abs(v)*5.4)+'°';});
   const t0=()=>performance.now()/1000;
-  q('#bI').addEventListener('click',()=>su.bache.push({k:1,t:t0()}));
-  q('#bA').addEventListener('click',()=>{su.bache.push({k:1,t:t0()}); su.bache.push({k:-1,t:t0()});});
+  q('#bI').addEventListener('click',()=>{su.bache.push({k:1,t:t0()}); SND.golpe(.45);});
+  q('#bA').addEventListener('click',()=>{su.bache.push({k:1,t:t0()}); su.bache.push({k:-1,t:t0()}); SND.golpe(.6);});
   q('#gas').addEventListener('click',e=>{su.gastado=!su.gastado; e.currentTarget.classList.toggle('on',su.gastado); e.currentTarget.setAttribute('aria-pressed',String(su.gastado));
     a.toast(su.gastado?'Amortiguadores gastados: casi no frenan el rebote':'Amortiguadores en buen estado');});
 },

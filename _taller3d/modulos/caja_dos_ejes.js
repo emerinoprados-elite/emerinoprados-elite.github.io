@@ -293,6 +293,10 @@ animar(a,dt,now){
   }
   R.G.update(f,now);
   if(quieto && R.shown!==cb.cur){R.shown=cb.cur; a.setMarcha(cb.cur);}
+  if(c.crunch>1.3 && !c.sono){SND.rascar(); c.sono=true;} if(c.crunch<=0) c.sono=false;
+  SND.motor(we/W*1500,.15,we>.05);
+  SND.tono('eng',Math.abs(c.wp)/W*1500/60*17,Math.min(.022,Math.abs(c.wp)/W*.014),'triangle');
+  SND.ruido('sinc',1800,cb.sync?.025:0,4);
   c.crunch=Math.max(0,c.crunch-dt);
   const mg=cb.cur, rel=mg==='N'?null:cb.cfg.marchas[mg].rel;
   const rows=[['Marcha',quieto?(mg==='N'?'Punto muerto':(mg==='R'?'Marcha atrás':mg+'ª')):'Cambiando…',quieto?(mg==='N'?'':'ok'):'cool'],

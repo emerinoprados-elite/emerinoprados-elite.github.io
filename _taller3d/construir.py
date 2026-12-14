@@ -94,6 +94,16 @@ MODULOS = {
         h1="Taller 3D <b>suspensión</b>",
         canvas="Suspensión McPherson y dirección de cremallera en 3D",
     ),
+    "doble-embrague": dict(
+        carpeta="taller-doble-embrague",
+        archivos=["_engranajes", "_transmision", "doble_embrague"],
+        titulo="Taller 3D del doble embrague: caja pilotada DCT con K1, K2, mecatrónica y ejes concéntricos",
+        descripcion="Simulador 3D del doble embrague en aceite de una caja pilotada de 8 marchas: volante bimasa, carcasa de arrastre, embragues K1 y K2, pistones, ejes macizo y hueco, sensores, bomba y mecatrónica. Mira la preselección y el cruce de embragues en cada cambio, monta, desmonta y diagnostica averías.",
+        buscar="Simulador 3D educativo del doble embrague de una caja de cambios pilotada (DCT o DSG) de 8 marchas: dos embragues multidisco en baño de aceite, uno dentro del otro; K1 mueve el eje primario macizo de las marchas impares y K2 el eje hueco de las pares. Se acelera en D o en manual y se ve cómo la mecatrónica preselecciona la marcha siguiente en el eje libre y cruza la presión de un embrague al otro sin cortar la tracción. Estética de taller nocturno con acento naranja.",
+        eyebrow="⚙️ Taller 3D · Doble embrague",
+        h1="Doble <b>embrague</b>",
+        canvas="Doble embrague en aceite de una caja pilotada en 3D",
+    ),
     "vehiculo": dict(
         carpeta="taller-vehiculo",
         archivos=["_engranajes", "_transmision", "vehiculo"],
@@ -140,7 +150,7 @@ def construir(nombre):
         "{{MODELOS}}": modelos(nombre),
         "{{CSS}}": (AQUI / "estilo.css").read_text(encoding="utf-8"),
         "{{THREE}}": (AQUI / "three-r128.js").read_text(encoding="utf-8"),
-        "{{MODULO}}": "\n".join((AQUI / "modulos" / f"{f}.js").read_text(encoding="utf-8") for f in m.get("archivos", [nombre])),
+        "{{MODULO}}": "\n".join((AQUI / "modulos" / f"{f}.js").read_text(encoding="utf-8") for f in ["_sonido"] + m.get("archivos", [nombre])),
         "{{NUCLEO}}": (AQUI / "nucleo.js").read_text(encoding="utf-8"),
     }
     html = plantilla

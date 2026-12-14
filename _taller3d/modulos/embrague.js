@@ -306,6 +306,9 @@ animar(a,dt){
   e.u+=vp*dt*.9;
   R.dropM.opacity=e.flow*.9;
   R.drops.forEach((d,k)=>{const u=((k/R.drops.length+e.u)%1+1)%1; d.position.copy(R.pipe.getPointAt(u));});
+  SND.motor(we/W*1500,.15,we>.05);
+  SND.ruido('fric',700,(F>.02&&F<.985&&we>.1)?.05*Math.min(1,slip/we):0,1.5);
+  SND.tono('coj',3200,s>.004&&we>.1?.01:0,'sine');
   // Marcador
   const rpm=w=>Math.round(w/W*1500/10)*10+' rpm';
   let st, k;

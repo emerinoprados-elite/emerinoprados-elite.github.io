@@ -452,6 +452,9 @@ animar(a,dt,now){
   // la carrocería se hunde al frenar y se inclina en las curvas
   const cab=Math.max(-.035,Math.min(.035,-t.acc*.0012)), bal=Math.max(-.035,Math.min(.035,t.s*t.v*t.v*.000004));
   R.gC.rotation.x+=(cab-R.gC.rotation.x)*Math.min(1,dt*3); R.gC.rotation.z+=(bal-R.gC.rotation.z)*Math.min(1,dt*3);
+  SND.motor(t.rpm,t.thr,t.on&&est.omega>.3);
+  SND.tono('dif',c/60*36,Math.min(.025,t.v/100*.02)*est.omega,'triangle');
+  SND.ruido('freno',2600,t.freno&&t.v>1?Math.min(.06,t.v/60*.05):0,6);
   // flujo del par
   const f=new Set();
   if(t.on) f.add(R.cigM), f.add(R.volM);

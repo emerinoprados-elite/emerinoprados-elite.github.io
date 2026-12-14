@@ -300,6 +300,10 @@ animar(a,dt,now){
     if(x4){ f.add(R.mgM); f.add(R.cadM); f.add(R.afM); f.add(R.gF.pinM); f.add(R.gF.corM); f.add(R.pdM.i); f.add(R.pdM.d); f.add(R.blM); }
   }
   R.G.update(f,now);
+  SND.motor(800+t.v*38,t.thr,est.omega>.3);
+  SND.tono('dif',TRN.rpmDe(t.v)*4.1/60*41,Math.min(.022,t.v/100*.02)*est.omega,'triangle');
+  SND.ruido('patina',1500,t.hielo&&t.e>20?.04:0,3);
+  SND.ruido('tens',260,t.tens*.06,1);
   const rows=[['Velocidad',TRN.kmh(t.v),''],['Modo',t.modo==='4L'?'4L · reductora ×2,6':t.modo,x4?'warn':'ok'],
     ['Salida caja',TRN.fmtRpm(inp),''],['Árbol del.',x4?TRN.fmtRpm(aF):'Parado',''],['Árbol tras.',TRN.fmtRpm(aR),''],
     ['Bujes libres',x4?'Bloqueados':'Libres','']];

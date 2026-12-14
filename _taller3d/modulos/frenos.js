@@ -333,6 +333,10 @@ animar(a,dt,now){
   R.dropM.opacity=f.flow*.9;
   R.drops.forEach((d,k)=>{const u=((k/R.drops.length+f.u)%1+1)%1; const curva=k%2?R.curvaT:R.curvaL; d.position.copy(curva.getPointAt(u));});
   const bar=Math.round(pe*120);
+  SND.ruido('rodar',250,Math.min(.03,f.v/90*.025)*est.omega,.7);
+  SND.ruido('pastilla',2800,p>.02&&f.v>1?Math.min(.05,p*f.v/90*.06):0,5);
+  SND.ruido('neum',1100,bloq&&f.v>1?.08:0,8);
+  SND.tono('abs',18,absOn?.05:0,'square');
   const rows=[['Velocidad',Math.round(f.v)+' km/h',''],['Presión',bar+' bar',p>.02?'warn':''],
     ['Rueda',Math.round(TRN.rpmDe(ws*3.6))+' rpm',bloq?'bad':''],['Disco',Math.round(f.T)+' °C',f.T>450?'bad':(f.T>250?'warn':'')],
     ['ABS',!f.abs?'Desconectado':(absOn?'Actuando':'En espera'),!f.abs?'bad':(absOn?'warn':'ok')]];

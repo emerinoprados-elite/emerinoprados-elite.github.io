@@ -415,6 +415,49 @@
       "modelo": "Monodisco"
     },
     {
+      "id": "taller-doble-embrague",
+      "titulo": "Taller 3D del doble embrague",
+      "icono": "⚙️",
+      "modelo": "Doble embrague",
+      "seo_titulo": "Taller 3D del doble embrague: caja pilotada DCT con K1, K2 y mecatrónica",
+      "seo_descripcion": "Simulador 3D del doble embrague en aceite de una caja pilotada de 8 marchas: K1 para las impares, K2 para las pares, ejes macizo y hueco, pistones, bomba y mecatrónica. Mira la preselección y el cruce de embragues.",
+      "descripcion": "Pon D y acelera: mira cómo la mecatrónica preselecciona la siguiente marcha y cruza K1 y K2 sin cortar la tracción; móntalo, desmóntalo y resuelve averías.",
+      "archivo": "taller-doble-embrague/",
+      "fichero": "taller-doble-embrague/index.html",
+      "seccion": "taller3d",
+      "otras_secciones": [
+        "mecanica"
+      ],
+      "pantalla_completa": true,
+      "boton": "Abrir el taller 3D",
+      "reto": false,
+      "nivel": 3,
+      "guia": {
+        "que_es": "El Taller 3D del doble embrague es un simulador del embrague de una caja pilotada de doble embrague (DCT o DSG) de 8 marchas: volante bimasa, carcasa de arrastre, dos embragues de discos en baño de aceite uno dentro del otro (K1 para las marchas impares y K2 para las pares), sus pistones de mando, los ejes de entrada macizo y hueco, los sensores de régimen, la bomba de aceite y la mecatrónica.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: pon D y acelera. Verás que el eje libre ya lleva metida la marcha siguiente y que cada cambio es pasar la presión de un embrague al otro. Con Cámara lenta ves el cruce; con + y − cambias tú.",
+          "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué un doble embrague cambia sin cortar la tracción?",
+            "r": "Porque la marcha siguiente ya está metida en el otro eje. El cambio consiste en abrir un embrague mientras se cierra el otro, así que el motor nunca queda suelto."
+          },
+          {
+            "p": "¿Qué embrague arranca el coche?",
+            "r": "K1, porque la primera es impar. Por eso suele ser el que más trabaja y se calienta."
+          },
+          {
+            "p": "¿Qué hay que hacer después de cambiar los embragues o la mecatrónica?",
+            "r": "El aprendizaje de los puntos de agarre con el equipo de diagnosis. Sin él, la caja da tirones al arrancar."
+          }
+        ]
+      }
+    },
+    {
       "id": "taller-caja-cambios",
       "titulo": "Taller 3D de la caja de cambios",
       "seo_titulo": "Taller 3D de la caja de cambios de ejes paralelos: 6 marchas, sincronizadores, montaje y averías",
@@ -721,6 +764,48 @@
         ]
       },
       "modelo": "McPherson"
+    },
+    {
+      "id": "taller-vehiculo",
+      "titulo": "Taller 3D del coche completo",
+      "icono": "🚗",
+      "seo_titulo": "Taller 3D del coche completo: motor, embrague, caja, transmisión, frenos y suspensión",
+      "seo_descripcion": "Simulador 3D de un coche completo de tracción delantera: conduce con embrague y cinco marchas, mira el giro llegar del motor a las ruedas, monta el coche en orden y diagnostica averías.",
+      "descripcion": "Conduce con embrague, cinco marchas, freno y volante y mira el giro llegar del motor a las ruedas; monta el coche en orden y resuelve averías.",
+      "archivo": "taller-vehiculo/",
+      "fichero": "taller-vehiculo/index.html",
+      "seccion": "taller3d",
+      "otras_secciones": [
+        "mecanica"
+      ],
+      "pantalla_completa": true,
+      "boton": "Abrir el taller 3D",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D del coche completo junta todos los sistemas de un turismo de tracción delantera dentro de su carrocería: subchasis, motor transversal, embrague, caja con diferencial, palieres, suspensión McPherson y eje torsional, dirección de cremallera, frenos de disco y de tambor con su circuito y ABS, escape, depósito, batería y ruedas.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: pisa el embrague, mete primera, suéltalo y acelera. El coche rueda y el giro se ilumina del motor a las ruedas. Si sueltas el embrague en segunda con el coche parado, o sin acelerar en primera, el motor se cala.",
+          "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué hay que pisar el embrague para cambiar de marcha?",
+            "r": "Para separar el motor de la caja: así los sincronizadores pueden igualar las velocidades y la marcha entra sin rascar."
+          },
+          {
+            "p": "¿Por qué se cala el motor?",
+            "r": "Porque al unirlo a las ruedas gira tan despacio que baja de su régimen mínimo. Pasa al arrancar en una marcha larga o al frenar hasta parar sin pisar el embrague."
+          },
+          {
+            "p": "¿Qué es lo primero que se desconecta antes de trabajar en el coche?",
+            "r": "La batería, empezando por el borne negativo. Y es lo último que se conecta al terminar."
+          }
+        ]
+      }
     }
   ],
   "aula": "https://aula.tallerelite.org/",

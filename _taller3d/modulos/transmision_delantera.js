@@ -233,6 +233,9 @@ animar(a,dt,now){
   if(t.thr>.01 && est.omega>.05){ f.add(R.pinM); f.add(R.corM); f.add(R.pm.d); f.add(R.pmI); if(!t.hielo) f.add(R.pm.i); }
   R.G.update(f,now);
   const satOn=Math.abs(wi-wd)>6;
+  SND.motor(800+t.v*38,t.thr,est.omega>.3);
+  SND.tono('dif',TRN.rpmDe(t.v)*4.1/60*41,Math.min(.022,t.v/100*.02)*est.omega,'triangle');
+  SND.ruido('patina',1500,t.hielo&&t.e>20?.04:0,3);
   const rows=[['Velocidad',TRN.kmh(t.v),''],['Corona',TRN.fmtRpm(c),''],
     ['Rueda izq.',TRN.fmtRpm(wi),''],['Rueda dcha.',TRN.fmtRpm(wd),t.hielo&&t.e>20?'bad':''],
     ['Satélites',satOn?'Girando':'Quietos',satOn?'warn':'ok']];

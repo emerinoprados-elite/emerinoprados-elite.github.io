@@ -34,6 +34,7 @@ Talleres 3D del automóvil para explorar, montar, desmontar y diagnosticar: moto
 - [Simuladores 3D: ver todo](https://tallerelite.org/taller3d/)
 - [Taller 3D del motor](https://tallerelite.org/taller-motor/): Simulador 3D del motor de combustión: explora sus 12 piezas, móntalo en el orden correcto y diagnostica averías reales de taller como la junta de culata o la correa de distribución. Vídeo: https://www.youtube.com/watch?v=MhGTzdtuEnA
 - [Taller 3D del embrague](https://tallerelite.org/taller-embrague/): Simulador 3D del embrague: pisa el pedal y mira cómo el diafragma libera el disco y cuándo patina, monta y desmonta sus 12 piezas en orden y diagnostica averías reales de taller.
+- [Taller 3D del doble embrague](https://tallerelite.org/taller-doble-embrague/): Simulador 3D del doble embrague en aceite de una caja pilotada de 8 marchas: K1 para las impares, K2 para las pares, ejes macizo y hueco, pistones, bomba y mecatrónica. Mira la preselección y el cruce de embragues.
 - [Taller 3D de la caja de cambios](https://tallerelite.org/taller-caja-cambios/): Simulador 3D de una caja de cambios de tres ejes: primario, intermediario y secundario, 6 marchas y R sincronizadas. Cambia de marcha, mira el par y los sincronizadores, monta, desmonta y diagnostica averías.
 - [Taller 3D de la caja simplificada](https://tallerelite.org/taller-caja-simplificada/): Simulador 3D de una caja de cambios simplificada de dos ejes con el diferencial incorporado: 6 marchas y R sincronizadas, piñón de ataque y corona. Cambia de marcha, monta, desmonta y diagnostica averías.
 - [Taller 3D de la transmisión de tracción delantera](https://tallerelite.org/taller-transmision-delantera/): Simulador 3D de la tracción delantera: diferencial en la caja, palieres con junta trípode y homocinética, fuelles, semieje intermedio, bujes y ruedas. Acelera, gira, monta, desmonta y diagnostica averías.
@@ -41,6 +42,7 @@ Talleres 3D del automóvil para explorar, montar, desmontar y diagnosticar: moto
 - [Taller 3D de la transmisión 4x4](https://tallerelite.org/taller-transmision-4x4/): Simulador 3D de una transmisión 4x4 conectable: caja de transferencia con reductora, modos 2H, 4H y 4L, árboles delantero y trasero, grupo delantero, bujes de rueda libre y puente trasero.
 - [Taller 3D de frenos y ruedas](https://tallerelite.org/taller-frenos/): Simulador 3D del freno de disco y la rueda: pedal, servofreno, bomba, grupo ABS, tuberías, latiguillo, pinza, pastillas, disco, sensor ABS y apriete de tornillos en cruz.
 - [Taller 3D de suspensión y dirección](https://tallerelite.org/taller-suspension/): Simulador 3D de la suspensión McPherson y la dirección de cremallera: trapecio, rótula, amortiguador, muelle, copela, mangueta, estabilizadora, bieletas, cremallera, rótulas de dirección, columna y volante.
+- [Taller 3D del coche completo](https://tallerelite.org/taller-vehiculo/): Simulador 3D de un coche completo de tracción delantera: conduce con embrague y cinco marchas, mira el giro llegar del motor a las ruedas, monta el coche en orden y diagnostica averías.
 
 ## Mecánica
 
@@ -49,6 +51,7 @@ Mecánica del automóvil con simuladores 3D interactivos: motor, embrague, cajas
 - [Mecánica: ver todo](https://tallerelite.org/mecanica/)
 - [Taller 3D del motor](https://tallerelite.org/taller-motor/): Simulador 3D del motor de combustión: explora sus 12 piezas, móntalo en el orden correcto y diagnostica averías reales de taller como la junta de culata o la correa de distribución. Vídeo: https://www.youtube.com/watch?v=MhGTzdtuEnA
 - [Taller 3D del embrague](https://tallerelite.org/taller-embrague/): Simulador 3D del embrague: pisa el pedal y mira cómo el diafragma libera el disco y cuándo patina, monta y desmonta sus 12 piezas en orden y diagnostica averías reales de taller.
+- [Taller 3D del doble embrague](https://tallerelite.org/taller-doble-embrague/): Simulador 3D del doble embrague en aceite de una caja pilotada de 8 marchas: K1 para las impares, K2 para las pares, ejes macizo y hueco, pistones, bomba y mecatrónica. Mira la preselección y el cruce de embragues.
 - [Taller 3D de la caja de cambios](https://tallerelite.org/taller-caja-cambios/): Simulador 3D de una caja de cambios de tres ejes: primario, intermediario y secundario, 6 marchas y R sincronizadas. Cambia de marcha, mira el par y los sincronizadores, monta, desmonta y diagnostica averías.
 - [Taller 3D de la caja simplificada](https://tallerelite.org/taller-caja-simplificada/): Simulador 3D de una caja de cambios simplificada de dos ejes con el diferencial incorporado: 6 marchas y R sincronizadas, piñón de ataque y corona. Cambia de marcha, monta, desmonta y diagnostica averías.
 - [Taller 3D de la transmisión de tracción delantera](https://tallerelite.org/taller-transmision-delantera/): Simulador 3D de la tracción delantera: diferencial en la caja, palieres con junta trípode y homocinética, fuelles, semieje intermedio, bujes y ruedas. Acelera, gira, monta, desmonta y diagnostica averías.
@@ -56,6 +59,7 @@ Mecánica del automóvil con simuladores 3D interactivos: motor, embrague, cajas
 - [Taller 3D de la transmisión 4x4](https://tallerelite.org/taller-transmision-4x4/): Simulador 3D de una transmisión 4x4 conectable: caja de transferencia con reductora, modos 2H, 4H y 4L, árboles delantero y trasero, grupo delantero, bujes de rueda libre y puente trasero.
 - [Taller 3D de frenos y ruedas](https://tallerelite.org/taller-frenos/): Simulador 3D del freno de disco y la rueda: pedal, servofreno, bomba, grupo ABS, tuberías, latiguillo, pinza, pastillas, disco, sensor ABS y apriete de tornillos en cruz.
 - [Taller 3D de suspensión y dirección](https://tallerelite.org/taller-suspension/): Simulador 3D de la suspensión McPherson y la dirección de cremallera: trapecio, rótula, amortiguador, muelle, copela, mangueta, estabilizadora, bieletas, cremallera, rótulas de dirección, columna y volante.
+- [Taller 3D del coche completo](https://tallerelite.org/taller-vehiculo/): Simulador 3D de un coche completo de tracción delantera: conduce con embrague y cinco marchas, mira el giro llegar del motor a las ruedas, monta el coche en orden y diagnostica averías.
 
 ## Electricidad
 
