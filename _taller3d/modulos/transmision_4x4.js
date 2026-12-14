@@ -7,7 +7,7 @@ clave:'taller3d-transmision-4x4-v2',
 textos:{
   sist:'la transmisión 4x4', montado:'¡Transmisión 4x4 montada!', desmontado:'¡Transmisión 4x4 desmontada!',
   intro:'Tracción total conectable: en 2H solo empuja el eje trasero. En 4H la caja de transferencia une el árbol delantero al trasero y los bujes de rueda libre acoplan las ruedas delanteras. En 4L, además, mete la reductora. No hay diferencial central. Toca cualquier pieza y usa los mandos de abajo.',
-  ayuda:'Pulsa <b>Despiece</b> y <b>Rayos X</b> para ver dentro de la transferencia. En <b>2H</b> el eje delantero está parado. Mete la <b>rueda en hielo</b> en 2H y luego pasa a <b>4H</b>. Gira el volante en 4H: sin diferencial central, la transmisión se tensa. Por eso el 4H es solo para firme deslizante.',
+  ayuda:'Pulsa <b>Despiece</b> y <b>Rayos X</b> para ver dentro de la transferencia. En <b>2H</b> el eje delantero está parado. Mete la <b>rueda en hielo</b> en 2H: la rueda patina y el suelo se para, el coche no avanza. Conecta el <b>control de tracción</b> (frena la rueda que patina y el diferencial pasa el par a la otra) o pasa a <b>4H</b>: el coche vuelve a moverse. Gira el volante en 4H: sin diferencial central, la transmisión se tensa. Por eso el 4H es solo para firme deslizante.',
   retoMontar:'Quedan en su sitio el motor con la caja, las manguetas delanteras y la carcasa del puente trasero.'
 },
 
@@ -243,7 +243,11 @@ construir(a){
     TRN.rueda(a,'ruedas',pos(sp,[k*.34,0,0]),.52,.4,k);
     const st=giro(LW,'t'+l,[k*1.64,0,ZR]); TRN.rueda(a,'ruedas',st,.52,.4,k);});
 
-  a.tr={thr:.3,steer:0,s:0,v:0,e:0,hielo:false,modo:'2H',th:{fi:0,fd:0,ti:0,td:0,pi:0,pd:0,cf:0,cr:0,af:0,ar:0,in:0},tens:0,avisado:false,mg:0};
+  // Placa de hielo bajo la rueda trasera derecha (va con el coche) y el suelo que pasa por debajo
+  R.suelo={};
+  R.hieloM=new THREE.MeshBasicMaterial({color:0xbfeaff,transparent:true,opacity:0,depthWrite:false});
+  R.hielo=new THREE.Mesh(new THREE.PlaneGeometry(1.0,1.6),R.hieloM); R.hielo.rotation.x=-Math.PI/2; R.hielo.position.set(-1.64,-.515,ZR); R.hielo.visible=false; a.root.add(R.hielo);
+  a.tr={thr:.3,steer:0,s:0,v:0,e:0,hielo:false,asr:false,modo:'2H',th:{fi:0,fd:0,ti:0,td:0,pi:0,pd:0,cf:0,cr:0,af:0,ar:0,in:0},tens:0,avisado:false,mg:0};
 },
 
 mandos(a,dock){
@@ -255,15 +259,17 @@ mandos(a,dock){
     {id:'2H',grupo:'modo',label:'2H',antes:chk,toast:()=>'2H: empuja el eje trasero, bujes libres'},
     {id:'4H',grupo:'modo',label:'4H',antes:chk,toast:()=>'4H: los dos ejes unidos, solo en firme deslizante'},
     {id:'4L',grupo:'modo',label:'4L',antes:chk,toast:()=>'4L: reductora ×2,6 y los dos ejes unidos'},
-    {id:'hielo',label:'Rueda en hielo',toast:v=>v?'La rueda trasera derecha pisa hielo':'Las cuatro ruedas agarran'}]);
+    {id:'hielo',label:'Rueda en hielo',toast:v=>v?'La rueda trasera derecha pisa hielo':'Las cuatro ruedas agarran'},
+    {id:'asr',label:'Control de tracción',toast:v=>v?'Control de tracción conectado: frena la rueda que patina':'Control de tracción desconectado'}]);
 },
 
 animar(a,dt,now){
   const R=a.R, t=a.tr, est=a.estado, th=t.th, GR=3.9;
   const x4=t.modo!=='2H', RED=t.modo==='4L'?2.6:1;
   const vT=t.thr*130*est.omega/RED;
-  const atasco=t.hielo && !x4;
+  const atasco=t.hielo && !x4 && !t.asr, frenaASR=t.hielo && !x4 && t.asr && t.thr>.03;
   if(atasco){ t.v+=(0-t.v)*Math.min(1,dt*2); t.e+=(TRN.rpmDe(vT)-t.e)*Math.min(1,dt*1.5); }
+  else if(frenaASR){ t.v+=(vT*.45-t.v)*Math.min(1,dt*.6); t.e+=(TRN.rpmDe(vT)*.06-t.e)*Math.min(1,dt*3); }
   else { t.v+=(vT-t.v)*Math.min(1,dt*.9); t.e+=(0-t.e)*Math.min(1,dt*3); }
   t.s+=(t.steer-t.s)*Math.min(1,dt*4);
   const w=TRN.cinem(t.v,t.s);
@@ -281,6 +287,8 @@ animar(a,dt,now){
   if(x4){ const m=(af+ar)/2; aF=m; aR=m; }
   const inp=aR*RED;
   const S=(k,v)=>{th[k]+=TRN.rad(v)*dt; return th[k];};
+  TRN.suelo(a,R.suelo,w,dt*est.omega,t.s);
+  R.hieloM.opacity+=((t.hielo?.55:0)-R.hieloM.opacity)*Math.min(1,dt*5); R.hielo.visible=R.hieloM.opacity>.02;
   const aFI=S('fi',fi), aFD=S('fd',fd), aTI=S('ti',ti), aTD=S('td',td), aPI=S('pi',pi), aPD=S('pd',pd);
   R.spin.fi.forEach(g=>g.rotation.x=aFI); R.spin.fd.forEach(g=>g.rotation.x=aFD);
   R.spin.ti.forEach(g=>g.rotation.x=aTI); R.spin.td.forEach(g=>g.rotation.x=aTD);
@@ -308,7 +316,8 @@ animar(a,dt,now){
     ['Salida caja',TRN.fmtRpm(inp),''],['Árbol del.',x4?TRN.fmtRpm(aF):'Parado',''],['Árbol tras.',TRN.fmtRpm(aR),''],
     ['Bujes libres',x4?'Bloqueados':'Libres','']];
   if(t.hielo) rows.push(['Rueda en hielo',TRN.fmtRpm(td),atasco&&t.e>20?'bad':'warn']);
-  if(atasco && t.e>20) rows.push(['Coche','No avanza','bad']);
+  if(atasco && t.e>20) rows.push(['Coche','No avanza: patina','bad']);
+  if(frenaASR) rows.push(['Control de tracción','Frena la rueda que patina','warn']);
   if(t.tens>.5) rows.push(['Transmisión','En tensión','bad']);
   return rows;
 }

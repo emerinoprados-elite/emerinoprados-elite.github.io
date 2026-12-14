@@ -126,8 +126,17 @@ function mandos(a,dockEl,botones){
   }));
 }
 
+/* El suelo pasa por debajo del coche y gira en las curvas (1 unidad del dibujo = 0,62 m). S guarda la posición. */
+function suelo(a,S,w,d,s){
+  const ds=rad((w.ti+w.td)/2)*d*.5; if(!(ds>0)||!a.grid) return;
+  S.yaw=(S.yaw||0)+(isFinite(w.Rc)?ds/(w.Rc/.62)*Math.sign(s):0);
+  const g=a.grid, cy=Math.cos(S.yaw), sy=Math.sin(S.yaw);
+  S.lx=(S.lx||0)+ds*sy; S.lz=(S.lz||0)-ds*cy;
+  S.lx=((S.lx%1)+1)%1; S.lz=((S.lz%1)+1)%1;
+  g.rotation.y=S.yaw; g.position.x=S.lx*cy+S.lz*sy; g.position.z=-S.lx*sy+S.lz*cy;
+}
 const fmtRpm=r=>Math.round(Math.abs(r)/10)*10+' rpm';
 const kmh=v=>Math.round(v)+' km/h';
 
-return {COCHE,cinem,rad,rpmDe,entre,cil,fuelle,rueda,cruceta,diferencial,corona,pinon,mandos,fmtRpm,kmh};
+return {COCHE,cinem,rad,rpmDe,entre,cil,fuelle,rueda,cruceta,diferencial,corona,pinon,mandos,suelo,fmtRpm,kmh};
 })();

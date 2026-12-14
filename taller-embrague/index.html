@@ -988,9 +988,10 @@ function ring(rIn,rOut,thick,seg){
 }
 const AX=[0,0,Math.PI/2];  // cilindros y anillos con el eje a lo largo de X
 
-const api={THREE,root,scene,M,glassMat,piece,add,glass,edges,ring,AX,pieces,
+const api={THREE,root,scene,M,glassMat,piece,add,glass,edges,ring,AX,pieces,pickables,
   estado:{running:true,omega:0,assembled:true,mode:'explore',selected:null,xray:true},
   toast:(m,b)=>toast(m,b), grid};
+api.enfocar=(centro,tam,az)=>{V.foco=centro?{centro,tam}:null; if(az!=null) view.az=az; frameTarget();};
 api.fallo=(id,t,d)=>{mistake(id,t,d); renderChips(); renderPane();};
 /* Despiece lateral: un subgrupo de la pieza que, además del despiece común, se aparta hacia su lado (k = ±1) */
 const LADOS=[];
@@ -998,8 +999,8 @@ api.lado=(id,parent,k,dx)=>{const g=new THREE.Group(); parent.add(g); LADOS.push
 T.construir(api);
 
 /* ---------- Cámara ---------- */
-const view={az:V.az,pol:V.pol,zoom:1,cx:V.centro[0],cy:V.centro[1],size:V.tam};
-const viewT={cx:view.cx,cy:view.cy,size:view.size};
+const view={az:V.az,pol:V.pol,zoom:1,cx:V.centro[0],cy:V.centro[1],cz:V.centro[2]||0,size:V.tam};
+const viewT={cx:view.cx,cy:view.cy,cz:view.cz,size:view.size};
 let interacted=false;
 function fitDist(size){
   const v=camera.fov*Math.PI/180; const h=2*Math.atan(Math.tan(v/2)*camera.aspect);
@@ -1007,8 +1008,8 @@ function fitDist(size){
 }
 function placeCamera(){
   const d=fitDist(view.size)*view.zoom;
-  camera.position.set(view.cx+d*Math.sin(view.pol)*Math.sin(view.az),view.cy+d*Math.cos(view.pol),d*Math.sin(view.pol)*Math.cos(view.az));
-  camera.lookAt(view.cx,view.cy,0);
+  camera.position.set(view.cx+d*Math.sin(view.pol)*Math.sin(view.az),view.cy+d*Math.cos(view.pol),view.cz+d*Math.sin(view.pol)*Math.cos(view.az));
+  camera.lookAt(view.cx,view.cy,view.cz);
 }
 const pointers=new Map(); let down=null, pinch=0;
 canvas.addEventListener('pointerdown',e=>{
@@ -1061,8 +1062,8 @@ function setHighlight(){
 function setExplodeAll(v){for(const id in pieces) pieces[id].eT=v;}
 function frameTarget(){
   let any=0; for(const id in pieces) any=Math.max(any,pieces[id].eT);
-  const f=any>0?V.despiece:{centro:V.centro,tam:V.tam};
-  viewT.cx=f.centro[0]; viewT.cy=f.centro[1]; viewT.size=f.tam;
+  const f=V.foco?{centro:V.foco.centro,tam:V.foco.tam*(any>0?1.35:1)}:(any>0?V.despiece:{centro:V.centro,tam:V.tam});
+  viewT.cx=f.centro[0]; viewT.cy=f.centro[1]; viewT.cz=f.centro[2]||0; viewT.size=f.tam;
 }
 
 /* ---------- Ayudas de interfaz ---------- */
@@ -1307,7 +1308,7 @@ function loop(now){
   est.omega+=((running?1:0)-est.omega)*Math.min(1,dt*2.5);
   if(!interacted) view.az+=dt*.12;
   const k=Math.min(1,dt*4);
-  view.cx+=(viewT.cx-view.cx)*k; view.cy+=(viewT.cy-view.cy)*k; view.size+=(viewT.size-view.size)*k;
+  view.cx+=(viewT.cx-view.cx)*k; view.cy+=(viewT.cy-view.cy)*k; view.cz+=(viewT.cz-view.cz)*k; view.size+=(viewT.size-view.size)*k;
   let maxE=0;
   for(const id in pieces){const pc=pieces[id]; pc.e+=(pc.eT-pc.e)*Math.min(1,dt*5); pc.g.position.copy(pc.ex).multiplyScalar(pc.e); maxE=Math.max(maxE,pc.e);}
   LADOS.forEach(o=>o.g.position.x=o.k*o.dx*o.pc.e);

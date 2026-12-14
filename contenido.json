@@ -744,7 +744,7 @@
         "que_es": "El Taller 3D de la transmisión 4x4 es un simulador de un todoterreno de tracción total conectable. En 2H solo empuja el eje trasero; en 4H la caja de transferencia une el árbol delantero al trasero por un manguito y una cadena, y los bujes de rueda libre acoplan las ruedas delanteras; en 4L entra además la reductora, que multiplica el par por 2,6. No hay diferencial central.",
         "pasos": [
           "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
-          "Conducir: elige 2H, 4H o 4L, acelera y gira. En 4H sobre asfalto, al girar, la transmisión se tensa porque no hay diferencial central. Con la rueda en hielo, en 2H el coche no avanza y en 4H sale.",
+          "Conducir: elige 2H, 4H o 4L, acelera y gira; el suelo pasa por debajo. En 4H sobre asfalto, al girar, la transmisión se tensa porque no hay diferencial central. Con la rueda en hielo, en 2H la rueda patina y el coche no avanza; con el control de tracción, o en 4H, sale.",
           "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
           "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
           "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
@@ -770,9 +770,9 @@
       "id": "taller-frenos",
       "titulo": "Taller 3D de frenos y ruedas",
       "icono": "🛑",
-      "seo_titulo": "Taller 3D de frenos: disco, pinza, pastillas, circuito hidráulico y ABS",
-      "seo_descripcion": "Simulador 3D del freno de disco y la rueda: pedal, servofreno, bomba, grupo ABS, tuberías, latiguillo, pinza, pastillas, disco, sensor ABS y apriete de tornillos en cruz.",
-      "descripcion": "Pisa el freno, mira calentarse el disco y actuar el ABS en hielo; monta la rueda apretando en cruz y resuelve averías.",
+      "seo_titulo": "Taller 3D de frenos: discos, tambores, freno de mano, circuito hidráulico y ABS",
+      "seo_descripcion": "Simulador 3D de los frenos de las cuatro ruedas: discos y pinzas delante, tambores con zapatas, bombín, regulador y muelles detrás, freno de mano, servofreno, bomba, grupo ABS y derrape en hielo con y sin ABS.",
+      "descripcion": "Frena con las cuatro ruedas: discos delante y tambores detrás. Con hielo y sin ABS el coche se cruza; con ABS sigue recto. Monta la rueda en cruz y resuelve averías.",
       "archivo": "taller-frenos/",
       "fichero": "taller-frenos/index.html",
       "seccion": "taller3d",
@@ -784,10 +784,10 @@
       "reto": false,
       "nivel": 2,
       "guia": {
-        "que_es": "El Taller 3D de frenos y ruedas es un simulador del freno de disco de una rueda delantera con todo su circuito: pedal, servofreno, bomba de freno con depósito, grupo hidráulico del ABS, tuberías, latiguillo, pinza flotante con su pistón, pastillas, soporte, disco ventilado, sensor del ABS con su anillo fónico, rueda y tornillos.",
+        "que_es": "El Taller 3D de frenos y ruedas es un simulador de los frenos de las cuatro ruedas con todo su circuito: discos ventilados con pinza flotante delante y tambores detrás (plato portazapatas, bombín, zapatas, regulador automático y muelles de retorno), freno de mano con sus cables, pedal, servofreno, bomba de freno con depósito, grupo hidráulico del ABS, tuberías, latiguillos, sensor del ABS con su anillo fónico, ruedas y tornillos.",
         "pasos": [
           "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
-          "Frenar: pisa el pedal o mantén pulsado Frenar. El pistón aprieta las pastillas y el disco se calienta. Activa Hielo y frena a fondo: con ABS la rueda sigue girando y sin ABS se bloquea. Al montar la rueda, aprieta los tornillos en cruz.",
+          "Frenar: pisa el pedal o mantén pulsado Frenar. Delante el pistón aprieta las pastillas contra el disco y detrás el bombín abre las zapatas contra el tambor. Activa Hielo y frena a fondo: sin ABS las ruedas se bloquean y el coche se cruza; con ABS siguen girando y el coche va recto. Echa el freno de mano para ver cómo el cable abre las zapatas traseras. Usa Rueda delantera y Rueda trasera para verlas de cerca.",
           "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
           "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
           "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
@@ -804,6 +804,14 @@
           {
             "p": "¿Por qué se aprietan los tornillos de rueda en cruz?",
             "r": "Para que la llanta asiente plana contra el buje. Apretados seguidos, la llanta puede quedar torcida y vibrar."
+          },
+          {
+            "p": "¿Qué hace el regulador automático del tambor?",
+            "r": "Mantiene la holgura entre zapatas y tambor: cuando el forro se gasta, su rueda dentada avanza y alarga la barra entre las zapatas."
+          },
+          {
+            "p": "¿Por qué el ABS evita que el coche se cruce?",
+            "r": "Porque no deja que las ruedas se bloqueen. Una rueda que gira conserva agarre lateral y el coche obedece; una rueda bloqueada patina y el coche deja de seguir su trayectoria."
           }
         ]
       }

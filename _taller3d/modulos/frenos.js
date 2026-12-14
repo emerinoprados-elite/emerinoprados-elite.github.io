@@ -1,24 +1,26 @@
-/* Taller 3D de frenos y ruedas: freno de disco delantero con pinza flotante, circuito hidráulico
-   (pedal, servofreno, bomba, grupo ABS, tuberías y latiguillo), ABS con sensor y anillo fónico, y rueda
-   con apriete de tornillos en cruz. Eje de la rueda a lo largo de X (+X hacia fuera), Z hacia delante. */
+/* Taller 3D de frenos y ruedas: las cuatro ruedas, con frenos de disco y pinza flotante delante y de tambor
+   detrás (plato, bombín, zapatas, regulador, muelles y freno de mano), circuito hidráulico (pedal, servofreno,
+   bomba, grupo ABS, tuberías y latiguillos), ABS con sensor y anillo fónico, y apriete de tornillos en cruz.
+   Se dibuja el lado derecho (+X hacia fuera) y el izquierdo sale en espejo. Z hacia delante. */
 window.TALLER = {
 clave:'taller3d-frenos-v1',
 textos:{
-  sist:'el freno y la rueda', montado:'¡Freno y rueda montados!', desmontado:'¡Freno y rueda desmontados!',
-  intro:'Freno de disco de una rueda delantera con todo su circuito: pedal, servofreno, bomba, grupo ABS, tuberías, latiguillo y pinza. Toca cualquier pieza para ver qué hace. Pisa el freno con el pedal de abajo: el pistón aprieta las pastillas, el disco se calienta y, si la rueda se bloquea, el ABS actúa.',
-  ayuda:'Pulsa <b>Despiece</b> para separar las piezas. Activa <b>Hielo</b> y frena a fondo: con <b>ABS</b> la rueda sigue girando; sin ABS se bloquea. En <b>Montar</b>, los tornillos de la rueda se aprietan <b>en cruz</b>.',
-  retoMontar:'Solo quedan en su sitio la mangueta con el buje y el pedal.'
+  sist:'los frenos y las ruedas', montado:'¡Frenos y ruedas montados!', desmontado:'¡Frenos y ruedas desmontados!',
+  intro:'Los frenos de las cuatro ruedas con todo su circuito: discos y pinzas delante, tambores con zapatas detrás, y pedal, servofreno, bomba, grupo ABS, tuberías y latiguillos. Toca cualquier pieza para ver qué hace. Pisa el freno con el pedal de abajo: delante el pistón aprieta las pastillas y detrás el bombín abre las zapatas contra el tambor. Echa el freno de mano y mira cómo el cable abre solo las zapatas traseras.',
+  ayuda:'Acerca la cámara a una rueda para verla de cerca. Pulsa <b>Despiece</b> para separar las piezas y <b>Rayos X</b> para ver dentro del tambor. Activa <b>Hielo</b> y frena a fondo: sin <b>ABS</b> las ruedas se bloquean y el coche deja de obedecer y se cruza; con ABS las ruedas siguen girando y el coche sigue recto. Usa <b>Rueda delantera</b> y <b>Rueda trasera</b> para verlas de cerca. En <b>Montar</b>, los tornillos de la rueda se aprietan <b>en cruz</b>.',
+  retoMontar:'Solo quedan en su sitio las manguetas con los bujes, el eje trasero y el pedal.'
 },
 
 CAT:{
   friccion:{label:'Disco y pinza',color:'#ff8a1f',risk:'El polvo de las pastillas es nocivo: no lo soples, límpialo con limpiador de frenos y usa guantes y mascarilla. Después de frenar, el disco y la pinza queman.'},
   hidraulico:{label:'Circuito hidráulico',color:'#ffd04a',risk:'El líquido de frenos irrita la piel y los ojos y se come la pintura: guantes de nitrilo y gafas. Es higroscópico: no reutilices el que sale, y entrégalo como residuo peligroso.'},
   abs:{label:'ABS',color:'#5fd3e6',risk:'Desconecta la batería antes de soltar el conector del grupo ABS. No golpees el anillo fónico ni acerques imanes al sensor.'},
+  tambor:{label:'Freno de tambor',color:'#9ad06a',risk:'Los muelles de las zapatas saltan con fuerza: usa los alicates de muelles y gafas. No soples el polvo del tambor. Quita el freno de mano y recoge el regulador antes de sacar el tambor.'},
   rueda:{label:'Rueda',color:'#c3ccd0',risk:'Coche en elevador o sobre borriquetas, nunca solo sobre el gato. La rueda pesa: muévela rodando. Aprieta con llave dinamométrica, nunca solo con la pistola de impacto.'}
 },
 P:{
-  mangueta:{name:'Mangueta y buje',cat:'rueda',
-    fn:'Soporte de la rueda con su rodamiento y el buje, que gira con la rueda. A la mangueta se atornillan el soporte de la pinza y el sensor del ABS.',
+  mangueta:{name:'Manguetas, bujes y eje trasero',cat:'rueda',
+    fn:'Soportes de las ruedas con su rodamiento y el buje, que gira con la rueda. Delante, a la mangueta se atornillan el soporte de la pinza y el sensor del ABS; detrás, el eje lleva atornillados los platos de los tambores.',
     dato:'Es de la suspensión: aquí está de referencia. La cara del buje tiene que estar limpia de óxido; si no, el disco no asienta plano y vibra.'},
   anillo:{name:'Anillo fónico',cat:'abs',
     fn:'Corona dentada (o magnética) que gira con la rueda. El sensor cuenta sus dientes para saber a qué velocidad gira.',
@@ -56,14 +58,35 @@ P:{
   pedal:{name:'Pedal de freno',cat:'hidraulico',
     fn:'Palanca que multiplica la fuerza del pie y empuja la varilla del servofreno. Lleva el interruptor de las luces de freno.',
     dato:'Aquí es la referencia. Su recorrido libre y su altura dicen mucho del estado del circuito.'},
-  rueda:{name:'Rueda',cat:'rueda',
+  plato:{name:'Platos portazapatas',cat:'tambor',
+    fn:'Chapa atornillada al eje trasero, detrás de cada tambor. Sujeta el bombín, las zapatas, los muelles y el regulador, y lleva el apoyo fijo de abajo donde empujan las zapatas al frenar.',
+    dato:'Revisa que no esté doblado ni oxidado en los apoyos de las zapatas: un punto de apoyo gastado hace chirriar el freno. Engrasa esos apoyos con un poco de grasa para frenos.'},
+  bombin:{name:'Bombines de rueda',cat:'tambor',
+    fn:'Cilindro con dos pistones, arriba en el plato. La presión del líquido empuja los dos pistones hacia fuera y estos abren las zapatas contra el tambor.',
+    dato:'Al sacar el tambor, levanta los guardapolvos del bombín: si hay líquido, el bombín pierde y empapa las zapatas. Se cambia y se purga.'},
+  zapatas:{name:'Zapatas',cat:'tambor',
+    fn:'Dos medias lunas de acero con material de fricción. Al frenar se abren y rozan por dentro del tambor. La zapata delantera se arrastra con el giro y aprieta más (efecto autobloqueante).',
+    dato:'Se cambian por ejes, nunca una sola. Si el forro está manchado de líquido o grasa, no se limpia: se cambia.'},
+  muelles:{name:'Muelles de retorno',cat:'tambor',
+    fn:'Muelles que unen las dos zapatas. Al soltar el pedal las cierran y las separan del tambor para que la rueda gire libre.',
+    dato:'Con el calor pierden fuerza: si las zapatas no vuelven, el freno roza y se calienta. Se cambian con el kit de muelles al cambiar zapatas.'},
+  regulador:{name:'Regulador automático',cat:'tambor',
+    fn:'Barra entre las dos zapatas con una rueda dentada. Cuando el forro se gasta y las zapatas se abren de más, la rueda avanza un diente y alarga la barra: así la holgura con el tambor se mantiene.',
+    dato:'Si se agarrota, el pedal baja más y el freno de mano necesita más recorrido. Al montar, déjalo recogido y deja que se ajuste pisando el freno varias veces.'},
+  tambor:{name:'Tambores',cat:'tambor',
+    fn:'Campana de fundición que gira con la rueda. Las zapatas rozan su cara interior. Encierra todo el freno y lo protege del agua y la suciedad.',
+    dato:'Tiene grabado el diámetro interior máximo: se mide con calibre de tambores. Si cuesta sacarlo, recoge el regulador: el borde gastado hace escalón.'},
+  frenoMano:{name:'Freno de mano',cat:'tambor',
+    fn:'Palanca, igualador y dos cables hasta los tambores traseros. El cable mueve una palanca en la zapata trasera y abre las dos zapatas sin usar el líquido: sirve para dejar el coche parado y de freno de emergencia.',
+    dato:'En la ITV se mide su eficacia. Si hay que tirar mucho, primero revisa el regulador de los tambores; solo después se tensa el cable en el igualador.'},
+  rueda:{name:'Ruedas',cat:'rueda',
     fn:'Llanta y neumático. El neumático es quien de verdad frena el coche: el freno solo puede llegar hasta el agarre que tenga.',
     dato:'Comprueba presiones, dibujo (mínimo legal 1,6 mm) y desgaste: un desgaste irregular avisa de problemas de suspensión.'},
   tornillos:{name:'Tornillos de rueda',cat:'rueda',
     fn:'Sujetan la llanta y el disco contra el buje. Se aprietan en cruz para que la llanta asiente plana.',
     dato:'Primero se arriman a mano, luego se aprietan en cruz y al final al par con la rueda en el suelo. Revisa el apriete a los 50-100 km.'}
 },
-ORDER:['mangueta','anillo','sensorABS','disco','soporte','pastillas','pinza','latiguillo','tuberias','grupoABS','bomba','servo','pedal','rueda','tornillos'],
+ORDER:['mangueta','anillo','sensorABS','disco','soporte','pastillas','pinza','plato','bombin','zapatas','regulador','muelles','frenoMano','tambor','latiguillo','tuberias','grupoABS','bomba','servo','pedal','rueda','tornillos'],
 BASE:['mangueta','pedal'],
 BUILD:{
   anillo:{name:'Anillo fónico',pre:[],why:''},
@@ -76,15 +99,28 @@ BUILD:{
     whyOut:'Las pastillas están sujetas en el soporte.'},
   pinza:{name:'Pinza y pistón',pre:['pastillas'],why:'La pinza se monta sobre las pastillas con el pistón recogido.',
     whyOut:'La pinza tapa las pastillas.'},
-  latiguillo:{name:'Latiguillo',pre:['pinza'],why:'El latiguillo se rosca a la pinza con sus arandelas nuevas.',
-    whyOut:'El latiguillo está unido a la pinza y a la tubería.'},
+  plato:{name:'Platos portazapatas',pre:[],why:''},
+  bombin:{name:'Bombines de rueda',pre:['plato'],why:'El bombín se atornilla al plato portazapatas: primero el plato.',
+    whyOut:'El bombín va atornillado al plato.'},
+  zapatas:{name:'Zapatas',pre:['bombin'],why:'Las puntas de arriba de las zapatas apoyan en los pistones del bombín: primero el bombín.',
+    whyOut:'Las zapatas apoyan en el bombín: mientras estén puestas, el bombín no sale.'},
+  regulador:{name:'Regulador automático',pre:['zapatas'],why:'El regulador va entre las dos zapatas, con ellas un poco abiertas: primero las zapatas.',
+    whyOut:'El regulador está entre las dos zapatas.'},
+  muelles:{name:'Muelles de retorno',pre:['zapatas','regulador'],why:'Los muelles unen las dos zapatas y dejan el regulador sujeto entre ellas: se ponen al final, con los alicates de muelles.',
+    whyOut:'Los muelles sujetan las zapatas y el regulador.'},
+  frenoMano:{name:'Freno de mano',pre:['zapatas'],why:'Cada cable se engancha en la palanca de la zapata trasera: tiene que estar la zapata.',
+    whyOut:'Los cables están enganchados a las zapatas traseras.'},
+  tambor:{name:'Tambores',pre:['muelles','frenoMano'],why:'El tambor tapa todo el freno: se monta con las zapatas, el regulador, los muelles y el cable ya en su sitio.',
+    whyOut:'El tambor tapa las zapatas, los muelles y el regulador: se saca antes, con el freno de mano quitado.'},
+  latiguillo:{name:'Latiguillos',pre:['pinza','bombin'],why:'Cada latiguillo se rosca a su pinza o a su bombín con arandelas nuevas: primero las pinzas y los bombines.',
+    whyOut:'Los latiguillos están unidos a las pinzas, a los bombines y a las tuberías.'},
   servo:{name:'Servofreno',pre:[],why:''},
   bomba:{name:'Bomba de freno',pre:['servo'],why:'La bomba se atornilla delante del servofreno, que la empuja.',
     whyOut:'La bomba va atornillada al servofreno y unida a las tuberías.'},
   grupoABS:{name:'Grupo hidráulico del ABS',pre:[],why:''},
   tuberias:{name:'Tuberías rígidas',pre:['bomba','grupoABS','latiguillo'],why:'Las tuberías unen la bomba, el grupo ABS y el latiguillo: tienen que estar los tres. Después se purga el circuito.',
     whyOut:'Las tuberías unen la bomba, el grupo ABS y el latiguillo.'},
-  rueda:{name:'Rueda',pre:['pinza','sensorABS'],why:'La rueda tapa el disco, la pinza y el sensor: va cuando el freno está montado.',
+  rueda:{name:'Ruedas',pre:['pinza','sensorABS','tambor'],why:'La rueda tapa el freno: delante el disco, la pinza y el sensor, y detrás el tambor. Va cuando los frenos están montados.',
     whyOut:'La rueda tapa el freno: primero hay que sacarla.'},
   tornillos:{name:'Tornillos de rueda',pre:['rueda'],why:'Los tornillos sujetan la rueda contra el buje: primero hay que presentar la rueda.',
     whyOut:'Los tornillos sujetan la rueda.', ok:'Bien apretados en cruz. Al final, al par con la dinamométrica y la rueda en el suelo.'}
@@ -114,14 +150,26 @@ CASES:[
   {s:'Tras un viaje sin apenas frenar, una llanta quema y huele a quemado; el coche parece frenado.',ok:['pinza'],
    hint:'Algo no vuelve a su sitio al soltar el pedal.',
    ex:'Pistón de la pinza agarrotado que no retrocede: la pastilla roza siempre, el disco se calienta y gasta frenos y combustible.'},
+  {s:'Hay que tirar mucho de la palanca del freno de mano y, aun así, el coche se mueve en cuesta.',ok:['regulador','frenoMano'],
+   hint:'La holgura entre las zapatas y el tambor.',
+   ex:'Regulador automático agarrotado o cable estirado: las zapatas quedan lejos del tambor. Primero se libera y ajusta el regulador; después, si hace falta, se tensa el cable en el igualador.'},
+  {s:'Una llanta trasera está húmeda por dentro y el coche frena peor.',ok:['bombin'],
+   hint:'Por dentro del tambor hay líquido.',
+   ex:'Bombín de rueda con fuga: el líquido empapa las zapatas. Se cambia el bombín y las zapatas de los dos lados y se purga el circuito.'},
+  {s:'Chirrido metálico atrás al frenar; al sacar el tambor, tiene un escalón y rayas por dentro.',ok:['zapatas','tambor'],
+   hint:'Algo se ha gastado hasta el metal.',
+   ex:'Zapatas gastadas hasta el remache que han rayado el tambor. Se mide el diámetro interior (el máximo va grabado) y se cambian zapatas y tambores por ejes.'},
+  {s:'Al soltar el freno, una rueda trasera sigue rozando y se calienta; las zapatas no vuelven.',ok:['muelles'],
+   hint:'¿Qué cierra las zapatas al soltar el pedal?',
+   ex:'Muelles de retorno vencidos o rotos: las zapatas no se separan del tambor. Se cambia el kit de muelles en los dos lados.'},
   {s:'Después de cambiar una rueda, se nota un golpeteo que aumenta con la velocidad.',ok:['tornillos'],
    hint:'¿Cómo se apretó la rueda?',
    ex:'Tornillos flojos o apretados seguidos en vez de en cruz: la llanta no asienta. Para enseguida y aprieta en cruz y al par.'}
 ],
 
-vista:{origen:[0,-.2,0], suelo:-.82, az:.5, pol:1.2,
-  centro:[-1.0,.45], tam:2.35,
-  despiece:{centro:[-.6,.6], tam:3.0}},
+vista:{origen:[1.5,-.2,2.1], suelo:-.82, az:.62, pol:1.05,
+  centro:[0,.2], tam:3.6,
+  despiece:{centro:[0,.4], tam:4.6}},
 
 construir(a){
   const {THREE,M,piece,add,glass,edges,ring,AX}=a;
@@ -243,12 +291,98 @@ construir(a){
   for(let k=0;k<5;k++){const t=k/5*Math.PI*2; const o=pos(tg,[.2,Math.cos(t)*.11,Math.sin(t)*.11]);
     add('tornillos',o,cil(.022,.06,6),M(0xd2d9dc,.9,.2),[0,0,0],AX); add('tornillos',o,cil(.012,.08,8),steel,[-.06,0,0],AX); R.tornillos.push(o);}
 
+  /* ---------- Frenos de tambor traseros (lado derecho; el izquierdo sale en espejo) ---------- */
+  const ZR=-4.2, V3=(...p)=>new THREE.Vector3(...p);
+  const helice=(id,g,z0,z1,y,r,n,mat)=>{const pts=[]; for(let i=0;i<=n*12;i++){const t=i/12*Math.PI*2; pts.push(V3(-.02+Math.cos(t)*r,y+Math.sin(t)*r,z0+(z1-z0)*i/(n*12)));}
+    return add(id,g,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),n*16,.006,5),mat);};
+  // buje trasero (de la mangueta: referencia)
+  const bjT=pos(gM,[0,0,ZR]); R.giro.push(bjT);
+  add('mangueta',bjT,cil(.08,.2,18),M(0x8e989e,.75,.38),[-.1,0,0],AX);
+  add('mangueta',bjT,cil(.15,.04,24),M(0x8e989e,.75,.38),[.03,0,0],AX);
+  add('mangueta',gM,new THREE.BoxGeometry(.16,.16,.5),mM,[-.3,0,ZR+.2]);
+  // plato portazapatas
+  const gPl=piece('plato',[-.25,-.45,-.5]);
+  const pl0=pos(gPl,[0,0,ZR]), plM=M(0x4a545a,.55,.5);
+  glass('plato',pl0,ring(.07,.36,.018,44),[-.12,0,0],AX,0x4a545a); edges(pl0,ring(.07,.36,.018,22),[-.12,0,0],AX,.3);
+  add('plato',pl0,new THREE.BoxGeometry(.06,.07,.12),plM,[-.08,-.28,0]);
+  // bombín con sus dos pistones
+  const gBo=piece('bombin',[.15,.8,-.25]);
+  const bo=pos(gBo,[0,0,ZR]), boM=M(0xc23a22,.5,.45);
+  add('bombin',bo,cil(.035,.17,16),boM,[-.06,.27,0],[Math.PI/2,0,0]);
+  add('bombin',bo,cil(.012,.06,8),steel,[-.1,.3,.02]);
+  R.bomP=[-1,1].map(k=>{const g=pos(bo,[0,0,0]); add('bombin',g,cil(.028,.04,14),M(0xd2d9dc,.9,.2),[-.06,.27,k*.1],[Math.PI/2,0,0]); return {g,k};});
+  // zapatas: forro por fuera, alma de acero por dentro (delantera hacia +Z, trasera hacia −Z)
+  const gZa=piece('zapatas',[.65,.45,0]);
+  const za=pos(gZa,[0,0,ZR]), forro=M(0x4a3a2c,.1,.9), alma=M(0x8e989e,.7,.4);
+  R.zapM=forro; forro.userData.propio=true; a.pieces.zapatas.mats.add(forro);
+  const arco=(r,h,t0,tl,mat,g,x)=>{const ge=new THREE.CylinderGeometry(r,r,h,28,1,true,t0,tl); ge.rotateZ(Math.PI/2); add('zapatas',g,ge,mat,[x||-.03,0,0]); };
+  R.zap=[1,-1].map(k=>{const g=pos(za,[0,0,0]), t0=k>0?-1.31:1.83, tl=2.62;
+    arco(.3,.07,t0,tl,forro,g); arco(.285,.08,t0,tl,alma,g); arco(.24,.012,t0,tl,alma,g,-.04);
+    for(let j=0;j<5;j++){const t=t0+tl*(j+.5)/5; add('zapatas',g,new THREE.BoxGeometry(.012,.045,.012),alma,[-.04,Math.sin(t)*.262,Math.cos(t)*.262],[-t,0,0]);}
+    return {g,k};});
+  R.palZ=pos(za,[0,0,0]); add('zapatas',R.palZ,new THREE.BoxGeometry(.012,.36,.035),steel,[-.055,.02,-.2]);
+  // regulador automático, abajo entre las zapatas
+  const gRe=piece('regulador',[.45,-.55,0]);
+  const re=pos(gRe,[0,0,ZR]);
+  add('regulador',re,cil(.012,.38,8),steel,[-.05,.16,0],[Math.PI/2,0,0]);
+  R.estrella=pos(re,[-.05,.16,.06]);
+  add('regulador',R.estrella,ring(.012,.035,.018,12),M(0xd9a441,.6,.35),[0,0,0],[Math.PI/2,0,0]);
+  for(let j=0;j<10;j++){const t=j/10*Math.PI*2; add('regulador',R.estrella,new THREE.BoxGeometry(.012,.012,.018),M(0xd9a441,.6,.35),[Math.cos(t)*.04,Math.sin(t)*.04,0]);}
+  // muelles de retorno, arriba y abajo
+  const gMu=piece('muelles',[.45,.95,0]);
+  const mu=pos(gMu,[0,0,ZR]), muM=M(0x5fd3e6,.6,.35);
+  R.mueA=helice('muelles',mu,-.13,.13,.2,.014,9,muM);
+  R.mueB=helice('muelles',mu,-.15,.15,-.22,.014,10,muM);
+  // tambor (de cristal con Rayos X para ver dentro)
+  const gTa=piece('tambor',[1.15,0,0]);
+  const ta=pos(gTa,[0,0,ZR]); R.giro.push(ta);
+  const tw=new THREE.CylinderGeometry(.335,.335,.15,44,1,true); tw.rotateZ(Math.PI/2);
+  glass('tambor',ta,tw,[0,0,0],null,0x7c868c); edges(ta,new THREE.CylinderGeometry(.335,.335,.15,22,1,true).rotateZ(Math.PI/2),[0,0,0],null,.35);
+  glass('tambor',ta,ring(.09,.335,.02,44),[.075,0,0],AX,0x7c868c);
+  add('tambor',ta,cil(.1,.06,20),M(0x6e787e,.7,.4),[.09,0,0],AX);
+  for(let k=0;k<4;k++){const t=k/4*Math.PI*2+.4; add('tambor',ta,cil(.018,.03,8),dark,[.1,Math.cos(t)*.07,Math.sin(t)*.07],AX);}
+  // rueda trasera
+  const wt=pos(gW,[.3,0,ZR]); R.giro.push(wt);
+  TRN.rueda(a,'rueda',wt,.62,.42,1);
+  [0,1,2,3,4].forEach(k=>{const t=k/5*Math.PI*2; add('rueda',wt,cil(.022,.06,6),M(0xd2d9dc,.9,.2),[-.1,Math.cos(t)*.11,Math.sin(t)*.11],AX);});
+
+  /* ---------- Lado izquierdo: copia en espejo de las piezas de rueda ---------- */
+  const XL=-3.0, animados=new Set([...R.giro,R.padIn,R.padOut,R.body,R.piston,...R.tornillos,...R.bomP.map(b=>b.g),...R.zap.map(z=>z.g),R.palZ,R.estrella]);
+  R.espejos=[]; R.pares=[];
+  ['mangueta','anillo','sensorABS','disco','soporte','pastillas','pinza','latiguillo','rueda','tornillos','plato','bombin','zapatas','regulador','muelles','tambor'].forEach(id=>{
+    const pc=a.pieces[id], hijos=[...pc.g.children], m=new THREE.Group(); m.position.x=XL; m.scale.x=-1;
+    hijos.forEach(h=>{const c=h.clone(); m.add(c);
+      const par=(o,k)=>{ if(animados.has(o)) R.pares.push([o,k]); if(o.isMesh){ a.pickables.push(k); if(pc.glassMeshes.includes(o)) pc.glassMeshes.push(k);} o.children.forEach((ch,j)=>par(ch,k.children[j])); };
+      par(h,c);});
+    pc.g.add(m); R.espejos.push({m,pc});});
+  // eje trasero (viga) entre los dos lados
+  add('mangueta',gM,new THREE.BoxGeometry(2.2,.14,.12),mM,[-1.5,0,ZR+.42]);
+
+  /* Tuberías al resto de ruedas y freno de mano */
+  const tuboM=M(0xb8c0c4,.85,.25);
+  const tub=(pts)=>add('tuberias',gT,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts.map(p=>V3(...p))),60,.014,6),tuboM);
+  tub([[-1.5,1.18,-.6],[-1.75,1.1,-.3],[-2.1,1.05,.1],[-2.38,.95,.25]]);
+  [[-.62,1],[-2.38,-1]].forEach(([x,k])=>{
+    tub([[-1.5,1.18,-.6],[-1.5+k*.08,.6,-.9],[-1.5+k*.1,.25,-1.4],[-1.5+k*.1,.25,ZR+1.3],[x-k*.1,.4,ZR+.6],[x,.55,ZR+.35]]);
+    add('latiguillo',gL,new THREE.BoxGeometry(.08,.06,.1),dark,[x,.55,ZR+.35]);});
+  // latiguillos traseros: del chasis al bombín (se copian en espejo con el resto del latiguillo izquierdo… ya hecho: aquí el derecho e izquierdo)
+  [[-.62,1],[-2.38,-1]].forEach(([x,k])=>add('latiguillo',gL,new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[x,.55,ZR+.35],[x+k*.3,.5,ZR+.2],[x+k*.5,.32,ZR+.05],(k>0?[-.12,.3,ZR+.02]:[XL+.12,.3,ZR+.02])].map(p=>V3(...p))),30,.02,6),black));
+  const gFm=piece('frenoMano',[0,.9,0]);
+  R.palanca=pos(gFm,[-1.5,.35,-1.6]);
+  add('frenoMano',R.palanca,new THREE.BoxGeometry(.06,.06,.5),dark,[0,0,-.25]);
+  add('frenoMano',R.palanca,new THREE.BoxGeometry(.08,.08,.16),black,[0,0,-.5]);
+  add('frenoMano',gFm,new THREE.BoxGeometry(.14,.08,.2),dark,[-1.5,.3,-1.6]);
+  add('frenoMano',gFm,new THREE.BoxGeometry(.18,.05,.06),steel,[-1.5,.05,-2.5]);
+  R.cableM=M(0x2b3238,.5,.5);
+  add('frenoMano',gFm,new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-1.5,.3,-1.65],[-1.5,.12,-2.0],[-1.5,.05,-2.5]].map(p=>V3(...p))),20,.012,5),R.cableM);
+  [[-.12,1],[XL+.12,-1]].forEach(([x,k])=>add('frenoMano',gFm,new THREE.TubeGeometry(new THREE.CatmullRomCurve3([[-1.5+k*.09,.05,-2.5],[-1.5+k*.6,.0,ZR+1.0],[x-k*.25,-.1,ZR+.25],[x,-.12,ZR-.16]].map(p=>V3(...p))),40,.012,5),R.cableM));
+
   /* Gotas de líquido */
   R.dropM=new THREE.MeshBasicMaterial({color:0xffd04a,transparent:true,opacity:0});
   R.drops=[];
   for(let k=0;k<14;k++){const d=new THREE.Mesh(new THREE.SphereGeometry(.025,8,6),R.dropM); a.root.add(d); R.drops.push(d);}
 
-  a.fr={pedal:0,pedalT:0,v:90,ws:90,T:60,abs:true,hielo:false,th:0,u:0,flow:0,bloq:false,act:0,pulse:0};
+  a.fr={pedal:0,pedalT:0,v:90,ws:90,T:60,abs:true,hielo:false,mano:false,yaw:0,yawV:0,lado:1,der:false,dist:0,th:0,u:0,flow:0,bloq:false,act:0,pulse:0,zr:0};
 },
 
 /* ---------- Apriete en cruz al montar los tornillos ---------- */
@@ -285,7 +419,8 @@ mandos(a,dock){
   dock.classList.add('dock-t');
   dock.innerHTML=`<label for="pedalF">Pedal de freno <b id="pedalFV">0 %</b></label>
     <input type="range" id="pedalF" min="0" max="100" value="0" aria-label="Pedal de freno">
-    <div class="btns"><button type="button" id="frenar">Frenar</button><button type="button" data-t="abs" class="on" aria-pressed="true">ABS</button><button type="button" data-t="hielo" aria-pressed="false">Hielo</button></div>`;
+    <div class="btns"><button type="button" id="frenar">Frenar</button><button type="button" data-t="abs" class="on" aria-pressed="true">ABS</button><button type="button" data-t="hielo" aria-pressed="false">Hielo</button><button type="button" data-t="mano" aria-pressed="false">Freno de mano</button></div>
+    <div class="btns"><button type="button" data-v="coche" class="on" aria-pressed="true">Ver coche</button><button type="button" data-v="del" aria-pressed="false">Rueda delantera</button><button type="button" data-v="tras" aria-pressed="false">Rueda trasera</button></div>`;
   const s=dock.querySelector('#pedalF'), out=dock.querySelector('#pedalFV'), fb=dock.querySelector('#frenar');
   const set=v=>{f.pedalT=v; s.value=Math.round(v*100); out.textContent=Math.round(v*100)+' %';};
   s.addEventListener('input',()=>set(s.value/100));
@@ -293,7 +428,11 @@ mandos(a,dock){
   const up=()=>{if(fb.classList.contains('on')){set(0); fb.classList.remove('on');}};
   fb.addEventListener('pointerup',up); fb.addEventListener('pointerleave',up); fb.addEventListener('pointercancel',up);
   dock.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.t; f[k]=!f[k]; b.classList.toggle('on',f[k]); b.setAttribute('aria-pressed',String(f[k]));
-    a.toast(k==='abs'?(f.abs?'ABS conectado':'ABS desconectado: la rueda se puede bloquear'):(f.hielo?'Asfalto con hielo: poco agarre':'Asfalto seco'));}));
+    a.toast(k==='abs'?(f.abs?'ABS conectado':'ABS desconectado: las ruedas se pueden bloquear'):k==='mano'?(f.mano?(f.v>5?'Freno de mano en marcha: solo frena detrás y, con poco agarre, el coche puede cruzarse':'Freno de mano echado: el cable abre las zapatas traseras'):'Freno de mano quitado'):(f.hielo?'Asfalto con hielo: poco agarre':'Asfalto seco'));}));
+  const FOCO={coche:null,del:[[1.35,0,2.1],1.25,.9],tras:[[1.35,0,-2.1],1.1,-2.3]};
+  dock.querySelectorAll('[data-v]').forEach(b=>b.addEventListener('click',()=>{
+    dock.querySelectorAll('[data-v]').forEach(x=>{const on=x===b; x.classList.toggle('on',on); x.setAttribute('aria-pressed',String(on));});
+    const fo=FOCO[b.dataset.v]; if(fo) a.enfocar(fo[0],fo[1],fo[2]); else a.enfocar(null);}));
   a.setPedal=set;
 },
 
@@ -308,7 +447,8 @@ animar(a,dt,now){
     if(f.abs){ absOn=true; f.pulse+=dt*9; dec=lim*.93; ws=vms*(.8+.14*Math.abs(Math.sin(f.pulse*Math.PI))); }
     else { bloq=true; dec=lim*.75; ws=0; }
   } else dec=aReq;
-  if(p<.02) f.v+=(90-f.v)*Math.min(1,dt*.35*est.omega);
+  if(f.mano) dec+=f.hielo?1:2.5;
+  if(p<.02 && !f.mano) f.v+=(90-f.v)*Math.min(1,dt*.35*est.omega);
   f.v=Math.max(0,f.v-dec*dt*3.6*(vms>0?1:0)); if(f.v<.5 && p>.05) f.v=0;
   if(f.v<=0) ws=0;
   f.ws=ws;
@@ -331,6 +471,27 @@ animar(a,dt,now){
   f.flow+=(Math.min(1,Math.abs(vp)*4+f.act*.8)-f.flow)*Math.min(1,dt*6);
   f.u+=(vp*1.2+f.act*Math.sin(now*40)*.02)*dt*3;
   R.dropM.opacity=f.flow*.9;
+  // Detrás: el bombín abre las zapatas (y el freno de mano, por su cable)
+  const zr=Math.max(Math.min(1,pe*3),f.mano?1:0); f.zr+=(zr-f.zr)*Math.min(1,dt*10);
+  R.zap.forEach(z=>z.g.position.z=z.k*.014*f.zr);
+  R.bomP.forEach(b=>b.g.position.z=b.k*.014*Math.min(1,pe*3));
+  R.palZ.rotation.x=f.mano?.06:0; R.palZ.position.z=f.mano?-.014:0;
+  R.palanca.rotation.x+=((f.mano?.5:0)-R.palanca.rotation.x)*Math.min(1,dt*8);
+  R.cableM.emissive.setHex(0x5fd3e6); R.cableM.emissiveIntensity=est.selected==='frenoMano'?.4:(f.mano?.35:0);
+  R.zapM.emissive.setHex(est.selected==='zapatas'?0xff7a10:0xff3a08); R.zapM.emissiveIntensity=est.selected==='zapatas'?.4:glow*.8;
+  // El coche avanza sobre el suelo. Con las ruedas bloqueadas (sin ABS, o freno de mano en hielo) deja de
+  // obedecer y se cruza; con el ABS las ruedas siguen girando y el coche sigue recto.
+  const derrapa=f.v>4 && (bloq || (f.mano && f.hielo && f.v>8));
+  if(derrapa && !f.der) f.lado=Math.random()<.5?-1:1; f.der=derrapa;
+  if(derrapa) f.yawV+=(f.lado*.9-f.yawV)*Math.min(1,dt*2); else f.yawV*=Math.exp(-dt*4);
+  f.yaw=Math.max(-1.3,Math.min(1.3,f.yaw+f.yawV*Math.min(1,f.v/50)*dt*est.omega));
+  if(!derrapa && f.v>20 && p<.02 && !f.mano) f.yaw*=Math.exp(-dt*.8);
+  const rt=a.root, cy=Math.cos(f.yaw), sy=Math.sin(f.yaw);
+  rt.rotation.y=f.yaw; rt.position.set(-(-1.5*cy-2.1*sy),-.2,-(1.5*sy-2.1*cy));
+  f.dist=((f.dist+f.v/3.6*dt*est.omega*.35)%1+1)%1; if(a.grid) a.grid.position.z=-f.dist;
+  // Lado izquierdo: copia el movimiento del derecho (y su despiece, hacia fuera)
+  R.pares.forEach(([o,k])=>{k.position.copy(o.position); k.rotation.copy(o.rotation);});
+  R.espejos.forEach(e=>e.m.position.x=-3.0-2*e.pc.g.position.x);
   R.drops.forEach((d,k)=>{const u=((k/R.drops.length+f.u)%1+1)%1; const curva=k%2?R.curvaT:R.curvaL; d.position.copy(curva.getPointAt(u));});
   const bar=Math.round(pe*120);
   SND.ruido('rodar',250,Math.min(.03,f.v/90*.025)*est.omega,.7);
@@ -341,6 +502,9 @@ animar(a,dt,now){
     ['Rueda',Math.round(TRN.rpmDe(ws*3.6))+' rpm',bloq?'bad':''],['Disco',Math.round(f.T)+' °C',f.T>450?'bad':(f.T>250?'warn':'')],
     ['ABS',!f.abs?'Desconectado':(absOn?'Actuando':'En espera'),!f.abs?'bad':(absOn?'warn':'ok')]];
   if(bloq) rows.push(['Rueda','Bloqueada','bad']);
+  if(f.mano) rows.push(['Freno de mano','Echado','warn']);
+  if(Math.abs(f.yaw)>.12) rows.push(['Coche',derrapa?'Derrapa y se cruza':'Cruzado','bad']);
+  else if(f.hielo && p>.5 && f.abs && f.v>4) rows.push(['Coche','Recto: el ABS deja girar las ruedas','ok']);
   return rows;
 }
 };
