@@ -1,6 +1,6 @@
 {
  "index.html": {
-  "hash": "5515830763d4",
+  "hash": "e634a9c4de5f",
   "fecha": "2026-12-14"
  },
  "cursos/index.html": {
@@ -16,7 +16,7 @@
   "fecha": "2026-12-08"
  },
  "mecanica/index.html": {
-  "hash": "449ebcf0a5fb",
+  "hash": "4603e4aed601",
   "fecha": "2026-12-14"
  },
  "electricidad/index.html": {
@@ -36,7 +36,7 @@
   "fecha": "2026-12-08"
  },
  "videos/index.html": {
-  "hash": "ba83e5f4eaa9",
+  "hash": "264dcd79d1d0",
   "fecha": "2026-12-14"
  },
  "contacto/index.html": {
@@ -81,6 +81,14 @@
  },
  "taller-embrague/index.html": {
   "hash": "9720ded523d9",
+  "fecha": "2026-12-14"
+ },
+ "taller-caja-cambios/index.html": {
+  "hash": "f699177644e3",
+  "fecha": "2026-12-14"
+ },
+ "taller-caja-simplificada/index.html": {
+  "hash": "071130b15f2d",
   "fecha": "2026-12-14"
  }
 }

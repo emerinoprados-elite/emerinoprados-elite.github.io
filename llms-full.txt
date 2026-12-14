@@ -110,7 +110,7 @@ Ejemplo: En un motor de 79,00 mm de cota nominal, el cilindro mide arriba 79,04 
 
 ## Mecánica
 
-Mecánica del automóvil para verla y practicarla, sistema a sistema: el motor de combustión de gasolina de cuatro tiempos y el embrague, en talleres 3D para explorar sus piezas, montarlas y desmontarlas en orden y diagnosticar averías. Irán llegando la caja de cambios, la transmisión, los frenos y la suspensión, con los vídeos del canal.
+Mecánica del automóvil para verla y practicarla, sistema a sistema: el motor de combustión de gasolina de cuatro tiempos, el embrague y dos cajas de cambios de 6 marchas (de ejes paralelos y simplificada con diferencial), en talleres 3D para explorar sus piezas, montarlas y desmontarlas en orden y diagnosticar averías. Irán llegando la transmisión, los frenos y la suspensión, con los vídeos del canal.
 
 ### Taller 3D del motor
 
@@ -158,6 +158,52 @@ Cómo se lee:
 **¿Por qué rascan las marchas con el pedal a fondo?** Porque el embrague no desembraga del todo: aire o fugas en el circuito hidráulico de bomba, tubería y bombín, o un disco alabeado o agarrotado en las estrías del primario.
 
 **¿En qué orden se monta un embrague?** Volante motor, disco centrado con el útil, maza apretada en cruz y poco a poco; en la caja, horquilla y cojinete de empuje; después se acopla la caja, se monta el bombín y se une con la tubería a la bomba del pedal. Al final se purga el circuito.
+
+### Taller 3D de la caja de cambios
+
+URL: https://tallerelite.org/taller-caja-cambios/
+
+Simulador 3D de una caja de cambios de tres ejes: primario, intermediario y secundario, 6 marchas y R sincronizadas. Cambia de marcha, mira el par y los sincronizadores, monta, desmonta y diagnostica averías.
+
+El Taller 3D de la caja de cambios es un simulador de una caja manual de ejes paralelos de tres ejes, con 6 marchas y marcha atrás, todas sincronizadas. El primario transmite el giro por la toma constante al intermediario, y este a los piñones del secundario, que sale en línea con el primario. La 4ª es directa y la 5ª y la 6ª son superdirectas. Esta caja no lleva el diferencial dentro. Se pueden estudiar sus piezas: carcasa, primario, intermediario, secundario, piñones, sincronizadores, piñón de marcha atrás, horquillas, rodamientos y palanca.
+
+Cómo se lee:
+1. Explorar: gira la caja, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver dentro de la carcasa.
+2. Cambiar de marcha: usa la palanca de abajo. Verás cómo el sincronizador iguala velocidades antes de engranar y cómo se iluminan los piñones que transmiten el par, con la relación y las revoluciones de cada eje.
+3. Montar: empieza con la caja despiezada y monta los ejes, los piñones, los sincronizadores, la marcha atrás y el mando en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué.
+4. Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.
+5. Averías: lee el síntoma, por ejemplo una marcha que rasca o que se sale sola, y señala la pieza responsable. Cada caso trae una pista y la explicación.
+
+**¿Qué diferencia hay entre una caja de tres ejes y una de dos ejes?** En la de tres ejes el primario mueve un intermediario por la toma constante y este mueve el secundario, que sale en línea con el primario y permite una marcha directa. En la de dos ejes el giro pasa directamente del primario al secundario, que sale por el piñón de ataque hacia el diferencial.
+
+**¿Para qué sirve el sincronizador?** Iguala la velocidad del piñón loco con la del eje antes de que el desplazable lo acople. Así la marcha entra sin rascar.
+
+**¿Por qué la 4ª es directa?** Porque su sincronizador une el primario con el secundario sin pasar por el intermediario: la relación es 1:1 y los piñones giran sin carga.
+
+**¿Por qué hace ruido la caja en todas las marchas menos en 4ª?** Porque en 4ª el par no pasa por el intermediario ni por la toma constante. Si el ruido desaparece en directa, suelen ser esos piñones o sus rodamientos.
+
+### Taller 3D de la caja simplificada
+
+URL: https://tallerelite.org/taller-caja-simplificada/
+
+Simulador 3D de una caja de cambios simplificada de dos ejes con el diferencial incorporado: 6 marchas y R sincronizadas, piñón de ataque y corona. Cambia de marcha, monta, desmonta y diagnostica averías.
+
+El Taller 3D de la caja simplificada es un simulador de una caja manual de dos ejes, como la de los turismos de tracción delantera con motor transversal, con 6 marchas y marcha atrás, todas sincronizadas. El giro entra por el primario y sale por el secundario, cuyo piñón de ataque mueve la corona del diferencial, que va dentro de la misma carcasa. Se pueden estudiar sus piezas: carcasa, tapa, primario, secundario, piñones locos, sincronizadores, diferencial, rodamientos, horquillas, barras selectoras, marcha atrás, retenes, contactor y palanca.
+
+Cómo se lee:
+1. Explorar: gira la caja, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver dentro de la carcasa.
+2. Cambiar de marcha: usa la palanca de abajo. Verás cómo el sincronizador iguala velocidades y cómo se iluminan los piñones que transmiten el par hasta la corona del diferencial.
+3. Montar: empieza con la caja despiezada. Ejes, piñones, sincronizadores, diferencial, rodamientos, horquillas, barras y marcha atrás, y al final la tapa, los retenes y el mando. Si eliges una pieza antes de tiempo, el simulador explica por qué.
+4. Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.
+5. Averías: lee el síntoma, por ejemplo un zumbido que sube con la velocidad o una marcha que rasca, y señala la pieza responsable. Cada caso trae una pista y la explicación.
+
+**¿Por qué esta caja lleva el diferencial dentro?** Porque en tracción delantera con motor transversal no hay árbol de transmisión: el secundario sale directamente por el piñón de ataque a la corona, y el diferencial comparte carcasa y aceite con el cambio.
+
+**¿Cómo distingo un ruido del diferencial de uno de la caja?** El del diferencial depende de la velocidad del coche y se oye igual en todas las marchas. El de un par de piñones solo aparece en la marcha que usa esos piñones.
+
+**¿Por qué hacen chasquidos las curvas cerradas?** Porque en curva los satélites y planetarios giran entre sí. Si están gastados o les faltan arandelas de empuje, chasquean; en recta no se mueven entre ellos y no se oye.
+
+**¿Por qué rasca la marcha atrás con el coche parado?** En esta caja la R también va sincronizada. Si rasca con el embrague bien, lo normal es un anillo sincronizador de R gastado.
 
 ## Electricidad
 

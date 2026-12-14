@@ -29,11 +29,13 @@ Calibre (pie de rey), micrómetros centesimal y milesimal y reloj comparador int
 
 ## Mecánica
 
-Mecánica del automóvil con simuladores 3D interactivos: el motor de combustión y el embrague, su despiece, montaje, desmontaje y averías, y más sistemas del vehículo.
+Mecánica del automóvil con simuladores 3D interactivos: el motor de combustión, el embrague y la caja de cambios, su despiece, montaje, desmontaje y averías, y más sistemas del vehículo.
 
 - [Mecánica: ver todo](https://tallerelite.org/mecanica/)
 - [Taller 3D del motor](https://tallerelite.org/taller-motor/): Simulador 3D del motor de combustión: explora sus 12 piezas, móntalo en el orden correcto y diagnostica averías reales de taller como la junta de culata o la correa de distribución. Vídeo: https://www.youtube.com/watch?v=MhGTzdtuEnA
 - [Taller 3D del embrague](https://tallerelite.org/taller-embrague/): Simulador 3D del embrague: pisa el pedal y mira cómo el diafragma libera el disco y cuándo patina, monta y desmonta sus 12 piezas en orden y diagnostica averías reales de taller.
+- [Taller 3D de la caja de cambios](https://tallerelite.org/taller-caja-cambios/): Simulador 3D de una caja de cambios de tres ejes: primario, intermediario y secundario, 6 marchas y R sincronizadas. Cambia de marcha, mira el par y los sincronizadores, monta, desmonta y diagnostica averías.
+- [Taller 3D de la caja simplificada](https://tallerelite.org/taller-caja-simplificada/): Simulador 3D de una caja de cambios simplificada de dos ejes con el diferencial incorporado: 6 marchas y R sincronizadas, piñón de ataque y corona. Cambia de marcha, monta, desmonta y diagnostica averías.
 
 ## Electricidad
 
