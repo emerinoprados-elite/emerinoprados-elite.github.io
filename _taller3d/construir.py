@@ -16,6 +16,7 @@ WEB = AQUI.parent
 MODULOS = {
     "embrague": dict(
         carpeta="taller-embrague",
+        archivos=["_engranajes", "embrague"],
         titulo="Taller 3D del embrague: despiece, montaje y averías del embrague",
         descripcion="Simulador 3D del embrague: explora sus 12 piezas, pisa el pedal para ver cómo embraga y patina, móntalo y desmóntalo en orden y diagnostica averías reales de taller.",
         eyebrow="⚙️ Embrague monodisco · Mando hidráulico",

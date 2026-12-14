@@ -206,7 +206,15 @@ construir(a){
   R.shaft=new THREE.Group(); gE.add(R.shaft);
   add('eje',R.shaft,new THREE.CylinderGeometry(.065,.065,2.55,16),steel,[1.27,0,0],AX);
   for(let k=0;k<8;k++){const ang=k/8*Math.PI*2; add('eje',R.shaft,new THREE.BoxGeometry(.32,.02,.02),steelDark,[.15,Math.cos(ang)*.07,Math.sin(ang)*.07],[ang,0,0]);}
-  [[1.7,.36,.16],[2.05,.27,.14],[2.35,.2,.12]].forEach(([x,r,w])=>add('eje',R.shaft,new THREE.CylinderGeometry(r,r,w,28),M(0xd9a441,.6,.35),[x,0,0],AX));
+  // Piñones de salida con dientes y marcas: se ve claro si el primario gira (embragado) o está quieto (desembragado)
+  const gearM=M(0xd9a441,.6,.35), markM=M(0xf2f5f7,.3,.4), markD=M(0x1e2428,.3,.6);
+  [[1.7,24,.16],[2.05,18,.14],[2.35,13,.12]].forEach(([x,z,w])=>{
+    add('eje',R.shaft,ENG.gearGeo(z,.03,w,.06),gearM,[x,0,0]);
+    const r=.03*z/2;
+    add('eje',R.shaft,new THREE.BoxGeometry(w+.012,r*.9,.05),markM,[x,r*.45,0]);
+    add('eje',R.shaft,new THREE.BoxGeometry(w+.01,r*.6,.035),markD,[x,-r*.5,0]);
+  });
+  add('eje',R.shaft,new THREE.BoxGeometry(2.0,.02,.03),markM,[1.35,.066,0]);
 
   /* Bombín sobre la campana, empujando el extremo de la horquilla */
   const gB=piece('bombin',[3.6,.6,0]);
@@ -283,7 +291,7 @@ animar(a,dt){
   const W=2.4;                                      // 1 = 1500 rpm en el marcador
   const we=W*est.omega; e.we=we;
   if(F>.985) e.wp=we;
-  else { e.wp+=((6*F)*(we-e.wp)-.55*e.wp)*dt; if(e.wp<0) e.wp=0; }
+  else { e.wp+=((6*F)*(we-e.wp)-1.4*e.wp)*dt; if(e.wp<0) e.wp=0; }
   const slip=Math.abs(we-e.wp);
   e.heat=Math.min(1,Math.max(0,e.heat+((F>.02&&F<.985&&we>.1)?F*slip/we*2.6:0)*dt-.08*dt));
   e.thE+=we*dt; e.thP+=e.wp*dt;
