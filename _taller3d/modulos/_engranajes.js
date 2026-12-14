@@ -61,7 +61,7 @@ Cambio.prototype.update=function(dt,hooks){
 function dock(a,dockEl,rejilla,onPick){
   dockEl.classList.add('dock-h');
   dockEl.innerHTML=`<label>Palanca de cambios <b id="marchaVal">N</b></label>
-    <div class="hgrid">${rejilla.map(f=>f.map(g=>`<button type="button" data-g="${g}">${g}</button>`).join('')).join('')}</div>
+    <div class="hgrid">${rejilla.map(f=>f.map(g=>g?`<button type="button" data-g="${g}">${g}</button>`:'<span></span>').join('')).join('')}</div>
     <button type="button" data-g="N" class="neutro">N</button>`;
   dockEl.querySelector('.hgrid').style.gridTemplateColumns=`repeat(${rejilla[0].length},1fr)`;
   dockEl.querySelectorAll('button[data-g]').forEach(b=>b.addEventListener('click',()=>onPick(b.dataset.g)));
@@ -84,8 +84,36 @@ function brillos(a){
   };
 }
 
+
+/* Sincronizador: buje estriado con tres chavetas, anillos de bronce y desplazable con su garganta.
+   lados: [-1,1] (doble) o [-1] / [1] (simple). Devuelve el desplazable (se mueve en X). */
+function sincro(a,piece,parent,x,lados,sleeveMat){
+  const {M,add,ring,AX}=a;
+  const hubM=M(0x6e787e,.75,.4), bronze=M(0xc08a4a,.7,.35), keyM=M(0x4d585e,.7,.4);
+  add(piece,parent,ring(.08,.2,.12,32),hubM,[x,0,0],AX);
+  lados.forEach(sd=>add(piece,parent,ring(.165,.215,.035,32),bronze,[x+sd*.09,0,0],AX));
+  for(let k=0;k<3;k++){const ang=k/3*Math.PI*2; add(piece,parent,new THREE.BoxGeometry(.1,.03,.04),keyM,[x,Math.cos(ang)*.215,Math.sin(ang)*.215],[ang,0,0]);}
+  const sl=new THREE.Group(); sl.position.x=x; parent.add(sl);
+  add(piece,sl,ring(.22,.3,.04,36),sleeveMat,[-.045,0,0],AX);
+  add(piece,sl,ring(.22,.26,.06,36),sleeveMat,[0,0,0],AX);
+  add(piece,sl,ring(.22,.3,.04,36),sleeveMat,[.045,0,0],AX);
+  add(piece,sl,gearGeo(40,.011,.13,.2),sleeveMat,[0,0,0]);
+  return sl;
+}
+/* Piñón loco: dentado, cono de sincronización y corona de dientes de acoplamiento hacia el sincronizador (side ±1). */
+function loco(a,piece,parent,x,z,m,w,side,mat){
+  const {M,add,AX}=a;
+  const o=new THREE.Group(); o.position.x=x; parent.add(o);
+  add(piece,o,gearGeo(z,m,w,.08),mat);
+  if(side){
+    add(piece,o,gearGeo(40,.011,.035,.08),M(0xa9b2b7,.85,.25),[side*(w/2+.018),0,0]);
+    const cone=new THREE.Mesh(new THREE.CylinderGeometry(.15,.175,.05,28,1,true),M(0x8e989e,.85,.25)); cone.rotation.set(0,0,side>0?-Math.PI/2:Math.PI/2); cone.position.x=side*(w/2+.06); cone.userData.piece=piece; o.add(cone);
+  }
+  return o;
+}
+
 const rpm=(w,W)=>(w<0?'−':'')+Math.round(Math.abs(w)/W*1500/10)*10+' rpm';
 const coma=n=>n.toFixed(2).replace('.',',');
 
-return {gearGeo,fase,dir,Cambio,dock,brillos,rpm,coma};
+return {gearGeo,fase,dir,Cambio,dock,brillos,rpm,coma,sincro,loco};
 })();
