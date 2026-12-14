@@ -94,6 +94,16 @@ MODULOS = {
         h1="Taller 3D <b>suspensión</b>",
         canvas="Suspensión McPherson y dirección de cremallera en 3D",
     ),
+    "vehiculo": dict(
+        carpeta="taller-vehiculo",
+        archivos=["_engranajes", "_transmision", "vehiculo"],
+        titulo="Taller 3D del coche completo: motor, embrague, caja, transmisión, frenos, suspensión y dirección",
+        descripcion="Simulador 3D de un coche completo de tracción delantera: motor transversal, embrague, caja con diferencial, palieres, suspensión, dirección, frenos con ABS, escape, depósito y batería. Conduce con embrague y marchas, monta el coche en orden, desmóntalo y diagnostica averías.",
+        buscar="Simulador 3D educativo de un coche completo de tracción delantera: carrocería monocasco, subchasis, motor transversal de cuatro cilindros con pistones a la vista, embrague, caja de cambios manual con diferencial, palieres homocinéticos, suspensión McPherson delantera y eje torsional trasero, dirección de cremallera con columna y volante, frenos de disco delante y de tambor detrás con circuito hidráulico y ABS, escape con catalizador, depósito de combustible y batería. Se conduce con embrague, cinco marchas, acelerador, freno y volante, y se ve el giro llegar del motor a las ruedas; el motor se cala si se suelta mal el embrague. Estética de taller nocturno con acento naranja.",
+        eyebrow="🚗 Taller 3D · Coche completo",
+        h1="Taller 3D <b>coche completo</b>",
+        canvas="Coche completo de tracción delantera en 3D",
+    ),
 }
 
 
