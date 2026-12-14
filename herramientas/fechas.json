@@ -1,7 +1,7 @@
 {
  "index.html": {
-  "hash": "887bb1e06bc4",
-  "fecha": "2026-12-08"
+  "hash": "5515830763d4",
+  "fecha": "2026-12-14"
  },
  "cursos/index.html": {
   "hash": "f1c88773bb39",
@@ -16,8 +16,8 @@
   "fecha": "2026-12-08"
  },
  "mecanica/index.html": {
-  "hash": "27570e6885bb",
-  "fecha": "2026-12-08"
+  "hash": "449ebcf0a5fb",
+  "fecha": "2026-12-14"
  },
  "electricidad/index.html": {
   "hash": "8238698c7b64",
@@ -36,8 +36,8 @@
   "fecha": "2026-12-08"
  },
  "videos/index.html": {
-  "hash": "690ee0e559e0",
-  "fecha": "2026-12-08"
+  "hash": "ba83e5f4eaa9",
+  "fecha": "2026-12-14"
  },
  "contacto/index.html": {
   "hash": "7c3d1fb41bcc",
@@ -78,5 +78,9 @@
  "taller-motor/index.html": {
   "hash": "6f9f3667e79a",
   "fecha": "2026-12-08"
+ },
+ "taller-embrague/index.html": {
+  "hash": "b7c7a67db1fb",
+  "fecha": "2026-12-14"
  }
 }

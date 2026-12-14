@@ -42,9 +42,9 @@
       "menu": "Mecánica",
       "titulo": "Mecánica",
       "icono": "🔧",
-      "seo_titulo": "Mecánica del automóvil interactiva: motor de combustión, despiece y montaje",
-      "resumen": "Mecánica del automóvil con simuladores interactivos: el motor de combustión en 3D, su despiece, montaje y averías, y más sistemas del vehículo.",
-      "intro": "Mecánica del automóvil para verla y practicarla. Empezamos por el motor de combustión: un taller 3D del motor de gasolina de cuatro tiempos para explorar sus piezas, montarlo en el orden correcto y diagnosticar averías. Irán llegando más sistemas del vehículo con los vídeos del canal."
+      "seo_titulo": "Mecánica del automóvil interactiva: motor, embrague, despiece y montaje en 3D",
+      "resumen": "Mecánica del automóvil con simuladores 3D interactivos: el motor de combustión y el embrague, su despiece, montaje, desmontaje y averías, y más sistemas del vehículo.",
+      "intro": "Mecánica del automóvil para verla y practicarla, sistema a sistema: el motor de combustión de gasolina de cuatro tiempos y el embrague, en talleres 3D para explorar sus piezas, montarlas y desmontarlas en orden y diagnosticar averías. Irán llegando la caja de cambios, la transmisión, los frenos y la suspensión, con los vídeos del canal."
     },
     {
       "id": "electricidad",
@@ -349,6 +349,49 @@
           {
             "p": "¿En qué orden se monta un motor?",
             "r": "Cigüeñal, conjunto biela-pistón, cárter y junta de culata; la culata se monta con las válvulas ya colocadas, después el árbol de levas y la correa de distribución, que necesita el cigüeñal y el árbol de levas ya montados. El volante de inercia se atornilla al extremo del cigüeñal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "taller-embrague",
+      "seccion": "mecanica",
+      "titulo": "Taller 3D del embrague",
+      "seo_titulo": "Taller 3D del embrague: funcionamiento, montaje, desmontaje y averías del embrague",
+      "seo_descripcion": "Simulador 3D del embrague: pisa el pedal y mira cómo el diafragma libera el disco y cuándo patina, monta y desmonta sus 12 piezas en orden y diagnostica averías reales de taller.",
+      "descripcion": "Pisa el pedal y mira cómo funciona el embrague por dentro, despiézalo, móntalo y desmóntalo en orden y resuelve averías de taller.",
+      "icono": "⚙️",
+      "archivo": "taller-embrague/",
+      "fichero": "taller-embrague/index.html",
+      "pantalla_completa": true,
+      "boton": "Abrir el taller 3D",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D del embrague es un simulador de un embrague monodisco en seco con maza de diafragma y mando hidráulico, como el de la mayoría de turismos con cambio manual. Con el pedal se ve cómo la bomba, el bombín, la horquilla y el cojinete de empuje mueven el diafragma, cómo se separa el plato de presión y cuándo patina el disco, comparando las revoluciones del motor y del eje primario. Se pueden estudiar sus 12 piezas: volante motor, disco, plato de presión, diafragma, cojinete de empuje, horquilla, eje primario, campana, pedal, bomba, tubería y bombín.",
+        "pasos": [
+          "Explorar: gira el embrague, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver dentro de la campana.",
+          "Pedal: mueve el pedal de embrague o mantén pulsado Pisar. Embragado, el primario gira con el motor; a medio recorrido el disco patina y se calienta; a fondo, el primario queda libre.",
+          "Montar: empieza con el embrague despiezado. Volante, disco centrado, maza apretada en cruz, horquilla y cojinete en la caja, la caja, el bombín, el pedal, la bomba y la tubería. Si eliges una pieza antes de tiempo, el simulador explica por qué.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma, por ejemplo un embrague que patina o un silbido al pisar el pedal, y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué patina el embrague?",
+            "r": "Porque el disco no agarra: forros gastados o manchados de aceite, o un diafragma que ha perdido fuerza. Se nota en que suben las vueltas del motor y el coche no acelera, y suele oler a quemado."
+          },
+          {
+            "p": "¿Qué ruido hace el cojinete de empuje cuando está mal?",
+            "r": "Un silbido o un raspado que aparece al pisar el pedal y desaparece al soltarlo, porque el cojinete solo trabaja cuando empuja el diafragma."
+          },
+          {
+            "p": "¿Por qué rascan las marchas con el pedal a fondo?",
+            "r": "Porque el embrague no desembraga del todo: aire o fugas en el circuito hidráulico de bomba, tubería y bombín, o un disco alabeado o agarrotado en las estrías del primario."
+          },
+          {
+            "p": "¿En qué orden se monta un embrague?",
+            "r": "Volante motor, disco centrado con el útil, maza apretada en cruz y poco a poco; en la caja, horquilla y cojinete de empuje; después se acopla la caja, se monta el bombín y se une con la tubería a la bomba del pedal. Al final se purga el circuito."
           }
         ]
       }

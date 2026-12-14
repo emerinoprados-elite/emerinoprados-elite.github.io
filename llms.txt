@@ -29,10 +29,11 @@ Calibre (pie de rey), micrómetros centesimal y milesimal y reloj comparador int
 
 ## Mecánica
 
-Mecánica del automóvil con simuladores interactivos: el motor de combustión en 3D, su despiece, montaje y averías, y más sistemas del vehículo.
+Mecánica del automóvil con simuladores 3D interactivos: el motor de combustión y el embrague, su despiece, montaje, desmontaje y averías, y más sistemas del vehículo.
 
 - [Mecánica: ver todo](https://tallerelite.org/mecanica/)
 - [Taller 3D del motor](https://tallerelite.org/taller-motor/): Simulador 3D del motor de combustión: explora sus 12 piezas, móntalo en el orden correcto y diagnostica averías reales de taller como la junta de culata o la correa de distribución. Vídeo: https://www.youtube.com/watch?v=MhGTzdtuEnA
+- [Taller 3D del embrague](https://tallerelite.org/taller-embrague/): Simulador 3D del embrague: pisa el pedal y mira cómo el diafragma libera el disco y cuándo patina, monta y desmonta sus 12 piezas en orden y diagnostica averías reales de taller.
 
 ## Electricidad
 

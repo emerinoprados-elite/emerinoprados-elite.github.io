@@ -3,6 +3,9 @@
 
 Uso:  python3 _taller3d/construir.py embrague
 Sale: taller-embrague/index.html  (+ fuentes.css y fuentes/ copiadas del motor)
+
+Si el simulador ya está en contenido.json, ejecuta después herramientas/generar.py:
+rellena su cabecera SEO (la plantilla sale con noindex hasta entonces).
 """
 import shutil, sys
 from pathlib import Path
