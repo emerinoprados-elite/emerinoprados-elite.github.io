@@ -51,17 +51,6 @@
       "intro": "Practica el diagnóstico como en el taller: un síntoma, un esquema y tus herramientas de medida. Comprueba tensiones, continuidad y componentes paso a paso hasta encontrar la avería, con puntuación según lo eficiente que sea tu diagnóstico."
     },
     {
-      "id": "mecanica",
-      "menu": "Mecánica",
-      "titulo": "Mecánica",
-      "icono": "🔧",
-      "seo_titulo": "Mecánica del automóvil explicada en 3D",
-      "resumen": "Mecánica del automóvil con simuladores 3D interactivos: motor, embrague, cajas de cambios, transmisiones, frenos y suspensión, con despiece, montaje, desmontaje y averías.",
-      "intro": "Mecánica del automóvil para verla y practicarla, sistema a sistema: el motor de combustión, el embrague, dos cajas de cambios de 6 marchas, las transmisiones de tracción delantera, propulsión trasera y 4x4, los frenos con ABS y la suspensión con la dirección. Son talleres 3D para explorar sus piezas, montarlas y desmontarlas en orden y diagnosticar averías. También los tienes todos juntos en Simuladores 3D.",
-      "tarjetas": true,
-      "seo_descripcion": "Aprende mecánica del automóvil viendo cada sistema por dentro: motor, embrague, cajas de cambios, transmisión, frenos y suspensión en 3D."
-    },
-    {
       "id": "electricidad",
       "menu": "Electricidad",
       "titulo": "Electricidad",
@@ -389,10 +378,7 @@
             "r": "Cigüeñal, conjunto biela-pistón, cárter y junta de culata; la culata se monta con las válvulas ya colocadas, después el árbol de levas y la correa de distribución, que necesita el cigüeñal y el árbol de levas ya montados. El volante de inercia se atornilla al extremo del cigüeñal."
           }
         ]
-      },
-      "otras_secciones": [
-        "mecanica"
-      ]
+      }
     },
     {
       "id": "taller-embrague",
@@ -436,9 +422,6 @@
           }
         ]
       },
-      "otras_secciones": [
-        "mecanica"
-      ],
       "modelo": "Monodisco"
     },
     {
@@ -452,9 +435,6 @@
       "archivo": "taller-doble-embrague/",
       "fichero": "taller-doble-embrague/index.html",
       "seccion": "taller3d",
-      "otras_secciones": [
-        "mecanica"
-      ],
       "pantalla_completa": true,
       "boton": "Abrir el taller 3D",
       "reto": false,
@@ -526,9 +506,6 @@
           }
         ]
       },
-      "otras_secciones": [
-        "mecanica"
-      ],
       "modelo": "Ejes paralelos"
     },
     {
@@ -573,9 +550,6 @@
           }
         ]
       },
-      "otras_secciones": [
-        "mecanica"
-      ],
       "modelo": "Simplificada"
     },
     {
@@ -589,9 +563,6 @@
       "archivo": "taller-caja-pilotada/",
       "fichero": "taller-caja-pilotada/index.html",
       "seccion": "taller3d",
-      "otras_secciones": [
-        "mecanica"
-      ],
       "pantalla_completa": true,
       "boton": "Abrir el taller 3D",
       "reto": false,
@@ -632,9 +603,6 @@
       "archivo": "taller-caja-automatica/",
       "fichero": "taller-caja-automatica/index.html",
       "seccion": "taller3d",
-      "otras_secciones": [
-        "mecanica"
-      ],
       "pantalla_completa": true,
       "boton": "Abrir el taller 3D",
       "reto": false,
@@ -674,9 +642,6 @@
       "archivo": "taller-transmision-delantera/",
       "fichero": "taller-transmision-delantera/index.html",
       "seccion": "taller3d",
-      "otras_secciones": [
-        "mecanica"
-      ],
       "pantalla_completa": true,
       "boton": "Abrir el taller 3D",
       "reto": false,
@@ -717,9 +682,6 @@
       "archivo": "taller-transmision-trasera/",
       "fichero": "taller-transmision-trasera/index.html",
       "seccion": "taller3d",
-      "otras_secciones": [
-        "mecanica"
-      ],
       "pantalla_completa": true,
       "boton": "Abrir el taller 3D",
       "reto": false,
@@ -760,9 +722,6 @@
       "archivo": "taller-transmision-4x4/",
       "fichero": "taller-transmision-4x4/index.html",
       "seccion": "taller3d",
-      "otras_secciones": [
-        "mecanica"
-      ],
       "pantalla_completa": true,
       "boton": "Abrir el taller 3D",
       "reto": false,
@@ -803,9 +762,6 @@
       "archivo": "taller-frenos/",
       "fichero": "taller-frenos/index.html",
       "seccion": "taller3d",
-      "otras_secciones": [
-        "mecanica"
-      ],
       "pantalla_completa": true,
       "boton": "Abrir el taller 3D",
       "reto": false,
@@ -853,9 +809,6 @@
       "archivo": "taller-suspension/",
       "fichero": "taller-suspension/index.html",
       "seccion": "taller3d",
-      "otras_secciones": [
-        "mecanica"
-      ],
       "pantalla_completa": true,
       "boton": "Abrir el taller 3D",
       "reto": false,
@@ -896,9 +849,6 @@
       "archivo": "taller-direccion-electrica/",
       "fichero": "taller-direccion-electrica/index.html",
       "seccion": "taller3d",
-      "otras_secciones": [
-        "mecanica"
-      ],
       "pantalla_completa": true,
       "boton": "Abrir el taller 3D",
       "reto": false,
@@ -939,9 +889,6 @@
       "archivo": "taller-direccion-hidraulica/",
       "fichero": "taller-direccion-hidraulica/index.html",
       "seccion": "taller3d",
-      "otras_secciones": [
-        "mecanica"
-      ],
       "pantalla_completa": true,
       "boton": "Abrir el taller 3D",
       "reto": false,
@@ -982,9 +929,6 @@
       "archivo": "taller-vehiculo/",
       "fichero": "taller-vehiculo/index.html",
       "seccion": "taller3d",
-      "otras_secciones": [
-        "mecanica"
-      ],
       "pantalla_completa": true,
       "boton": "Abrir el taller 3D",
       "reto": false,

@@ -48,27 +48,6 @@ Talleres 3D del automóvil para explorar, montar, desmontar y diagnosticar: moto
 - [Taller 3D de la dirección hidráulica](https://tallerelite.org/taller-direccion-hidraulica/): Dirección asistida hidráulica en 3D: bomba de paletas, válvula rotativa, cremallera con cilindro y pistón. Mira qué cámara recibe la presión.
 - [Taller 3D del coche completo](https://tallerelite.org/taller-vehiculo/): Coche completo en 3D: conduce con embrague y marchas, mira cómo llega el giro del motor a las ruedas, monta el coche en orden y diagnostica averías.
 
-## Mecánica
-
-Mecánica del automóvil con simuladores 3D interactivos: motor, embrague, cajas de cambios, transmisiones, frenos y suspensión, con despiece, montaje, desmontaje y averías.
-
-- [Mecánica: ver todo](https://tallerelite.org/mecanica/)
-- [Taller 3D del motor](https://tallerelite.org/taller-motor/): Motor de combustión en 3D: explora sus piezas, móntalo en el orden correcto y diagnostica averías reales como la junta de culata o la distribución. Vídeo: https://www.youtube.com/watch?v=MhGTzdtuEnA
-- [Taller 3D del embrague](https://tallerelite.org/taller-embrague/): Embrague en 3D: pisa el pedal y mira cómo el diafragma libera el disco, monta y desmonta sus piezas en orden y diagnostica averías de taller.
-- [Taller 3D del doble embrague](https://tallerelite.org/taller-doble-embrague/): Doble embrague en aceite en 3D: K1 para las marchas impares, K2 para las pares, ejes concéntricos y mecatrónica. Mira la preselección y el cruce.
-- [Taller 3D de la caja de cambios](https://tallerelite.org/taller-caja-cambios/): Caja de cambios manual de tres ejes en 3D: 6 marchas y R sincronizadas. Cambia de marcha, mira los sincronizadores, monta, desmonta y busca averías.
-- [Taller 3D de la caja simplificada](https://tallerelite.org/taller-caja-simplificada/): Caja de cambios de dos ejes con diferencial en 3D: 6 marchas y R, piñón de ataque y corona. Cambia de marcha, monta, desmonta y diagnostica averías.
-- [Taller 3D de la caja pilotada de 8 marchas](https://tallerelite.org/taller-caja-pilotada/): Caja pilotada de doble embrague y 8 marchas en 3D: primarios concéntricos, sincronizadores, horquillas y mecatrónica. Mira la marcha preseleccionada.
-- [Taller 3D de la caja automática](https://tallerelite.org/taller-caja-automatica/): Caja automática en 3D: convertidor de par, trenes epicicloidales, embragues y frenos multidisco y cuerpo de válvulas. Conduce con P, R, N y D.
-- [Taller 3D de la transmisión de tracción delantera](https://tallerelite.org/taller-transmision-delantera/): Tracción delantera en 3D: diferencial, palieres con junta trípode y homocinética, fuelles y bujes. Acelera, gira, monta, desmonta y busca averías.
-- [Taller 3D de la transmisión de propulsión trasera](https://tallerelite.org/taller-transmision-trasera/): Propulsión trasera en 3D: árbol de transmisión con crucetas y soporte central, puente con piñón de ataque, corona, diferencial y semiejes.
-- [Taller 3D de la transmisión 4x4](https://tallerelite.org/taller-transmision-4x4/): Transmisión 4x4 conectable en 3D: caja de transferencia con reductora, modos 2H, 4H y 4L, grupo delantero, bujes de rueda libre y puente trasero.
-- [Taller 3D de frenos y ruedas](https://tallerelite.org/taller-frenos/): Frenos en 3D: discos y pinzas, tambores con zapatas, freno de mano, servofreno, bomba y ABS. Frena en hielo con y sin ABS y diagnostica averías.
-- [Taller 3D de suspensión y dirección](https://tallerelite.org/taller-suspension/): Suspensión McPherson y dirección de cremallera en 3D: trapecio, rótulas, amortiguador, muelle, mangueta, estabilizadora, bieletas y volante.
-- [Taller 3D de la dirección eléctrica](https://tallerelite.org/taller-direccion-electrica/): Dirección asistida eléctrica en 3D: sensor de par, motor con sinfín, centralita y cremallera. Mira cómo cambia la asistencia con la velocidad.
-- [Taller 3D de la dirección hidráulica](https://tallerelite.org/taller-direccion-hidraulica/): Dirección asistida hidráulica en 3D: bomba de paletas, válvula rotativa, cremallera con cilindro y pistón. Mira qué cámara recibe la presión.
-- [Taller 3D del coche completo](https://tallerelite.org/taller-vehiculo/): Coche completo en 3D: conduce con embrague y marchas, mira cómo llega el giro del motor a las ruedas, monta el coche en orden y diagnostica averías.
-
 ## Electricidad
 
 Electricidad básica y del automóvil: polímetro, ley de Ohm y circuitos, con práctica interactiva.
