@@ -84,7 +84,7 @@ Ejemplo: Si el cilindro marca 7,5 mm, el tambor 23 y coincide la raya 4 del noni
 
 URL: https://tallerelite.org/instrumentos/reloj-comparador.html
 
-Simulador de alesómetro con reloj comparador de 0,01 mm. Pon el reloj a cero, mide los cilindros a tres alturas y dos ejes, calcula ovalización y conicidad y decide si rectificar o encamisar.
+Simulador de alesómetro con reloj comparador de 0,01 mm: mide los cilindros, calcula ovalización y conicidad y decide si rectificar o encamisar.
 
 El reloj comparador montado en un alesómetro es el instrumento que se usa en el taller para medir el diámetro interior de los cilindros del motor. No da la medida directamente: compara el cilindro con una cota de referencia, la nominal, con una apreciación de 0,01 mm. Con esas lecturas se calcula el desgaste, la ovalización y la conicidad, y se decide si el bloque es válido, si hay que rectificarlo a sobremedida o si hay que encamisarlo.
 
@@ -116,7 +116,7 @@ Los sistemas del coche en 3D, pieza a pieza. Gira el modelo, toca cada pieza par
 
 URL: https://tallerelite.org/taller-motor/
 
-Simulador 3D del motor de combustión: explora sus 12 piezas, móntalo en el orden correcto y diagnostica averías reales de taller como la junta de culata o la correa de distribución.
+Motor de combustión en 3D: explora sus piezas, móntalo en el orden correcto y diagnostica averías reales como la junta de culata o la distribución.
 
 El Taller 3D del motor es un simulador de un motor de gasolina de cuatro tiempos y cuatro cilindros en línea con doble árbol de levas (DOHC). Se ve funcionar el ciclo de cuatro tiempos en cada cilindro (admisión, compresión, explosión y escape) y se pueden estudiar sus 12 piezas principales: bloque, culata, junta de culata, cárter, cigüeñal, pistones, segmentos, bielas, volante de inercia, árbol de levas, válvulas y correa de distribución. De cada pieza explica qué hace, cómo es y qué precauciones de seguridad hay que tomar en el taller.
 
@@ -140,7 +140,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-embrague/
 
-Simulador 3D del embrague: pisa el pedal y mira cómo el diafragma libera el disco y cuándo patina, monta y desmonta sus 12 piezas en orden y diagnostica averías reales de taller.
+Embrague en 3D: pisa el pedal y mira cómo el diafragma libera el disco, monta y desmonta sus piezas en orden y diagnostica averías de taller.
 
 El Taller 3D del embrague es un simulador de un embrague monodisco en seco con maza de diafragma y mando hidráulico, como el de la mayoría de turismos con cambio manual. Con el pedal se ve cómo la bomba, el bombín, la horquilla y el cojinete de empuje mueven el diafragma, cómo se separa el plato de presión y cuándo patina el disco, comparando las revoluciones del motor y del eje primario. Se pueden estudiar sus 12 piezas: volante motor, disco, plato de presión, diafragma, cojinete de empuje, horquilla, eje primario, campana, pedal, bomba, tubería y bombín.
 
@@ -163,7 +163,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-doble-embrague/
 
-Simulador 3D del doble embrague en aceite de una caja pilotada de 8 marchas: K1 para las impares, K2 para las pares, ejes macizo y hueco, pistones, bomba y mecatrónica. Mira la preselección y el cruce de embragues.
+Doble embrague en aceite en 3D: K1 para las marchas impares, K2 para las pares, ejes concéntricos y mecatrónica. Mira la preselección y el cruce.
 
 El Taller 3D del doble embrague es un simulador del embrague de una caja pilotada de doble embrague (DCT o DSG) de 8 marchas: volante bimasa, carcasa de arrastre, dos embragues de discos en baño de aceite uno dentro del otro (K1 para las marchas impares y K2 para las pares), sus pistones de mando, los ejes de entrada macizo y hueco, los sensores de régimen, la bomba de aceite y la mecatrónica.
 
@@ -184,7 +184,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-caja-cambios/
 
-Simulador 3D de una caja de cambios de tres ejes: primario, intermediario y secundario, 6 marchas y R sincronizadas. Cambia de marcha, mira el par y los sincronizadores, monta, desmonta y diagnostica averías.
+Caja de cambios manual de tres ejes en 3D: 6 marchas y R sincronizadas. Cambia de marcha, mira los sincronizadores, monta, desmonta y busca averías.
 
 El Taller 3D de la caja de cambios es un simulador de una caja manual de ejes paralelos de tres ejes, con 6 marchas y marcha atrás, todas sincronizadas. El primario transmite el giro por la toma constante al intermediario, y este a los piñones del secundario, que sale en línea con el primario. La 4ª es directa y la 5ª y la 6ª son superdirectas. Esta caja no lleva el diferencial dentro. Se pueden estudiar sus piezas: carcasa, primario, intermediario, secundario, piñones, sincronizadores, piñón de marcha atrás, horquillas, rodamientos y palanca.
 
@@ -207,7 +207,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-caja-simplificada/
 
-Simulador 3D de una caja de cambios simplificada de dos ejes con el diferencial incorporado: 6 marchas y R sincronizadas, piñón de ataque y corona. Cambia de marcha, monta, desmonta y diagnostica averías.
+Caja de cambios de dos ejes con diferencial en 3D: 6 marchas y R, piñón de ataque y corona. Cambia de marcha, monta, desmonta y diagnostica averías.
 
 El Taller 3D de la caja simplificada es un simulador de una caja manual de dos ejes, como la de los turismos de tracción delantera con motor transversal, con 6 marchas y marcha atrás, todas sincronizadas. El giro entra por el primario y sale por el secundario, cuyo piñón de ataque mueve la corona del diferencial, que va dentro de la misma carcasa. Se pueden estudiar sus piezas: carcasa, tapa, primario, secundario, piñones locos, sincronizadores, diferencial, rodamientos, horquillas, barras selectoras, marcha atrás, retenes, contactor y palanca.
 
@@ -230,7 +230,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-caja-pilotada/
 
-Simulador 3D de una caja pilotada de doble embrague de 8 marchas: primarios concéntricos, ruedas locas, sincronizadores, horquillas, mecatrónica, reenvío de la R y diferencial. Mira la marcha preseleccionada y el cruce de embragues.
+Caja pilotada de doble embrague y 8 marchas en 3D: primarios concéntricos, sincronizadores, horquillas y mecatrónica. Mira la marcha preseleccionada.
 
 El Taller 3D de la caja pilotada es un simulador de una caja de cambios de doble embrague (DCT o DSG) de 8 marchas y marcha atrás: primario macizo para las marchas impares, primario hueco para las pares y la R, secundario con sus ruedas locas y el piñón de salida, sincronizadores, horquillas con actuadores hidráulicos, mecatrónica, eje de reenvío de la marcha atrás y diferencial.
 
@@ -251,7 +251,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-caja-automatica/
 
-Simulador 3D de una caja automática: convertidor de par con estator y embrague de anulación, trenes epicicloidales, embragues y frenos multidisco, cuerpo de válvulas y trinquete de aparcamiento. Conduce con P, R, N y D.
+Caja automática en 3D: convertidor de par, trenes epicicloidales, embragues y frenos multidisco y cuerpo de válvulas. Conduce con P, R, N y D.
 
 El Taller 3D de la caja automática es un simulador de una caja de 4 marchas y marcha atrás con convertidor de par: impulsor, turbina, estator con rueda libre y embrague de anulación, bomba de aceite, tres trenes epicicloidales en serie con sus embragues y frenos multidisco, cuerpo de válvulas, eje de salida y trinquete de aparcamiento.
 
@@ -272,7 +272,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-transmision-delantera/
 
-Simulador 3D de la tracción delantera: diferencial en la caja, palieres con junta trípode y homocinética, fuelles, semieje intermedio, bujes y ruedas. Acelera, gira, monta, desmonta y diagnostica averías.
+Tracción delantera en 3D: diferencial, palieres con junta trípode y homocinética, fuelles y bujes. Acelera, gira, monta, desmonta y busca averías.
 
 El Taller 3D de la tracción delantera es un simulador de la transmisión de un turismo con motor transversal: el diferencial va dentro de la caja y dos palieres llevan el giro a las ruedas delanteras, que además giran con la dirección. Cada palier tiene una junta trípode en el lado de la caja y una junta homocinética en el lado de la rueda, protegidas por fuelles, y en el lado derecho un semieje intermedio iguala la longitud de los dos.
 
@@ -293,7 +293,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-transmision-trasera/
 
-Simulador 3D de la propulsión trasera: árbol de transmisión con junta deslizante, crucetas y soporte central, puente con piñón de ataque, corona y diferencial, semiejes y ruedas.
+Propulsión trasera en 3D: árbol de transmisión con crucetas y soporte central, puente con piñón de ataque, corona, diferencial y semiejes.
 
 El Taller 3D de la propulsión trasera es un simulador de la transmisión de un coche con motor y caja longitudinales: el árbol de transmisión, en dos tramos con junta deslizante, tres crucetas y soporte central, lleva el giro al puente trasero. Allí el piñón de ataque y la corona giran el movimiento 90° y lo reducen, y el diferencial lo reparte a los semiejes.
 
@@ -314,7 +314,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-transmision-4x4/
 
-Simulador 3D de una transmisión 4x4 conectable: caja de transferencia con reductora, modos 2H, 4H y 4L, árboles delantero y trasero, grupo delantero, bujes de rueda libre y puente trasero.
+Transmisión 4x4 conectable en 3D: caja de transferencia con reductora, modos 2H, 4H y 4L, grupo delantero, bujes de rueda libre y puente trasero.
 
 El Taller 3D de la transmisión 4x4 es un simulador de un todoterreno de tracción total conectable. En 2H solo empuja el eje trasero; en 4H la caja de transferencia une el árbol delantero al trasero por un manguito y una cadena, y los bujes de rueda libre acoplan las ruedas delanteras; en 4L entra además la reductora, que multiplica el par por 2,6. No hay diferencial central.
 
@@ -335,7 +335,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-frenos/
 
-Simulador 3D de los frenos de las cuatro ruedas: discos y pinzas delante, tambores con zapatas, bombín, regulador y muelles detrás, freno de mano, servofreno, bomba, grupo ABS y derrape en hielo con y sin ABS.
+Frenos en 3D: discos y pinzas, tambores con zapatas, freno de mano, servofreno, bomba y ABS. Frena en hielo con y sin ABS y diagnostica averías.
 
 El Taller 3D de frenos y ruedas es un simulador de los frenos de las cuatro ruedas con todo su circuito: discos ventilados con pinza flotante delante y tambores detrás (plato portazapatas, bombín, zapatas, regulador automático y muelles de retorno), freno de mano con sus cables, pedal, servofreno, bomba de freno con depósito, grupo hidráulico del ABS, tuberías, latiguillos, sensor del ABS con su anillo fónico, ruedas y tornillos.
 
@@ -360,7 +360,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-suspension/
 
-Simulador 3D de la suspensión McPherson y la dirección de cremallera: trapecio, rótula, amortiguador, muelle, copela, mangueta, estabilizadora, bieletas, cremallera, rótulas de dirección, columna y volante.
+Suspensión McPherson y dirección de cremallera en 3D: trapecio, rótulas, amortiguador, muelle, mangueta, estabilizadora, bieletas y volante.
 
 El Taller 3D de suspensión y dirección es un simulador del eje delantero de un turismo con suspensión McPherson y dirección de cremallera: trapecios con silentblocks, rótulas, amortiguadores con muelle y copela, manguetas, barra estabilizadora con bieletas, cremallera con bieletas y rótulas de dirección, columna y volante.
 
@@ -381,7 +381,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-direccion-electrica/
 
-Simulador 3D de la dirección asistida eléctrica de columna: sensor de par y ángulo, motor con reductor de sinfín, centralita, cremallera, bieletas y ruedas. Mira el esfuerzo en el volante y cómo cambia la asistencia con la velocidad.
+Dirección asistida eléctrica en 3D: sensor de par, motor con sinfín, centralita y cremallera. Mira cómo cambia la asistencia con la velocidad.
 
 El Taller 3D de la dirección eléctrica es un simulador de la dirección asistida eléctrica de columna (EPS): sensor de par y ángulo con barra de torsión, motor eléctrico con reductor de tornillo sinfín y corona, centralita, columna con cardán, volante, cremallera, bieletas con rótulas, manguetas y ruedas.
 
@@ -402,7 +402,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-direccion-hidraulica/
 
-Simulador 3D de la dirección asistida hidráulica: bomba de paletas, depósito, tuberías, válvula rotativa, cremallera con cilindro y pistón, bieletas y ruedas. Mira qué cámara recibe la presión al girar.
+Dirección asistida hidráulica en 3D: bomba de paletas, válvula rotativa, cremallera con cilindro y pistón. Mira qué cámara recibe la presión.
 
 El Taller 3D de la dirección hidráulica es un simulador de la dirección asistida hidráulica: bomba de paletas movida por el motor, depósito con filtro, latiguillo de alta presión y tubo de retorno, válvula rotativa en el piñón, cremallera con cilindro de doble cámara y pistón, columna, volante, bieletas, manguetas y ruedas.
 
@@ -423,7 +423,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-vehiculo/
 
-Simulador 3D de un coche completo de tracción delantera: conduce con embrague y cinco marchas, mira el giro llegar del motor a las ruedas, monta el coche en orden y diagnostica averías.
+Coche completo en 3D: conduce con embrague y marchas, mira cómo llega el giro del motor a las ruedas, monta el coche en orden y diagnostica averías.
 
 El Taller 3D del coche completo es el último nivel del recorrido de los Talleres 3D: se desbloquea al superar el motor, los embragues, las cajas, las transmisiones, los frenos y la suspensión y dirección. Eliges la configuración (tracción delantera, trasera o 4x4; embrague monodisco, doble embrague o convertidor; caja manual, pilotada o automática; dirección eléctrica o hidráulica; frenos traseros de tambor o de disco), el simulador comprueba que sea compatible y monta el coche con los mismos modelos de embrague y caja de sus talleres, junto con el motor, la suspensión, los frenos, el escape, el depósito, la batería y la carrocería.
 
@@ -449,7 +449,7 @@ Mecánica del automóvil para verla y practicarla, sistema a sistema: el motor d
 
 URL: https://tallerelite.org/taller-motor/
 
-Simulador 3D del motor de combustión: explora sus 12 piezas, móntalo en el orden correcto y diagnostica averías reales de taller como la junta de culata o la correa de distribución.
+Motor de combustión en 3D: explora sus piezas, móntalo en el orden correcto y diagnostica averías reales como la junta de culata o la distribución.
 
 El Taller 3D del motor es un simulador de un motor de gasolina de cuatro tiempos y cuatro cilindros en línea con doble árbol de levas (DOHC). Se ve funcionar el ciclo de cuatro tiempos en cada cilindro (admisión, compresión, explosión y escape) y se pueden estudiar sus 12 piezas principales: bloque, culata, junta de culata, cárter, cigüeñal, pistones, segmentos, bielas, volante de inercia, árbol de levas, válvulas y correa de distribución. De cada pieza explica qué hace, cómo es y qué precauciones de seguridad hay que tomar en el taller.
 
@@ -473,7 +473,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-embrague/
 
-Simulador 3D del embrague: pisa el pedal y mira cómo el diafragma libera el disco y cuándo patina, monta y desmonta sus 12 piezas en orden y diagnostica averías reales de taller.
+Embrague en 3D: pisa el pedal y mira cómo el diafragma libera el disco, monta y desmonta sus piezas en orden y diagnostica averías de taller.
 
 El Taller 3D del embrague es un simulador de un embrague monodisco en seco con maza de diafragma y mando hidráulico, como el de la mayoría de turismos con cambio manual. Con el pedal se ve cómo la bomba, el bombín, la horquilla y el cojinete de empuje mueven el diafragma, cómo se separa el plato de presión y cuándo patina el disco, comparando las revoluciones del motor y del eje primario. Se pueden estudiar sus 12 piezas: volante motor, disco, plato de presión, diafragma, cojinete de empuje, horquilla, eje primario, campana, pedal, bomba, tubería y bombín.
 
@@ -496,7 +496,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-doble-embrague/
 
-Simulador 3D del doble embrague en aceite de una caja pilotada de 8 marchas: K1 para las impares, K2 para las pares, ejes macizo y hueco, pistones, bomba y mecatrónica. Mira la preselección y el cruce de embragues.
+Doble embrague en aceite en 3D: K1 para las marchas impares, K2 para las pares, ejes concéntricos y mecatrónica. Mira la preselección y el cruce.
 
 El Taller 3D del doble embrague es un simulador del embrague de una caja pilotada de doble embrague (DCT o DSG) de 8 marchas: volante bimasa, carcasa de arrastre, dos embragues de discos en baño de aceite uno dentro del otro (K1 para las marchas impares y K2 para las pares), sus pistones de mando, los ejes de entrada macizo y hueco, los sensores de régimen, la bomba de aceite y la mecatrónica.
 
@@ -517,7 +517,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-caja-cambios/
 
-Simulador 3D de una caja de cambios de tres ejes: primario, intermediario y secundario, 6 marchas y R sincronizadas. Cambia de marcha, mira el par y los sincronizadores, monta, desmonta y diagnostica averías.
+Caja de cambios manual de tres ejes en 3D: 6 marchas y R sincronizadas. Cambia de marcha, mira los sincronizadores, monta, desmonta y busca averías.
 
 El Taller 3D de la caja de cambios es un simulador de una caja manual de ejes paralelos de tres ejes, con 6 marchas y marcha atrás, todas sincronizadas. El primario transmite el giro por la toma constante al intermediario, y este a los piñones del secundario, que sale en línea con el primario. La 4ª es directa y la 5ª y la 6ª son superdirectas. Esta caja no lleva el diferencial dentro. Se pueden estudiar sus piezas: carcasa, primario, intermediario, secundario, piñones, sincronizadores, piñón de marcha atrás, horquillas, rodamientos y palanca.
 
@@ -540,7 +540,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-caja-simplificada/
 
-Simulador 3D de una caja de cambios simplificada de dos ejes con el diferencial incorporado: 6 marchas y R sincronizadas, piñón de ataque y corona. Cambia de marcha, monta, desmonta y diagnostica averías.
+Caja de cambios de dos ejes con diferencial en 3D: 6 marchas y R, piñón de ataque y corona. Cambia de marcha, monta, desmonta y diagnostica averías.
 
 El Taller 3D de la caja simplificada es un simulador de una caja manual de dos ejes, como la de los turismos de tracción delantera con motor transversal, con 6 marchas y marcha atrás, todas sincronizadas. El giro entra por el primario y sale por el secundario, cuyo piñón de ataque mueve la corona del diferencial, que va dentro de la misma carcasa. Se pueden estudiar sus piezas: carcasa, tapa, primario, secundario, piñones locos, sincronizadores, diferencial, rodamientos, horquillas, barras selectoras, marcha atrás, retenes, contactor y palanca.
 
@@ -563,7 +563,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-caja-pilotada/
 
-Simulador 3D de una caja pilotada de doble embrague de 8 marchas: primarios concéntricos, ruedas locas, sincronizadores, horquillas, mecatrónica, reenvío de la R y diferencial. Mira la marcha preseleccionada y el cruce de embragues.
+Caja pilotada de doble embrague y 8 marchas en 3D: primarios concéntricos, sincronizadores, horquillas y mecatrónica. Mira la marcha preseleccionada.
 
 El Taller 3D de la caja pilotada es un simulador de una caja de cambios de doble embrague (DCT o DSG) de 8 marchas y marcha atrás: primario macizo para las marchas impares, primario hueco para las pares y la R, secundario con sus ruedas locas y el piñón de salida, sincronizadores, horquillas con actuadores hidráulicos, mecatrónica, eje de reenvío de la marcha atrás y diferencial.
 
@@ -584,7 +584,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-caja-automatica/
 
-Simulador 3D de una caja automática: convertidor de par con estator y embrague de anulación, trenes epicicloidales, embragues y frenos multidisco, cuerpo de válvulas y trinquete de aparcamiento. Conduce con P, R, N y D.
+Caja automática en 3D: convertidor de par, trenes epicicloidales, embragues y frenos multidisco y cuerpo de válvulas. Conduce con P, R, N y D.
 
 El Taller 3D de la caja automática es un simulador de una caja de 4 marchas y marcha atrás con convertidor de par: impulsor, turbina, estator con rueda libre y embrague de anulación, bomba de aceite, tres trenes epicicloidales en serie con sus embragues y frenos multidisco, cuerpo de válvulas, eje de salida y trinquete de aparcamiento.
 
@@ -605,7 +605,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-transmision-delantera/
 
-Simulador 3D de la tracción delantera: diferencial en la caja, palieres con junta trípode y homocinética, fuelles, semieje intermedio, bujes y ruedas. Acelera, gira, monta, desmonta y diagnostica averías.
+Tracción delantera en 3D: diferencial, palieres con junta trípode y homocinética, fuelles y bujes. Acelera, gira, monta, desmonta y busca averías.
 
 El Taller 3D de la tracción delantera es un simulador de la transmisión de un turismo con motor transversal: el diferencial va dentro de la caja y dos palieres llevan el giro a las ruedas delanteras, que además giran con la dirección. Cada palier tiene una junta trípode en el lado de la caja y una junta homocinética en el lado de la rueda, protegidas por fuelles, y en el lado derecho un semieje intermedio iguala la longitud de los dos.
 
@@ -626,7 +626,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-transmision-trasera/
 
-Simulador 3D de la propulsión trasera: árbol de transmisión con junta deslizante, crucetas y soporte central, puente con piñón de ataque, corona y diferencial, semiejes y ruedas.
+Propulsión trasera en 3D: árbol de transmisión con crucetas y soporte central, puente con piñón de ataque, corona, diferencial y semiejes.
 
 El Taller 3D de la propulsión trasera es un simulador de la transmisión de un coche con motor y caja longitudinales: el árbol de transmisión, en dos tramos con junta deslizante, tres crucetas y soporte central, lleva el giro al puente trasero. Allí el piñón de ataque y la corona giran el movimiento 90° y lo reducen, y el diferencial lo reparte a los semiejes.
 
@@ -647,7 +647,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-transmision-4x4/
 
-Simulador 3D de una transmisión 4x4 conectable: caja de transferencia con reductora, modos 2H, 4H y 4L, árboles delantero y trasero, grupo delantero, bujes de rueda libre y puente trasero.
+Transmisión 4x4 conectable en 3D: caja de transferencia con reductora, modos 2H, 4H y 4L, grupo delantero, bujes de rueda libre y puente trasero.
 
 El Taller 3D de la transmisión 4x4 es un simulador de un todoterreno de tracción total conectable. En 2H solo empuja el eje trasero; en 4H la caja de transferencia une el árbol delantero al trasero por un manguito y una cadena, y los bujes de rueda libre acoplan las ruedas delanteras; en 4L entra además la reductora, que multiplica el par por 2,6. No hay diferencial central.
 
@@ -668,7 +668,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-frenos/
 
-Simulador 3D de los frenos de las cuatro ruedas: discos y pinzas delante, tambores con zapatas, bombín, regulador y muelles detrás, freno de mano, servofreno, bomba, grupo ABS y derrape en hielo con y sin ABS.
+Frenos en 3D: discos y pinzas, tambores con zapatas, freno de mano, servofreno, bomba y ABS. Frena en hielo con y sin ABS y diagnostica averías.
 
 El Taller 3D de frenos y ruedas es un simulador de los frenos de las cuatro ruedas con todo su circuito: discos ventilados con pinza flotante delante y tambores detrás (plato portazapatas, bombín, zapatas, regulador automático y muelles de retorno), freno de mano con sus cables, pedal, servofreno, bomba de freno con depósito, grupo hidráulico del ABS, tuberías, latiguillos, sensor del ABS con su anillo fónico, ruedas y tornillos.
 
@@ -693,7 +693,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-suspension/
 
-Simulador 3D de la suspensión McPherson y la dirección de cremallera: trapecio, rótula, amortiguador, muelle, copela, mangueta, estabilizadora, bieletas, cremallera, rótulas de dirección, columna y volante.
+Suspensión McPherson y dirección de cremallera en 3D: trapecio, rótulas, amortiguador, muelle, mangueta, estabilizadora, bieletas y volante.
 
 El Taller 3D de suspensión y dirección es un simulador del eje delantero de un turismo con suspensión McPherson y dirección de cremallera: trapecios con silentblocks, rótulas, amortiguadores con muelle y copela, manguetas, barra estabilizadora con bieletas, cremallera con bieletas y rótulas de dirección, columna y volante.
 
@@ -714,7 +714,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-direccion-electrica/
 
-Simulador 3D de la dirección asistida eléctrica de columna: sensor de par y ángulo, motor con reductor de sinfín, centralita, cremallera, bieletas y ruedas. Mira el esfuerzo en el volante y cómo cambia la asistencia con la velocidad.
+Dirección asistida eléctrica en 3D: sensor de par, motor con sinfín, centralita y cremallera. Mira cómo cambia la asistencia con la velocidad.
 
 El Taller 3D de la dirección eléctrica es un simulador de la dirección asistida eléctrica de columna (EPS): sensor de par y ángulo con barra de torsión, motor eléctrico con reductor de tornillo sinfín y corona, centralita, columna con cardán, volante, cremallera, bieletas con rótulas, manguetas y ruedas.
 
@@ -735,7 +735,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-direccion-hidraulica/
 
-Simulador 3D de la dirección asistida hidráulica: bomba de paletas, depósito, tuberías, válvula rotativa, cremallera con cilindro y pistón, bieletas y ruedas. Mira qué cámara recibe la presión al girar.
+Dirección asistida hidráulica en 3D: bomba de paletas, válvula rotativa, cremallera con cilindro y pistón. Mira qué cámara recibe la presión.
 
 El Taller 3D de la dirección hidráulica es un simulador de la dirección asistida hidráulica: bomba de paletas movida por el motor, depósito con filtro, latiguillo de alta presión y tubo de retorno, válvula rotativa en el piñón, cremallera con cilindro de doble cámara y pistón, columna, volante, bieletas, manguetas y ruedas.
 
@@ -756,7 +756,7 @@ Cómo se lee:
 
 URL: https://tallerelite.org/taller-vehiculo/
 
-Simulador 3D de un coche completo de tracción delantera: conduce con embrague y cinco marchas, mira el giro llegar del motor a las ruedas, monta el coche en orden y diagnostica averías.
+Coche completo en 3D: conduce con embrague y marchas, mira cómo llega el giro del motor a las ruedas, monta el coche en orden y diagnostica averías.
 
 El Taller 3D del coche completo es el último nivel del recorrido de los Talleres 3D: se desbloquea al superar el motor, los embragues, las cajas, las transmisiones, los frenos y la suspensión y dirección. Eliges la configuración (tracción delantera, trasera o 4x4; embrague monodisco, doble embrague o convertidor; caja manual, pilotada o automática; dirección eléctrica o hidráulica; frenos traseros de tambor o de disco), el simulador comprueba que sea compatible y monta el coche con los mismos modelos de embrague y caja de sus talleres, junto con el motor, la suspensión, los frenos, el escape, el depósito, la batería y la carrocería.
 
@@ -782,7 +782,7 @@ Electricidad explicada para entenderla y practicarla: uso del polímetro, ley de
 
 URL: https://tallerelite.org/instrumentos/polimetro.html
 
-Simulador de polímetro o multímetro: elige la escala y los bornes, mide tensión, intensidad y resistencia en circuitos serie, paralelo, mixto y con relé, y localiza averías eléctricas del automóvil.
+Simulador de polímetro: elige escala y bornes, mide tensión, intensidad y resistencia en circuitos del automóvil y localiza averías eléctricas.
 
 El polímetro, también llamado multímetro o tester, es el instrumento básico para medir en electricidad del automóvil. Con un selector y tres bornes mide tensión continua y alterna, intensidad y resistencia. Saber elegir la magnitud, la escala y los bornes correctos, y conectarlo en paralelo o en serie según lo que se mide, es lo primero para diagnosticar cualquier avería eléctrica.
 

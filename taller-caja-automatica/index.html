@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- seo:inicio (generado por herramientas/generar.py) -->
-<title>Taller 3D de la caja automática: convertidor de par y trenes epicicloidales · Eduardo Merino</title>
-<meta name="description" content="Simulador 3D de una caja automática: convertidor de par con estator y embrague de anulación, trenes epicicloidales, embragues y frenos multidisco, cuerpo de válvulas y trinquete de aparcamiento. Conduce con P, R, N y D.">
+<title>Simulador 3D de caja de cambios automática · Taller Élite</title>
+<meta name="description" content="Caja automática en 3D: convertidor de par, trenes epicicloidales, embragues y frenos multidisco y cuerpo de válvulas. Conduce con P, R, N y D.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://tallerelite.org/taller-caja-automatica/">
 <meta name="author" content="Eduardo Merino">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Eduardo Merino">
+<meta property="og:site_name" content="Taller Élite">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://tallerelite.org/taller-caja-automatica/">
-<meta property="og:title" content="Taller 3D de la caja automática: convertidor de par y trenes epicicloidales · Eduardo Merino">
-<meta property="og:description" content="Simulador 3D de una caja automática: convertidor de par con estator y embrague de anulación, trenes epicicloidales, embragues y frenos multidisco, cuerpo de válvulas y trinquete de aparcamiento. Conduce con P, R, N y D.">
+<meta property="og:title" content="Simulador 3D de caja de cambios automática · Taller Élite">
+<meta property="og:description" content="Caja automática en 3D: convertidor de par, trenes epicicloidales, embragues y frenos multidisco y cuerpo de válvulas. Conduce con P, R, N y D.">
 <meta property="og:image" content="https://tallerelite.org/assets/og/taller-caja-automatica.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,7 +27,11 @@
    "@type": "WebSite",
    "@id": "https://tallerelite.org/#web",
    "url": "https://tallerelite.org/",
-   "name": "Eduardo Merino · Mecánica y electricidad interactiva",
+   "name": "Taller Élite",
+   "alternateName": [
+    "Taller Élite · Eduardo Merino",
+    "tallerelite.org"
+   ],
    "inLanguage": "es",
    "publisher": {
     "@id": "https://tallerelite.org/#autor"
@@ -66,8 +70,8 @@
    "@id": "https://tallerelite.org/taller-caja-automatica/",
    "url": "https://tallerelite.org/taller-caja-automatica/",
    "name": "Taller 3D de la caja automática",
-   "headline": "Taller 3D de la caja automática: convertidor de par y trenes epicicloidales",
-   "description": "Simulador 3D de una caja automática: convertidor de par con estator y embrague de anulación, trenes epicicloidales, embragues y frenos multidisco, cuerpo de válvulas y trinquete de aparcamiento. Conduce con P, R, N y D.",
+   "headline": "Simulador 3D de caja de cambios automática",
+   "description": "Caja automática en 3D: convertidor de par, trenes epicicloidales, embragues y frenos multidisco y cuerpo de válvulas. Conduce con P, R, N y D.",
    "inLanguage": "es",
    "applicationCategory": "EducationalApplication",
    "operatingSystem": "Cualquiera con navegador web",
@@ -1416,5 +1420,71 @@ window.__taller={api,setMode,onPiece,startBuild,save,pieces,view};
 
 </script>
 
+<!-- guia:inicio (generado por herramientas/generar.py) -->
+<style>
+  .guia-capa{--texto:#e9f1f3;--texto2:#c9d8dd;--panel:#132730;--borde:#2a4a58;--naranja:#ff8a1f;--amarillo:#ffd04a;--grad:linear-gradient(135deg,#ff8a1f,#ff5d4a);
+    position:fixed;inset:0;z-index:60;background:#0c181e;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .guia-capa[hidden]{display:none}
+  .guia-capa .cerrar{position:sticky;top:0;z-index:1;display:block;width:100%;padding:12px 16px;border:0;border-bottom:1px solid var(--borde);background:#0c181e;color:var(--texto);font:700 16px system-ui,sans-serif;text-align:left;cursor:pointer}
+  .guia-capa .guia{max-width:860px;margin:0 auto;padding:8px 16px 40px;color:var(--texto2);font-size:16px;line-height:1.6}
+  .guia-capa .guia h2{color:var(--texto);font-size:24px;margin:18px 0 8px;text-transform:none;letter-spacing:0}
+  .guia-capa .guia h3{color:var(--texto);font-size:18px;margin:18px 0 6px}
+  .guia-capa .guia ol{padding-left:22px}.guia-capa .guia li{margin:4px 0}
+  .guia-capa .guia .ej{background:var(--panel);border:1px solid var(--borde);border-left:4px solid var(--naranja);border-radius:12px;padding:12px 14px}
+  .guia-capa .guia details{background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:10px 14px;margin:8px 0}
+  .guia-capa .guia summary{color:var(--texto);font-weight:700;cursor:pointer}
+  .guia-capa .guia a{color:var(--amarillo)}
+  .guia-capa .guia .compartir{background:var(--grad);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:800;font-size:15px;cursor:pointer}
+  .guia-capa .guia .relacion{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .guia-capa .guia .relacion a{text-decoration:none;border:1px solid var(--borde);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--texto)}
+</style>
+<section class="guia-capa" id="guia" hidden aria-label="Guía del simulador">
+<button type="button" class="cerrar">✕ Volver al simulador</button>
+<article class="guia">
+  <nav class="migas" aria-label="Estás en"><a href="../">Inicio</a> › <a href="../taller3d/">Simuladores 3D</a> › <span>Taller 3D de la caja automática</span></nav>
+  <h2>Taller 3D de la caja automática: qué es y cómo se usa</h2>
+  <p>Conduce con P, R, N y D: mira deslizar y multiplicar el par al convertidor, qué embragues y frenos se aplican en cada marcha y cómo se anula a velocidad.</p>
+  <p>El Taller 3D de la caja automática es un simulador de una caja de 4 marchas y marcha atrás con convertidor de par: impulsor, turbina, estator con rueda libre y embrague de anulación, bomba de aceite, tres trenes epicicloidales en serie con sus embragues y frenos multidisco, cuerpo de válvulas, eje de salida y trinquete de aparcamiento.</p>
+  <h3>Cómo se usa paso a paso</h3>
+  <ol><li>Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.</li><li>Conducir: pisa el freno, pon D y suelta el freno. Acelera y mira el deslizamiento del convertidor, cuánto multiplica el par y qué elementos se aplican en cada marcha. A velocidad de crucero el convertidor se anula.</li><li>Montar: empieza con la caja despiezada y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.</li><li>Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.</li><li>Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.</li></ol>
+  
+  
+  <h3>Preguntas frecuentes</h3><details><summary>¿Por qué no se cala el motor parado en D?</summary><p>Porque el convertidor une motor y caja con aceite: con el coche parado la turbina está quieta y el impulsor gira con el motor, deslizando.</p></details><details><summary>¿Cómo salen las marchas sin desplazar ruedas?</summary><p>Frenando o uniendo piezas de los trenes epicicloidales con frenos y embragues multidisco. Cada combinación da una relación distinta.</p></details><details><summary>¿Para qué sirve el embrague de anulación?</summary><p>Para unir la turbina con el motor a velocidad de crucero y acabar con el deslizamiento del convertidor: se gasta menos combustible y el aceite se calienta menos.</p></details>
+  <p><button type="button" class="compartir" data-url="https://tallerelite.org/taller-caja-automatica/" data-titulo="Simulador 3D de caja de cambios automática">📤 Compartir este simulador</button></p>
+  <h3>Sigue practicando</h3>
+  <div class="relacion"><a href="../taller-motor/">🔧 Taller 3D del motor</a><a href="../taller-embrague/">⚙️ Taller 3D del embrague</a><a href="../taller-doble-embrague/">⚙️ Taller 3D del doble embrague</a><a href="../taller-caja-cambios/">⚙️ Taller 3D de la caja de cambios</a><a href="../taller-caja-simplificada/">⚙️ Taller 3D de la caja simplificada</a><a href="../taller-caja-pilotada/">⚙️ Taller 3D de la caja pilotada de 8 marchas</a><a href="../taller-transmision-delantera/">🛞 Taller 3D de la transmisión de tracción delantera</a><a href="../taller-transmision-trasera/">🛞 Taller 3D de la transmisión de propulsión trasera</a><a href="../taller-transmision-4x4/">🛞 Taller 3D de la transmisión 4x4</a><a href="../taller-frenos/">🛑 Taller 3D de frenos y ruedas</a><a href="../taller-suspension/">🛞 Taller 3D de suspensión y dirección</a><a href="../taller-direccion-electrica/">🛞 Taller 3D de la dirección eléctrica</a><a href="../taller-direccion-hidraulica/">🛞 Taller 3D de la dirección hidráulica</a><a href="../taller-vehiculo/">🚗 Taller 3D del coche completo</a><a href="../taller3d/">Simuladores 3D</a><a href="../">🏠 Todas las secciones</a></div>
+  <p>Simulador creado por <a href="../sobre-mi/">Eduardo Merino</a> para Taller Élite. Sin registro y sin cookies. Puedes usarlo en clase, en el taller o en casa.</p>
+</article>
+</section>
+<script>
+(() => {
+  const capa = document.getElementById("guia");
+  if (!capa) return;
+  const abrir = () => { capa.hidden = false; capa.scrollTop = 0; };
+  const cerrar = () => { capa.hidden = true; if (location.hash === "#guia") history.replaceState(null, "", location.pathname + location.search); };
+  capa.querySelector(".cerrar").addEventListener("click", cerrar);
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !capa.hidden) cerrar(); });
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "tool"; b.id = "btnGuia";
+  b.setAttribute("aria-controls", "guia");
+  b.setAttribute("aria-label", "Guía");
+  b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3.5C6.5 2.5 4.5 2 2 2.2v10.3c2.5-.2 4.5.3 6 1.3 1.5-1 3.5-1.5 6-1.3V2.2C11.5 2 9.5 2.5 8 3.5zM8 3.5v10.3"/></svg><span>Guía</span>';
+  b.addEventListener("click", abrir);
+  const sitio = document.querySelector(".tools");
+  if (sitio) sitio.appendChild(b);
+  else { b.style.cssText = "position:fixed;right:10px;bottom:10px;z-index:59"; document.body.appendChild(b); }
+  if (location.hash === "#guia") abrir();
+})();
+</script>
+<script>
+document.querySelectorAll(".guia .compartir").forEach(b => b.addEventListener("click", async () => {
+  const datos = { title: b.dataset.titulo, url: b.dataset.url };
+  try {
+    if (navigator.share) await navigator.share(datos);
+    else { await navigator.clipboard.writeText(datos.url); b.textContent = "✅ Enlace copiado"; }
+  } catch (e) {}
+}));
+</script>
+<!-- guia:fin -->
 </body>
 </html>

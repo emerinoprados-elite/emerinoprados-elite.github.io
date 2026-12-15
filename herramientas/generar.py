@@ -22,6 +22,7 @@ CANAL = D.get("canal", "")
 SUSCRIBIR = CANAL.rstrip("/") + "?sub_confirmation=1" if CANAL else ""
 CORREO = D.get("correo", "")
 AUTOR = D["autor"]["nombre"]
+MARCA = D.get("marca", "Taller Élite")   # nombre del sitio (dominio tallerelite.org); el autor sigue siendo Eduardo Merino
 LEMA = "La élite se construye día a día"
 SECCIONES = D["secciones"]
 SEC = {s["id"]: s for s in SECCIONES}
@@ -92,7 +93,7 @@ def metas(url, titulo, desc, imagen, grafo, indexar=True, tipo="website"):
 <link rel="canonical" href="{url}">
 <meta name="author" content="{AUTOR}">{v}
 <meta property="og:type" content="{tipo}">
-<meta property="og:site_name" content="{AUTOR}">
+<meta property="og:site_name" content="{MARCA}">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="{url}">
 <meta property="og:title" content="{e(titulo)}">
@@ -118,7 +119,8 @@ def nodos_base():
         persona["jobTitle"] = D["autor"]["cargo"]
     if CANAL:
         persona["sameAs"] = [CANAL]
-    sitio = {"@type": "WebSite", "@id": ID_WEB, "url": WEB, "name": AUTOR + " · Mecánica y electricidad interactiva",
+    sitio = {"@type": "WebSite", "@id": ID_WEB, "url": WEB, "name": MARCA,
+             "alternateName": [f"{MARCA} · {AUTOR}", WEB.split("//")[1].strip("/")],
              "inLanguage": "es", "publisher": {"@id": ID_AUTOR}, "author": {"@id": ID_AUTOR},
              "description": "Simuladores interactivos de mecánica, motor y electricidad con sus vídeos explicativos."}
     return [sitio, persona]
@@ -276,10 +278,10 @@ def portada():
     </div>
     {yt("yt", ICONO_YT + " Suscríbete", "suscribir")}
   </section>'''
-    grafo = nodos_base() + [{"@type": "WebPage", "@id": WEB + "#portada", "url": WEB, "name": f"{AUTOR} · Mecánica y electricidad interactiva",
+    grafo = nodos_base() + [{"@type": "WebPage", "@id": WEB + "#portada", "url": WEB, "name": f"{MARCA} · Simuladores de mecánica y electricidad",
                             "isPartOf": {"@id": ID_WEB}, "about": {"@id": ID_AUTOR}, "inLanguage": "es"}]
-    pagina("index.html", f"{AUTOR} · Simuladores de mecánica, motor y electricidad",
-           "Simuladores interactivos de calibre, micrómetro, motor de combustión y electricidad, con sus vídeos explicativos. Para FP y taller. " + LEMA + ".",
+    pagina("index.html", f"{MARCA} · Simuladores de mecánica y electricidad",
+           "Simuladores 3D e interactivos de mecánica y electricidad del automóvil: motor, cajas de cambios, frenos, calibre, micrómetro y polímetro. Para FP y taller.",
            cuerpo, "", grafo)
 
 
@@ -296,12 +298,8 @@ def incrustado(i):
     <div class="botones"><a class="btn prim" href="../{i["archivo"]}">⛶ Abrir a pantalla completa</a>{boton_v}</div>
   </section>
   <section class="seccion texto guia-sec">
-    <h2>{e(i["titulo"])}: qué es y cómo se usa</h2>
     <p>{e(g["que_es"])}</p>
-    <h3>Cómo se usa</h3>
-    <ol>{pasos}</ol>
-    {f'<h3>Ejemplo</h3><p class="ej">{e(g["ejemplo"])}</p>' if g.get("ejemplo") else ""}
-    {"<h3>Preguntas frecuentes</h3>" + faq if faq else ""}
+    <p><a href="../{i["archivo"]}#guia">📖 Guía completa, paso a paso y preguntas frecuentes</a></p>
   </section>'''
 
 
@@ -346,7 +344,7 @@ def pagina_seccion(s):
                             "isPartOf": {"@id": ID_WEB}, "author": {"@id": ID_AUTOR}, "inLanguage": "es",
                             **({"mainEntity": lista_items(items)} if items else {})},
                            migas([("Inicio", WEB), (s["titulo"], url)])]
-    pagina(ruta, f'{s["seo_titulo"]} · {AUTOR}', s["resumen"], cuerpo, s["id"] + "/", grafo, indexar=bool(items) or s["id"] == "cursos")
+    pagina(ruta, f'{s["seo_titulo"]} · {MARCA}', s.get("seo_descripcion", s["resumen"]), cuerpo, s["id"] + "/", grafo, indexar=bool(items) or s["id"] == "cursos")
 
 
 INCLUYE = [("📘", "Libro de apoyo", "El libro de cada autoaprendizaje, para estudiar con él en la mano."),
@@ -454,7 +452,7 @@ def pagina_contacto():
     grafo = nodos_base() + [{"@type": "ContactPage", "@id": url, "url": url, "name": "Contacto",
                             "isPartOf": {"@id": ID_WEB}, "inLanguage": "es"},
                            migas([("Inicio", WEB), ("Contacto", url)])]
-    pagina("contacto/index.html", f"Contacto · {AUTOR}",
+    pagina("contacto/index.html", f"Contacto · {MARCA}",
            f"Contacta con el {AUTOR} para dudas sobre su autoaprendizaje, simuladores y vídeos de mecánica y electricidad del automóvil.",
            cuerpo, "contacto/", grafo)
 
@@ -476,7 +474,7 @@ def pagina_videos():
   {"".join(bloques)}'''
     grafo = nodos_base() + [{"@type": "CollectionPage", "@id": WEB + "videos/", "url": WEB + "videos/", "name": "Vídeos",
                             "isPartOf": {"@id": ID_WEB}, "inLanguage": "es"}] + [nodo_video(i) for i in con_video]
-    pagina("videos/index.html", f"Vídeos de mecánica y electricidad · {AUTOR}",
+    pagina("videos/index.html", f"Vídeos de mecánica y electricidad · {MARCA}",
            f"Los vídeos del canal de {AUTOR}, agrupados por tema, cada uno con su simulador interactivo para practicar.",
            cuerpo, "videos/", grafo)
 
@@ -494,7 +492,7 @@ def pagina_fija(nombre, titulo, desc, scripts=(), indexar=True):
     url = WEB + nombre + "/"
     grafo = nodos_base() + [{"@type": "AboutPage" if nombre == "sobre-mi" else "WebPage", "@id": url, "url": url, "name": titulo,
                             "isPartOf": {"@id": ID_WEB}, "inLanguage": "es"}]
-    pagina(f"{nombre}/index.html", f"{titulo} · {AUTOR}", desc, cuerpo, nombre + "/", grafo, indexar=indexar, scripts=scripts)
+    pagina(f"{nombre}/index.html", f"{titulo} · {MARCA}", desc, cuerpo, nombre + "/", grafo, indexar=indexar, scripts=scripts)
 
 
 # ---------- herramientas (los HTML de cada simulador) ----------
@@ -553,21 +551,87 @@ def guia_html(i):
 <!-- guia:fin -->'''
 
 
-def guia_app(i):
-    """Guía de una app a pantalla completa (texto que leen buscadores e IA), sin el marco incrustado."""
-    g = i["guia"]
+ESTILO_GUIA_PANTALLA = '''<style>
+  .guia-capa{--texto:#e9f1f3;--texto2:#c9d8dd;--panel:#132730;--borde:#2a4a58;--naranja:#ff8a1f;--amarillo:#ffd04a;--grad:linear-gradient(135deg,#ff8a1f,#ff5d4a);
+    position:fixed;inset:0;z-index:60;background:#0c181e;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .guia-capa[hidden]{display:none}
+  .guia-capa .cerrar{position:sticky;top:0;z-index:1;display:block;width:100%;padding:12px 16px;border:0;border-bottom:1px solid var(--borde);background:#0c181e;color:var(--texto);font:700 16px system-ui,sans-serif;text-align:left;cursor:pointer}
+  .guia-capa .guia{max-width:860px;margin:0 auto;padding:8px 16px 40px;color:var(--texto2);font-size:16px;line-height:1.6}
+  .guia-capa .guia h2{color:var(--texto);font-size:24px;margin:18px 0 8px;text-transform:none;letter-spacing:0}
+  .guia-capa .guia h3{color:var(--texto);font-size:18px;margin:18px 0 6px}
+  .guia-capa .guia ol{padding-left:22px}.guia-capa .guia li{margin:4px 0}
+  .guia-capa .guia .ej{background:var(--panel);border:1px solid var(--borde);border-left:4px solid var(--naranja);border-radius:12px;padding:12px 14px}
+  .guia-capa .guia details{background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:10px 14px;margin:8px 0}
+  .guia-capa .guia summary{color:var(--texto);font-weight:700;cursor:pointer}
+  .guia-capa .guia a{color:var(--amarillo)}
+  .guia-capa .guia .compartir{background:var(--grad);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:800;font-size:15px;cursor:pointer}
+  .guia-capa .guia .relacion{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .guia-capa .guia .relacion a{text-decoration:none;border:1px solid var(--borde);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--texto)}
+</style>'''
+
+
+def guia_pantalla(i):
+    """Guía de una app a pantalla completa, escrita en su propia página (la leen buscadores e IA).
+    Se abre encima del simulador con el botón «Guía» y se cierra para volver al taller."""
+    g, s = i["guia"], SEC[i["seccion"]]
+    otros = [x for x in ITEMS if x["seccion"] == i["seccion"] and x["id"] != i["id"]]
     pasos = "".join(f"<li>{e(p)}</li>" for p in g.get("pasos", []))
     faq = "".join(f"<details><summary>{e(q['p'])}</summary><p>{e(q['r'])}</p></details>" for q in g.get("preguntas", []))
+    rel = "".join(f'<a href="../{x["archivo"]}">{x.get("icono", "")} {e(x["titulo"])}</a>' for x in otros)
+    video = f'<p>▶ <a href="{e(i["video"])}" target="_blank" rel="noopener">Ver el vídeo explicativo en YouTube</a></p>' if i.get("video") else ""
+    return f'''<!-- guia:inicio (generado por herramientas/generar.py) -->
+{ESTILO_GUIA_PANTALLA}
+<section class="guia-capa" id="guia" hidden aria-label="Guía del simulador">
+<button type="button" class="cerrar">✕ Volver al simulador</button>
+<article class="guia">
+  <nav class="migas" aria-label="Estás en"><a href="../">Inicio</a> › <a href="../{s["id"]}/">{e(s["titulo"])}</a> › <span>{e(i["titulo"])}</span></nav>
+  <h2>{e(i["titulo"])}: qué es y cómo se usa</h2>
+  <p>{e(i["descripcion"])}</p>
+  <p>{e(g["que_es"])}</p>
+  <h3>Cómo se usa paso a paso</h3>
+  <ol>{pasos}</ol>
+  {f'<h3>Ejemplo</h3><p class="ej">{e(g["ejemplo"])}</p>' if g.get("ejemplo") else ""}
+  {video}
+  {"<h3>Preguntas frecuentes</h3>" + faq if faq else ""}
+  <p><button type="button" class="compartir" data-url="{WEB}{i["archivo"]}" data-titulo="{e(i["seo_titulo"])}">📤 Compartir este simulador</button></p>
+  <h3>Sigue practicando</h3>
+  <div class="relacion">{rel}<a href="../{s["id"]}/">{e(s["titulo"])}</a><a href="../">🏠 Todas las secciones</a></div>
+  <p>Simulador creado por <a href="../sobre-mi/">{AUTOR}</a> para {MARCA}. Sin registro y sin cookies. Puedes usarlo en clase, en el taller o en casa.</p>
+</article>
+</section>
+<script>
+(() => {{
+  const capa = document.getElementById("guia");
+  if (!capa) return;
+  const abrir = () => {{ capa.hidden = false; capa.scrollTop = 0; }};
+  const cerrar = () => {{ capa.hidden = true; if (location.hash === "#guia") history.replaceState(null, "", location.pathname + location.search); }};
+  capa.querySelector(".cerrar").addEventListener("click", cerrar);
+  document.addEventListener("keydown", ev => {{ if (ev.key === "Escape" && !capa.hidden) cerrar(); }});
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "tool"; b.id = "btnGuia";
+  b.setAttribute("aria-controls", "guia");
+  b.setAttribute("aria-label", "Guía");
+  b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3.5C6.5 2.5 4.5 2 2 2.2v10.3c2.5-.2 4.5.3 6 1.3 1.5-1 3.5-1.5 6-1.3V2.2C11.5 2 9.5 2.5 8 3.5zM8 3.5v10.3"/></svg><span>Guía</span>';
+  b.addEventListener("click", abrir);
+  const sitio = document.querySelector(".tools");
+  if (sitio) sitio.appendChild(b);
+  else {{ b.style.cssText = "position:fixed;right:10px;bottom:10px;z-index:59"; document.body.appendChild(b); }}
+  if (location.hash === "#guia") abrir();
+}})();
+</script>
+{JS_COMPARTIR}
+<!-- guia:fin -->'''
+
+
+def guia_app(i):
+    """Resumen de una app a pantalla completa en la página de su sección; la guía completa está en la página de la app."""
+    g = i["guia"]
     return f'''
   <section class="seccion texto guia-sec" id="guia-{i["id"]}">
-    <h2>{i.get("icono", "")} {e(i["titulo"])}: qué es y cómo se usa</h2>
+    <h2>{i.get("icono", "")} {e(i["titulo"])}</h2>
     <p>{e(g["que_es"])}</p>
-    <h3>Cómo se usa</h3>
-    <ol>{pasos}</ol>
-    {"<h3>Preguntas frecuentes</h3>" + faq if faq else ""}
-    <div class="botones"><a class="btn prim" href="../{i["archivo"]}">{e(i.get("boton", "Abrir"))}</a></div>
+    <div class="botones"><a class="btn prim" href="../{i["archivo"]}">{e(i.get("boton", "Abrir"))}</a> <a class="btn" href="../{i["archivo"]}#guia">📖 Guía completa</a></div>
   </section>'''
-
 
 def procesar_herramienta(i):
     fichero = i.get("fichero", i["archivo"])
@@ -589,16 +653,18 @@ def procesar_herramienta(i):
     if id_video(i.get("video")) and i.get("fecha_video"):
         grafo.append(nodo_video(i))
     cabeza = ("<!-- seo:inicio (generado por herramientas/generar.py) -->\n"
-              + metas(url, f'{i["seo_titulo"]} · {AUTOR}', i["seo_descripcion"], og_imagen(i["id"]), grafo)
+              + metas(url, f'{i["seo_titulo"]} · {MARCA}', i["seo_descripcion"], og_imagen(i["id"]), grafo)
               + "\n<!-- seo:fin -->")
     if "<!-- seo:inicio" in txt:
         txt = re.sub(r"<!-- seo:inicio.*?<!-- seo:fin -->", lambda m: cabeza, txt, count=1, flags=re.S)
     else:
         txt = re.sub(r"<title>.*?</title>", lambda m: cabeza, txt, count=1, flags=re.S)
-    if not i.get("pantalla_completa"):   # las apps a pantalla completa llevan la guía en la página de su sección
-        guia = guia_html(i)
+    if True:   # todas las herramientas llevan su guía escrita en su propia página
+        guia = guia_pantalla(i) if i.get("pantalla_completa") else guia_html(i)
         if "<!-- guia:inicio" in txt:
             txt = re.sub(r"<!-- guia:inicio.*?<!-- guia:fin -->", lambda m: guia, txt, count=1, flags=re.S)
+        elif i.get("pantalla_completa"):
+            txt = txt.replace("</body>", guia + "\n</body>", 1)
         else:
             txt = txt.replace("<footer>", guia + "\n<footer>", 1)
     escribir(fichero, txt, url, True)
