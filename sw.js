@@ -1,6 +1,6 @@
 /* Service worker: guarda la web para usarla sin conexión.
    VERSION y ARCHIVOS los actualiza herramientas/generar.py: así los móviles descargan lo nuevo. */
-const VERSION = "em-87a5d62d";
+const VERSION = "em-4cb90456";
 const ARCHIVOS = [
   "./", "cursos/", "instrumentos/", "taller3d/",
   "averias/", "mecanica/", "electricidad/", "electricos/",

@@ -318,6 +318,9 @@ def pagina_seccion(s):
                          '<script src="../assets/niveles.js"></script><script>NIVELES.mapa(document.getElementById("recorrido"),"../")</script>') + contenido
     else:
         contenido = ("".join(incrustado(i) for i in apps) + (rejilla(resto, "../", con_video="vista") if resto else "")) if items else proximamente(s)
+    if s.get("texto") and items:   # texto explicativo de la sección (lo leen buscadores e IA)
+        contenido += '\n  <section class="seccion texto guia-sec">' + "".join(
+            f"\n    <h2>{e(b['h'])}</h2>\n    <p>{e(b['p'])}</p>" for b in s["texto"]) + "\n  </section>"
     extra = ""
     if s["id"] == "cursos":
         contenido = como_funciona() + acceso_cursos() + tarjetas_cursos()
