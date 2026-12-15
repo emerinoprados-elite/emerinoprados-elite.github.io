@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Electricidad del automóvil: polímetro y circuitos · Taller Élite</title>
-<meta name="description" content="Electricidad básica y del automóvil: polímetro, ley de Ohm y circuitos, con práctica interactiva.">
+<meta name="description" content="Electricidad del automóvil con simulador de polímetro: ley de Ohm, tensión, intensidad y resistencia, circuitos serie y paralelo, relés y averías.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://tallerelite.org/electricidad/">
 <meta name="author" content="Eduardo Merino">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://tallerelite.org/electricidad/">
 <meta property="og:title" content="Electricidad del automóvil: polímetro y circuitos · Taller Élite">
-<meta property="og:description" content="Electricidad básica y del automóvil: polímetro, ley de Ohm y circuitos, con práctica interactiva.">
+<meta property="og:description" content="Electricidad del automóvil con simulador de polímetro: ley de Ohm, tensión, intensidad y resistencia, circuitos serie y paralelo, relés y averías.">
 <meta property="og:image" content="https://tallerelite.org/assets/og/web.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -133,6 +133,18 @@
   <p>Gira el selector, conecta los cables, mide en circuitos serie, paralelo y con relé, y encuentra averías eléctricas como en el taller.</p><a class="vista" href="../instrumentos/polimetro.html" aria-label="Practicar con Polímetro (multímetro)"><img src="../assets/vistas/polimetro.webp" alt="Simulador: Polímetro (multímetro)" loading="lazy"><span class="vista-btn">▶ Practica ahora</span></a>
   <div class="botones"><a class="btn prim" href="../instrumentos/polimetro.html">Abrir instrumento</a><span class="btn" aria-disabled="true" title="El vídeo aún no está publicado"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Vídeo próximamente</span></div>
 </article></div>
+  <section class="seccion texto guia-sec">
+    <h2>Las tres magnitudes que se miden en el taller</h2>
+    <p>La tensión (voltios, V) es la diferencia de potencial que empuja la corriente; en un turismo la batería da unos 12,6 V en reposo y entre 13,8 y 14,6 V con el motor en marcha y el alternador cargando. La intensidad (amperios, A) es la corriente que circula: unos pocos amperios en una lámpara y más de 100 A en el motor de arranque. La resistencia (ohmios, Ω) es la oposición al paso de la corriente: una bobina de relé suele tener entre 50 y 100 Ω y un cable en buen estado, casi cero.</p>
+    <h2>Ley de Ohm y potencia</h2>
+    <p>La ley de Ohm relaciona las tres: tensión = intensidad × resistencia (V = I · R). Con ella se calcula, por ejemplo, la corriente que pasa por una resistencia de 6 Ω conectada a 12 V: 2 A. La potencia es tensión por intensidad (P = V · I): una lámpara de 55 W a 12 V consume unos 4,6 A, y por eso su fusible suele ser de 10 o 15 A.</p>
+    <h2>Circuitos en serie, en paralelo y mixtos</h2>
+    <p>En serie la corriente es la misma en todos los receptores y la tensión se reparte entre ellos; si uno se abre, se apagan todos. En paralelo todos reciben la misma tensión y la corriente se reparte; si uno se funde, los demás siguen funcionando, por eso las luces del coche van en paralelo. Los circuitos mixtos combinan los dos, como un regulador de velocidad del ventilador con resistencias en serie.</p>
+    <h2>Cómo medir con el polímetro sin estropearlo</h2>
+    <p>La tensión se mide en paralelo, con las puntas en los dos extremos del componente y el circuito funcionando. La intensidad se mide en serie, abriendo el circuito y con la punta roja en el borne de amperios: medir tensión con los cables en ese borne funde el fusible del polímetro. La resistencia y la continuidad se miden siempre sin tensión, con el componente desconectado. Empieza por la escala más alta si no conoces el valor.</p>
+    <h2>Electricidad del automóvil: relés, masas y caídas de tensión</h2>
+    <p>Un relé permite que un interruptor pequeño gobierne un consumo grande: la bobina (bornes 85 y 86) mueve el contacto que une el 30 con el 87. Muchas averías no son un componente roto sino una mala masa o un conector oxidado. Para encontrarlas se mide la caída de tensión con el circuito funcionando: más de 0,2 a 0,3 V en un cable o una masa indica una resistencia que no debería estar ahí.</p>
+  </section>
   </section>
 </main>
 <footer class="pie">
