@@ -960,6 +960,14 @@
       }
     }
   ],
+  "destacados": [
+    "taller-motor",
+    "taller-caja-cambios",
+    "taller-frenos",
+    "calibre",
+    "micrometro-centesimal",
+    "polimetro"
+  ],
   "aula": "https://aula.tallerelite.org/",
   "video_avatar": "",
   "cursos": [

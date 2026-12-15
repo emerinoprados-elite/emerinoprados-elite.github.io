@@ -60,23 +60,57 @@ def og_imagen(clave):
 # ---------- cabecera, pie y <head> comunes ----------
 
 def menu(actual, r):
-    enlaces = [("", "Inicio")] + [(s["id"] + "/", s["menu"]) for s in SECCIONES] + \
-              [("videos/", "Vídeos"), ("sobre-mi/", "Sobre mí"), ("contacto/", "Contacto")]
-    a = "".join(f'<a href="{r}{u or "./"}"{" aria-current=\"page\"" if u == actual else ""}>{t}</a>' for u, t in enlaces)
+    """Cabecera: marca y menú corto. Los simuladores van agrupados en un desplegable (en el móvil, en el menú ☰)."""
+    listas = [x for x in SECCIONES if x["id"] != "cursos" and items_de(x["id"])]
+    pronto = [x for x in SECCIONES if x["id"] != "cursos" and not items_de(x["id"])]
+    cur = lambda u: ' aria-current="page"' if u == actual else ""
+    def enlace_sec(x):
+        n = len(items_de(x["id"]))
+        return f'<a href="{r}{x["id"]}/"{cur(x["id"] + "/")}><span aria-hidden="true">{x["icono"]}</span> {e(x["titulo"])}<small>{n} {"simulador" if n == 1 else "simuladores"}</small></a>'
+    sims = "".join(enlace_sec(x) for x in listas)
+    prox = "".join(f'<a href="{r}{x["id"]}/"{cur(x["id"] + "/")}><span aria-hidden="true">{x["icono"]}</span> {e(x["menu"])}</a>' for x in pronto)
+    en_sims = any(actual == x["id"] + "/" for x in SECCIONES if x["id"] != "cursos")
+    resto = [("cursos/", "Autoaprendizaje"), ("videos/", "Vídeos"), ("sobre-mi/", "Sobre mí"), ("contacto/", "Contacto")]
+    otros = "".join(f'<a class="nav-a" href="{r}{u}"{cur(u)}>{t}</a>' for u, t in resto)
     return f'''<header class="cab">
-  <a class="logo" href="{r or './'}">
-    <img src="{r}assets/emblema.svg" alt="" width="52" height="52">
-    <span><b>EDUARDO <span class="grad">MERINO</span></b><i>{LEMA}</i></span>
+  <a class="logo" href="{r or './'}" aria-label="{MARCA}, inicio">
+    <img src="{r}assets/emblema.svg" alt="" width="44" height="44">
+    <span><b>TALLER <span class="grad">ÉLITE</span></b><i>por {AUTOR}</i></span>
   </a>
-  <nav aria-label="Principal">{a}{yt("yt peq", "YouTube")}</nav>
+  <div class="menu">
+    <input type="checkbox" id="menu-t" class="menu-t" aria-label="Abrir o cerrar el menú">
+    <label for="menu-t" class="menu-b" aria-hidden="true"><span></span><span></span><span></span></label>
+    <nav aria-label="Principal">
+      <div class="desp">
+        <a class="nav-a{" activo" if en_sims else ""}" href="{r}taller3d/">Simuladores <span aria-hidden="true" class="flecha">▾</span></a>
+        <div class="panel-desp">
+          <p class="tit-desp">Disponibles</p>{sims}
+          <p class="tit-desp">Próximamente</p><div class="pronto">{prox}</div>
+        </div>
+      </div>
+      {otros}
+      {yt("yt peq", "YouTube")}
+    </nav>
+  </div>
 </header>'''
 
 
 def pie(r):
+    listas = [x for x in SECCIONES if x["id"] != "cursos" and items_de(x["id"])]
+    sims = "".join(f'<li><a href="{r}{x["id"]}/">{e(x["titulo"])}</a></li>' for x in listas)
     return f'''<footer class="pie">
-  <div class="botones">{yt("yt peq", "Ver en YouTube")}{yt("peq", "🔔 Suscríbete", "suscribir")}</div>
-  <img src="{r}assets/marca_agua.png" alt="{AUTOR} · {LEMA}" width="117" height="35"><br>
-  Mecánica, motor y electricidad con simuladores interactivos · © {datetime.date.today().year} {AUTOR} · <a href="{r}privacidad/">Privacidad</a>
+  <div class="pie-in">
+    <div class="pie-marca">
+      <a class="logo" href="{r or './'}"><img src="{r}assets/emblema.svg" alt="" width="40" height="40"><b>TALLER <span class="grad">ÉLITE</span></b></a>
+      <p>Simuladores interactivos de mecánica y electricidad del automóvil, creados por el profesor {AUTOR}.</p>
+      <p class="lema-pie">«{LEMA}»</p>
+      <div class="botones">{yt("yt peq", "Canal de YouTube")}{yt("peq", "🔔 Suscríbete", "suscribir")}</div>
+    </div>
+    <div><h3>Simuladores</h3><ul>{sims}</ul></div>
+    <div><h3>Aprende</h3><ul><li><a href="{r}cursos/">Autoaprendizaje</a></li><li><a href="{r}videos/">Vídeos</a></li><li><a href="{r}progreso/">Mi progreso</a></li></ul></div>
+    <div><h3>Proyecto</h3><ul><li><a href="{r}sobre-mi/">Sobre mí</a></li><li><a href="{r}contacto/">Contacto</a></li><li><a href="{r}privacidad/">Privacidad</a></li></ul></div>
+  </div>
+  <p class="legal">© {datetime.date.today().year} {MARCA} · {AUTOR}. Sin cookies y sin registro.</p>
 </footer>'''
 
 
@@ -232,51 +266,101 @@ def lista_items(items):
 # ---------- páginas ----------
 
 def portada():
-    tarjetas_sec = "\n".join(f'''<a class="tarjeta sec" href="{s["id"]}/">
-  <h3><span class="em" aria-hidden="true">{s["icono"]}</span>{e(s["titulo"])}</h3>
-  <p>{e(s["resumen"])}</p>
-  <span class="estado{" listo" if items_de(s["id"]) else ""}">{"🛠️ En proceso" if s["id"] == "cursos" else (f"{len(items_de(s['id']))} disponibles" if len(items_de(s["id"])) > 1 else "✅ Ya disponible: " + e(items_de(s["id"])[0].get("nombre_corto", items_de(s["id"])[0]["titulo"]))) if items_de(s["id"]) else "Próximamente"}</span>
-</a>''' for s in SECCIONES)
+    def vista(i):
+        return f'{WEB_REL}assets/vistas/{i["id"]}.webp'
+    WEB_REL = ""
+    total = len(ITEMS)
+    talleres = len(items_de("taller3d"))
+    medida = len(items_de("instrumentos"))
+    destacados = [x for x in (D.get("destacados") or []) if any(i["id"] == x for i in ITEMS)]
+    dest = [next(i for i in ITEMS if i["id"] == x) for x in destacados] or ITEMS[:4]
+    tarj_dest = "\n".join(f'''<a class="destacado" href="{i["archivo"]}">
+      <span class="vista"><img src="{vista(i)}" alt="{e(i["titulo"])}" width="900" height="406" loading="lazy"></span>
+      <span class="cuerpo"><span class="sec-mini">{e(SEC[i["seccion"]]["titulo"])}</span><b>{e(i["titulo"])}</b><span>{e(i["descripcion"])}</span></span>
+    </a>''' for i in dest)
+    listas = [x for x in SECCIONES if x["id"] != "cursos" and items_de(x["id"])]
+    pronto = [x for x in SECCIONES if x["id"] != "cursos" and not items_de(x["id"])]
+    def area(x):
+        its = items_de(x["id"]); n = len(its)
+        return f'''<a class="area" href="{x["id"]}/">
+      <span class="vista"><img src="{vista(its[0])}" alt="" width="900" height="406" loading="lazy"></span>
+      <span class="cuerpo"><b><span aria-hidden="true">{x["icono"]}</span> {e(x["titulo"])}</b><span>{e(x["resumen"])}</span>
+      <span class="estado listo">{n} {"simulador" if n == 1 else "simuladores"} →</span></span>
+    </a>'''
+    areas = "\n".join(area(x) for x in listas)
+    prox = "".join(f'<a class="chip" href="{x["id"]}/"><span aria-hidden="true">{x["icono"]}</span> {e(x["titulo"])}</a>' for x in pronto)
     cuerpo = f'''  <section class="heroe">
     <div>
-      <h1>Mecánica y electricidad <span class="grad">para practicar</span></h1>
-      <p class="lema">«{LEMA}»</p>
-      <p>Simuladores interactivos, vídeos explicativos y autoaprendizaje del profesor {AUTOR} para aprender mecánica, electricidad, vehículos eléctricos e híbridos y sistemas ADAS. Sin registro y desde el móvil en el taller o el ordenador en casa.</p>
+      <p class="antetitulo">Formación técnica en automoción</p>
+      <h1>Aprende mecánica del automóvil <span class="grad">practicando</span></h1>
+      <p>Simuladores 3D e instrumentos de taller que funcionan en el navegador. Desmonta una caja de cambios, mide con un micrómetro o localiza una avería eléctrica, con explicaciones paso a paso del profesor {AUTOR}.</p>
       <div class="botones">
-        <a class="btn prim" href="instrumentos/">📏 Probar los simuladores</a>
+        <a class="btn prim" href="#simuladores">Explorar simuladores</a>
         <a class="btn" href="cursos/">📘 Autoaprendizaje</a>
-        {yt("yt", "Ver el canal")}
       </div>
     </div>
-    <img class="emblema" src="assets/emblema.svg" alt="Logotipo EM de {AUTOR}" width="300" height="300">
+    <a class="heroe-img" href="taller-vehiculo/">
+      <img src="assets/vistas/taller-vehiculo.webp" alt="Simulador 3D del coche completo con motor, transmisión, frenos y suspensión" width="900" height="406">
+      <span class="chip-img">▶ Coche completo en 3D</span>
+    </a>
+  </section>
+
+  <ul class="cifras" aria-label="La web en cifras">
+    <li><b>{total}</b><span>simuladores</span></li>
+    <li><b>{talleres}</b><span>talleres 3D</span></li>
+    <li><b>{medida}</b><span>instrumentos de medida</span></li>
+    <li><b>0</b><span>registros y cookies</span></li>
+  </ul>
+
+  <section class="seccion" id="simuladores">
+    <div class="cab-sec"><div><h2>Simuladores destacados</h2><p>Los más usados en clase y en el taller.</p></div><a class="mas" href="taller3d/">Ver todos los talleres 3D →</a></div>
+    <div class="rejilla-dest">{tarj_dest}</div>
   </section>
 
   <section class="seccion">
-    <h2>Secciones</h2>
-    <p>Elige qué quieres aprender. Cada sección crece con los vídeos del canal.</p>
-    <div class="rejilla">{tarjetas_sec}</div>
+    <div class="cab-sec"><div><h2>Áreas de aprendizaje</h2><p>Cada área crece con los vídeos del canal.</p></div></div>
+    <div class="rejilla-areas">{areas}</div>
+    <div class="proximamente"><span>Próximamente</span>{prox}</div>
   </section>
 
-  <section class="franja">
-    <div>
-      <h2>🏆 Juega y sube de nivel</h2>
-      <p>Cada reto acertado suma puntos. Pasa de aprendiz a oficial, maestro y élite, gana insignias y mantén tu racha diaria.</p>
+  <section class="seccion">
+    <div class="cab-sec"><div><h2>Cómo se aprende</h2><p>El mismo método en todos los simuladores.</p></div></div>
+    <ol class="pasos">
+      <li><b>Explora</b><span>Gira el modelo, toca cada pieza y mira por dentro con despiece y rayos X.</span></li>
+      <li><b>Monta y desmonta</b><span>En el orden correcto, con la explicación de cada paso y de cada error.</span></li>
+      <li><b>Diagnostica</b><span>Casos de avería reales: lee el síntoma y encuentra la pieza responsable.</span></li>
+      <li><b>Sube de nivel</b><span>Puntos, insignias y racha diaria: de aprendiz a élite.</span></li>
+    </ol>
+  </section>
+
+  <section class="seccion">
+    <div class="cab-sec"><div><h2>Para quién es</h2></div></div>
+    <div class="tres">
+      <div class="caja"><b>🎓 Alumnado de FP</b><p>Automoción, mantenimiento de vehículos, electromecánica y fabricación mecánica. Practica las veces que quieras, también desde el móvil.</p></div>
+      <div class="caja"><b>👩‍🏫 Docentes</b><p>Proyecta los simuladores en clase o mándalos como tarea. Funcionan sin instalar nada y sin pedir datos al alumnado.</p></div>
+      <div class="caja"><b>🔧 Profesionales y aficionados</b><p>Repasa cómo funciona cada sistema antes de meter las manos en el coche.</p></div>
     </div>
-    <a class="btn prim" href="progreso/">Ver mi progreso</a>
   </section>
 
-  <section class="seccion texto">
-    <h2>¿Para quién es esta web?</h2>
-    <p>Para estudiantes de Formación Profesional de automoción, mantenimiento, electricidad y fabricación mecánica, para aficionados a la mecánica y para cualquiera que quiera hacer las cosas bien en el taller. Se aprende a medir midiendo, y no siempre hay un calibre o un micrómetro a mano: aquí puedes practicar las veces que quieras.</p>
-    <p>Todos los simuladores están hechos desde cero, funcionan en cualquier navegador y se pueden instalar en el móvil como una aplicación para usarlos sin conexión. La web no usa cookies ni pide datos personales.</p>
+  <section class="franja destacada">
+    <div>
+      <h2>📘 Autoaprendizaje a tu ritmo</h2>
+      <p>Cursos completos con lecciones, retos y autoevaluaciones, apoyados en los simuladores y los vídeos.</p>
+    </div>
+    <a class="btn prim" href="cursos/">Ver el autoaprendizaje</a>
   </section>
 
   <section class="franja">
     <div>
       <h2>Un vídeo nuevo, un simulador nuevo</h2>
-      <p>Suscríbete para no perderte los próximos: motor de combustión, vehículos eléctricos e híbridos, sistemas ADAS y mucho más.</p>
+      <p>Cada simulador tiene su vídeo en el canal. Suscríbete para no perderte los próximos: vehículos eléctricos e híbridos, sistemas ADAS y mucho más.</p>
     </div>
     {yt("yt", ICONO_YT + " Suscríbete", "suscribir")}
+  </section>
+
+  <section class="autor">
+    <img src="assets/emblema.svg" alt="" width="72" height="72">
+    <div><p>Todos los simuladores están diseñados desde cero por el profesor <b>{AUTOR}</b>, con la experiencia del aula y del taller.</p><a href="sobre-mi/">Conoce al autor →</a></div>
   </section>'''
     grafo = nodos_base() + [{"@type": "WebPage", "@id": WEB + "#portada", "url": WEB, "name": f"{MARCA} · Simuladores de mecánica y electricidad",
                             "isPartOf": {"@id": ID_WEB}, "about": {"@id": ID_AUTOR}, "inLanguage": "es"}]
