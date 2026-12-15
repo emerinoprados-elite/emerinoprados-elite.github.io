@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- seo:inicio (generado por herramientas/generar.py) -->
-<title>Taller 3D de la dirección asistida eléctrica: sensor de par, motor y centralita · Eduardo Merino</title>
-<meta name="description" content="Simulador 3D de la dirección asistida eléctrica de columna: sensor de par y ángulo, motor con reductor de sinfín, centralita, cremallera, bieletas y ruedas. Mira el esfuerzo en el volante y cómo cambia la asistencia con la velocidad.">
+<title>Dirección asistida eléctrica en 3D · Taller Élite</title>
+<meta name="description" content="Dirección asistida eléctrica en 3D: sensor de par, motor con sinfín, centralita y cremallera. Mira cómo cambia la asistencia con la velocidad.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://tallerelite.org/taller-direccion-electrica/">
 <meta name="author" content="Eduardo Merino">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Eduardo Merino">
+<meta property="og:site_name" content="Taller Élite">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://tallerelite.org/taller-direccion-electrica/">
-<meta property="og:title" content="Taller 3D de la dirección asistida eléctrica: sensor de par, motor y centralita · Eduardo Merino">
-<meta property="og:description" content="Simulador 3D de la dirección asistida eléctrica de columna: sensor de par y ángulo, motor con reductor de sinfín, centralita, cremallera, bieletas y ruedas. Mira el esfuerzo en el volante y cómo cambia la asistencia con la velocidad.">
+<meta property="og:title" content="Dirección asistida eléctrica en 3D · Taller Élite">
+<meta property="og:description" content="Dirección asistida eléctrica en 3D: sensor de par, motor con sinfín, centralita y cremallera. Mira cómo cambia la asistencia con la velocidad.">
 <meta property="og:image" content="https://tallerelite.org/assets/og/taller-direccion-electrica.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,7 +27,11 @@
    "@type": "WebSite",
    "@id": "https://tallerelite.org/#web",
    "url": "https://tallerelite.org/",
-   "name": "Eduardo Merino · Mecánica y electricidad interactiva",
+   "name": "Taller Élite",
+   "alternateName": [
+    "Taller Élite · Eduardo Merino",
+    "tallerelite.org"
+   ],
    "inLanguage": "es",
    "publisher": {
     "@id": "https://tallerelite.org/#autor"
@@ -66,8 +70,8 @@
    "@id": "https://tallerelite.org/taller-direccion-electrica/",
    "url": "https://tallerelite.org/taller-direccion-electrica/",
    "name": "Taller 3D de la dirección eléctrica",
-   "headline": "Taller 3D de la dirección asistida eléctrica: sensor de par, motor y centralita",
-   "description": "Simulador 3D de la dirección asistida eléctrica de columna: sensor de par y ángulo, motor con reductor de sinfín, centralita, cremallera, bieletas y ruedas. Mira el esfuerzo en el volante y cómo cambia la asistencia con la velocidad.",
+   "headline": "Dirección asistida eléctrica en 3D",
+   "description": "Dirección asistida eléctrica en 3D: sensor de par, motor con sinfín, centralita y cremallera. Mira cómo cambia la asistencia con la velocidad.",
    "inLanguage": "es",
    "applicationCategory": "EducationalApplication",
    "operatingSystem": "Cualquiera con navegador web",
@@ -1332,5 +1336,71 @@ window.__taller={api,setMode,onPiece,startBuild,save,pieces,view};
 
 </script>
 
+<!-- guia:inicio (generado por herramientas/generar.py) -->
+<style>
+  .guia-capa{--texto:#e9f1f3;--texto2:#c9d8dd;--panel:#132730;--borde:#2a4a58;--naranja:#ff8a1f;--amarillo:#ffd04a;--grad:linear-gradient(135deg,#ff8a1f,#ff5d4a);
+    position:fixed;inset:0;z-index:60;background:#0c181e;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .guia-capa[hidden]{display:none}
+  .guia-capa .cerrar{position:sticky;top:0;z-index:1;display:block;width:100%;padding:12px 16px;border:0;border-bottom:1px solid var(--borde);background:#0c181e;color:var(--texto);font:700 16px system-ui,sans-serif;text-align:left;cursor:pointer}
+  .guia-capa .guia{max-width:860px;margin:0 auto;padding:8px 16px 40px;color:var(--texto2);font-size:16px;line-height:1.6}
+  .guia-capa .guia h2{color:var(--texto);font-size:24px;margin:18px 0 8px;text-transform:none;letter-spacing:0}
+  .guia-capa .guia h3{color:var(--texto);font-size:18px;margin:18px 0 6px}
+  .guia-capa .guia ol{padding-left:22px}.guia-capa .guia li{margin:4px 0}
+  .guia-capa .guia .ej{background:var(--panel);border:1px solid var(--borde);border-left:4px solid var(--naranja);border-radius:12px;padding:12px 14px}
+  .guia-capa .guia details{background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:10px 14px;margin:8px 0}
+  .guia-capa .guia summary{color:var(--texto);font-weight:700;cursor:pointer}
+  .guia-capa .guia a{color:var(--amarillo)}
+  .guia-capa .guia .compartir{background:var(--grad);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:800;font-size:15px;cursor:pointer}
+  .guia-capa .guia .relacion{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .guia-capa .guia .relacion a{text-decoration:none;border:1px solid var(--borde);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--texto)}
+</style>
+<section class="guia-capa" id="guia" hidden aria-label="Guía del simulador">
+<button type="button" class="cerrar">✕ Volver al simulador</button>
+<article class="guia">
+  <nav class="migas" aria-label="Estás en"><a href="../">Inicio</a> › <a href="../taller3d/">Simuladores 3D</a> › <span>Taller 3D de la dirección eléctrica</span></nav>
+  <h2>Taller 3D de la dirección eléctrica: qué es y cómo se usa</h2>
+  <p>Gira el volante parado y a 100 km/h y mira el esfuerzo y la corriente del motor; quita la asistencia, móntala, desmóntala y resuelve averías.</p>
+  <p>El Taller 3D de la dirección eléctrica es un simulador de la dirección asistida eléctrica de columna (EPS): sensor de par y ángulo con barra de torsión, motor eléctrico con reductor de tornillo sinfín y corona, centralita, columna con cardán, volante, cremallera, bieletas con rótulas, manguetas y ruedas.</p>
+  <h3>Cómo se usa paso a paso</h3>
+  <ol><li>Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.</li><li>Conducir: mueve el volante con el coche parado y luego sube la velocidad. Mira el esfuerzo en el volante, la asistencia y la corriente del motor. Quita el contacto o activa la avería para notar la diferencia.</li><li>Montar: empieza con la dirección despiezada y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.</li><li>Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.</li><li>Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.</li></ol>
+  
+  
+  <h3>Preguntas frecuentes</h3><details><summary>¿Por qué la asistencia baja con la velocidad?</summary><p>Para que el volante vaya firme en carretera y el coche no reaccione de más. Aparcando hace falta mucha ayuda; a 120 km/h, poca.</p></details><details><summary>¿Qué mide el sensor de par?</summary><p>Lo que se retuerce una barra de torsión de la columna cuando el conductor hace fuerza. Con eso la centralita sabe cuánto ayudar y hacia qué lado.</p></details><details><summary>¿Qué hay que hacer después de cambiar la cremallera o alinear?</summary><p>Calibrar el sensor de ángulo con la diagnosis. Si no, el volante no vuelve bien al centro y el ESP marca error.</p></details>
+  <p><button type="button" class="compartir" data-url="https://tallerelite.org/taller-direccion-electrica/" data-titulo="Dirección asistida eléctrica en 3D">📤 Compartir este simulador</button></p>
+  <h3>Sigue practicando</h3>
+  <div class="relacion"><a href="../taller-motor/">🔧 Taller 3D del motor</a><a href="../taller-embrague/">⚙️ Taller 3D del embrague</a><a href="../taller-doble-embrague/">⚙️ Taller 3D del doble embrague</a><a href="../taller-caja-cambios/">⚙️ Taller 3D de la caja de cambios</a><a href="../taller-caja-simplificada/">⚙️ Taller 3D de la caja simplificada</a><a href="../taller-caja-pilotada/">⚙️ Taller 3D de la caja pilotada de 8 marchas</a><a href="../taller-caja-automatica/">⚙️ Taller 3D de la caja automática</a><a href="../taller-transmision-delantera/">🛞 Taller 3D de la transmisión de tracción delantera</a><a href="../taller-transmision-trasera/">🛞 Taller 3D de la transmisión de propulsión trasera</a><a href="../taller-transmision-4x4/">🛞 Taller 3D de la transmisión 4x4</a><a href="../taller-frenos/">🛑 Taller 3D de frenos y ruedas</a><a href="../taller-suspension/">🛞 Taller 3D de suspensión y dirección</a><a href="../taller-direccion-hidraulica/">🛞 Taller 3D de la dirección hidráulica</a><a href="../taller-vehiculo/">🚗 Taller 3D del coche completo</a><a href="../taller3d/">Simuladores 3D</a><a href="../">🏠 Todas las secciones</a></div>
+  <p>Simulador creado por <a href="../sobre-mi/">Eduardo Merino</a> para Taller Élite. Sin registro y sin cookies. Puedes usarlo en clase, en el taller o en casa.</p>
+</article>
+</section>
+<script>
+(() => {
+  const capa = document.getElementById("guia");
+  if (!capa) return;
+  const abrir = () => { capa.hidden = false; capa.scrollTop = 0; };
+  const cerrar = () => { capa.hidden = true; if (location.hash === "#guia") history.replaceState(null, "", location.pathname + location.search); };
+  capa.querySelector(".cerrar").addEventListener("click", cerrar);
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !capa.hidden) cerrar(); });
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "tool"; b.id = "btnGuia";
+  b.setAttribute("aria-controls", "guia");
+  b.setAttribute("aria-label", "Guía");
+  b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3.5C6.5 2.5 4.5 2 2 2.2v10.3c2.5-.2 4.5.3 6 1.3 1.5-1 3.5-1.5 6-1.3V2.2C11.5 2 9.5 2.5 8 3.5zM8 3.5v10.3"/></svg><span>Guía</span>';
+  b.addEventListener("click", abrir);
+  const sitio = document.querySelector(".tools");
+  if (sitio) sitio.appendChild(b);
+  else { b.style.cssText = "position:fixed;right:10px;bottom:10px;z-index:59"; document.body.appendChild(b); }
+  if (location.hash === "#guia") abrir();
+})();
+</script>
+<script>
+document.querySelectorAll(".guia .compartir").forEach(b => b.addEventListener("click", async () => {
+  const datos = { title: b.dataset.titulo, url: b.dataset.url };
+  try {
+    if (navigator.share) await navigator.share(datos);
+    else { await navigator.clipboard.writeText(datos.url); b.textContent = "✅ Enlace copiado"; }
+  } catch (e) {}
+}));
+</script>
+<!-- guia:fin -->
 </body>
 </html>

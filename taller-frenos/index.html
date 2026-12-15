@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!-- seo:inicio (generado por herramientas/generar.py) -->
-<title>Taller 3D de frenos: discos, tambores, freno de mano, circuito hidráulico y ABS · Eduardo Merino</title>
-<meta name="description" content="Simulador 3D de los frenos de las cuatro ruedas: discos y pinzas delante, tambores con zapatas, bombín, regulador y muelles detrás, freno de mano, servofreno, bomba, grupo ABS y derrape en hielo con y sin ABS.">
+<title>Simulador 3D de frenos: discos, tambor y ABS · Taller Élite</title>
+<meta name="description" content="Frenos en 3D: discos y pinzas, tambores con zapatas, freno de mano, servofreno, bomba y ABS. Frena en hielo con y sin ABS y diagnostica averías.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://tallerelite.org/taller-frenos/">
 <meta name="author" content="Eduardo Merino">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Eduardo Merino">
+<meta property="og:site_name" content="Taller Élite">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://tallerelite.org/taller-frenos/">
-<meta property="og:title" content="Taller 3D de frenos: discos, tambores, freno de mano, circuito hidráulico y ABS · Eduardo Merino">
-<meta property="og:description" content="Simulador 3D de los frenos de las cuatro ruedas: discos y pinzas delante, tambores con zapatas, bombín, regulador y muelles detrás, freno de mano, servofreno, bomba, grupo ABS y derrape en hielo con y sin ABS.">
+<meta property="og:title" content="Simulador 3D de frenos: discos, tambor y ABS · Taller Élite">
+<meta property="og:description" content="Frenos en 3D: discos y pinzas, tambores con zapatas, freno de mano, servofreno, bomba y ABS. Frena en hielo con y sin ABS y diagnostica averías.">
 <meta property="og:image" content="https://tallerelite.org/assets/og/taller-frenos.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -27,7 +27,11 @@
    "@type": "WebSite",
    "@id": "https://tallerelite.org/#web",
    "url": "https://tallerelite.org/",
-   "name": "Eduardo Merino · Mecánica y electricidad interactiva",
+   "name": "Taller Élite",
+   "alternateName": [
+    "Taller Élite · Eduardo Merino",
+    "tallerelite.org"
+   ],
    "inLanguage": "es",
    "publisher": {
     "@id": "https://tallerelite.org/#autor"
@@ -66,8 +70,8 @@
    "@id": "https://tallerelite.org/taller-frenos/",
    "url": "https://tallerelite.org/taller-frenos/",
    "name": "Taller 3D de frenos y ruedas",
-   "headline": "Taller 3D de frenos: discos, tambores, freno de mano, circuito hidráulico y ABS",
-   "description": "Simulador 3D de los frenos de las cuatro ruedas: discos y pinzas delante, tambores con zapatas, bombín, regulador y muelles detrás, freno de mano, servofreno, bomba, grupo ABS y derrape en hielo con y sin ABS.",
+   "headline": "Simulador 3D de frenos: discos, tambor y ABS",
+   "description": "Frenos en 3D: discos y pinzas, tambores con zapatas, freno de mano, servofreno, bomba y ABS. Frena en hielo con y sin ABS y diagnostica averías.",
    "inLanguage": "es",
    "applicationCategory": "EducationalApplication",
    "operatingSystem": "Cualquiera con navegador web",
@@ -1568,5 +1572,71 @@ window.__taller={api,setMode,onPiece,startBuild,save,pieces,view};
 
 </script>
 
+<!-- guia:inicio (generado por herramientas/generar.py) -->
+<style>
+  .guia-capa{--texto:#e9f1f3;--texto2:#c9d8dd;--panel:#132730;--borde:#2a4a58;--naranja:#ff8a1f;--amarillo:#ffd04a;--grad:linear-gradient(135deg,#ff8a1f,#ff5d4a);
+    position:fixed;inset:0;z-index:60;background:#0c181e;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;font-family:system-ui,-apple-system,"Segoe UI",sans-serif}
+  .guia-capa[hidden]{display:none}
+  .guia-capa .cerrar{position:sticky;top:0;z-index:1;display:block;width:100%;padding:12px 16px;border:0;border-bottom:1px solid var(--borde);background:#0c181e;color:var(--texto);font:700 16px system-ui,sans-serif;text-align:left;cursor:pointer}
+  .guia-capa .guia{max-width:860px;margin:0 auto;padding:8px 16px 40px;color:var(--texto2);font-size:16px;line-height:1.6}
+  .guia-capa .guia h2{color:var(--texto);font-size:24px;margin:18px 0 8px;text-transform:none;letter-spacing:0}
+  .guia-capa .guia h3{color:var(--texto);font-size:18px;margin:18px 0 6px}
+  .guia-capa .guia ol{padding-left:22px}.guia-capa .guia li{margin:4px 0}
+  .guia-capa .guia .ej{background:var(--panel);border:1px solid var(--borde);border-left:4px solid var(--naranja);border-radius:12px;padding:12px 14px}
+  .guia-capa .guia details{background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:10px 14px;margin:8px 0}
+  .guia-capa .guia summary{color:var(--texto);font-weight:700;cursor:pointer}
+  .guia-capa .guia a{color:var(--amarillo)}
+  .guia-capa .guia .compartir{background:var(--grad);color:#fff;border:0;border-radius:12px;padding:10px 16px;font-weight:800;font-size:15px;cursor:pointer}
+  .guia-capa .guia .relacion{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .guia-capa .guia .relacion a{text-decoration:none;border:1px solid var(--borde);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;color:var(--texto)}
+</style>
+<section class="guia-capa" id="guia" hidden aria-label="Guía del simulador">
+<button type="button" class="cerrar">✕ Volver al simulador</button>
+<article class="guia">
+  <nav class="migas" aria-label="Estás en"><a href="../">Inicio</a> › <a href="../taller3d/">Simuladores 3D</a> › <span>Taller 3D de frenos y ruedas</span></nav>
+  <h2>Taller 3D de frenos y ruedas: qué es y cómo se usa</h2>
+  <p>Frena con las cuatro ruedas: discos delante y tambores detrás. Con hielo y sin ABS el coche se cruza; con ABS sigue recto. Monta la rueda en cruz y resuelve averías.</p>
+  <p>El Taller 3D de frenos y ruedas es un simulador de los frenos de las cuatro ruedas con todo su circuito: discos ventilados con pinza flotante delante y tambores detrás (plato portazapatas, bombín, zapatas, regulador automático y muelles de retorno), freno de mano con sus cables, pedal, servofreno, bomba de freno con depósito, grupo hidráulico del ABS, tuberías, latiguillos, sensor del ABS con su anillo fónico, ruedas y tornillos.</p>
+  <h3>Cómo se usa paso a paso</h3>
+  <ol><li>Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.</li><li>Frenar: pisa el pedal o mantén pulsado Frenar. Delante el pistón aprieta las pastillas contra el disco y detrás el bombín abre las zapatas contra el tambor. Activa Hielo y frena a fondo: sin ABS las ruedas se bloquean y el coche se cruza; con ABS siguen girando y el coche va recto. Echa el freno de mano para ver cómo el cable abre las zapatas traseras. Usa Rueda delantera y Rueda trasera para verlas de cerca.</li><li>Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.</li><li>Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.</li><li>Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.</li></ol>
+  
+  
+  <h3>Preguntas frecuentes</h3><details><summary>¿Por qué vibra el volante al frenar?</summary><p>Normalmente porque el disco está alabeado o tiene espesor desigual. Se mide con reloj comparador y micrómetro.</p></details><details><summary>¿Qué significa un pedal esponjoso?</summary><p>Que hay aire en el circuito o un latiguillo que se hincha. Hay que purgar el circuito.</p></details><details><summary>¿Por qué se aprietan los tornillos de rueda en cruz?</summary><p>Para que la llanta asiente plana contra el buje. Apretados seguidos, la llanta puede quedar torcida y vibrar.</p></details><details><summary>¿Qué hace el regulador automático del tambor?</summary><p>Mantiene la holgura entre zapatas y tambor: cuando el forro se gasta, su rueda dentada avanza y alarga la barra entre las zapatas.</p></details><details><summary>¿Por qué el ABS evita que el coche se cruce?</summary><p>Porque no deja que las ruedas se bloqueen. Una rueda que gira conserva agarre lateral y el coche obedece; una rueda bloqueada patina y el coche deja de seguir su trayectoria.</p></details>
+  <p><button type="button" class="compartir" data-url="https://tallerelite.org/taller-frenos/" data-titulo="Simulador 3D de frenos: discos, tambor y ABS">📤 Compartir este simulador</button></p>
+  <h3>Sigue practicando</h3>
+  <div class="relacion"><a href="../taller-motor/">🔧 Taller 3D del motor</a><a href="../taller-embrague/">⚙️ Taller 3D del embrague</a><a href="../taller-doble-embrague/">⚙️ Taller 3D del doble embrague</a><a href="../taller-caja-cambios/">⚙️ Taller 3D de la caja de cambios</a><a href="../taller-caja-simplificada/">⚙️ Taller 3D de la caja simplificada</a><a href="../taller-caja-pilotada/">⚙️ Taller 3D de la caja pilotada de 8 marchas</a><a href="../taller-caja-automatica/">⚙️ Taller 3D de la caja automática</a><a href="../taller-transmision-delantera/">🛞 Taller 3D de la transmisión de tracción delantera</a><a href="../taller-transmision-trasera/">🛞 Taller 3D de la transmisión de propulsión trasera</a><a href="../taller-transmision-4x4/">🛞 Taller 3D de la transmisión 4x4</a><a href="../taller-suspension/">🛞 Taller 3D de suspensión y dirección</a><a href="../taller-direccion-electrica/">🛞 Taller 3D de la dirección eléctrica</a><a href="../taller-direccion-hidraulica/">🛞 Taller 3D de la dirección hidráulica</a><a href="../taller-vehiculo/">🚗 Taller 3D del coche completo</a><a href="../taller3d/">Simuladores 3D</a><a href="../">🏠 Todas las secciones</a></div>
+  <p>Simulador creado por <a href="../sobre-mi/">Eduardo Merino</a> para Taller Élite. Sin registro y sin cookies. Puedes usarlo en clase, en el taller o en casa.</p>
+</article>
+</section>
+<script>
+(() => {
+  const capa = document.getElementById("guia");
+  if (!capa) return;
+  const abrir = () => { capa.hidden = false; capa.scrollTop = 0; };
+  const cerrar = () => { capa.hidden = true; if (location.hash === "#guia") history.replaceState(null, "", location.pathname + location.search); };
+  capa.querySelector(".cerrar").addEventListener("click", cerrar);
+  document.addEventListener("keydown", ev => { if (ev.key === "Escape" && !capa.hidden) cerrar(); });
+  const b = document.createElement("button");
+  b.type = "button"; b.className = "tool"; b.id = "btnGuia";
+  b.setAttribute("aria-controls", "guia");
+  b.setAttribute("aria-label", "Guía");
+  b.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 3.5C6.5 2.5 4.5 2 2 2.2v10.3c2.5-.2 4.5.3 6 1.3 1.5-1 3.5-1.5 6-1.3V2.2C11.5 2 9.5 2.5 8 3.5zM8 3.5v10.3"/></svg><span>Guía</span>';
+  b.addEventListener("click", abrir);
+  const sitio = document.querySelector(".tools");
+  if (sitio) sitio.appendChild(b);
+  else { b.style.cssText = "position:fixed;right:10px;bottom:10px;z-index:59"; document.body.appendChild(b); }
+  if (location.hash === "#guia") abrir();
+})();
+</script>
+<script>
+document.querySelectorAll(".guia .compartir").forEach(b => b.addEventListener("click", async () => {
+  const datos = { title: b.dataset.titulo, url: b.dataset.url };
+  try {
+    if (navigator.share) await navigator.share(datos);
+    else { await navigator.clipboard.writeText(datos.url); b.textContent = "✅ Enlace copiado"; }
+  } catch (e) {}
+}));
+</script>
+<!-- guia:fin -->
 </body>
 </html>
