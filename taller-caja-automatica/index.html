@@ -289,6 +289,21 @@ button:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
 .cruz .llanta button{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid var(--line);background:var(--panel-2);font-family:var(--f-mono);font-size:13px;cursor:pointer}
 .cruz .llanta button.ok{border-color:var(--ok);color:var(--ok)}
 .cruz small{color:var(--muted);font-size:12px}
+/* Móvil: el modelo 3D ocupa la escena; los mandos van debajo, los datos en una franja compacta y las herramientas solo con icono */
+@media (max-width:899px){
+  #app{grid-template-rows:auto minmax(0,1fr) auto auto}
+  .sheet{max-height:34vh}
+  .tools{gap:6px;top:8px;right:8px}
+  .tool{font-size:0;gap:0;padding:0;width:36px;min-height:36px;justify-content:center;border-radius:50%}
+  .tool span{display:none}
+  .tool svg{width:17px;height:17px;flex-basis:17px}
+  .readout{top:8px;left:8px;right:54px;display:flex;flex-wrap:wrap;gap:3px;font-size:10px}
+  .readout div{min-width:0;padding:2px 6px;gap:5px}
+  .dock.fuera{position:static;width:auto!important;margin:0;border-radius:0;border-width:1px 0 0;backdrop-filter:none;background:var(--panel-2);padding:6px 12px 8px}
+  .stage.has-dock .hint{bottom:10px}
+}
+.tool i{font-style:normal;font-size:14px;line-height:1}
+@media (max-width:420px){.dock-t .btns+.btns{grid-row:4}}
 
 </style>
 <style>body{margin:0}[hidden]{display:none!important}</style>
@@ -419,7 +434,7 @@ const listo=()=>ctx && ctx.state==='running';
 function boton(){
   const tools=document.querySelector('.tools'); if(!tools || document.getElementById('btnSound')) return;
   const b=document.createElement('button'); b.className='tool'; b.id='btnSound'; b.type='button';
-  const pinta=()=>{ b.setAttribute('aria-pressed',String(activo)); b.innerHTML=(activo?'🔊':'🔇')+' Sonido'; b.title=activo?'Silenciar':'Activar el sonido'; };
+  const pinta=()=>{ b.setAttribute('aria-pressed',String(activo)); b.innerHTML='<i aria-hidden="true">'+(activo?'🔊':'🔇')+'</i> <span>Sonido</span>'; b.title=activo?'Silenciar':'Activar el sonido'; };
   pinta(); tools.appendChild(b);
   b.addEventListener('click',()=>{ activo=!activo; localStorage.setItem('taller3d-sonido',activo?'si':'no'); pinta();
     if(master) master.gain.setTargetAtTime(activo?1:0,ctx.currentTime,.05); });
@@ -708,7 +723,7 @@ function mandos(a,dockEl,botones){
   marcar();
   dockEl.querySelectorAll('[data-b]').forEach(b=>b.addEventListener('click',()=>{
     const id=b.dataset.b, bt=botones.find(x=>x.id===id);
-    if(bt.grupo){ if(t[bt.grupo]===id) return; if(bt.antes && bt.antes(id)===false) return; t[bt.grupo]=id; marcar(); if(bt.toast) a.toast(bt.toast(true)); return; }
+    if(bt.grupo){ if(t[bt.grupo]===id && !bt.repite) return; if(bt.antes && bt.antes(id)===false) return; t[bt.grupo]=id; marcar(); if(bt.toast) a.toast(bt.toast(true)); return; }
     if(bt.antes && bt.antes(!t[id])===false) return; t[id]=!t[id]; marcar();
     if(bt.toast) a.toast(bt.toast(t[id]));
   }));
@@ -1359,6 +1374,12 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>setM
 /* Mandos y marcador propios del sistema */
 const readout=$('#readout'), dock=$('#dock');
 if(T.mandos){dock.hidden=false; stage.classList.add('has-dock'); T.mandos(api,dock);}
+/* En el móvil los mandos van debajo de la escena, para no tapar el modelo */
+const movil=window.matchMedia('(max-width:899px)');
+function colocarDock(){ if(dock.hidden) return; const fuera=movil.matches;
+  if(fuera && dock.parentNode===stage){ stage.after(dock); dock.classList.add('fuera'); }
+  else if(!fuera && dock.parentNode!==stage){ stage.appendChild(dock); dock.classList.remove('fuera'); } }
+colocarDock(); if(movil.addEventListener) movil.addEventListener('change',colocarDock);
 
 /* ---------- Bucle de animación ---------- */
 function resize(){

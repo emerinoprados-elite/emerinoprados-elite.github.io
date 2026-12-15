@@ -370,6 +370,12 @@ document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>setM
 /* Mandos y marcador propios del sistema */
 const readout=$('#readout'), dock=$('#dock');
 if(T.mandos){dock.hidden=false; stage.classList.add('has-dock'); T.mandos(api,dock);}
+/* En el móvil los mandos van debajo de la escena, para no tapar el modelo */
+const movil=window.matchMedia('(max-width:899px)');
+function colocarDock(){ if(dock.hidden) return; const fuera=movil.matches;
+  if(fuera && dock.parentNode===stage){ stage.after(dock); dock.classList.add('fuera'); }
+  else if(!fuera && dock.parentNode!==stage){ stage.appendChild(dock); dock.classList.remove('fuera'); } }
+colocarDock(); if(movil.addEventListener) movil.addEventListener('change',colocarDock);
 
 /* ---------- Bucle de animación ---------- */
 function resize(){

@@ -139,3 +139,18 @@ button:focus-visible{outline:2px solid var(--cool);outline-offset:2px}
 .cruz .llanta button{position:absolute;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;border:2px solid var(--line);background:var(--panel-2);font-family:var(--f-mono);font-size:13px;cursor:pointer}
 .cruz .llanta button.ok{border-color:var(--ok);color:var(--ok)}
 .cruz small{color:var(--muted);font-size:12px}
+/* Móvil: el modelo 3D ocupa la escena; los mandos van debajo, los datos en una franja compacta y las herramientas solo con icono */
+@media (max-width:899px){
+  #app{grid-template-rows:auto minmax(0,1fr) auto auto}
+  .sheet{max-height:34vh}
+  .tools{gap:6px;top:8px;right:8px}
+  .tool{font-size:0;gap:0;padding:0;width:36px;min-height:36px;justify-content:center;border-radius:50%}
+  .tool span{display:none}
+  .tool svg{width:17px;height:17px;flex-basis:17px}
+  .readout{top:8px;left:8px;right:54px;display:flex;flex-wrap:wrap;gap:3px;font-size:10px}
+  .readout div{min-width:0;padding:2px 6px;gap:5px}
+  .dock.fuera{position:static;width:auto!important;margin:0;border-radius:0;border-width:1px 0 0;backdrop-filter:none;background:var(--panel-2);padding:6px 12px 8px}
+  .stage.has-dock .hint{bottom:10px}
+}
+.tool i{font-style:normal;font-size:14px;line-height:1}
+@media (max-width:420px){.dock-t .btns+.btns{grid-row:4}}

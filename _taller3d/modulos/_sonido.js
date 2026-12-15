@@ -42,7 +42,7 @@ const listo=()=>ctx && ctx.state==='running';
 function boton(){
   const tools=document.querySelector('.tools'); if(!tools || document.getElementById('btnSound')) return;
   const b=document.createElement('button'); b.className='tool'; b.id='btnSound'; b.type='button';
-  const pinta=()=>{ b.setAttribute('aria-pressed',String(activo)); b.innerHTML=(activo?'🔊':'🔇')+' Sonido'; b.title=activo?'Silenciar':'Activar el sonido'; };
+  const pinta=()=>{ b.setAttribute('aria-pressed',String(activo)); b.innerHTML='<i aria-hidden="true">'+(activo?'🔊':'🔇')+'</i> <span>Sonido</span>'; b.title=activo?'Silenciar':'Activar el sonido'; };
   pinta(); tools.appendChild(b);
   b.addEventListener('click',()=>{ activo=!activo; localStorage.setItem('taller3d-sonido',activo?'si':'no'); pinta();
     if(master) master.gain.setTargetAtTime(activo?1:0,ctx.currentTime,.05); });
