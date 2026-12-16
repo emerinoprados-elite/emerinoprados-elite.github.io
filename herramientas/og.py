@@ -40,7 +40,7 @@ def imagen(titulo, sub, salida, icono=""):
     d.rectangle((0, H - 14, W, H), fill="#FF6A2A")
     logo = Image.open(RAIZ / "assets" / "icono-512.png").convert("RGBA").resize((300, 300), Image.LANCZOS)
     im.paste(logo, (W - 360, 150), logo)
-    d.text((70, 70), "EDUARDO MERINO", font=fuente("Inter-ExtraBold.otf", 34), fill="#FF7A1A")
+    d.text((70, 70), "TALLER ÉLITE", font=fuente("Inter-ExtraBold.otf", 34), fill="#FF7A1A")
     ft = fuente("Inter-Black.otf", 64)
     y = 140
     for l in ajustar(d, titulo, ft, 720)[:4]:

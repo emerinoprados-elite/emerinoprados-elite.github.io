@@ -66,7 +66,7 @@ def menu(actual, r):
     return f'''<header class="cab">
   <a class="logo" href="{r or './'}">
     <img src="{r}assets/emblema.svg" alt="" width="52" height="52">
-    <span><b>EDUARDO <span class="grad">MERINO</span></b><i>{LEMA}</i></span>
+    <span><b>TALLER <span class="grad">ÉLITE</span></b><i>{LEMA}</i></span>
   </a>
   <nav aria-label="Principal">{a}{yt("yt peq", "YouTube")}</nav>
 </header>'''
