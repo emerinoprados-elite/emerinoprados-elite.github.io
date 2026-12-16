@@ -1,0 +1,138 @@
+{
+ "index.html": {
+  "hash": "51264210e4ba",
+  "fecha": "2026-12-16"
+ },
+ "cursos/index.html": {
+  "hash": "07dbff4eb671",
+  "fecha": "2026-12-16"
+ },
+ "instrumentos/index.html": {
+  "hash": "bb188185cf8b",
+  "fecha": "2026-12-16"
+ },
+ "mecanica/index.html": {
+  "hash": "f76f73bf899e",
+  "fecha": "2026-12-16"
+ },
+ "averias/index.html": {
+  "hash": "f198ea70c3d8",
+  "fecha": "2026-12-16"
+ },
+ "electricidad/index.html": {
+  "hash": "12c193fa58fc",
+  "fecha": "2026-12-16"
+ },
+ "electrificados/index.html": {
+  "hash": "aceef040bd1d",
+  "fecha": "2026-12-16"
+ },
+ "adas/index.html": {
+  "hash": "5c362f234b98",
+  "fecha": "2026-12-16"
+ },
+ "alineacion/index.html": {
+  "hash": "fb2b92843b29",
+  "fecha": "2026-12-16"
+ },
+ "videos/index.html": {
+  "hash": "24c9566f21a8",
+  "fecha": "2026-12-16"
+ },
+ "contacto/index.html": {
+  "hash": "4b26057cf67a",
+  "fecha": "2026-12-16"
+ },
+ "progreso/index.html": {
+  "hash": "2ef53add31dc",
+  "fecha": "2026-12-16"
+ },
+ "privacidad/index.html": {
+  "hash": "597e1c572ccd",
+  "fecha": "2026-12-16"
+ },
+ "sobre-mi/index.html": {
+  "hash": "38bd9ba01de3",
+  "fecha": "2026-12-16"
+ },
+ "instrumentos/calibre.html": {
+  "hash": "a9282fa14c8d",
+  "fecha": "2026-12-16"
+ },
+ "instrumentos/micrometro-centesimal.html": {
+  "hash": "0b94ab862d4b",
+  "fecha": "2026-12-16"
+ },
+ "instrumentos/micrometro-milesimal.html": {
+  "hash": "1bac7b21ce68",
+  "fecha": "2026-12-16"
+ },
+ "instrumentos/reloj-comparador.html": {
+  "hash": "a59143cfa265",
+  "fecha": "2026-12-16"
+ },
+ "instrumentos/polimetro.html": {
+  "hash": "ca551ad05c87",
+  "fecha": "2026-12-16"
+ },
+ "taller-motor/index.html": {
+  "hash": "4a34e0804be5",
+  "fecha": "2026-12-16"
+ },
+ "taller-embrague/index.html": {
+  "hash": "9afefd2498d7",
+  "fecha": "2026-12-16"
+ },
+ "taller-doble-embrague/index.html": {
+  "hash": "86f1f130b3df",
+  "fecha": "2026-12-16"
+ },
+ "taller-caja-cambios/index.html": {
+  "hash": "718a08b4b21b",
+  "fecha": "2026-12-16"
+ },
+ "taller-caja-simplificada/index.html": {
+  "hash": "123ae8fccb2f",
+  "fecha": "2026-12-16"
+ },
+ "taller-caja-pilotada/index.html": {
+  "hash": "df295ce277ee",
+  "fecha": "2026-12-16"
+ },
+ "taller-caja-automatica/index.html": {
+  "hash": "2851fcf44812",
+  "fecha": "2026-12-16"
+ },
+ "taller-transmision-delantera/index.html": {
+  "hash": "477e53a85e2d",
+  "fecha": "2026-12-16"
+ },
+ "taller-transmision-trasera/index.html": {
+  "hash": "ef15b7d206fb",
+  "fecha": "2026-12-16"
+ },
+ "taller-transmision-4x4/index.html": {
+  "hash": "4fb74cb7754b",
+  "fecha": "2026-12-16"
+ },
+ "taller-frenos/index.html": {
+  "hash": "24667d7510e4",
+  "fecha": "2026-12-16"
+ },
+ "taller-suspension/index.html": {
+  "hash": "bb40bcabc820",
+  "fecha": "2026-12-16"
+ },
+ "taller-direccion-electrica/index.html": {
+  "hash": "aae621d1067c",
+  "fecha": "2026-12-16"
+ },
+ "taller-direccion-hidraulica/index.html": {
+  "hash": "65c743cfce1f",
+  "fecha": "2026-12-16"
+ },
+ "taller-vehiculo/index.html": {
+  "hash": "378d65f0ca0f",
+  "fecha": "2026-12-16"
+ }
+}

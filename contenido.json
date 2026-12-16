@@ -1,0 +1,1178 @@
+{
+  "web": "https://tallerelite.org/",
+  "marca": "Taller Élite",
+  "canal": "https://www.youtube.com/channel/UCbV5IvL8QP6eIf52zjU3dcQ",
+  "correo": "emerinoprados@hotmail.com",
+  "verificacion_google": "",
+  "verificacion_bing": "",
+  "autor": {
+    "nombre": "Eduardo Merino",
+    "descripcion": "Profesor técnico de Formación Profesional de Transporte y Mantenimiento de Vehículos en la Comunidad de Madrid, con 19 años de experiencia docente, formador para servicios oficiales de marcas de automóviles y con una larga trayectoria en reparación del automóvil.",
+    "cargo": "Profesor técnico de FP de Transporte y Mantenimiento de Vehículos"
+  },
+  "secciones": [
+    {
+      "id": "cursos",
+      "menu": "Autoaprendizaje",
+      "titulo": "Autoaprendizaje",
+      "icono": "🎓",
+      "seo_titulo": "Autoaprendizaje de mecánica del automóvil",
+      "resumen": "Autoaprendizaje de mecánica y electricidad del automóvil en el aula Moodle: retos de aprendizaje guiado, autoevaluaciones, medallas y diploma.",
+      "intro": "Autoaprendizaje es mi proyecto educativo personal para aprender mecánica y electricidad del automóvil a tu ritmo, en el aula Moodle. Cada autoaprendizaje tiene su libro de apoyo, retos de aprendizaje guiado con un avatar que te acompaña, autoevaluaciones al final de cada tema, medallas según avanzas y un diploma al terminar."
+    },
+    {
+      "id": "instrumentos",
+      "menu": "Medida",
+      "titulo": "Simuladores de medida",
+      "icono": "📏",
+      "seo_titulo": "Simuladores de calibre y micrómetro online",
+      "resumen": "Calibre (pie de rey), micrómetros centesimal y milesimal y reloj comparador interactivos, con modo reto, puntos e insignias para aprender a medir como en el taller.",
+      "intro": "Aprende metrología de taller con instrumentos que se mueven como los de verdad. Ábrelos, muévelos y lee la medida; cuando lo tengas claro, pasa al modo reto con piezas al azar, suma puntos, sube de nivel y gana insignias. Se usan en la app de Taller Élite, desde el móvil o el ordenador, con una cuenta gratuita.",
+      "seo_descripcion": "Calibre, micrómetros centesimal y milesimal y reloj comparador interactivos, con retos, puntos e insignias para aprender a medir como en el taller."
+    },
+    {
+      "id": "mecanica",
+      "menu": "Mecánica 3D",
+      "titulo": "Simuladores de mecánica 3D",
+      "icono": "🛠️",
+      "seo_titulo": "Simuladores 3D de mecánica del automóvil",
+      "resumen": "Talleres 3D del automóvil para explorar, montar, desmontar y diagnosticar: motor, embrague, cajas de cambios, transmisiones de tracción delantera, propulsión y 4x4, frenos con ABS y suspensión con dirección.",
+      "intro": "Los sistemas del coche en 3D, pieza a pieza. Gira el modelo, toca cada pieza para ver qué hace y qué precauciones tomar, despiézalo con rayos X, móntalo y desmóntalo en el orden correcto y resuelve averías reales de taller. Subes de nivel y tu progreso se guarda en tu cuenta. Se usan en la app de Taller Élite, desde el móvil o el ordenador, con registro gratuito.",
+      "tarjetas": true,
+      "seo_descripcion": "Simuladores 3D de mecánica del automóvil: motor, embrague, cajas de cambios, transmisiones, frenos, suspensión y dirección para explorar, montar, desmontar y diagnosticar."
+    },
+    {
+      "id": "averias",
+      "menu": "Averías",
+      "titulo": "Simulador de averías",
+      "icono": "🩺",
+      "seo_titulo": "Simulador de averías del automóvil",
+      "resumen": "Simuladores de diagnóstico: verifica y comprueba averías del automóvil paso a paso con polímetro y esquemas, como en el taller.",
+      "intro": "Practica el diagnóstico como en el taller: un síntoma, un esquema y tus herramientas de medida. Comprueba tensiones, continuidad y componentes paso a paso hasta encontrar la avería, con puntuación según lo eficiente que sea tu diagnóstico."
+    },
+    {
+      "id": "electricidad",
+      "menu": "Electricidad",
+      "titulo": "Electricidad",
+      "icono": "⚡",
+      "seo_titulo": "Electricidad del automóvil: polímetro y circuitos",
+      "resumen": "Electricidad básica y del automóvil: polímetro, ley de Ohm y circuitos, con práctica interactiva.",
+      "intro": "Electricidad explicada para entenderla y practicarla: uso del polímetro, ley de Ohm, circuitos en serie y en paralelo y electricidad del automóvil.",
+      "seo_descripcion": "Electricidad del automóvil con simulador de polímetro: ley de Ohm, tensión, intensidad y resistencia, circuitos serie y paralelo, relés y averías.",
+      "texto": [
+        {
+          "h": "Las tres magnitudes que se miden en el taller",
+          "p": "La tensión (voltios, V) es la diferencia de potencial que empuja la corriente; en un turismo la batería da unos 12,6 V en reposo y entre 13,8 y 14,6 V con el motor en marcha y el alternador cargando. La intensidad (amperios, A) es la corriente que circula: unos pocos amperios en una lámpara y más de 100 A en el motor de arranque. La resistencia (ohmios, Ω) es la oposición al paso de la corriente: una bobina de relé suele tener entre 50 y 100 Ω y un cable en buen estado, casi cero."
+        },
+        {
+          "h": "Ley de Ohm y potencia",
+          "p": "La ley de Ohm relaciona las tres: tensión = intensidad × resistencia (V = I · R). Con ella se calcula, por ejemplo, la corriente que pasa por una resistencia de 6 Ω conectada a 12 V: 2 A. La potencia es tensión por intensidad (P = V · I): una lámpara de 55 W a 12 V consume unos 4,6 A, y por eso su fusible suele ser de 10 o 15 A."
+        },
+        {
+          "h": "Circuitos en serie, en paralelo y mixtos",
+          "p": "En serie la corriente es la misma en todos los receptores y la tensión se reparte entre ellos; si uno se abre, se apagan todos. En paralelo todos reciben la misma tensión y la corriente se reparte; si uno se funde, los demás siguen funcionando, por eso las luces del coche van en paralelo. Los circuitos mixtos combinan los dos, como un regulador de velocidad del ventilador con resistencias en serie."
+        },
+        {
+          "h": "Cómo medir con el polímetro sin estropearlo",
+          "p": "La tensión se mide en paralelo, con las puntas en los dos extremos del componente y el circuito funcionando. La intensidad se mide en serie, abriendo el circuito y con la punta roja en el borne de amperios: medir tensión con los cables en ese borne funde el fusible del polímetro. La resistencia y la continuidad se miden siempre sin tensión, con el componente desconectado. Empieza por la escala más alta si no conoces el valor."
+        },
+        {
+          "h": "Electricidad del automóvil: relés, masas y caídas de tensión",
+          "p": "Un relé permite que un interruptor pequeño gobierne un consumo grande: la bobina (bornes 85 y 86) mueve el contacto que une el 30 con el 87. Muchas averías no son un componente roto sino una mala masa o un conector oxidado. Para encontrarlas se mide la caída de tensión con el circuito funcionando: más de 0,2 a 0,3 V en un cable o una masa indica una resistencia que no debería estar ahí."
+        }
+      ]
+    },
+    {
+      "id": "electrificados",
+      "menu": "Electrificados",
+      "titulo": "Simuladores de vehículos electrificados",
+      "icono": "🔋",
+      "seo_titulo": "Vehículos eléctricos e híbridos: simuladores para el taller",
+      "resumen": "Vehículos eléctricos e híbridos (híbrido ligero o mild hybrid, híbrido completo y enchufable): batería de alta tensión, motor eléctrico, inversor, carga y seguridad en el taller.",
+      "intro": "Los vehículos electrificados explicados para el taller: eléctricos puros (BEV), híbridos ligeros (mild hybrid, MHEV), híbridos completos (HEV) y enchufables (PHEV). Batería de alta tensión, motor eléctrico, inversor y convertidor, reparto de par entre el motor térmico y el eléctrico, carga, freno regenerativo y las medidas de seguridad para trabajar con alta tensión. Aquí irán llegando los simuladores que acompañan a los vídeos del canal."
+    },
+    {
+      "id": "adas",
+      "menu": "ADAS",
+      "titulo": "Sistemas ADAS",
+      "icono": "📡",
+      "seo_titulo": "Sistemas ADAS y su calibración",
+      "resumen": "Sistemas avanzados de ayuda a la conducción: cámaras, radares y sensores, cómo funcionan y cómo se calibran en el taller.",
+      "intro": "Los sistemas avanzados de ayuda a la conducción (ADAS) explicados paso a paso: frenada de emergencia, control de crucero adaptativo, mantenimiento de carril, ángulo muerto y aparcamiento. Cómo trabajan sus cámaras, radares y sensores y por qué hay que calibrarlos tras una reparación."
+    },
+    {
+      "id": "alineacion",
+      "menu": "Alineación",
+      "titulo": "Simulador de alineación",
+      "icono": "🎯",
+      "seo_titulo": "Simulador de alineación de dirección: convergencia, caída y avance",
+      "resumen": "Alineación de la dirección como en el taller: convergencia, caída, avance y salida, cómo se miden y cómo se ajustan.",
+      "intro": "Aprende a alinear la dirección como en el taller: convergencia y divergencia, caída, avance y ángulo de salida, qué síntomas da cada desajuste en el coche y en el desgaste de los neumáticos, y cómo se mide y se corrige en la alineadora."
+    }
+  ],
+  "items": [
+    {
+      "id": "calibre",
+      "seccion": "instrumentos",
+      "titulo": "Calibre (pie de rey)",
+      "seo_titulo": "Calibre pie de rey online: simulador con nonio",
+      "seo_descripcion": "Simulador de calibre o pie de rey con nonio de 0,1, 0,05 y 0,02 mm. Aprende a leer la medida paso a paso y ponte a prueba con piezas al azar.",
+      "descripcion": "Mide con nonio de 0,1, 0,05 y 0,02 mm. Arrastra el cursor, usa las lupas y ponte a prueba con piezas al azar.",
+      "icono": "📏",
+      "archivo": "instrumentos/calibre.html",
+      "boton": "📲 Abrir en la app",
+      "reto": true,
+      "video": "https://www.youtube.com/watch?v=e4C3tSRf89s",
+      "fecha_video": "2026-10-17",
+      "nivel": 1,
+      "guia": {
+        "que_es": "El calibre, también llamado pie de rey o calibre vernier, es el instrumento de medida más usado en el taller. Mide exteriores con las mordazas grandes, interiores con las orejetas pequeñas y profundidades con la varilla del extremo. Su precisión la da el nonio, una pequeña escala que se desliza sobre la regla fija y permite leer fracciones de milímetro.",
+        "pasos": [
+          "Cierra las mordazas sobre la pieza sin apretar de más y bloquea el cursor si tiene tornillo de freno.",
+          "Lee los milímetros enteros en la regla fija: es la última raya que queda a la izquierda del cero del nonio.",
+          "Busca la raya del nonio que coincide exactamente con una raya cualquiera de la regla fija.",
+          "Multiplica el número de esa raya del nonio por la apreciación del calibre (0,1, 0,05 o 0,02 mm).",
+          "Suma los milímetros enteros y la parte del nonio: esa es la medida."
+        ],
+        "ejemplo": "Si el cero del nonio queda entre el 23 y el 24 de la regla fija, tienes 23 mm. Si en un nonio de 0,02 mm coincide la raya 17, son 17 × 0,02 = 0,34 mm. La medida es 23 + 0,34 = 23,34 mm.",
+        "preguntas": [
+          {
+            "p": "¿Qué es la apreciación de un calibre?",
+            "r": "Es la medida más pequeña que se puede leer con él. Se calcula dividiendo la división más pequeña de la regla fija (1 mm) entre el número de divisiones del nonio: 10 divisiones dan 0,1 mm, 20 dan 0,05 mm y 50 dan 0,02 mm."
+          },
+          {
+            "p": "¿Por qué el nonio de 0,05 mm es más largo?",
+            "r": "Porque sus 20 divisiones ocupan 39 mm en lugar de 19 mm. Las rayas quedan más separadas y son más fáciles de leer, pero la apreciación es la misma: 0,05 mm."
+          },
+          {
+            "p": "¿Qué pasa si ninguna raya coincide exactamente?",
+            "r": "Elige la que más se acerque. Si dudas entre dos rayas, la medida real está entre ambas y la apreciación del calibre no permite afinar más."
+          }
+        ]
+      },
+      "puntos": 10,
+      "nombre_corto": "Calibre",
+      "app": "https://app.tallerelite.org/sim/instrumentos/calibre"
+    },
+    {
+      "id": "micrometro-centesimal",
+      "seccion": "instrumentos",
+      "titulo": "Micrómetro centesimal (0,01 mm)",
+      "seo_titulo": "Micrómetro centesimal online: simulador 0,01 mm",
+      "seo_descripcion": "Simulador de micrómetro de exteriores de 0 a 25 mm con apreciación de 0,01 mm. Gira el tambor, aprende a leer cilindro y tambor y comprueba tu lectura.",
+      "descripcion": "Gira el tambor, lee el cilindro y el tambor y comprueba tu lectura al centésimo de milímetro.",
+      "icono": "🔩",
+      "archivo": "instrumentos/micrometro-centesimal.html",
+      "boton": "📲 Abrir en la app",
+      "reto": true,
+      "video": "https://www.youtube.com/watch?v=Mvob1TLmi-Y",
+      "fecha_video": "2026-10-17",
+      "nivel": 2,
+      "guia": {
+        "que_es": "El micrómetro, también llamado palmer, mide con más precisión que el calibre. Funciona con un husillo roscado de paso 0,5 mm: cada vuelta completa del tambor avanza medio milímetro. Como el tambor tiene 50 divisiones, cada división equivale a 0,5 / 50 = 0,01 mm, una centésima de milímetro.",
+        "pasos": [
+          "Acerca el husillo a la pieza girando el tambor y termina siempre con la carraca, hasta que patine, para medir con la presión correcta.",
+          "Echa el freno para que la medida no se mueva mientras lees.",
+          "Lee en el cilindro los milímetros enteros visibles por encima de la línea de referencia.",
+          "Mira si por debajo de la línea asoma la raya del medio milímetro: si se ve, suma 0,5 mm.",
+          "Lee la división del tambor que coincide con la línea de referencia y multiplícala por 0,01 mm.",
+          "Suma cilindro, medio milímetro si lo hay, y tambor."
+        ],
+        "ejemplo": "Si en el cilindro se ven 7 mm, asoma la raya del medio milímetro y el tambor marca 23, la medida es 7 + 0,5 + 0,23 = 7,73 mm.",
+        "preguntas": [
+          {
+            "p": "¿Para qué sirve la carraca del micrómetro?",
+            "r": "Limita la fuerza con la que el husillo aprieta la pieza. Si se aprieta con el tambor directamente, cada persona mide con una presión distinta y la lectura cambia."
+          },
+          {
+            "p": "¿Cuál es el error más común al leer un micrómetro?",
+            "r": "Olvidar el medio milímetro. Si la raya inferior del cilindro ya ha aparecido, hay que sumar 0,5 mm a lo que marca el tambor."
+          },
+          {
+            "p": "¿Qué rango mide este micrómetro?",
+            "r": "De 0 a 25 mm, como la mayoría de micrómetros de exteriores. Para piezas mayores se usan micrómetros de 25 a 50 mm, de 50 a 75 mm, etcétera."
+          }
+        ]
+      },
+      "puntos": 15,
+      "nombre_corto": "Micrómetro 0,01",
+      "app": "https://app.tallerelite.org/sim/instrumentos/micrometro-centesimal"
+    },
+    {
+      "id": "micrometro-milesimal",
+      "seccion": "instrumentos",
+      "titulo": "Micrómetro milesimal (0,001 mm)",
+      "seo_titulo": "Micrómetro milesimal online: simulador 0,001 mm",
+      "seo_descripcion": "Simulador de micrómetro de 0,001 mm con nonio. Aprende a leer cilindro, tambor y nonio hasta la micra y ponte a prueba con piezas al azar.",
+      "descripcion": "El más fino: cilindro, tambor y nonio para leer la micra. Para cuando ya dominas el centesimal.",
+      "icono": "⚙️",
+      "archivo": "instrumentos/micrometro-milesimal.html",
+      "boton": "📲 Abrir en la app",
+      "reto": true,
+      "video": "https://www.youtube.com/watch?v=Mvob1TLmi-Y",
+      "fecha_video": "2026-10-17",
+      "nivel": 3,
+      "guia": {
+        "que_es": "El micrómetro milesimal añade un nonio de 10 divisiones sobre el cilindro. Así cada centésima del tambor se divide en diez y se puede leer una milésima de milímetro (0,001 mm), es decir, una micra. Se usa para medir con mucha precisión, por ejemplo muñequillas de cigüeñal o bulones.",
+        "pasos": [
+          "Mide como con el micrómetro centesimal: acerca el husillo, usa la carraca y echa el freno.",
+          "Lee en el cilindro los milímetros y, si asoma, el medio milímetro.",
+          "Lee en el tambor la división que queda justo por debajo de la línea de referencia y multiplícala por 0,01 mm.",
+          "Busca la raya del nonio del cilindro que coincide exactamente con una raya del tambor y multiplica su número por 0,001 mm.",
+          "Suma las tres lecturas: cilindro, tambor y nonio."
+        ],
+        "ejemplo": "Si el cilindro marca 7,5 mm, el tambor 23 y coincide la raya 4 del nonio, la medida es 7,5 + 0,23 + 0,004 = 7,734 mm.",
+        "preguntas": [
+          {
+            "p": "¿Cuál es la diferencia entre un micrómetro centesimal y uno milesimal?",
+            "r": "El milesimal tiene además un nonio en el cilindro que divide cada centésima del tambor en diez partes, por lo que aprecia 0,001 mm en lugar de 0,01 mm."
+          },
+          {
+            "p": "¿Cómo se lee el nonio del micrómetro?",
+            "r": "Se busca la única raya del nonio que coincide exactamente con una raya del tambor. Su número son las milésimas que hay que sumar a la lectura de cilindro y tambor."
+          }
+        ]
+      },
+      "puntos": 20,
+      "nombre_corto": "Micrómetro 0,001",
+      "app": "https://app.tallerelite.org/sim/instrumentos/micrometro-milesimal"
+    },
+    {
+      "id": "reloj-comparador",
+      "seccion": "instrumentos",
+      "titulo": "Reloj comparador (cilindros del motor)",
+      "seo_titulo": "Reloj comparador online: medir cilindros",
+      "seo_descripcion": "Simulador de alesómetro con reloj comparador de 0,01 mm: mide los cilindros, calcula ovalización y conicidad y decide si rectificar o encamisar.",
+      "descripcion": "Pon el alesómetro a cero, mide los 4 cilindros a tres alturas y en dos ejes y decide: válido, rectificar a sobremedida o encamisar.",
+      "icono": "⏱️",
+      "archivo": "instrumentos/reloj-comparador.html",
+      "boton": "📲 Abrir en la app",
+      "reto": true,
+      "nivel": 3,
+      "puntos": 20,
+      "nombre_corto": "Reloj comparador",
+      "guia": {
+        "que_es": "El reloj comparador montado en un alesómetro es el instrumento que se usa en el taller para medir el diámetro interior de los cilindros del motor. No da la medida directamente: compara el cilindro con una cota de referencia, la nominal, con una apreciación de 0,01 mm. Con esas lecturas se calcula el desgaste, la ovalización y la conicidad, y se decide si el bloque es válido, si hay que rectificarlo a sobremedida o si hay que encamisarlo.",
+        "pasos": [
+          "Ajusta el micrómetro a la cota nominal del cilindro, mete el alesómetro en él y gira el bisel del reloj hasta dejar el 0 bajo la aguja.",
+          "Introduce el alesómetro en el cilindro y balancéalo de un lado a otro. Lee en el punto de retorno, donde la aguja se para y cambia de sentido: esa es la medida real.",
+          "Si la aguja queda a la izquierda del 0, el cilindro es más grande que la nominal; si queda a la derecha, es más pequeño.",
+          "Mide cada cilindro a tres alturas (arriba, en medio y abajo) y en dos ejes: A, paralelo al cigüeñal, y B, perpendicular.",
+          "Calcula la ovalización (diferencia entre A y B a la misma altura) y la conicidad (diferencia entre arriba y abajo en el mismo eje).",
+          "Compara el desgaste, la ovalización y la conicidad con las cotas del fabricante y decide: válido, rectificar a +0,25, +0,50 o +0,75, o encamisar."
+        ],
+        "ejemplo": "En un motor de 79,00 mm de cota nominal, el cilindro mide arriba 79,04 en el eje A y 79,11 en el eje B. La ovalización es 79,11 − 79,04 = 0,07 mm, mayor que el máximo de 0,05 mm, así que hay que rectificar. Con +0,25 el cilindro queda en 79,25 mm, que deja 0,14 mm para limpiar el desgaste: se rectifica a +0,25 y se montan pistones de esa sobremedida.",
+        "preguntas": [
+          {
+            "p": "¿Por qué se lee en el punto de retorno de la aguja?",
+            "r": "Porque al balancear el alesómetro dentro del cilindro, la medida más pequeña es la que corresponde a la posición perpendicular a las paredes, que es el diámetro real. Ese punto es donde la aguja se para y cambia de sentido."
+          },
+          {
+            "p": "¿Qué es la ovalización de un cilindro?",
+            "r": "Es la diferencia entre el diámetro medido en el eje paralelo al cigüeñal y el medido en el eje perpendicular, a la misma altura. Aparece porque el pistón empuja más contra un lado del cilindro."
+          },
+          {
+            "p": "¿Qué es la conicidad de un cilindro?",
+            "r": "Es la diferencia de diámetro entre la parte de arriba y la de abajo del cilindro en el mismo eje. Arriba suele haber más desgaste porque es donde hay más presión y temperatura."
+          },
+          {
+            "p": "¿Cuándo se rectifica y cuándo se encamisa un cilindro?",
+            "r": "Se rectifica a la menor sobremedida (+0,25, +0,50 o +0,75 mm) que deje margen suficiente para limpiar todo el desgaste. Si ni la mayor sobremedida basta, se encamisa: se mete una camisa nueva y se mecaniza a la cota del resto."
+          },
+          {
+            "p": "¿Si un solo cilindro necesita sobremedida, se rectifican todos?",
+            "r": "Sí. Lo habitual es rectificar todos los cilindros a la misma sobremedida para que el motor quede equilibrado, con un juego de pistones iguales."
+          }
+        ]
+      },
+      "app": "https://app.tallerelite.org/sim/instrumentos/reloj-comparador"
+    },
+    {
+      "id": "polimetro",
+      "seccion": "averias",
+      "titulo": "Polímetro (multímetro)",
+      "seo_titulo": "Polímetro online: simulador de multímetro",
+      "seo_descripcion": "Simulador de polímetro: elige escala y bornes, mide tensión, intensidad y resistencia en circuitos del automóvil y localiza averías eléctricas.",
+      "descripcion": "Gira el selector, conecta los cables, mide en circuitos serie, paralelo y con relé, y encuentra averías eléctricas como en el taller.",
+      "icono": "🔌",
+      "archivo": "instrumentos/polimetro.html",
+      "boton": "🔒 Abrir en la app (de pago)",
+      "reto": true,
+      "nivel": 2,
+      "puntos": 15,
+      "nombre_corto": "Polímetro",
+      "guia": {
+        "que_es": "El polímetro, también llamado multímetro o tester, es el instrumento básico para medir en electricidad del automóvil. Con un selector y tres bornes mide tensión continua y alterna, intensidad y resistencia. Saber elegir la magnitud, la escala y los bornes correctos, y conectarlo en paralelo o en serie según lo que se mide, es lo primero para diagnosticar cualquier avería eléctrica.",
+        "pasos": [
+          "Conecta siempre el cable negro en el borne COM.",
+          "Para medir tensión o resistencia, pon el cable rojo en VΩ. Para medir intensidad, pon el rojo en mA si son menos de 200 mA, o en 10A si son más.",
+          "Gira el selector a la magnitud que vas a medir: V⎓ para continua (batería, coche), V~ para alterna (enchufe de casa), Ω para resistencia o A para intensidad.",
+          "Elige la escala más pequeña que sea mayor que lo que vas a medir. Si no sabes cuánto puede dar, empieza por la más alta y ve bajando.",
+          "Mide la tensión en paralelo, con las puntas a los dos lados del componente. Mide la intensidad en serie, abriendo el circuito. Mide la resistencia sin tensión y con el componente aislado.",
+          "Lee la pantalla con su unidad. Si sale un signo menos, tienes las puntas al revés: la roja va al lado positivo."
+        ],
+        "ejemplo": "Para medir la tensión de la batería del coche (unos 12,6 V) pones el negro en COM y el rojo en VΩ, giras el selector a V⎓ y eliges la escala de 20 V, que es la más pequeña que supera los 12,6 V. Con las puntas en los bornes de la batería, la pantalla marca 12,60 V.",
+        "preguntas": [
+          {
+            "p": "¿Por qué la intensidad se mide en serie?",
+            "r": "Porque toda la corriente del circuito tiene que pasar por dentro del polímetro para poder medirla. Por eso hay que abrir el circuito y meter el polímetro en medio, como si fuera un cable más."
+          },
+          {
+            "p": "¿Qué pasa si mido intensidad con el polímetro en paralelo?",
+            "r": "En la posición de amperímetro el polímetro casi no tiene resistencia, así que en paralelo hace un cortocircuito: pasa muchísima corriente y se funde el fusible del polímetro (o algo peor)."
+          },
+          {
+            "p": "¿Qué significa que la pantalla marque «1»?",
+            "r": "Que la medida se sale de la escala elegida. Hay que subir a una escala mayor."
+          },
+          {
+            "p": "¿Por qué la resistencia se mide sin tensión?",
+            "r": "Porque el polímetro mide la resistencia mandando él su propia corriente. Si el circuito tiene tensión, la lectura es falsa y además se puede dañar el aparato. También hay que aislar el componente para no medir otros en paralelo."
+          },
+          {
+            "p": "¿Cuándo uso el borne de mA y cuándo el de 10A?",
+            "r": "El borne de mA es para corrientes pequeñas, hasta 200 mA. Para corrientes mayores, como las de las lámparas o los motores del coche, se usa el borne de 10A, que tiene su propio fusible."
+          }
+        ]
+      },
+      "app": "https://app.tallerelite.org/sim/averias/polimetro"
+    },
+    {
+      "id": "taller-motor",
+      "seccion": "mecanica",
+      "titulo": "Taller 3D del motor",
+      "seo_titulo": "Simulador 3D del motor de combustión",
+      "seo_descripcion": "Motor de combustión en 3D: explora sus piezas, móntalo en el orden correcto y diagnostica averías reales como la junta de culata o la distribución.",
+      "descripcion": "Gira el motor en 3D, despiézalo, míralo por dentro con rayos X, móntalo en el orden correcto y resuelve averías de taller.",
+      "icono": "🔧",
+      "archivo": "taller-motor/",
+      "fichero": "taller-motor/index.html",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "video": "https://www.youtube.com/watch?v=MhGTzdtuEnA",
+      "fecha_video": "2026-10-20",
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D del motor es un simulador de un motor de gasolina de cuatro tiempos y cuatro cilindros en línea con doble árbol de levas (DOHC). Se ve funcionar el ciclo de cuatro tiempos en cada cilindro (admisión, compresión, explosión y escape) y se pueden estudiar sus 12 piezas principales: bloque, culata, junta de culata, cárter, cigüeñal, pistones, segmentos, bielas, volante de inercia, árbol de levas, válvulas y correa de distribución. De cada pieza explica qué hace, cómo es y qué precauciones de seguridad hay que tomar en el taller.",
+        "pasos": [
+          "Explorar: arrastra para girar el motor, pellizca para acercarlo y toca una pieza para ver su función, sus datos técnicos y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver el bloque por dentro.",
+          "Montar: monta el motor en el orden correcto. Primero el cigüeñal en sus apoyos de bancada, después el conjunto biela-pistón, la junta de culata, la culata con sus válvulas, el árbol de levas, la correa de distribución y el volante de inercia. Si eliges una pieza antes de tiempo, el simulador explica por qué no toca todavía.",
+          "Averías: lee el síntoma, por ejemplo burbujas en el vaso de expansión o aceite con aspecto de barro, y señala la pieza responsable. Cada caso trae una pista y la explicación del diagnóstico.",
+          "Gana experiencia con cada pieza descubierta, cada montaje y cada avería resuelta, y sube de aprendiz a jefe de taller."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Qué indica que salgan burbujas en el vaso de expansión?",
+            "r": "Que la compresión de los cilindros pasa al circuito de refrigeración. La causa típica es la junta de culata dañada o una culata rajada; además, las bujías suelen salir con restos blancos porque se quema refrigerante."
+          },
+          {
+            "p": "¿Por qué el aceite sale con aspecto de barro o mayonesa?",
+            "r": "Porque se ha mezclado con el líquido refrigerante. Lo más habitual es que la junta de culata esté dañada o que la culata esté rajada."
+          },
+          {
+            "p": "¿Qué pasa si se rompe la correa de distribución?",
+            "r": "El cigüeñal deja de mover el árbol de levas y el motor se para. En muchos motores, además, los pistones golpean las válvulas abiertas y las doblan."
+          },
+          {
+            "p": "¿Cuál es la ovalización máxima de un cilindro?",
+            "r": "Como referencia, la ovalización y la conicidad no deben pasar de 0,10 a 0,20 mm sobre el diámetro original. Si se supera, hay que rectificar los cilindros a sobremedida o encamisar, y terminar con el honeado."
+          },
+          {
+            "p": "¿En qué orden se monta un motor?",
+            "r": "Cigüeñal, conjunto biela-pistón, cárter y junta de culata; la culata se monta con las válvulas ya colocadas, después el árbol de levas y la correa de distribución, que necesita el cigüeñal y el árbol de levas ya montados. El volante de inercia se atornilla al extremo del cigüeñal."
+          }
+        ]
+      },
+      "app": "https://app.tallerelite.org/sim/taller-motor"
+    },
+    {
+      "id": "taller-embrague",
+      "seccion": "mecanica",
+      "titulo": "Taller 3D del embrague",
+      "seo_titulo": "Simulador 3D del embrague: montaje y averías",
+      "seo_descripcion": "Embrague en 3D: pisa el pedal y mira cómo el diafragma libera el disco, monta y desmonta sus piezas en orden y diagnostica averías de taller.",
+      "descripcion": "Pisa el pedal y mira cómo funciona el embrague por dentro, despiézalo, móntalo y desmóntalo en orden y resuelve averías de taller.",
+      "icono": "⚙️",
+      "archivo": "taller-embrague/",
+      "fichero": "taller-embrague/index.html",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D del embrague es un simulador de un embrague monodisco en seco con maza de diafragma y mando hidráulico, como el de la mayoría de turismos con cambio manual. Con el pedal se ve cómo la bomba, el bombín, la horquilla y el cojinete de empuje mueven el diafragma, cómo se separa el plato de presión y cuándo patina el disco, comparando las revoluciones del motor y del eje primario. Se pueden estudiar sus 12 piezas: volante motor, disco, plato de presión, diafragma, cojinete de empuje, horquilla, eje primario, campana, pedal, bomba, tubería y bombín.",
+        "pasos": [
+          "Explorar: gira el embrague, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver dentro de la campana.",
+          "Pedal: mueve el pedal de embrague o mantén pulsado Pisar. Embragado, el primario gira con el motor; a medio recorrido el disco patina y se calienta; a fondo, el primario queda libre.",
+          "Montar: empieza con el embrague despiezado. Volante, disco centrado, maza apretada en cruz, horquilla y cojinete en la caja, la caja, el bombín, el pedal, la bomba y la tubería. Si eliges una pieza antes de tiempo, el simulador explica por qué.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma, por ejemplo un embrague que patina o un silbido al pisar el pedal, y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué patina el embrague?",
+            "r": "Porque el disco no agarra: forros gastados o manchados de aceite, o un diafragma que ha perdido fuerza. Se nota en que suben las vueltas del motor y el coche no acelera, y suele oler a quemado."
+          },
+          {
+            "p": "¿Qué ruido hace el cojinete de empuje cuando está mal?",
+            "r": "Un silbido o un raspado que aparece al pisar el pedal y desaparece al soltarlo, porque el cojinete solo trabaja cuando empuja el diafragma."
+          },
+          {
+            "p": "¿Por qué rascan las marchas con el pedal a fondo?",
+            "r": "Porque el embrague no desembraga del todo: aire o fugas en el circuito hidráulico de bomba, tubería y bombín, o un disco alabeado o agarrotado en las estrías del primario."
+          },
+          {
+            "p": "¿En qué orden se monta un embrague?",
+            "r": "Volante motor, disco centrado con el útil, maza apretada en cruz y poco a poco; en la caja, horquilla y cojinete de empuje; después se acopla la caja, se monta el bombín y se une con la tubería a la bomba del pedal. Al final se purga el circuito."
+          }
+        ]
+      },
+      "modelo": "Monodisco",
+      "app": "https://app.tallerelite.org/sim/taller-embrague"
+    },
+    {
+      "id": "taller-doble-embrague",
+      "titulo": "Taller 3D del doble embrague",
+      "icono": "⚙️",
+      "modelo": "Doble embrague",
+      "seo_titulo": "Simulador 3D del doble embrague (DCT)",
+      "seo_descripcion": "Doble embrague en aceite en 3D: K1 para las marchas impares, K2 para las pares, ejes concéntricos y mecatrónica. Mira la preselección y el cruce.",
+      "descripcion": "Pon D y acelera: mira cómo la mecatrónica preselecciona la siguiente marcha y cruza K1 y K2 sin cortar la tracción; móntalo, desmóntalo y resuelve averías.",
+      "archivo": "taller-doble-embrague/",
+      "fichero": "taller-doble-embrague/index.html",
+      "seccion": "mecanica",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "nivel": 3,
+      "guia": {
+        "que_es": "El Taller 3D del doble embrague es un simulador del embrague de una caja pilotada de doble embrague (DCT o DSG) de 8 marchas: volante bimasa, carcasa de arrastre, dos embragues de discos en baño de aceite uno dentro del otro (K1 para las marchas impares y K2 para las pares), sus pistones de mando, los ejes de entrada macizo y hueco, los sensores de régimen, la bomba de aceite y la mecatrónica.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: pon D y acelera. Verás que el eje libre ya lleva metida la marcha siguiente y que cada cambio es pasar la presión de un embrague al otro. Con Cámara lenta ves el cruce; con + y − cambias tú.",
+          "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué un doble embrague cambia sin cortar la tracción?",
+            "r": "Porque la marcha siguiente ya está metida en el otro eje. El cambio consiste en abrir un embrague mientras se cierra el otro, así que el motor nunca queda suelto."
+          },
+          {
+            "p": "¿Qué embrague arranca el coche?",
+            "r": "K1, porque la primera es impar. Por eso suele ser el que más trabaja y se calienta."
+          },
+          {
+            "p": "¿Qué hay que hacer después de cambiar los embragues o la mecatrónica?",
+            "r": "El aprendizaje de los puntos de agarre con el equipo de diagnosis. Sin él, la caja da tirones al arrancar."
+          }
+        ]
+      },
+      "app": "https://app.tallerelite.org/sim/taller-doble-embrague"
+    },
+    {
+      "id": "taller-caja-cambios",
+      "titulo": "Taller 3D de la caja de cambios",
+      "seo_titulo": "Simulador 3D de caja de cambios manual",
+      "seo_descripcion": "Caja de cambios manual de tres ejes en 3D: 6 marchas y R sincronizadas. Cambia de marcha, mira los sincronizadores, monta, desmonta y busca averías.",
+      "descripcion": "Caja de ejes paralelos de tres ejes: cambia de marcha y mira cómo el primario, el intermediario y el secundario transmiten el par, móntala, desmóntala y resuelve averías.",
+      "archivo": "taller-caja-cambios/",
+      "fichero": "taller-caja-cambios/index.html",
+      "seccion": "mecanica",
+      "icono": "⚙️",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D de la caja de cambios es un simulador de una caja manual de ejes paralelos de tres ejes, con 6 marchas y marcha atrás, todas sincronizadas. El primario transmite el giro por la toma constante al intermediario, y este a los piñones del secundario, que sale en línea con el primario. La 4ª es directa y la 5ª y la 6ª son superdirectas. Esta caja no lleva el diferencial dentro. Se pueden estudiar sus piezas: carcasa, primario, intermediario, secundario, piñones, sincronizadores, piñón de marcha atrás, horquillas, rodamientos y palanca.",
+        "pasos": [
+          "Explorar: gira la caja, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver dentro de la carcasa.",
+          "Cambiar de marcha: usa la palanca de abajo. Verás cómo el sincronizador iguala velocidades antes de engranar y cómo se iluminan los piñones que transmiten el par, con la relación y las revoluciones de cada eje.",
+          "Montar: empieza con la caja despiezada y monta los ejes, los piñones, los sincronizadores, la marcha atrás y el mando en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma, por ejemplo una marcha que rasca o que se sale sola, y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Qué diferencia hay entre una caja de tres ejes y una de dos ejes?",
+            "r": "En la de tres ejes el primario mueve un intermediario por la toma constante y este mueve el secundario, que sale en línea con el primario y permite una marcha directa. En la de dos ejes el giro pasa directamente del primario al secundario, que sale por el piñón de ataque hacia el diferencial."
+          },
+          {
+            "p": "¿Para qué sirve el sincronizador?",
+            "r": "Iguala la velocidad del piñón loco con la del eje antes de que el desplazable lo acople. Así la marcha entra sin rascar."
+          },
+          {
+            "p": "¿Por qué la 4ª es directa?",
+            "r": "Porque su sincronizador une el primario con el secundario sin pasar por el intermediario: la relación es 1:1 y los piñones giran sin carga."
+          },
+          {
+            "p": "¿Por qué hace ruido la caja en todas las marchas menos en 4ª?",
+            "r": "Porque en 4ª el par no pasa por el intermediario ni por la toma constante. Si el ruido desaparece en directa, suelen ser esos piñones o sus rodamientos."
+          }
+        ]
+      },
+      "modelo": "Ejes paralelos",
+      "app": "https://app.tallerelite.org/sim/taller-caja-cambios"
+    },
+    {
+      "id": "taller-caja-simplificada",
+      "titulo": "Taller 3D de la caja simplificada",
+      "seo_titulo": "Caja de cambios con diferencial en 3D",
+      "seo_descripcion": "Caja de cambios de dos ejes con diferencial en 3D: 6 marchas y R, piñón de ataque y corona. Cambia de marcha, monta, desmonta y diagnostica averías.",
+      "descripcion": "Caja simplificada de dos ejes con el diferencial dentro: cambia de marcha, sigue el par hasta la corona, móntala, desmóntala y resuelve averías.",
+      "archivo": "taller-caja-simplificada/",
+      "fichero": "taller-caja-simplificada/index.html",
+      "seccion": "mecanica",
+      "icono": "⚙️",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D de la caja simplificada es un simulador de una caja manual de dos ejes, como la de los turismos de tracción delantera con motor transversal, con 6 marchas y marcha atrás, todas sincronizadas. El giro entra por el primario y sale por el secundario, cuyo piñón de ataque mueve la corona del diferencial, que va dentro de la misma carcasa. Se pueden estudiar sus piezas: carcasa, tapa, primario, secundario, piñones locos, sincronizadores, diferencial, rodamientos, horquillas, barras selectoras, marcha atrás, retenes, contactor y palanca.",
+        "pasos": [
+          "Explorar: gira la caja, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver dentro de la carcasa.",
+          "Cambiar de marcha: usa la palanca de abajo. Verás cómo el sincronizador iguala velocidades y cómo se iluminan los piñones que transmiten el par hasta la corona del diferencial.",
+          "Montar: empieza con la caja despiezada. Ejes, piñones, sincronizadores, diferencial, rodamientos, horquillas, barras y marcha atrás, y al final la tapa, los retenes y el mando. Si eliges una pieza antes de tiempo, el simulador explica por qué.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma, por ejemplo un zumbido que sube con la velocidad o una marcha que rasca, y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué esta caja lleva el diferencial dentro?",
+            "r": "Porque en tracción delantera con motor transversal no hay árbol de transmisión: el secundario sale directamente por el piñón de ataque a la corona, y el diferencial comparte carcasa y aceite con el cambio."
+          },
+          {
+            "p": "¿Cómo distingo un ruido del diferencial de uno de la caja?",
+            "r": "El del diferencial depende de la velocidad del coche y se oye igual en todas las marchas. El de un par de piñones solo aparece en la marcha que usa esos piñones."
+          },
+          {
+            "p": "¿Por qué hacen chasquidos las curvas cerradas?",
+            "r": "Porque en curva los satélites y planetarios giran entre sí. Si están gastados o les faltan arandelas de empuje, chasquean; en recta no se mueven entre ellos y no se oye."
+          },
+          {
+            "p": "¿Por qué rasca la marcha atrás con el coche parado?",
+            "r": "En esta caja la R también va sincronizada. Si rasca con el embrague bien, lo normal es un anillo sincronizador de R gastado."
+          }
+        ]
+      },
+      "modelo": "Simplificada",
+      "app": "https://app.tallerelite.org/sim/taller-caja-simplificada"
+    },
+    {
+      "id": "taller-caja-pilotada",
+      "titulo": "Taller 3D de la caja pilotada de 8 marchas",
+      "icono": "⚙️",
+      "modelo": "Pilotada 8V",
+      "seo_titulo": "Simulador 3D de caja pilotada DCT 8 marchas",
+      "seo_descripcion": "Caja pilotada de doble embrague y 8 marchas en 3D: primarios concéntricos, sincronizadores, horquillas y mecatrónica. Mira la marcha preseleccionada.",
+      "descripcion": "Pon D y acelera: verás dos marchas metidas a la vez, la que empuja y la preseleccionada, y los desplazables moverse antes de cada cambio; móntala, desmóntala y resuelve averías.",
+      "archivo": "taller-caja-pilotada/",
+      "fichero": "taller-caja-pilotada/index.html",
+      "seccion": "mecanica",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "nivel": 3,
+      "guia": {
+        "que_es": "El Taller 3D de la caja pilotada es un simulador de una caja de cambios de doble embrague (DCT o DSG) de 8 marchas y marcha atrás: primario macizo para las marchas impares, primario hueco para las pares y la R, secundario con sus ruedas locas y el piñón de salida, sincronizadores, horquillas con actuadores hidráulicos, mecatrónica, eje de reenvío de la marcha atrás y diferencial.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: pon D y acelera. Verás que siempre hay dos marchas metidas, una en cada primario, y que el cambio consiste en pasar la presión de K1 a K2 o al revés. Con Cámara lenta ves moverse los desplazables; con + y − cambias tú y con R metes la marcha atrás.",
+          "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué puede haber dos marchas metidas a la vez?",
+            "r": "Porque están en primarios distintos: la que empuja va con su embrague cerrado y la preseleccionada espera con el otro embrague abierto."
+          },
+          {
+            "p": "¿Por qué los sincronizadores van por parejas de marchas impares o pares?",
+            "r": "Para que una marcha impar y una par puedan estar metidas a la vez: cada sincronizador solo une marchas del mismo primario."
+          },
+          {
+            "p": "¿Cómo se distingue un zumbido de la caja de uno del diferencial?",
+            "r": "El de una rueda de la caja solo suena en su marcha; el del diferencial suena igual en todas y sube con la velocidad del coche."
+          }
+        ]
+      },
+      "app": "https://app.tallerelite.org/sim/taller-caja-pilotada"
+    },
+    {
+      "id": "taller-caja-automatica",
+      "titulo": "Taller 3D de la caja automática",
+      "icono": "⚙️",
+      "modelo": "Automática",
+      "seo_titulo": "Simulador 3D de caja de cambios automática",
+      "seo_descripcion": "Caja automática en 3D: convertidor de par, trenes epicicloidales, embragues y frenos multidisco y cuerpo de válvulas. Conduce con P, R, N y D.",
+      "descripcion": "Conduce con P, R, N y D: mira deslizar y multiplicar el par al convertidor, qué embragues y frenos se aplican en cada marcha y cómo se anula a velocidad.",
+      "archivo": "taller-caja-automatica/",
+      "fichero": "taller-caja-automatica/index.html",
+      "seccion": "mecanica",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "nivel": 3,
+      "guia": {
+        "que_es": "El Taller 3D de la caja automática es un simulador de una caja de 4 marchas y marcha atrás con convertidor de par: impulsor, turbina, estator con rueda libre y embrague de anulación, bomba de aceite, tres trenes epicicloidales en serie con sus embragues y frenos multidisco, cuerpo de válvulas, eje de salida y trinquete de aparcamiento.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: pisa el freno, pon D y suelta el freno. Acelera y mira el deslizamiento del convertidor, cuánto multiplica el par y qué elementos se aplican en cada marcha. A velocidad de crucero el convertidor se anula.",
+          "Montar: empieza con la caja despiezada y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué no se cala el motor parado en D?",
+            "r": "Porque el convertidor une motor y caja con aceite: con el coche parado la turbina está quieta y el impulsor gira con el motor, deslizando."
+          },
+          {
+            "p": "¿Cómo salen las marchas sin desplazar ruedas?",
+            "r": "Frenando o uniendo piezas de los trenes epicicloidales con frenos y embragues multidisco. Cada combinación da una relación distinta."
+          },
+          {
+            "p": "¿Para qué sirve el embrague de anulación?",
+            "r": "Para unir la turbina con el motor a velocidad de crucero y acabar con el deslizamiento del convertidor: se gasta menos combustible y el aceite se calienta menos."
+          }
+        ]
+      },
+      "app": "https://app.tallerelite.org/sim/taller-caja-automatica"
+    },
+    {
+      "id": "taller-transmision-delantera",
+      "titulo": "Taller 3D de la transmisión de tracción delantera",
+      "icono": "🛞",
+      "seo_titulo": "Transmisión de tracción delantera en 3D",
+      "seo_descripcion": "Tracción delantera en 3D: diferencial, palieres con junta trípode y homocinética, fuelles y bujes. Acelera, gira, monta, desmonta y busca averías.",
+      "descripcion": "Acelera y gira el volante para ver el diferencial y las homocinéticas trabajar; móntala, desmóntala y resuelve averías.",
+      "archivo": "taller-transmision-delantera/",
+      "fichero": "taller-transmision-delantera/index.html",
+      "seccion": "mecanica",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D de la tracción delantera es un simulador de la transmisión de un turismo con motor transversal: el diferencial va dentro de la caja y dos palieres llevan el giro a las ruedas delanteras, que además giran con la dirección. Cada palier tiene una junta trípode en el lado de la caja y una junta homocinética en el lado de la rueda, protegidas por fuelles, y en el lado derecho un semieje intermedio iguala la longitud de los dos.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: mueve el acelerador y el volante. En curva verás girar los satélites y cada rueda a su velocidad. Con la rueda en hielo, el diferencial abierto manda el giro a la rueda que patina y el coche no avanza.",
+          "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué hace clac-clac la rueda al girar acelerando?",
+            "r": "Porque la junta homocinética exterior está gastada, casi siempre después de romperse su fuelle y entrar suciedad."
+          },
+          {
+            "p": "¿Para qué sirve el semieje intermedio?",
+            "r": "Para que los dos palieres tengan la misma longitud y el mismo ángulo. Así el volante no tira hacia un lado al acelerar fuerte."
+          },
+          {
+            "p": "¿Por qué una rueda patina y la otra no empuja?",
+            "r": "Porque el diferencial abierto reparte el par a partes iguales: si una rueda no agarra, la otra tampoco recibe par."
+          }
+        ]
+      },
+      "modelo": "Delantera",
+      "app": "https://app.tallerelite.org/sim/taller-transmision-delantera"
+    },
+    {
+      "id": "taller-transmision-trasera",
+      "titulo": "Taller 3D de la transmisión de propulsión trasera",
+      "icono": "🛞",
+      "seo_titulo": "Propulsión trasera en 3D: árbol y diferencial",
+      "seo_descripcion": "Propulsión trasera en 3D: árbol de transmisión con crucetas y soporte central, puente con piñón de ataque, corona, diferencial y semiejes.",
+      "descripcion": "Sigue el giro desde la caja por el árbol y las crucetas hasta el puente trasero; móntala, desmóntala y resuelve averías.",
+      "archivo": "taller-transmision-trasera/",
+      "fichero": "taller-transmision-trasera/index.html",
+      "seccion": "mecanica",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D de la propulsión trasera es un simulador de la transmisión de un coche con motor y caja longitudinales: el árbol de transmisión, en dos tramos con junta deslizante, tres crucetas y soporte central, lleva el giro al puente trasero. Allí el piñón de ataque y la corona giran el movimiento 90° y lo reducen, y el diferencial lo reparte a los semiejes.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: mueve el acelerador y el volante. Verás que el árbol gira casi cuatro veces más deprisa que las ruedas y, en curva, los satélites girando. Prueba la rueda en hielo.",
+          "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Qué es un golpe seco bajo el coche al soltar el embrague?",
+            "r": "Suele ser holgura en las crucetas del árbol: al cambiar el sentido del par, la holgura se cierra de golpe."
+          },
+          {
+            "p": "¿Por qué aúlla el puente trasero?",
+            "r": "Por desgaste o mal reglaje del piñón de ataque y la corona. Se cambian juntos y se reglan con la huella de contacto."
+          },
+          {
+            "p": "¿Para qué sirve el soporte central?",
+            "r": "Sujeta el árbol por el medio para que no vibre. Si su goma se rompe, el árbol vibra al acelerar."
+          }
+        ]
+      },
+      "modelo": "Trasera",
+      "app": "https://app.tallerelite.org/sim/taller-transmision-trasera"
+    },
+    {
+      "id": "taller-transmision-4x4",
+      "titulo": "Taller 3D de la transmisión 4x4",
+      "icono": "🛞",
+      "seo_titulo": "Simulador 3D de transmisión 4x4",
+      "seo_descripcion": "Transmisión 4x4 conectable en 3D: caja de transferencia con reductora, modos 2H, 4H y 4L, grupo delantero, bujes de rueda libre y puente trasero.",
+      "descripcion": "Cambia entre 2H, 4H y 4L y mira qué gira en cada modo y por qué no se usa el 4H en asfalto; móntala, desmóntala y resuelve averías.",
+      "archivo": "taller-transmision-4x4/",
+      "fichero": "taller-transmision-4x4/index.html",
+      "seccion": "mecanica",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D de la transmisión 4x4 es un simulador de un todoterreno de tracción total conectable. En 2H solo empuja el eje trasero; en 4H la caja de transferencia une el árbol delantero al trasero por un manguito y una cadena, y los bujes de rueda libre acoplan las ruedas delanteras; en 4L entra además la reductora, que multiplica el par por 2,6. No hay diferencial central.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: elige 2H, 4H o 4L, acelera y gira; el suelo pasa por debajo. En 4H sobre asfalto, al girar, la transmisión se tensa porque no hay diferencial central. Con la rueda en hielo, en 2H la rueda patina y el coche no avanza; con el control de tracción, o en 4H, sale.",
+          "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué no se debe circular en 4H por asfalto seco?",
+            "r": "Porque sin diferencial central los dos árboles giran igual, y en curva el eje delantero necesita girar más deprisa. La diferencia tensa la transmisión y arrastra los neumáticos."
+          },
+          {
+            "p": "¿Cuándo se mete la 4L?",
+            "r": "Con el coche parado y la caja en punto muerto, porque la reductora no lleva sincronizador."
+          },
+          {
+            "p": "¿Para qué sirven los bujes de rueda libre?",
+            "r": "En 2H desacoplan las ruedas delanteras de los palieres, de modo que el eje delantero no gira. Así hay menos desgaste y menos consumo."
+          }
+        ]
+      },
+      "modelo": "4x4",
+      "app": "https://app.tallerelite.org/sim/taller-transmision-4x4"
+    },
+    {
+      "id": "taller-frenos",
+      "titulo": "Taller 3D de frenos y ruedas",
+      "icono": "🛑",
+      "seo_titulo": "Simulador 3D de frenos: discos, tambor y ABS",
+      "seo_descripcion": "Frenos en 3D: discos y pinzas, tambores con zapatas, freno de mano, servofreno, bomba y ABS. Frena en hielo con y sin ABS y diagnostica averías.",
+      "descripcion": "Frena con las cuatro ruedas: discos delante y tambores detrás. Con hielo y sin ABS el coche se cruza; con ABS sigue recto. Monta la rueda en cruz y resuelve averías.",
+      "archivo": "taller-frenos/",
+      "fichero": "taller-frenos/index.html",
+      "seccion": "mecanica",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D de frenos y ruedas es un simulador de los frenos de las cuatro ruedas con todo su circuito: discos ventilados con pinza flotante delante y tambores detrás (plato portazapatas, bombín, zapatas, regulador automático y muelles de retorno), freno de mano con sus cables, pedal, servofreno, bomba de freno con depósito, grupo hidráulico del ABS, tuberías, latiguillos, sensor del ABS con su anillo fónico, ruedas y tornillos.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Frenar: pisa el pedal o mantén pulsado Frenar. Delante el pistón aprieta las pastillas contra el disco y detrás el bombín abre las zapatas contra el tambor. Activa Hielo y frena a fondo: sin ABS las ruedas se bloquean y el coche se cruza; con ABS siguen girando y el coche va recto. Echa el freno de mano para ver cómo el cable abre las zapatas traseras. Usa Rueda delantera y Rueda trasera para verlas de cerca.",
+          "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué vibra el volante al frenar?",
+            "r": "Normalmente porque el disco está alabeado o tiene espesor desigual. Se mide con reloj comparador y micrómetro."
+          },
+          {
+            "p": "¿Qué significa un pedal esponjoso?",
+            "r": "Que hay aire en el circuito o un latiguillo que se hincha. Hay que purgar el circuito."
+          },
+          {
+            "p": "¿Por qué se aprietan los tornillos de rueda en cruz?",
+            "r": "Para que la llanta asiente plana contra el buje. Apretados seguidos, la llanta puede quedar torcida y vibrar."
+          },
+          {
+            "p": "¿Qué hace el regulador automático del tambor?",
+            "r": "Mantiene la holgura entre zapatas y tambor: cuando el forro se gasta, su rueda dentada avanza y alarga la barra entre las zapatas."
+          },
+          {
+            "p": "¿Por qué el ABS evita que el coche se cruce?",
+            "r": "Porque no deja que las ruedas se bloqueen. Una rueda que gira conserva agarre lateral y el coche obedece; una rueda bloqueada patina y el coche deja de seguir su trayectoria."
+          }
+        ]
+      },
+      "app": "https://app.tallerelite.org/sim/taller-frenos"
+    },
+    {
+      "id": "taller-suspension",
+      "titulo": "Taller 3D de suspensión y dirección",
+      "icono": "🛞",
+      "seo_titulo": "Simulador 3D de suspensión McPherson",
+      "seo_descripcion": "Suspensión McPherson y dirección de cremallera en 3D: trapecio, rótulas, amortiguador, muelle, mangueta, estabilizadora, bieletas y volante.",
+      "descripcion": "Gira el volante para ver los ángulos de cada rueda y pasa baches con amortiguadores buenos y gastados; móntala, desmóntala y resuelve averías.",
+      "archivo": "taller-suspension/",
+      "fichero": "taller-suspension/index.html",
+      "seccion": "mecanica",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D de suspensión y dirección es un simulador del eje delantero de un turismo con suspensión McPherson y dirección de cremallera: trapecios con silentblocks, rótulas, amortiguadores con muelle y copela, manguetas, barra estabilizadora con bieletas, cremallera con bieletas y rótulas de dirección, columna y volante.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Probar: gira el volante y mira cómo la rueda de dentro gira más que la de fuera. Pulsa Bache para ver el muelle comprimirse y el amortiguador frenar el rebote; con el amortiguador gastado, la rueda rebota. Con un bache de un lado, la estabilizadora se retuerce.",
+          "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Cómo sé si los amortiguadores están gastados?",
+            "r": "El coche rebota varias veces después de un bache, se hunde al frenar y frena peor. Se cambian por parejas."
+          },
+          {
+            "p": "¿Qué es el golpeteo seco en firme irregular?",
+            "r": "Suele venir de las bieletas de la barra estabilizadora con holgura en sus rótulas."
+          },
+          {
+            "p": "¿Por qué se gasta el neumático por un borde?",
+            "r": "Por la convergencia mal ajustada o por una rótula de dirección con holgura. Hay que revisar y alinear."
+          }
+        ]
+      },
+      "modelo": "McPherson",
+      "app": "https://app.tallerelite.org/sim/taller-suspension"
+    },
+    {
+      "id": "taller-direccion-electrica",
+      "titulo": "Taller 3D de la dirección eléctrica",
+      "icono": "🛞",
+      "seo_titulo": "Dirección asistida eléctrica en 3D",
+      "seo_descripcion": "Dirección asistida eléctrica en 3D: sensor de par, motor con sinfín, centralita y cremallera. Mira cómo cambia la asistencia con la velocidad.",
+      "descripcion": "Gira el volante parado y a 100 km/h y mira el esfuerzo y la corriente del motor; quita la asistencia, móntala, desmóntala y resuelve averías.",
+      "archivo": "taller-direccion-electrica/",
+      "fichero": "taller-direccion-electrica/index.html",
+      "seccion": "mecanica",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D de la dirección eléctrica es un simulador de la dirección asistida eléctrica de columna (EPS): sensor de par y ángulo con barra de torsión, motor eléctrico con reductor de tornillo sinfín y corona, centralita, columna con cardán, volante, cremallera, bieletas con rótulas, manguetas y ruedas.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: mueve el volante con el coche parado y luego sube la velocidad. Mira el esfuerzo en el volante, la asistencia y la corriente del motor. Quita el contacto o activa la avería para notar la diferencia.",
+          "Montar: empieza con la dirección despiezada y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué la asistencia baja con la velocidad?",
+            "r": "Para que el volante vaya firme en carretera y el coche no reaccione de más. Aparcando hace falta mucha ayuda; a 120 km/h, poca."
+          },
+          {
+            "p": "¿Qué mide el sensor de par?",
+            "r": "Lo que se retuerce una barra de torsión de la columna cuando el conductor hace fuerza. Con eso la centralita sabe cuánto ayudar y hacia qué lado."
+          },
+          {
+            "p": "¿Qué hay que hacer después de cambiar la cremallera o alinear?",
+            "r": "Calibrar el sensor de ángulo con la diagnosis. Si no, el volante no vuelve bien al centro y el ESP marca error."
+          }
+        ]
+      },
+      "modelo": "Dir. eléctrica",
+      "app": "https://app.tallerelite.org/sim/taller-direccion-electrica"
+    },
+    {
+      "id": "taller-direccion-hidraulica",
+      "titulo": "Taller 3D de la dirección hidráulica",
+      "icono": "🛞",
+      "seo_titulo": "Dirección asistida hidráulica en 3D",
+      "seo_descripcion": "Dirección asistida hidráulica en 3D: bomba de paletas, válvula rotativa, cremallera con cilindro y pistón. Mira qué cámara recibe la presión.",
+      "descripcion": "Gira el volante y mira la presión llegar a cada cámara del cilindro; para el motor, móntala, desmóntala y resuelve averías.",
+      "archivo": "taller-direccion-hidraulica/",
+      "fichero": "taller-direccion-hidraulica/index.html",
+      "seccion": "mecanica",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D de la dirección hidráulica es un simulador de la dirección asistida hidráulica: bomba de paletas movida por el motor, depósito con filtro, latiguillo de alta presión y tubo de retorno, válvula rotativa en el piñón, cremallera con cilindro de doble cámara y pistón, columna, volante, bieletas, manguetas y ruedas.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: mueve el volante y mira la presión y qué cámara del cilindro se llena. Para el motor o activa la bomba gastada y gira aparcando para notar la diferencia.",
+          "Montar: empieza con la dirección despiezada y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué con el motor parado el volante pesa tanto?",
+            "r": "Porque la bomba la mueve el motor: sin motor no hay presión y la cremallera no recibe ayuda."
+          },
+          {
+            "p": "¿Qué hace la válvula rotativa?",
+            "r": "Con el volante quieto devuelve el líquido al depósito; al girar, manda la presión a la cámara del cilindro que empuja la cremallera hacia donde giras."
+          },
+          {
+            "p": "¿Cómo se purga la dirección hidráulica?",
+            "r": "Con el depósito lleno y el motor en marcha, girando de tope a tope varias veces sin quedarse en el tope, y rellenando hasta que no salgan burbujas."
+          }
+        ]
+      },
+      "modelo": "Dir. hidráulica",
+      "app": "https://app.tallerelite.org/sim/taller-direccion-hidraulica"
+    },
+    {
+      "id": "taller-vehiculo",
+      "titulo": "Taller 3D del coche completo",
+      "icono": "🚗",
+      "seo_titulo": "Simulador 3D del coche completo",
+      "seo_descripcion": "Coche completo en 3D: conduce con embrague y marchas, mira cómo llega el giro del motor a las ruedas, monta el coche en orden y diagnostica averías.",
+      "descripcion": "Último nivel del juego: elige embrague, caja, tracción, dirección y frenos, monta tu coche con las piezas de los otros talleres y condúcelo.",
+      "archivo": "taller-vehiculo/",
+      "fichero": "taller-vehiculo/index.html",
+      "seccion": "mecanica",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D del coche completo es el último nivel del recorrido de los Talleres 3D: se desbloquea al superar el motor, los embragues, las cajas, las transmisiones, los frenos y la suspensión y dirección. Eliges la configuración (tracción delantera, trasera o 4x4; embrague monodisco, doble embrague o convertidor; caja manual, pilotada o automática; dirección eléctrica o hidráulica; frenos traseros de tambor o de disco), el simulador comprueba que sea compatible y monta el coche con los mismos modelos de embrague y caja de sus talleres, junto con el motor, la suspensión, los frenos, el escape, el depósito, la batería y la carrocería.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Configurar: pulsa Configurar y elige cada sistema. Si el embrague no casa con la caja (por ejemplo, un monodisco con una caja pilotada), el simulador explica por qué y no deja montarlo.",
+          "Conducir: con caja manual, pisa el embrague, mete primera, suéltalo y acelera; con la pilotada o la automática, pon la D y acelera. El suelo pasa por debajo y el giro se ilumina del motor a las ruedas. En el 4x4 eliges 2H, 4H o 4L.",
+          "Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué hay que pisar el embrague para cambiar de marcha?",
+            "r": "Para separar el motor de la caja: así los sincronizadores pueden igualar las velocidades y la marcha entra sin rascar."
+          },
+          {
+            "p": "¿Por qué se cala el motor?",
+            "r": "Porque al unirlo a las ruedas gira tan despacio que baja de su régimen mínimo. Pasa al arrancar en una marcha larga o al frenar hasta parar sin pisar el embrague."
+          },
+          {
+            "p": "¿Qué es lo primero que se desconecta antes de trabajar en el coche?",
+            "r": "La batería, empezando por el borne negativo. Y es lo último que se conecta al terminar."
+          }
+        ]
+      },
+      "app": "https://app.tallerelite.org/sim/taller-vehiculo"
+    }
+  ],
+  "aula": "https://aula.tallerelite.org/",
+  "video_avatar": "",
+  "cursos": [
+    {
+      "id": "fundamentos",
+      "titulo": "Fundamentos de mecánica y electricidad del automóvil",
+      "icono": "🔧",
+      "descripcion": "La base para empezar desde cero: cómo funciona el motor, sus circuitos, la suspensión, la dirección, la transmisión y los frenos, y los circuitos eléctricos del coche. Está basado en las clases que doy como profesor, pero es formación no reglada: no es un ciclo oficial ni lo imparte ningún centro educativo.",
+      "horas": 33,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "Mecánica",
+          "temas": [
+            {
+              "t": "El motor de combustión interna"
+            },
+            {
+              "t": "Elementos del motor"
+            },
+            {
+              "t": "Circuitos auxiliares del motor"
+            },
+            {
+              "t": "Suspensión, dirección y ruedas"
+            },
+            {
+              "t": "Sistemas de transmisión y frenado"
+            }
+          ]
+        },
+        {
+          "nombre": "Electricidad",
+          "temas": [
+            {
+              "t": "Circuitos eléctricos básicos"
+            },
+            {
+              "t": "Circuitos de carga y arranque"
+            },
+            {
+              "t": "Circuitos eléctricos auxiliares: alumbrado, señalización y maniobra"
+            },
+            {
+              "t": "Sistema de encendido",
+              "pendiente": true
+            },
+            {
+              "t": "Cuadro de instrumentos, bocina y alumbrado interior",
+              "pendiente": true
+            },
+            {
+              "t": "Limpiaparabrisas y lavaparabrisas",
+              "pendiente": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alta-tension",
+      "titulo": "Vehículos híbridos y eléctricos: alta tensión",
+      "icono": "⚡",
+      "descripcion": "Cómo funcionan los vehículos electrificados y cómo se trabaja con seguridad en su sistema de alta tensión: batería, motores eléctricos, electrónica de potencia, carga y climatización.",
+      "url": "https://aula.tallerelite.org/course/view.php?id=2",
+      "horas": 40,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Por qué se electrifica el automóvil"
+            },
+            {
+              "t": "Tipos de vehículo electrificado y arquitecturas híbridas"
+            },
+            {
+              "t": "Seguridad en alta tensión"
+            },
+            {
+              "t": "El camino de la energía"
+            },
+            {
+              "t": "Batería de alta tensión y BMS"
+            },
+            {
+              "t": "Máquinas eléctricas de tracción"
+            },
+            {
+              "t": "Electrónica de potencia"
+            },
+            {
+              "t": "Configuración de componentes"
+            },
+            {
+              "t": "Funcionamiento y operativa por tipo de vehículo"
+            },
+            {
+              "t": "Sistemas de carga"
+            },
+            {
+              "t": "Gestión térmica y climatización"
+            },
+            {
+              "t": "Sistema de frenado"
+            },
+            {
+              "t": "Conducción eficiente"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "adas",
+      "titulo": "Sistemas ADAS de ayuda a la conducción",
+      "icono": "📡",
+      "descripcion": "Qué son los sistemas de ayuda a la conducción, cómo ven el entorno con cámaras, radar y otros sensores, qué exige la normativa y cómo se diagnostican y calibran en el taller.",
+      "url": "https://aula.tallerelite.org/course/view.php?id=3",
+      "horas": 30,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Qué son los ADAS y por qué importan"
+            },
+            {
+              "t": "Mapa de funciones ADAS"
+            },
+            {
+              "t": "Sensores I: cámaras y ultrasonidos"
+            },
+            {
+              "t": "Sensores II: radar y LiDAR"
+            },
+            {
+              "t": "Cómo decide y actúa el coche"
+            },
+            {
+              "t": "Normativa: qué es obligatorio"
+            },
+            {
+              "t": "Euro NCAP: cómo se evalúan los ADAS"
+            },
+            {
+              "t": "Diagnosis de ADAS en el taller"
+            },
+            {
+              "t": "Calibración de sensores"
+            },
+            {
+              "t": "Reparaciones que afectan a los ADAS"
+            },
+            {
+              "t": "Epílogo: lo que viene"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "familias": [
+    {
+      "id": "embragues",
+      "titulo": "Embragues",
+      "icono": "⚙️",
+      "descripcion": "Monodisco con caja manual y doble embrague para caja pilotada: mira cuándo se une y se separa el motor de la caja, desmóntalos y resuelve averías.",
+      "modelos": [
+        "taller-embrague",
+        "taller-doble-embrague"
+      ]
+    },
+    {
+      "id": "cajas",
+      "titulo": "Cajas de cambio",
+      "icono": "⚙️",
+      "descripcion": "Caja de ejes paralelos, caja simplificada con diferencial, caja pilotada de doble embrague de 8 marchas y caja automática de convertidor: cambia de marcha, sigue el giro por dentro, desmóntalas y resuelve averías.",
+      "modelos": [
+        "taller-caja-cambios",
+        "taller-caja-simplificada",
+        "taller-caja-pilotada",
+        "taller-caja-automatica"
+      ]
+    },
+    {
+      "id": "transmisiones",
+      "titulo": "Transmisiones",
+      "icono": "🛞",
+      "descripcion": "Tracción delantera, propulsión trasera y 4x4 conectable con 2H, 4H y 4L: acelera, gira el volante y mira el diferencial trabajar.",
+      "modelos": [
+        "taller-transmision-delantera",
+        "taller-transmision-trasera",
+        "taller-transmision-4x4"
+      ]
+    },
+    {
+      "id": "suspension-direccion",
+      "titulo": "Suspensión y dirección",
+      "icono": "🛞",
+      "descripcion": "Suspensión McPherson con dirección de cremallera y las direcciones asistidas eléctrica e hidráulica: gira el volante, pasa baches y resuelve averías.",
+      "modelos": [
+        "taller-suspension",
+        "taller-direccion-electrica",
+        "taller-direccion-hidraulica"
+      ]
+    }
+  ]
+}
