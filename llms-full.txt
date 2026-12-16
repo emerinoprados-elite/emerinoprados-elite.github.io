@@ -443,7 +443,7 @@ Cómo se lee:
 
 ## Electricidad
 
-Electricidad explicada para entenderla y practicarla con los dos aparatos del taller: el polímetro completo, desde aprender a usarlo hasta medir circuitos y localizar averías, y muy pronto el osciloscopio. Además, ley de Ohm, circuitos en serie y en paralelo y electricidad del automóvil.
+Electricidad explicada para entenderla y practicarla con los dos aparatos del taller: el polímetro completo, desde aprender a usarlo hasta medir circuitos y localizar averías, y el osciloscopio, para ver y diagnosticar las señales de sensores y actuadores. Además, ley de Ohm, circuitos en serie y en paralelo y electricidad del automóvil.
 
 ### Polímetro (multímetro)
 
@@ -472,4 +472,25 @@ Ejemplo: Para medir la tensión de la batería del coche (unos 12,6 V) pones el 
 **¿Por qué la resistencia se mide sin tensión?** Porque el polímetro mide la resistencia mandando él su propia corriente. Si el circuito tiene tensión, la lectura es falsa y además se puede dañar el aparato. También hay que aislar el componente para no medir otros en paralelo.
 
 **¿Cuándo uso el borne de mA y cuándo el de 10A?** El borne de mA es para corrientes pequeñas, hasta 200 mA. Para corrientes mayores, como las de las lámparas o los motores del coche, se usa el borne de 10A, que tiene su propio fusible.
+
+### Osciloscopio
+
+URL: https://tallerelite.org/instrumentos/osciloscopio.html
+
+Simulador de osciloscopio: ajusta base de tiempos, escala de tensión y disparo, mide con cursores y diagnostica señales de sensores y actuadores del automóvil.
+
+El osciloscopio dibuja cómo cambia una tensión con el tiempo. Donde el polímetro da un número, el osciloscopio enseña la forma de la señal: pulsos de un inyector, la señal de un sensor de régimen o la tensión de un sensor de oxígeno. Por eso es la herramienta clave para diagnosticar sensores y actuadores del automóvil.
+
+Cómo se lee:
+1. Conecta la masa de la sonda a una buena masa y la punta a la señal que quieres ver.
+2. Ajusta la escala vertical (voltios por división) para que la señal ocupe buena parte de la pantalla sin salirse.
+3. Ajusta la base de tiempos (tiempo por división) para ver unos pocos ciclos de la señal.
+4. Coloca el nivel de disparo (trigger) dentro de la señal para que la imagen quede quieta.
+5. Mide con los cursores la tensión, el periodo o la duración del pulso y compárala con el valor correcto.
+
+**¿Qué diferencia hay entre polímetro y osciloscopio?** El polímetro da un valor medio en un número; el osciloscopio dibuja la señal en el tiempo, así que permite ver pulsos, cortes o ruidos que el polímetro no detecta.
+
+**¿Para qué sirve el disparo (trigger)?** Hace que el osciloscopio empiece a dibujar siempre en el mismo punto de la señal, de modo que la imagen queda estable en lugar de moverse por la pantalla.
+
+**¿Qué parte del simulador es gratis?** El modo Explorar es gratis con registro. El reto de ajuste, el diagnóstico, la medida con cursores y el examen forman parte de Electricidad, ahora gratis en beta.
 

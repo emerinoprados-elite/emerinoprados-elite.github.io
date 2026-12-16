@@ -50,10 +50,11 @@ Talleres 3D del automóvil para explorar, montar, desmontar y diagnosticar: moto
 
 ## Electricidad
 
-Electricidad del automóvil con dos aparatos completos: el polímetro (escalas, bornes, circuitos y averías) y, muy pronto, el osciloscopio. Con ley de Ohm y circuitos explicados.
+Electricidad del automóvil con dos aparatos completos: el polímetro (escalas, bornes, circuitos y averías) y el osciloscopio (señales de sensores y actuadores). Con ley de Ohm y circuitos explicados.
 
 - [Electricidad: ver todo](https://tallerelite.org/electricidad/)
 - [Polímetro (multímetro)](https://tallerelite.org/instrumentos/polimetro.html): Simulador de polímetro: elige escala y bornes, mide tensión, intensidad y resistencia en circuitos del automóvil y localiza averías eléctricas.
+- [Osciloscopio](https://tallerelite.org/instrumentos/osciloscopio.html): Simulador de osciloscopio: ajusta base de tiempos, escala de tensión y disparo, mide con cursores y diagnostica señales de sensores y actuadores del automóvil.
 
 ## Próximamente
 

@@ -56,8 +56,8 @@
       "titulo": "Electricidad",
       "icono": "⚡",
       "seo_titulo": "Electricidad del automóvil: polímetro y circuitos",
-      "resumen": "Electricidad del automóvil con dos aparatos completos: el polímetro (escalas, bornes, circuitos y averías) y, muy pronto, el osciloscopio. Con ley de Ohm y circuitos explicados.",
-      "intro": "Electricidad explicada para entenderla y practicarla con los dos aparatos del taller: el polímetro completo, desde aprender a usarlo hasta medir circuitos y localizar averías, y muy pronto el osciloscopio. Además, ley de Ohm, circuitos en serie y en paralelo y electricidad del automóvil.",
+      "resumen": "Electricidad del automóvil con dos aparatos completos: el polímetro (escalas, bornes, circuitos y averías) y el osciloscopio (señales de sensores y actuadores). Con ley de Ohm y circuitos explicados.",
+      "intro": "Electricidad explicada para entenderla y practicarla con los dos aparatos del taller: el polímetro completo, desde aprender a usarlo hasta medir circuitos y localizar averías, y el osciloscopio, para ver y diagnosticar las señales de sensores y actuadores. Además, ley de Ohm, circuitos en serie y en paralelo y electricidad del automóvil.",
       "seo_descripcion": "Electricidad del automóvil con simulador de polímetro: ley de Ohm, tensión, intensidad y resistencia, circuitos serie y paralelo, relés y averías.",
       "texto": [
         {
@@ -79,13 +79,6 @@
         {
           "h": "Electricidad del automóvil: relés, masas y caídas de tensión",
           "p": "Un relé permite que un interruptor pequeño gobierne un consumo grande: la bobina (bornes 85 y 86) mueve el contacto que une el 30 con el 87. Muchas averías no son un componente roto sino una mala masa o un conector oxidado. Para encontrarlas se mide la caída de tensión con el circuito funcionando: más de 0,2 a 0,3 V en un cable o una masa indica una resistencia que no debería estar ahí."
-        }
-      ],
-      "proximos": [
-        {
-          "icono": "📈",
-          "titulo": "Osciloscopio",
-          "descripcion": "Señales de sensores y actuadores del automóvil: base de tiempos, escala de tensión, disparo y lectura de oscilogramas como en el taller."
         }
       ]
     },
@@ -343,6 +336,43 @@
         ]
       },
       "app": "https://app.tallerelite.org/sim/instrumentos/polimetro"
+    },
+    {
+      "id": "osciloscopio",
+      "seccion": "electricidad",
+      "titulo": "Osciloscopio",
+      "seo_titulo": "Osciloscopio online: simulador para el taller del automóvil",
+      "seo_descripcion": "Simulador de osciloscopio: ajusta base de tiempos, escala de tensión y disparo, mide con cursores y diagnostica señales de sensores y actuadores del automóvil.",
+      "descripcion": "Ajusta la base de tiempos, la escala de tensión y el disparo, mide con cursores y diagnostica señales de sensores y actuadores como en el taller.",
+      "icono": "📈",
+      "archivo": "instrumentos/osciloscopio.html",
+      "boton": "📲 Abrir en la app",
+      "nivel": 3,
+      "app": "https://app.tallerelite.org/sim/instrumentos/osciloscopio",
+      "guia": {
+        "que_es": "El osciloscopio dibuja cómo cambia una tensión con el tiempo. Donde el polímetro da un número, el osciloscopio enseña la forma de la señal: pulsos de un inyector, la señal de un sensor de régimen o la tensión de un sensor de oxígeno. Por eso es la herramienta clave para diagnosticar sensores y actuadores del automóvil.",
+        "pasos": [
+          "Conecta la masa de la sonda a una buena masa y la punta a la señal que quieres ver.",
+          "Ajusta la escala vertical (voltios por división) para que la señal ocupe buena parte de la pantalla sin salirse.",
+          "Ajusta la base de tiempos (tiempo por división) para ver unos pocos ciclos de la señal.",
+          "Coloca el nivel de disparo (trigger) dentro de la señal para que la imagen quede quieta.",
+          "Mide con los cursores la tensión, el periodo o la duración del pulso y compárala con el valor correcto."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Qué diferencia hay entre polímetro y osciloscopio?",
+            "r": "El polímetro da un valor medio en un número; el osciloscopio dibuja la señal en el tiempo, así que permite ver pulsos, cortes o ruidos que el polímetro no detecta."
+          },
+          {
+            "p": "¿Para qué sirve el disparo (trigger)?",
+            "r": "Hace que el osciloscopio empiece a dibujar siempre en el mismo punto de la señal, de modo que la imagen queda estable en lugar de moverse por la pantalla."
+          },
+          {
+            "p": "¿Qué parte del simulador es gratis?",
+            "r": "El modo Explorar es gratis con registro. El reto de ajuste, el diagnóstico, la medida con cursores y el examen forman parte de Electricidad, ahora gratis en beta."
+          }
+        ]
+      }
     },
     {
       "id": "taller-motor",
