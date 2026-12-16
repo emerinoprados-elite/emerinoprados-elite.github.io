@@ -334,6 +334,12 @@ def pagina_seccion(s):
     <div><h2>🏆 Tu progreso</h2><p>Mira tu nivel, tus insignias y tu racha diaria.</p></div>
     <a class="btn prim" href="../progreso/">Ver mi progreso</a>
   </section>'''
+    if s["id"] == "mecanica":
+        extra = '''
+  <section class="franja">
+    <div><h2>🏆 Tu recorrido por niveles</h2><p>Monta un modelo de cada sistema para desbloquear el siguiente, hasta el coche completo. Tu progreso se guarda en tu cuenta de la app.</p></div>
+    <a class="btn prim" href="https://app.tallerelite.org/">📲 Ver mi recorrido en la app</a>
+  </section>'''
     if s["id"] == "instrumentos":
         extra = '''
   <section class="franja">
