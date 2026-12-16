@@ -296,7 +296,7 @@
       "descripcion": "Gira el selector, conecta los cables, mide en circuitos serie, paralelo y con relé, y encuentra averías eléctricas como en el taller.",
       "icono": "🔌",
       "archivo": "instrumentos/polimetro.html",
-      "boton": "🔒 Abrir en la app (de pago)",
+      "boton": "🔒 Abrir en la app (de pago, ahora gratis en beta)",
       "reto": true,
       "nivel": 2,
       "puntos": 15,
