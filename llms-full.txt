@@ -441,9 +441,9 @@ Cómo se lee:
 
 **¿Qué es lo primero que se desconecta antes de trabajar en el coche?** La batería, empezando por el borne negativo. Y es lo último que se conecta al terminar.
 
-## Simulador de averías
+## Electricidad
 
-Practica el diagnóstico como en el taller: un síntoma, un esquema y tus herramientas de medida. Comprueba tensiones, continuidad y componentes paso a paso hasta encontrar la avería, con puntuación según lo eficiente que sea tu diagnóstico.
+Electricidad explicada para entenderla y practicarla con los dos aparatos del taller: el polímetro completo, desde aprender a usarlo hasta medir circuitos y localizar averías, y muy pronto el osciloscopio. Además, ley de Ohm, circuitos en serie y en paralelo y electricidad del automóvil.
 
 ### Polímetro (multímetro)
 

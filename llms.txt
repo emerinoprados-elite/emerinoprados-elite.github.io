@@ -48,16 +48,16 @@ Talleres 3D del automóvil para explorar, montar, desmontar y diagnosticar: moto
 - [Taller 3D de la dirección hidráulica](https://tallerelite.org/taller-direccion-hidraulica/): Dirección asistida hidráulica en 3D: bomba de paletas, válvula rotativa, cremallera con cilindro y pistón. Mira qué cámara recibe la presión.
 - [Taller 3D del coche completo](https://tallerelite.org/taller-vehiculo/): Coche completo en 3D: conduce con embrague y marchas, mira cómo llega el giro del motor a las ruedas, monta el coche en orden y diagnostica averías.
 
-## Simulador de averías
+## Electricidad
 
-Simuladores de diagnóstico: verifica y comprueba averías del automóvil paso a paso con polímetro y esquemas, como en el taller.
+Electricidad del automóvil con dos aparatos completos: el polímetro (escalas, bornes, circuitos y averías) y, muy pronto, el osciloscopio. Con ley de Ohm y circuitos explicados.
 
-- [Simulador de averías: ver todo](https://tallerelite.org/averias/)
+- [Electricidad: ver todo](https://tallerelite.org/electricidad/)
 - [Polímetro (multímetro)](https://tallerelite.org/instrumentos/polimetro.html): Simulador de polímetro: elige escala y bornes, mide tensión, intensidad y resistencia en circuitos del automóvil y localiza averías eléctricas.
 
 ## Próximamente
 
-Electricidad, Simuladores de vehículos electrificados, Sistemas ADAS, Simulador de alineación: en preparación, con sus vídeos.
+Simulador de averías, Simuladores de vehículos electrificados, Sistemas ADAS, Simulador de alineación: en preparación, con sus vídeos.
 
 ## Opcional
 

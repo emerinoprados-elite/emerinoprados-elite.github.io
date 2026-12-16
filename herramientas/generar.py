@@ -322,6 +322,13 @@ def pagina_seccion(s):
                          '<script src="../assets/niveles.js"></script><script>NIVELES.mapa(document.getElementById("recorrido"),"../")</script>') + contenido
     else:
         contenido = ("".join(incrustado(i) for i in apps) + (rejilla(resto, "../", con_video="vista") if resto else "")) if items else proximamente(s)
+    if s.get("proximos") and items:   # aparatos anunciados que aún no están (tarjeta sin enlace)
+        contenido = contenido[:-len('</div>')] + "".join(f'''<article class="tarjeta">
+  <h3><span class="em" aria-hidden="true">{x["icono"]}</span>{e(x["titulo"])}</h3>
+  <div class="etiquetas"><span>{e(s["menu"])}</span><span>Próximamente</span></div>
+  <p>{e(x["descripcion"])}</p>
+  <div class="botones"><span class="btn" aria-disabled="true">🛠️ Próximamente</span></div>
+</article>''' for x in s["proximos"]) + '</div>' if contenido.startswith('<div class="rejilla">') and contenido.endswith('</div>') else contenido
     if s.get("texto"):   # texto explicativo (sale aunque la sección aún no tenga simuladores) de la sección (lo leen buscadores e IA)
         contenido += '\n  <section class="seccion texto guia-sec">' + "".join(
             f"\n    <h2>{e(b['h'])}</h2>\n    <p>{e(b['p'])}</p>" for b in s["texto"]) + "\n  </section>"
