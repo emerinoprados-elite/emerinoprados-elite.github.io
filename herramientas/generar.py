@@ -80,6 +80,11 @@ def pie(r):
 </footer>'''
 
 
+GC = D.get("goatcounter", "").strip()
+# Contador de visitas sin cookies (GoatCounter): solo se añade si contenido.json → "goatcounter" tiene el código de la cuenta
+ANALITICA = (f'\n<script data-goatcounter="https://{e(GC)}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>' if GC else "")
+
+
 def metas(url, titulo, desc, imagen, grafo, indexar=True, tipo="website"):
     v = ""
     if D.get("verificacion_google"):
@@ -101,7 +106,7 @@ def metas(url, titulo, desc, imagen, grafo, indexar=True, tipo="website"):
 <meta property="og:image" content="{imagen}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:card" content="summary_large_image">{ANALITICA}
 <script type="application/ld+json">
 {ld}
 </script>'''
@@ -508,6 +513,9 @@ def nodo_video(i):
 
 def pagina_fija(nombre, titulo, desc, scripts=(), indexar=True):
     cuerpo = (HERR / "paginas" / f"{nombre}.html").read_text(encoding="utf-8").rstrip()
+    if nombre == "privacidad" and GC:
+        cuerpo = cuerpo.replace("no lleva publicidad ni herramientas de analítica y no recoge datos personales.",
+            "no lleva publicidad y no recoge datos personales. Para saber cuántas visitas recibe usa GoatCounter, un contador sin cookies que no guarda tu dirección IP ni te sigue entre webs: solo cuenta páginas vistas, de dónde llegan (por ejemplo, YouTube o Google), el país y el tipo de dispositivo y navegador, de forma anónima.")
     url = WEB + nombre + "/"
     grafo = nodos_base() + [{"@type": "AboutPage" if nombre == "sobre-mi" else "WebPage", "@id": url, "url": url, "name": titulo,
                             "isPartOf": {"@id": ID_WEB}, "inLanguage": "es"}]
