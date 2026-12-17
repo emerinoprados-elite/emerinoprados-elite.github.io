@@ -56,9 +56,16 @@ Electricidad del automóvil con dos aparatos completos: el polímetro (escalas, 
 - [Polímetro (multímetro)](https://tallerelite.org/instrumentos/polimetro.html): Simulador de polímetro: elige escala y bornes, mide tensión, intensidad y resistencia en circuitos del automóvil y localiza averías eléctricas.
 - [Osciloscopio](https://tallerelite.org/instrumentos/osciloscopio.html): Simulador de osciloscopio: ajusta base de tiempos, escala de tensión y disparo, mide con cursores y diagnostica señales de sensores y actuadores del automóvil.
 
+## Simuladores de vehículos electrificados
+
+Vehículos eléctricos e híbridos (híbrido ligero o mild hybrid, híbrido completo y enchufable): batería de alta tensión, motor eléctrico, inversor, carga y seguridad en el taller.
+
+- [Simuladores de vehículos electrificados: ver todo](https://tallerelite.org/electrificados/)
+- [Taller 3D MHEV · Híbrido ligero 48 V](https://tallerelite.org/taller-mhev/): Híbrido ligero (mild hybrid) de 48 V en 3D: motor-generador de correa, batería de 48 V, convertidor DC/DC, start-stop y navegación a vela. Conduce, monta y diagnostica.
+
 ## Próximamente
 
-Simulador de averías, Simuladores de vehículos electrificados, Sistemas ADAS, Simulador de alineación: en preparación, con sus vídeos.
+Simulador de averías, Sistemas ADAS, Simulador de alineación: en preparación, con sus vídeos.
 
 ## Opcional
 

@@ -1049,6 +1049,50 @@
         ]
       },
       "app": "https://app.tallerelite.org/sim/taller-vehiculo"
+    },
+    {
+      "id": "taller-mhev",
+      "titulo": "Taller 3D MHEV · Híbrido ligero 48 V",
+      "icono": "🔋",
+      "modelo": "Híbrido ligero 48 V",
+      "seo_titulo": "Simulador 3D de híbrido ligero MHEV de 48 V",
+      "seo_descripcion": "Híbrido ligero (mild hybrid) de 48 V en 3D: motor-generador de correa, batería de 48 V, convertidor DC/DC, start-stop y navegación a vela. Conduce, monta y diagnostica.",
+      "descripcion": "Conduce un híbrido ligero de 48 V con caja pilotada y mira el flujo de energía: arranque por correa, ayuda al acelerar, recuperación al frenar, start-stop y navegación a vela.",
+      "archivo": "taller-mhev/",
+      "fichero": "taller-mhev/index.html",
+      "seccion": "electrificados",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "nivel": 3,
+      "guia": {
+        "que_es": "El Taller 3D MHEV es un simulador de un coche híbrido ligero (mild hybrid) de 48 V con caja pilotada de doble embrague. Es el coche de gasolina de siempre, pero el alternador se cambia por un motor-generador de correa (BSG) que arranca el motor, le ayuda al acelerar y recupera energía al frenar. La energía se guarda en una batería de iones de litio de 48 V, y un convertidor DC/DC 48/12 V alimenta la batería de 12 V y el resto del coche.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: pon la D y acelera; la caja pilotada cambia sola. Mira las flechas del flujo de energía: verde cuando se carga la batería de 48 V y ámbar cuando el motor eléctrico ayuda. Por encima de 40 km/h, suelta el acelerador y el coche va a vela con el motor apagado. Para con el freno pisado y el start-stop apaga el motor.",
+          "Montar: empieza con el coche despiezado y coloca las piezas en un orden posible: batería de 48 V y DC/DC, motor-generador, correa y tensor, cableado de 48 V y, la última, la batería de 12 V. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible, empezando por el negativo de la batería de 12 V. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable, también las propias del sistema de 48 V (start-stop que no actúa, chirrido de la correa, batería de 12 V que no carga…). Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Qué diferencia hay entre un híbrido ligero y un híbrido completo?",
+            "r": "El híbrido ligero no puede mover el coche solo con el motor eléctrico: su motor-generador de 48 V arranca el motor térmico, le ayuda al acelerar y recupera energía al frenar. El híbrido completo (HEV) sí puede circular en modo eléctrico."
+          },
+          {
+            "p": "¿Es alta tensión un sistema de 48 V?",
+            "r": "No: 48 V es menos de 60 V en continua y no hace falta la cualificación de alta tensión. Pero la batería da corrientes muy altas, así que hay que trabajar sin anillos ni reloj, con herramienta aislada y desconectando primero la batería de 12 V y después la de 48 V, según el manual del fabricante."
+          },
+          {
+            "p": "¿Para qué sirve el convertidor DC/DC?",
+            "r": "Baja la tensión de la red de 48 V a 12 V para cargar la batería de 12 V y alimentar el resto de consumidores del coche, que siguen funcionando a 12 V. Hace el trabajo que antes hacía el alternador."
+          },
+          {
+            "p": "¿Qué es navegar a vela?",
+            "r": "Cuando sueltas el acelerador a cierta velocidad, la caja desembraga y el motor térmico se apaga: el coche rueda suelto y no gasta combustible. Al volver a acelerar, el motor-generador lo arranca por la correa de forma suave."
+          }
+        ]
+      },
+      "app": "https://app.tallerelite.org/sim/taller-mhev"
     }
   ],
   "aula": "https://aula.tallerelite.org/",

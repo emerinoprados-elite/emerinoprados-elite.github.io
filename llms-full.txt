@@ -518,3 +518,30 @@ Cómo se lee:
 
 **¿Qué parte del simulador es gratis?** El modo Explorar es gratis con registro. El reto de ajuste, el diagnóstico, la medida con cursores y el examen forman parte de Electricidad, de pago; las cuentas nuevas tienen 7 días de prueba con todo abierto.
 
+## Simuladores de vehículos electrificados
+
+Los vehículos electrificados explicados para el taller: eléctricos puros (BEV), híbridos ligeros (mild hybrid, MHEV), híbridos completos (HEV) y enchufables (PHEV). Batería de alta tensión, motor eléctrico, inversor y convertidor, reparto de par entre el motor térmico y el eléctrico, carga, freno regenerativo y las medidas de seguridad para trabajar con alta tensión. Aquí irán llegando los simuladores que acompañan a los vídeos del canal.
+
+### Taller 3D MHEV · Híbrido ligero 48 V
+
+URL: https://tallerelite.org/taller-mhev/
+
+Híbrido ligero (mild hybrid) de 48 V en 3D: motor-generador de correa, batería de 48 V, convertidor DC/DC, start-stop y navegación a vela. Conduce, monta y diagnostica.
+
+El Taller 3D MHEV es un simulador de un coche híbrido ligero (mild hybrid) de 48 V con caja pilotada de doble embrague. Es el coche de gasolina de siempre, pero el alternador se cambia por un motor-generador de correa (BSG) que arranca el motor, le ayuda al acelerar y recupera energía al frenar. La energía se guarda en una batería de iones de litio de 48 V, y un convertidor DC/DC 48/12 V alimenta la batería de 12 V y el resto del coche.
+
+Cómo se lee:
+1. Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.
+2. Conducir: pon la D y acelera; la caja pilotada cambia sola. Mira las flechas del flujo de energía: verde cuando se carga la batería de 48 V y ámbar cuando el motor eléctrico ayuda. Por encima de 40 km/h, suelta el acelerador y el coche va a vela con el motor apagado. Para con el freno pisado y el start-stop apaga el motor.
+3. Montar: empieza con el coche despiezado y coloca las piezas en un orden posible: batería de 48 V y DC/DC, motor-generador, correa y tensor, cableado de 48 V y, la última, la batería de 12 V. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.
+4. Desmontar: quita las piezas en un orden posible, empezando por el negativo de la batería de 12 V. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.
+5. Averías: lee el síntoma y señala la pieza responsable, también las propias del sistema de 48 V (start-stop que no actúa, chirrido de la correa, batería de 12 V que no carga…). Cada caso trae una pista y la explicación.
+
+**¿Qué diferencia hay entre un híbrido ligero y un híbrido completo?** El híbrido ligero no puede mover el coche solo con el motor eléctrico: su motor-generador de 48 V arranca el motor térmico, le ayuda al acelerar y recupera energía al frenar. El híbrido completo (HEV) sí puede circular en modo eléctrico.
+
+**¿Es alta tensión un sistema de 48 V?** No: 48 V es menos de 60 V en continua y no hace falta la cualificación de alta tensión. Pero la batería da corrientes muy altas, así que hay que trabajar sin anillos ni reloj, con herramienta aislada y desconectando primero la batería de 12 V y después la de 48 V, según el manual del fabricante.
+
+**¿Para qué sirve el convertidor DC/DC?** Baja la tensión de la red de 48 V a 12 V para cargar la batería de 12 V y alimentar el resto de consumidores del coche, que siguen funcionando a 12 V. Hace el trabajo que antes hacía el alternador.
+
+**¿Qué es navegar a vela?** Cuando sueltas el acelerador a cierta velocidad, la caja desembraga y el motor térmico se apaga: el coche rueda suelto y no gasta combustible. Al volver a acelerar, el motor-generador lo arranca por la correa de forma suave.
+
