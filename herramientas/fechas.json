@@ -1,6 +1,6 @@
 {
  "index.html": {
-  "hash": "28ce264c0f7b",
+  "hash": "c056cd824a81",
   "fecha": "2026-12-17"
  },
  "cursos/index.html": {
@@ -24,7 +24,7 @@
   "fecha": "2026-12-17"
  },
  "electrificados/index.html": {
-  "hash": "088584a08da1",
+  "hash": "9be5f46faa18",
   "fecha": "2026-12-17"
  },
  "adas/index.html": {
@@ -36,7 +36,7 @@
   "fecha": "2026-12-17"
  },
  "videos/index.html": {
-  "hash": "1b61473c9b70",
+  "hash": "8807dabcb9f9",
   "fecha": "2026-12-17"
  },
  "contacto/index.html": {
@@ -140,7 +140,19 @@
   "fecha": "2026-12-17"
  },
  "taller-mhev/index.html": {
-  "hash": "4a2f0a2bac64",
+  "hash": "a678d9966807",
+  "fecha": "2026-12-17"
+ },
+ "taller-hev/index.html": {
+  "hash": "e0ff2c644a8a",
+  "fecha": "2026-12-17"
+ },
+ "taller-phev/index.html": {
+  "hash": "797a07901f37",
+  "fecha": "2026-12-17"
+ },
+ "taller-ev/index.html": {
+  "hash": "a2309b3926aa",
   "fecha": "2026-12-17"
  }
 }

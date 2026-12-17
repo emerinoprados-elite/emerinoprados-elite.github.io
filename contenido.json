@@ -1092,11 +1092,144 @@
           },
           {
             "p": "¿Cómo se abre el Taller 3D MHEV?",
-            "r": "En la app, los simuladores de vehículos electrificados se abren en orden: el MHEV, al montar el coche completo de los Talleres 3D y terminar una carrera en el Circuito Élite. Cada coche se lleva a su circuito cuando está montado."
+            "r": "En la app, los simuladores de vehículos electrificados se abren en orden: el MHEV, al montar el coche completo de los Talleres 3D y terminar una carrera en el Circuito Élite. Cada coche se lleva a su circuito cuando está montado; el del MHEV es el Circuito Costa."
           }
         ]
       },
       "app": "https://app.tallerelite.org/sim/taller-mhev"
+    },
+    {
+      "id": "taller-hev",
+      "titulo": "Taller 3D HEV · Híbrido completo",
+      "icono": "🔋",
+      "modelo": "Híbrido completo",
+      "seo_titulo": "Simulador 3D de híbrido completo HEV con transmisión eCVT",
+      "seo_descripcion": "Híbrido completo en 3D: tren epicicloidal, MG1 y MG2, batería de alta tensión, inversor y conector de servicio. Conduce en eléctrico, mira el nomograma y diagnostica.",
+      "descripcion": "Conduce un híbrido completo de reparto de potencia: sale en eléctrico, MG1 arranca el motor y MG2 recupera al frenar. Mira el nomograma y móntalo con el procedimiento de alta tensión.",
+      "archivo": "taller-hev/",
+      "fichero": "taller-hev/index.html",
+      "seccion": "electrificados",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "nivel": 3,
+      "guia": {
+        "que_es": "El Taller 3D HEV es un simulador de un coche híbrido completo de reparto de potencia. No tiene embrague, ni caja de marchas, ni motor de arranque, ni alternador: un tren epicicloidal reparte el giro del motor térmico entre las ruedas y el motor-generador MG1, y MG2 mueve el coche y recupera energía al frenar. La batería de alta tensión, de unos 200 V, no se enchufa: se carga sola.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: pon la D y acelera poco: sale en eléctrico con el motor parado. Acelera a fondo y MG1 arranca el motor. Suelta el acelerador o frena para ver la recuperación, y prueba la B para retener más. Mira el nomograma: la raya une la velocidad de MG1, la del motor y la de las ruedas.",
+          "Montar: empieza con el coche despiezado y coloca las piezas en un orden posible. La alta tensión va al final: el conector de servicio y la batería de 12 V, los últimos. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible, empezando por la alta tensión: coche en OFF, batería de 12 V desconectada y conector de servicio fuera. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué un híbrido completo no tiene caja de marchas?",
+            "r": "Porque un tren epicicloidal reparte el giro del motor térmico entre las ruedas y el motor-generador MG1. Variando la velocidad de MG1 cambia la relación sin marchas: es una transmisión eCVT."
+          },
+          {
+            "p": "¿Para qué sirve el conector de servicio?",
+            "r": "Se saca a mano y corta el circuito de alta tensión por la mitad de la batería. Se quita con guantes aislantes y se guarda en el bolsillo, para que nadie lo vuelva a poner mientras trabajas."
+          },
+          {
+            "p": "¿Qué hace el inversor (PCU)?",
+            "r": "Convierte la continua de la batería en alterna trifásica para MG1 y MG2, y al revés al cargar. Su convertidor elevador sube la tensión para los motores y un DC/DC carga la batería de 12 V."
+          },
+          {
+            "p": "¿Cómo se abre el Taller 3D HEV?",
+            "r": "En la app, los simuladores de vehículos electrificados se abren en orden: el HEV, al montar el MHEV y terminar una carrera en su Circuito Costa. Cada coche se lleva a su circuito cuando está montado; el del HEV es el Circuito Montaña."
+          }
+        ]
+      },
+      "app": "https://app.tallerelite.org/sim/taller-hev"
+    },
+    {
+      "id": "taller-phev",
+      "titulo": "Taller 3D PHEV · Híbrido enchufable",
+      "icono": "🔌",
+      "modelo": "Híbrido enchufable",
+      "seo_titulo": "Simulador 3D de híbrido enchufable PHEV en paralelo P2",
+      "seo_descripcion": "Híbrido enchufable en 3D: embrague K0, motor eléctrico P2 y caja DSG, batería de 13 kWh, cargador de a bordo y toma Tipo 2. Conduce, enchúfalo y diagnostica.",
+      "descripcion": "Conduce un híbrido enchufable en paralelo P2: en E-Mode anda solo con el motor eléctrico y el K0 abierto; pisa a fondo y entra el térmico. Enchúfalo en la toma Tipo 2.",
+      "archivo": "taller-phev/",
+      "fichero": "taller-phev/index.html",
+      "seccion": "electrificados",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "nivel": 3,
+      "guia": {
+        "que_es": "El Taller 3D PHEV es un simulador de un coche híbrido enchufable en paralelo P2: entre el motor de gasolina y la caja DSG hay un embrague de separación, el K0, y un motor eléctrico. Con el K0 abierto el coche es eléctrico puro; con el K0 cerrado empujan los dos. La batería de alta tensión es de 13 kWh y se carga enchufando el coche en la toma Tipo 2, a través del cargador de a bordo.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: pon E-Mode y la D: el coche anda solo con el motor eléctrico y la DSG sigue cambiando de marcha. Pisa a fondo para que el K0 se cierre y arranque el motor térmico. En Híbrido el coche elige solo, y en Cargar el térmico carga la batería. Para cargar desde la red: coche parado, N y Enchufar.",
+          "Montar: empieza con el coche despiezado y coloca las piezas en un orden posible: el K0 y el motor P2 antes que el doble embrague, y la batería de 12 V la última. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible, empezando por la alta tensión: coche en OFF, batería de 12 V desconectada y conector de servicio fuera. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Qué significa P2?",
+            "r": "Es la posición del motor eléctrico: después del motor térmico y antes de la caja. Así aprovecha las marchas de la DSG: mucho par al arrancar y buena velocidad punta en eléctrico."
+          },
+          {
+            "p": "¿Qué hace el embrague K0?",
+            "r": "Es un embrague multidisco en aceite entre el motor térmico y el eléctrico. Abierto, el térmico queda parado y el coche va en eléctrico; cerrado, empujan los dos. Para arrancar el térmico se cierra un instante y el motor eléctrico lo hace girar."
+          },
+          {
+            "p": "¿Cuánto tarda en cargar un PHEV?",
+            "r": "Depende del cargador de a bordo, de 3,6 a 7,4 kW. Con 3,6 kW, una carga completa lleva unas 4 horas. Un PHEV no suele admitir carga rápida en continua."
+          },
+          {
+            "p": "¿Cómo se abre el Taller 3D PHEV?",
+            "r": "En la app, los simuladores de vehículos electrificados se abren en orden: el PHEV, al montar el HEV y terminar una carrera en su Circuito Montaña. El circuito del PHEV es el Circuito Bosque."
+          }
+        ]
+      },
+      "app": "https://app.tallerelite.org/sim/taller-phev"
+    },
+    {
+      "id": "taller-ev",
+      "titulo": "Taller 3D EV · Eléctrico",
+      "icono": "⚡",
+      "modelo": "Eléctrico puro",
+      "seo_titulo": "Simulador 3D de coche eléctrico EV: batería, inversor y carga",
+      "seo_descripcion": "Coche eléctrico en 3D: motor síncrono con reductora, batería de 60 kWh, inversor, carga AC y DC con toma CCS, DC/DC y bomba de calor. Conduce, cárgalo y diagnostica.",
+      "descripcion": "Conduce un eléctrico puro con el modo de un pedal, cárgalo en casa o en un cargador rápido y móntalo con el procedimiento de alta tensión. Y con él, elige entre todos los circuitos ganados.",
+      "archivo": "taller-ev/",
+      "fichero": "taller-ev/index.html",
+      "seccion": "electrificados",
+      "boton": "📲 Abrir en la app",
+      "reto": false,
+      "nivel": 3,
+      "guia": {
+        "que_es": "El Taller 3D EV es un simulador de un coche eléctrico puro: no hay motor de gasolina, ni embrague, ni caja de marchas, ni escape, ni depósito. Un motor eléctrico con una reductora de una sola marcha mueve las ruedas delanteras, y toda la energía sale de una batería de 60 kWh y unos 400 V en el suelo. Lleva inversor, cargador de a bordo con toma CCS, convertidor DC/DC, bomba de calor y conector de servicio.",
+        "pasos": [
+          "Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.",
+          "Conducir: pon la D y pisa: todo el par sale desde parado. Prueba la B: al soltar el acelerador el coche retiene fuerte y recupera energía, casi sin tocar el freno. Para cargar, para en P y elige Casa o Rápida: la carga rápida baja de potencia pasado el 80 %. El clima gasta batería y baja la autonomía.",
+          "Montar: empieza con el coche despiezado y coloca las piezas en un orden posible: la alta tensión al final, con el conector de servicio, y la batería de 12 V la última. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.",
+          "Desmontar: quita las piezas en un orden posible, empezando por la alta tensión: coche en OFF, batería de 12 V desconectada y conector de servicio fuera. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.",
+          "Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.",
+          "Carrera: con el coche montado corre en el Circuito Desierto o elige cualquier circuito que ya hayas ganado. Al terminar el Desierto se abre el Infierno Verde, el último y el más difícil."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué un eléctrico no necesita caja de cambios?",
+            "r": "Porque el motor eléctrico da todo el par desde parado y gira a muchas vueltas: basta una reductora de una sola marcha con el diferencial."
+          },
+          {
+            "p": "¿Qué diferencia hay entre cargar en casa y en un cargador rápido?",
+            "r": "La alterna de casa pasa por el cargador de a bordo, de 7 a 11 kW. En carga rápida, el convertidor lo pone el poste y la continua va directa a la batería, a 100 kW o más; pasado el 80 % baja de potencia."
+          },
+          {
+            "p": "¿Cómo sé si el DC/DC carga la batería de 12 V?",
+            "r": "Con el coche en READY, en la batería de 12 V tienes que medir unos 14 V. Si mides 12,2 V, el DC/DC no carga."
+          },
+          {
+            "p": "¿Cómo se abre el Taller 3D EV?",
+            "r": "En la app, los simuladores de vehículos electrificados se abren en orden: el EV, al montar el PHEV y terminar una carrera en su Circuito Bosque. Con el EV montado puedes correr en todos los circuitos que hayas ganado."
+          }
+        ]
+      },
+      "app": "https://app.tallerelite.org/sim/taller-ev"
     }
   ],
   "aula": "https://aula.tallerelite.org/",
