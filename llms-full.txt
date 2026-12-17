@@ -545,3 +545,5 @@ Cómo se lee:
 
 **¿Qué es navegar a vela?** Cuando sueltas el acelerador a cierta velocidad, la caja desembraga y el motor térmico se apaga: el coche rueda suelto y no gasta combustible. Al volver a acelerar, el motor-generador lo arranca por la correa de forma suave.
 
+**¿Cómo se abre el Taller 3D MHEV?** En la app, los simuladores de vehículos electrificados se abren en orden: el MHEV, al montar el coche completo de los Talleres 3D y terminar una carrera en el Circuito Élite. Cada coche se lleva a su circuito cuando está montado.
+
