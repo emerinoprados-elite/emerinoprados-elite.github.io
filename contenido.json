@@ -148,6 +148,22 @@
           {
             "p": "¿Qué pasa si ninguna raya coincide exactamente?",
             "r": "Elige la que más se acerque. Si dudas entre dos rayas, la medida real está entre ambas y la apreciación del calibre no permite afinar más."
+          },
+          {
+            "p": "¿Cómo se usa este simulador de calibre?",
+            "r": "Arrastra el cursor para abrir y cerrar las mordazas, usa las lupas para ver de cerca la regla y el nonio y escribe tu lectura. En el modo reto aparecen piezas al azar y el simulador te dice si has acertado y por qué."
+          },
+          {
+            "p": "¿Qué diferencia hay entre un pie de rey analógico y uno digital?",
+            "r": "El digital muestra la medida en una pantalla y se lee sin interpretar escalas, pero necesita pila y hay que ponerlo a cero antes de medir. El analógico con nonio no depende de la electrónica y es el que se aprende primero en FP, porque obliga a entender cómo se forma la medida."
+          },
+          {
+            "p": "¿Qué errores se cometen más al medir con calibre?",
+            "r": "Apretar demasiado las mordazas, medir con la pieza inclinada, leer el nonio sin mirar de frente (error de paralaje) y no comprobar que el calibre marca cero con las mordazas cerradas."
+          },
+          {
+            "p": "¿Cómo se mide una profundidad o un interior con el pie de rey?",
+            "r": "Los interiores se miden con las orejetas pequeñas de arriba, abriéndolas dentro del agujero. Las profundidades se miden con la varilla que sale por el extremo de la regla, apoyando el extremo de la regla en el borde."
           }
         ]
       },
@@ -192,6 +208,18 @@
           {
             "p": "¿Qué rango mide este micrómetro?",
             "r": "De 0 a 25 mm, como la mayoría de micrómetros de exteriores. Para piezas mayores se usan micrómetros de 25 a 50 mm, de 50 a 75 mm, etcétera."
+          },
+          {
+            "p": "¿Cómo se lee un micrómetro de 0,01 mm?",
+            "r": "Lee los milímetros en la escala superior del cilindro, suma 0,5 mm si ya se ve la raya inferior siguiente y añade las centésimas del tambor que coinciden con la línea del cilindro. Por ejemplo, 7 + 0,5 + 0,23 = 7,73 mm."
+          },
+          {
+            "p": "¿Cómo se comprueba el cero de un micrómetro?",
+            "r": "Se limpian los topes, se cierran con la carraca hasta que patine y se mira que el cero del tambor coincida con la línea del cilindro. Si no coincide, se ajusta con la llave que trae el micrómetro."
+          },
+          {
+            "p": "¿Cuándo se usa micrómetro en lugar de calibre?",
+            "r": "Cuando hace falta más precisión: el micrómetro centesimal aprecia 0,01 mm y el calibre normalmente 0,02 o 0,05 mm. En el taller se usa para muñequillas del cigüeñal, bulones, espesor de discos de freno o calas."
           }
         ]
       },
@@ -231,6 +259,22 @@
           {
             "p": "¿Cómo se lee el nonio del micrómetro?",
             "r": "Se busca la única raya del nonio que coincide exactamente con una raya del tambor. Su número son las milésimas que hay que sumar a la lectura de cilindro y tambor."
+          },
+          {
+            "p": "¿Cómo se lee un micrómetro milesimal paso a paso?",
+            "r": "Primero los milímetros y el medio milímetro del cilindro, después las centésimas del tambor y por último las milésimas del nonio: la raya del nonio que coincide con una raya del tambor. Por ejemplo, 12,5 + 0,37 + 0,004 = 12,874 mm."
+          },
+          {
+            "p": "¿Qué es una milésima de milímetro?",
+            "r": "Es 0,001 mm, una micra (µm). Un pelo humano mide unas 70 micras, así que el micrómetro milesimal aprecia diferencias setenta veces más finas que un pelo."
+          },
+          {
+            "p": "¿Para qué se usa en el taller un micrómetro milesimal?",
+            "r": "Para medidas de mucha precisión, como el diámetro de bulones, muñequillas y apoyos del cigüeñal, o para comprobar holguras de montaje que se dan en milésimas en el manual del fabricante."
+          },
+          {
+            "p": "¿Por qué influye la temperatura al medir milésimas?",
+            "r": "Porque el acero se dilata unos 0,011 mm por metro y grado. En medidas de milésimas, la pieza y el micrómetro deben estar a la misma temperatura y no se debe sujetar el micrómetro mucho rato con la mano por el arco."
           }
         ]
       },
@@ -283,6 +327,10 @@
           {
             "p": "¿Si un solo cilindro necesita sobremedida, se rectifican todos?",
             "r": "Sí. Lo habitual es rectificar todos los cilindros a la misma sobremedida para que el motor quede equilibrado, con un juego de pistones iguales."
+          },
+          {
+            "p": "¿Hay un simulador de reloj comparador online?",
+            "r": "Sí, este: un alesómetro con reloj comparador de 0,01 mm en el que pones el reloj a cero con el micrómetro, mides el cilindro en tres alturas y dos ejes y calculas ovalización y conicidad, como en el taller."
           }
         ]
       },
