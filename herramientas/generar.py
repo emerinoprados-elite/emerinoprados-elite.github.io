@@ -177,7 +177,7 @@ def tarjeta(i, r, con_video=False):
     if con_video == "vista" and vista.exists():
         video = (f'<a class="vista" href="{abrir}" aria-label="Practicar con {e(i["titulo"])}">'
                  f'<img src="{r}assets/vistas/{i["id"]}.webp" alt="Simulador: {e(i["titulo"])}" loading="lazy">'
-                 f'<span class="vista-btn">{e(i["boton"]) if i.get("app") else "▶ Practica ahora"}</span></a>')
+                 f'<span class="vista-btn">▶ Practica ahora</span></a>')
     elif con_video and vid:
         video = (f'<div class="video"><iframe loading="lazy" title="Vídeo: {e(i["titulo"])}" '
                  f'src="https://www.youtube-nocookie.com/embed/{vid}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>')
@@ -199,7 +199,7 @@ def tarjeta_familia(f, miembros, r):
     abrir = lambda m: e(m["app"]) if m.get("app") else f'{r}{m["archivo"]}'
     img = (f'<a class="vista" href="{abrir(i)}" aria-label="Practicar con {e(i["titulo"])}">'
            f'<img src="{r}assets/vistas/{i["id"]}.webp" alt="Simulador: {e(f["titulo"])}" loading="lazy">'
-           f'<span class="vista-btn">{e(i["boton"]) if i.get("app") else "▶ Practica ahora"}</span></a>') if vista.exists() else ""
+           f'<span class="vista-btn">▶ Practica ahora</span></a>') if vista.exists() else ""
     chips = "".join(f'<a href="{abrir(m)}">{e(m.get("modelo", m["titulo"]))}</a>' for m in miembros)
     return f'''<article class="tarjeta familia">
   <h3><span class="em" aria-hidden="true">{f.get("icono", "🛠️")}</span><a href="{r}{i["archivo"]}">{e(f["titulo"])}</a></h3>
