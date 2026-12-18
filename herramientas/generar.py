@@ -170,9 +170,15 @@ def pagina(ruta, titulo, desc, cuerpo, actual, grafo, indexar=True, scripts=(), 
 
 # ---------- piezas de contenido ----------
 
+def enlace_app(i):
+    """Enlace a la app con el origen del clic (web-<id>), para saber desde qué página llega cada persona."""
+    return e(i["app"] + ("&" if "?" in i["app"] else "?") + f'origen=web-{i["id"]}')
+
+BOTON_APP = "📲 Pruébalo en la app"
+
 def tarjeta(i, r, con_video=False):
     s = SEC[i["seccion"]]
-    abrir = e(i["app"]) if i.get("app") else f'{r}{i["archivo"]}'   # los que ya viven en la app se abren allí
+    abrir = enlace_app(i) if i.get("app") else f'{r}{i["archivo"]}'   # los que ya viven en la app se abren allí, con el origen del clic
     vid = id_video(i.get("video"))
     video = ""
     vista = RAIZ / "assets" / "vistas" / f'{i["id"]}.webp'
@@ -189,7 +195,7 @@ def tarjeta(i, r, con_video=False):
   <h3><span class="em" aria-hidden="true">{i.get("icono", "🔧")}</span><a href="{r}{i["archivo"]}">{e(i["titulo"])}</a></h3>
   <div class="etiquetas"><span>{e(s["menu"])}</span><span>{NIVELES.get(i.get("nivel"), "")}</span>{"<span>Con reto</span>" if i.get("reto") else ""}</div>
   <p>{e(i["descripcion"])}</p>{video}
-  <div class="botones"><a class="btn prim" href="{abrir}">{e(i.get("boton", "Abrir"))}</a>{boton_v}</div>
+  <div class="botones"><a class="btn prim" href="{abrir}">{BOTON_APP if i.get("app") else e(i.get("boton", "Abrir"))}</a>{boton_v}</div>
 </article>'''
 
 
@@ -198,7 +204,7 @@ def tarjeta_familia(f, miembros, r):
     i = miembros[0]
     s = SEC[i["seccion"]]
     vista = RAIZ / "assets" / "vistas" / f'{i["id"]}.webp'
-    abrir = lambda m: e(m["app"]) if m.get("app") else f'{r}{m["archivo"]}'
+    abrir = lambda m: enlace_app(m) if m.get("app") else f'{r}{m["archivo"]}'
     img = (f'<a class="vista" href="{abrir(i)}" aria-label="Practicar con {e(i["titulo"])}">'
            f'<img src="{r}assets/vistas/{i["id"]}.webp" alt="Simulador: {e(f["titulo"])}" loading="lazy">'
            '</a>') if vista.exists() else ""
@@ -208,7 +214,7 @@ def tarjeta_familia(f, miembros, r):
   <div class="etiquetas"><span>{e(s["menu"])}</span><span>{len(miembros)} modelos</span></div>
   <p>{e(f["descripcion"])}</p>{img}
   <nav class="modelos" aria-label="Modelos de {e(f["titulo"].lower())}">{chips}</nav>
-  <div class="botones"><a class="btn prim" href="{abrir(i)}">{e(i.get("boton", "Abrir"))}</a></div>
+  <div class="botones"><a class="btn prim" href="{abrir(i)}">{BOTON_APP if i.get("app") else e(i.get("boton", "Abrir"))}</a></div>
 </article>'''
 
 
