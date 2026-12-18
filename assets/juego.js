@@ -3,8 +3,8 @@
 (function () {
   const CLAVE = "em-progreso-v1";
   // juego:inicio (lo rellena herramientas/generar.py desde contenido.json)
-  const PUNTOS = {"calibre": 10, "micrometro-centesimal": 15, "micrometro-milesimal": 20, "reloj-comparador": 20, "polimetro": 15};
-  const NOMBRES = {"calibre": "Calibre", "micrometro-centesimal": "Micrómetro 0,01", "micrometro-milesimal": "Micrómetro 0,001", "reloj-comparador": "Reloj comparador", "polimetro": "Polímetro"};
+  const PUNTOS = {"calibre": 10, "micrometro-centesimal": 15, "micrometro-milesimal": 20, "reloj-comparador": 20, "polimetro": 15, "taller-alineacion": 10};
+  const NOMBRES = {"calibre": "Calibre", "micrometro-centesimal": "Micrómetro 0,01", "micrometro-milesimal": "Micrómetro 0,001", "reloj-comparador": "Reloj comparador", "polimetro": "Polímetro", "taller-alineacion": "Taller 3D de alineación"};
   const INSTRUMENTOS = ["calibre", "micrometro-centesimal", "micrometro-milesimal", "reloj-comparador"];
   // juego:fin
   const NIVELES = [

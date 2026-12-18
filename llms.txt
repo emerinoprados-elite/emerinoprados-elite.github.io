@@ -66,9 +66,16 @@ Vehículos eléctricos e híbridos (híbrido ligero o mild hybrid, híbrido comp
 - [Taller 3D PHEV · Híbrido enchufable](https://tallerelite.org/taller-phev/): Híbrido enchufable en 3D: embrague K0, motor eléctrico P2 y caja DSG, batería de 13 kWh, cargador de a bordo y toma Tipo 2. Conduce, enchúfalo y diagnostica.
 - [Taller 3D EV · Eléctrico](https://tallerelite.org/taller-ev/): Coche eléctrico en 3D: motor síncrono con reductora, batería de 60 kWh, inversor, carga AC y DC con toma CCS, DC/DC y bomba de calor. Conduce, cárgalo y diagnostica.
 
+## Simulador de alineación
+
+Alineación de la dirección como en el taller: convergencia, caída, avance y salida, cómo se miden y cómo se ajustan.
+
+- [Simulador de alineación: ver todo](https://tallerelite.org/alineacion/)
+- [Taller 3D de alineación](https://tallerelite.org/taller-alineacion/): Simulador 3D de alineación: convergencia, caída, avance, salida y 7 ángulos más, en castellano y en inglés. Muévelos en carretera y mira hacia dónde tira el coche y cómo se gasta el neumático.
+
 ## Próximamente
 
-Técnico de diagnosis, Sistemas ADAS, Simulador de alineación: en preparación, con sus vídeos.
+Técnico de diagnosis, Sistemas ADAS: en preparación, con sus vídeos.
 
 ## Opcional
 
