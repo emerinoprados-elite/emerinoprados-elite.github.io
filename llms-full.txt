@@ -518,7 +518,7 @@ Cómo se lee:
 
 **¿Qué parte del simulador es gratis?** El modo Explorar es gratis con registro. El reto de ajuste, el diagnóstico, la medida con cursores y el examen forman parte de Electricidad, de pago; las cuentas nuevas tienen 7 días de prueba con todo abierto.
 
-## Simuladores de vehículos electrificados
+## Simuladores de vehículos electrificados 3D
 
 Los vehículos electrificados explicados para el taller: eléctricos puros (BEV), híbridos ligeros (mild hybrid, MHEV), híbridos completos (HEV) y enchufables (PHEV). Batería de alta tensión, motor eléctrico, inversor y convertidor, reparto de par entre el motor térmico y el eléctrico, carga, freno regenerativo y las medidas de seguridad para trabajar con alta tensión. Aquí irán llegando los simuladores que acompañan a los vídeos del canal.
 
