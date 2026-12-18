@@ -617,3 +617,27 @@ Cómo se lee:
 
 **¿Cómo se abre el Taller 3D EV?** En la app, los simuladores de vehículos electrificados se abren en orden: el EV, al montar el PHEV y terminar una carrera en su Circuito Bosque. Con el EV montado puedes correr en todos los circuitos que hayas ganado.
 
+## Simulador de alineación
+
+Aprende a alinear la dirección como en el taller: convergencia y divergencia, caída, avance y ángulo de salida, qué síntomas da cada desajuste en el coche y en el desgaste de los neumáticos, y cómo se mide y se corrige en la alineadora.
+
+### Taller 3D de alineación
+
+URL: https://tallerelite.org/taller-alineacion/
+
+Simulador 3D de alineación: convergencia, caída, avance, salida y 7 ángulos más, en castellano y en inglés. Muévelos en carretera y mira hacia dónde tira el coche y cómo se gasta el neumático.
+
+El Taller 3D de alineación es un simulador de la geometría de la dirección: convergencia, caída, avance, salida, ángulo incluido, radio de pivotamiento, divergencia en curva, convergencia y caída traseras, ángulo de empuje y retraso de rueda, con su nombre en castellano y en inglés.
+
+Cómo se lee:
+1. Ángulos: toca un ángulo y la cámara se acerca a la rueda, lo dibuja y explica qué es, para qué sirve, su valor normal, qué pasa si está mal y cómo se ajusta.
+2. En carretera: el coche circula por una carretera sin fin. Elige la rueda y la cota, mueve el cursor y mira hacia dónde tira el coche, cómo queda el volante y dónde se gasta cada neumático.
+3. Reto: el coche llega desalineado y tienes que dejarlo dentro de tolerancias lo antes posible.
+4. Averías: lee el síntoma del cliente o del taller y señala el ángulo culpable. Cada caso trae una pista y la explicación.
+
+**¿Por qué un coche tira hacia un lado?** Casi siempre por diferencia de caída o de avance entre las dos ruedas delanteras, o por un ángulo de empuje de las traseras. El coche se va hacia la rueda con más caída positiva y hacia la de menos avance.
+
+**¿Qué ángulo gasta más los neumáticos?** La convergencia. Unos pocos milímetros de más hacen que la rueda vaya arrastrándose y deja escalones en el hombro que raspan al pasar la mano.
+
+**¿Qué es el ángulo de empuje?** La dirección hacia la que empujan las ruedas traseras respecto al eje del coche. Si no es cero, el coche va de lado y el volante se queda torcido aunque vaya recto.
+

@@ -1,6 +1,6 @@
 {
  "index.html": {
-  "hash": "3c080423ed70",
+  "hash": "41f2a296098c",
   "fecha": "2026-12-18"
  },
  "cursos/index.html": {
@@ -32,11 +32,11 @@
   "fecha": "2026-12-18"
  },
  "alineacion/index.html": {
-  "hash": "6efb7bf45114",
+  "hash": "8856b6289774",
   "fecha": "2026-12-18"
  },
  "videos/index.html": {
-  "hash": "be81670397fc",
+  "hash": "f211d9e1825a",
   "fecha": "2026-12-18"
  },
  "contacto/index.html": {
@@ -135,24 +135,28 @@
   "hash": "799e27ff3803",
   "fecha": "2026-12-17"
  },
+ "taller-alineacion/index.html": {
+  "hash": "c9a924b2d335",
+  "fecha": "2026-12-18"
+ },
  "taller-vehiculo/index.html": {
   "hash": "5951b90e58bc",
   "fecha": "2026-12-17"
  },
  "taller-mhev/index.html": {
-  "hash": "7b63964867c1",
+  "hash": "11fe7908741b",
   "fecha": "2026-12-18"
  },
  "taller-hev/index.html": {
-  "hash": "d28fbaa6a418",
+  "hash": "672064c0f59c",
   "fecha": "2026-12-18"
  },
  "taller-phev/index.html": {
-  "hash": "b040d4dcde97",
+  "hash": "168af7994d1f",
   "fecha": "2026-12-18"
  },
  "taller-ev/index.html": {
-  "hash": "40d953c59d11",
+  "hash": "3684668b88d1",
   "fecha": "2026-12-18"
  }
 }

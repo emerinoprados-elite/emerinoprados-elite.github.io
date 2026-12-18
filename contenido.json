@@ -1012,6 +1012,45 @@
       "app": "https://app.tallerelite.org/sim/taller-direccion-hidraulica"
     },
     {
+      "id": "taller-alineacion",
+      "titulo": "Taller 3D de alineación",
+      "icono": "🎯",
+      "seo_titulo": "Alineación de la dirección en 3D: convergencia, caída y avance",
+      "seo_descripcion": "Simulador 3D de alineación: convergencia, caída, avance, salida y 7 ángulos más, en castellano y en inglés. Muévelos en carretera y mira hacia dónde tira el coche y cómo se gasta el neumático.",
+      "descripcion": "Toca un ángulo y la cámara se acerca a la rueda para verlo; en carretera cambia cada cota rueda a rueda y mira hacia dónde tira el coche, cómo queda el volante y dónde se gasta el neumático.",
+      "archivo": "taller-alineacion/",
+      "fichero": "taller-alineacion/index.html",
+      "seccion": "alineacion",
+      "boton": "📲 Abrir en la app",
+      "reto": true,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D de alineación es un simulador de la geometría de la dirección: convergencia, caída, avance, salida, ángulo incluido, radio de pivotamiento, divergencia en curva, convergencia y caída traseras, ángulo de empuje y retraso de rueda, con su nombre en castellano y en inglés.",
+        "pasos": [
+          "Ángulos: toca un ángulo y la cámara se acerca a la rueda, lo dibuja y explica qué es, para qué sirve, su valor normal, qué pasa si está mal y cómo se ajusta.",
+          "En carretera: el coche circula por una carretera sin fin. Elige la rueda y la cota, mueve el cursor y mira hacia dónde tira el coche, cómo queda el volante y dónde se gasta cada neumático.",
+          "Reto: el coche llega desalineado y tienes que dejarlo dentro de tolerancias lo antes posible.",
+          "Averías: lee el síntoma del cliente o del taller y señala el ángulo culpable. Cada caso trae una pista y la explicación."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Por qué un coche tira hacia un lado?",
+            "r": "Casi siempre por diferencia de caída o de avance entre las dos ruedas delanteras, o por un ángulo de empuje de las traseras. El coche se va hacia la rueda con más caída positiva y hacia la de menos avance."
+          },
+          {
+            "p": "¿Qué ángulo gasta más los neumáticos?",
+            "r": "La convergencia. Unos pocos milímetros de más hacen que la rueda vaya arrastrándose y deja escalones en el hombro que raspan al pasar la mano."
+          },
+          {
+            "p": "¿Qué es el ángulo de empuje?",
+            "r": "La dirección hacia la que empujan las ruedas traseras respecto al eje del coche. Si no es cero, el coche va de lado y el volante se queda torcido aunque vaya recto."
+          }
+        ]
+      },
+      "modelo": "Alineación",
+      "app": "https://app.tallerelite.org/sim/taller-alineacion"
+    },
+    {
       "id": "taller-vehiculo",
       "titulo": "Taller 3D del coche completo",
       "icono": "🚗",
