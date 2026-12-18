@@ -8,24 +8,24 @@
   "fecha": "2026-12-17"
  },
  "instrumentos/index.html": {
-  "hash": "4678b5de7fc9",
-  "fecha": "2026-12-17"
+  "hash": "aa1f97ad2d25",
+  "fecha": "2026-12-18"
  },
  "mecanica/index.html": {
-  "hash": "6af9039556d0",
-  "fecha": "2026-12-17"
+  "hash": "d02e1f327b7b",
+  "fecha": "2026-12-18"
  },
  "averias/index.html": {
   "hash": "cc3151e84521",
   "fecha": "2026-12-17"
  },
  "electricidad/index.html": {
-  "hash": "225ad01688f1",
-  "fecha": "2026-12-17"
+  "hash": "79ce6a136b80",
+  "fecha": "2026-12-18"
  },
  "electrificados/index.html": {
-  "hash": "9be5f46faa18",
-  "fecha": "2026-12-17"
+  "hash": "50fc6f875d33",
+  "fecha": "2026-12-18"
  },
  "adas/index.html": {
   "hash": "cf36824027f4",
@@ -36,8 +36,8 @@
   "fecha": "2026-12-17"
  },
  "videos/index.html": {
-  "hash": "8807dabcb9f9",
-  "fecha": "2026-12-17"
+  "hash": "7097487993f7",
+  "fecha": "2026-12-18"
  },
  "contacto/index.html": {
   "hash": "71161d917a1e",
@@ -140,19 +140,19 @@
   "fecha": "2026-12-17"
  },
  "taller-mhev/index.html": {
-  "hash": "a678d9966807",
-  "fecha": "2026-12-17"
+  "hash": "7973e38e6c4a",
+  "fecha": "2026-12-18"
  },
  "taller-hev/index.html": {
-  "hash": "e0ff2c644a8a",
-  "fecha": "2026-12-17"
+  "hash": "d785c67c728a",
+  "fecha": "2026-12-18"
  },
  "taller-phev/index.html": {
-  "hash": "797a07901f37",
-  "fecha": "2026-12-17"
+  "hash": "daaed10d453e",
+  "fecha": "2026-12-18"
  },
  "taller-ev/index.html": {
-  "hash": "a2309b3926aa",
-  "fecha": "2026-12-17"
+  "hash": "2d62369c7776",
+  "fecha": "2026-12-18"
  }
 }

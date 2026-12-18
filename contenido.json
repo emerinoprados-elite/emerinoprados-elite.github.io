@@ -1101,7 +1101,7 @@
     {
       "id": "taller-hev",
       "titulo": "Taller 3D HEV · Híbrido completo",
-      "icono": "🔋",
+      "icono": "🔀",
       "modelo": "Híbrido completo",
       "seo_titulo": "Simulador 3D de híbrido completo HEV con transmisión eCVT",
       "seo_descripcion": "Híbrido completo en 3D: tren epicicloidal, MG1 y MG2, batería de alta tensión, inversor y conector de servicio. Conduce en eléctrico, mira el nomograma y diagnostica.",
