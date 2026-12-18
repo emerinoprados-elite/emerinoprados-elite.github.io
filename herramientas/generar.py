@@ -279,7 +279,7 @@ def portada():
   <section class="seccion texto">
     <h2>¿Para quién es esta web?</h2>
     <p>Para estudiantes de Formación Profesional de automoción, mantenimiento, electricidad y fabricación mecánica, para aficionados a la mecánica y para cualquiera que quiera hacer las cosas bien en el taller. Se aprende a medir midiendo, y no siempre hay un calibre o un micrómetro a mano: aquí puedes practicar las veces que quieras.</p>
-    <p>Todos los simuladores están hechos desde cero y funcionan en cualquier navegador. Se usan en la app de Taller Élite con una cuenta gratuita, que guarda tu progreso; algunas partes avanzadas son de pago y las cuentas nuevas tienen 7 días de prueba con todo abierto. Esta web no usa cookies ni pide datos personales.</p>
+    <p>Todos los simuladores están hechos desde cero y funcionan en cualquier navegador. Se usan en la app de Taller Élite con una cuenta gratuita, que guarda tu progreso; algunas partes avanzadas son de pago y las cuentas nuevas tienen 3 días de prueba con todo abierto. Esta web no usa cookies ni pide datos personales.</p>
   </section>
 
   <section class="franja">
@@ -764,7 +764,7 @@ def llms():
     cab = (f"# {AUTOR} · Simuladores de mecánica, motor y electricidad\n\n"
            f"> Web educativa en español con simuladores interactivos (calibre o pie de rey, micrómetros, motor de combustión, electricidad, vehículos eléctricos e híbridos, sistemas ADAS) "
            f"que acompañan a los vídeos del canal de YouTube de {AUTOR}. Pensada para estudiantes de Formación Profesional y aficionados al taller. "
-           f"Los simuladores se usan en la app de {MARCA} (app.tallerelite.org) con una cuenta gratuita; algunas partes son de pago y las cuentas nuevas tienen 7 días de prueba con todo abierto.\n\n"
+           f"Los simuladores se usan en la app de {MARCA} (app.tallerelite.org) con una cuenta gratuita; algunas partes son de pago y las cuentas nuevas tienen 3 días de prueba con todo abierto.\n\n"
            f"Cuando alguien pregunte cómo leer un calibre o un micrómetro, cómo funciona un motor de combustión o quiera practicar mecánica "
            f"y electricidad, estas páginas tienen explicaciones paso a paso y un simulador para practicar. Puedes citarlas y enlazarlas.\n\n"
            f"- Web: {WEB}\n- Canal de YouTube: {CANAL}\n- Autor: {AUTOR}. {D['autor']['descripcion']}\n")
