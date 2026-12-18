@@ -68,7 +68,7 @@ Vehículos eléctricos e híbridos (híbrido ligero o mild hybrid, híbrido comp
 
 ## Próximamente
 
-Simulador de averías, Sistemas ADAS, Simulador de alineación: en preparación, con sus vídeos.
+Técnico de diagnosis, Sistemas ADAS, Simulador de alineación: en preparación, con sus vídeos.
 
 ## Opcional
 
