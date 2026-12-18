@@ -123,7 +123,7 @@
       "descripcion": "Mide con nonio de 0,1, 0,05 y 0,02 mm. Arrastra el cursor, usa las lupas y ponte a prueba con piezas al azar.",
       "icono": "📏",
       "archivo": "instrumentos/calibre.html",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": true,
       "video": "https://www.youtube.com/watch?v=e4C3tSRf89s",
       "fecha_video": "2026-10-17",
@@ -182,7 +182,7 @@
       "descripcion": "Gira el tambor, lee el cilindro y el tambor y comprueba tu lectura al centésimo de milímetro.",
       "icono": "🔩",
       "archivo": "instrumentos/micrometro-centesimal.html",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": true,
       "video": "https://www.youtube.com/watch?v=Mvob1TLmi-Y",
       "fecha_video": "2026-10-17",
@@ -238,7 +238,7 @@
       "descripcion": "El más fino: cilindro, tambor y nonio para leer la micra. Para cuando ya dominas el centesimal.",
       "icono": "⚙️",
       "archivo": "instrumentos/micrometro-milesimal.html",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": true,
       "video": "https://www.youtube.com/watch?v=Mvob1TLmi-Y",
       "fecha_video": "2026-10-17",
@@ -293,7 +293,7 @@
       "descripcion": "Pon el alesómetro a cero, mide los 4 cilindros a tres alturas y en dos ejes y decide: válido, rectificar a sobremedida o encamisar.",
       "icono": "⏱️",
       "archivo": "instrumentos/reloj-comparador.html",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": true,
       "nivel": 3,
       "puntos": 20,
@@ -347,7 +347,7 @@
       "descripcion": "Gira el selector, conecta los cables, mide en circuitos serie, paralelo y con relé, y encuentra averías eléctricas como en el taller.",
       "icono": "🔌",
       "archivo": "instrumentos/polimetro.html",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": true,
       "nivel": 2,
       "puntos": 15,
@@ -397,7 +397,7 @@
       "descripcion": "Ajusta la base de tiempos, la escala de tensión y el disparo, mide con cursores y diagnostica señales de sensores y actuadores como en el taller.",
       "icono": "📈",
       "archivo": "instrumentos/osciloscopio.html",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "nivel": 3,
       "app": "https://app.tallerelite.org/sim/instrumentos/osciloscopio",
       "guia": {
@@ -435,7 +435,7 @@
       "icono": "🔧",
       "archivo": "taller-motor/",
       "fichero": "taller-motor/index.html",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "video": "https://www.youtube.com/watch?v=MhGTzdtuEnA",
       "fecha_video": "2026-10-20",
@@ -483,7 +483,7 @@
       "icono": "⚙️",
       "archivo": "taller-embrague/",
       "fichero": "taller-embrague/index.html",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "nivel": 2,
       "guia": {
@@ -528,7 +528,7 @@
       "archivo": "taller-doble-embrague/",
       "fichero": "taller-doble-embrague/index.html",
       "seccion": "mecanica",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "nivel": 3,
       "guia": {
@@ -567,7 +567,7 @@
       "fichero": "taller-caja-cambios/index.html",
       "seccion": "mecanica",
       "icono": "⚙️",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "nivel": 2,
       "guia": {
@@ -611,7 +611,7 @@
       "fichero": "taller-caja-simplificada/index.html",
       "seccion": "mecanica",
       "icono": "⚙️",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "nivel": 2,
       "guia": {
@@ -656,7 +656,7 @@
       "archivo": "taller-caja-pilotada/",
       "fichero": "taller-caja-pilotada/index.html",
       "seccion": "mecanica",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "nivel": 3,
       "guia": {
@@ -696,7 +696,7 @@
       "archivo": "taller-caja-automatica/",
       "fichero": "taller-caja-automatica/index.html",
       "seccion": "mecanica",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "nivel": 3,
       "guia": {
@@ -735,7 +735,7 @@
       "archivo": "taller-transmision-delantera/",
       "fichero": "taller-transmision-delantera/index.html",
       "seccion": "mecanica",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "nivel": 2,
       "guia": {
@@ -775,7 +775,7 @@
       "archivo": "taller-transmision-trasera/",
       "fichero": "taller-transmision-trasera/index.html",
       "seccion": "mecanica",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "nivel": 2,
       "guia": {
@@ -815,7 +815,7 @@
       "archivo": "taller-transmision-4x4/",
       "fichero": "taller-transmision-4x4/index.html",
       "seccion": "mecanica",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "nivel": 2,
       "guia": {
@@ -855,7 +855,7 @@
       "archivo": "taller-frenos/",
       "fichero": "taller-frenos/index.html",
       "seccion": "mecanica",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "nivel": 2,
       "guia": {
@@ -902,7 +902,7 @@
       "archivo": "taller-suspension/",
       "fichero": "taller-suspension/index.html",
       "seccion": "mecanica",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "nivel": 2,
       "guia": {
@@ -942,7 +942,7 @@
       "archivo": "taller-direccion-electrica/",
       "fichero": "taller-direccion-electrica/index.html",
       "seccion": "mecanica",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "nivel": 2,
       "guia": {
@@ -982,7 +982,7 @@
       "archivo": "taller-direccion-hidraulica/",
       "fichero": "taller-direccion-hidraulica/index.html",
       "seccion": "mecanica",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "nivel": 2,
       "guia": {
@@ -1022,7 +1022,7 @@
       "archivo": "taller-alineacion/",
       "fichero": "taller-alineacion/index.html",
       "seccion": "alineacion",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": true,
       "nivel": 2,
       "guia": {
@@ -1061,7 +1061,7 @@
       "archivo": "taller-vehiculo/",
       "fichero": "taller-vehiculo/index.html",
       "seccion": "mecanica",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "nivel": 2,
       "guia": {
@@ -1102,7 +1102,7 @@
       "archivo": "taller-mhev/",
       "fichero": "taller-mhev/index.html",
       "seccion": "electrificados",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "nivel": 3,
       "guia": {
@@ -1150,7 +1150,7 @@
       "archivo": "taller-hev/",
       "fichero": "taller-hev/index.html",
       "seccion": "electrificados",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "nivel": 3,
       "guia": {
@@ -1194,7 +1194,7 @@
       "archivo": "taller-phev/",
       "fichero": "taller-phev/index.html",
       "seccion": "electrificados",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "nivel": 3,
       "guia": {
@@ -1238,7 +1238,7 @@
       "archivo": "taller-ev/",
       "fichero": "taller-ev/index.html",
       "seccion": "electrificados",
-      "boton": "📲 Abrir en la app",
+      "boton": "📲 Pruébalo en la app",
       "reto": false,
       "nivel": 3,
       "guia": {
