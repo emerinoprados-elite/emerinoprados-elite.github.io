@@ -71,7 +71,7 @@ def menu(actual, r):
     <span><b>TALLER <span class="grad">ÉLITE</span></b><i>{LEMA}</i></span>
   </a>
   <nav aria-label="Principal">{a}{yt("yt peq", "YouTube")}</nav>
-</header>'''
+</header>''' + (f'\n<p class="aviso-pruebas" role="note">{e(D["aviso"])} <a href="{r}contacto/">Contacto</a></p>' if D.get("aviso") else "")
 
 
 def pie(r):

@@ -1,58 +1,58 @@
 {
  "index.html": {
-  "hash": "41f2a296098c",
+  "hash": "935d522c53eb",
   "fecha": "2026-12-18"
  },
  "cursos/index.html": {
-  "hash": "f76485cd01af",
+  "hash": "14804d3ff32e",
   "fecha": "2026-12-18"
  },
  "instrumentos/index.html": {
-  "hash": "8b880e6b1969",
+  "hash": "0ed205b5ca71",
   "fecha": "2026-12-18"
  },
  "mecanica/index.html": {
-  "hash": "044585e1f4c7",
+  "hash": "8658c53438a7",
   "fecha": "2026-12-18"
  },
  "averias/index.html": {
-  "hash": "9f1271c9e859",
+  "hash": "961587887260",
   "fecha": "2026-12-18"
  },
  "electricidad/index.html": {
-  "hash": "2153655b4cb3",
+  "hash": "44792f1d046c",
   "fecha": "2026-12-18"
  },
  "electrificados/index.html": {
-  "hash": "b8704147f57c",
+  "hash": "27bc27da2137",
   "fecha": "2026-12-18"
  },
  "adas/index.html": {
-  "hash": "9bf39b753325",
+  "hash": "5a721ab21c59",
   "fecha": "2026-12-18"
  },
  "alineacion/index.html": {
-  "hash": "8856b6289774",
+  "hash": "69d17dec37ce",
   "fecha": "2026-12-18"
  },
  "videos/index.html": {
-  "hash": "f211d9e1825a",
+  "hash": "8497e281f0c5",
   "fecha": "2026-12-18"
  },
  "contacto/index.html": {
-  "hash": "73a44dd2c0da",
+  "hash": "051bb86a4efb",
   "fecha": "2026-12-18"
  },
  "progreso/index.html": {
-  "hash": "c4e4a1e70de8",
+  "hash": "2646362b13ba",
   "fecha": "2026-12-18"
  },
  "privacidad/index.html": {
-  "hash": "9435d4fd69dc",
+  "hash": "c4247678c889",
   "fecha": "2026-12-18"
  },
  "sobre-mi/index.html": {
-  "hash": "32dee3b467ca",
+  "hash": "3941a38dfb39",
   "fecha": "2026-12-18"
  },
  "instrumentos/calibre.html": {
@@ -144,19 +144,19 @@
   "fecha": "2026-12-17"
  },
  "taller-mhev/index.html": {
-  "hash": "11fe7908741b",
+  "hash": "7b63964867c1",
   "fecha": "2026-12-18"
  },
  "taller-hev/index.html": {
-  "hash": "672064c0f59c",
+  "hash": "d28fbaa6a418",
   "fecha": "2026-12-18"
  },
  "taller-phev/index.html": {
-  "hash": "168af7994d1f",
+  "hash": "b040d4dcde97",
   "fecha": "2026-12-18"
  },
  "taller-ev/index.html": {
-  "hash": "3684668b88d1",
+  "hash": "40d953c59d11",
   "fecha": "2026-12-18"
  }
 }
