@@ -44,12 +44,13 @@
     },
     {
       "id": "averias",
-      "menu": "Averías",
-      "titulo": "Simulador de averías",
+      "menu": "Diagnosis",
+      "titulo": "Técnico de diagnosis",
       "icono": "🩺",
-      "seo_titulo": "Simulador de averías del automóvil",
-      "resumen": "Simuladores de diagnóstico del automóvil paso a paso, como en el taller. Estamos preparando el primero.",
-      "intro": "Practica el diagnóstico como en el taller: un síntoma, un esquema y tus herramientas de medida. Comprueba tensiones, continuidad y componentes paso a paso hasta encontrar la avería, con puntuación según lo eficiente que sea tu diagnóstico."
+      "seo_titulo": "Técnico de diagnosis del automóvil",
+      "resumen": "Aprende a ser un buen técnico de diagnosis, paso a paso y como en el taller. Estamos preparando el primero.",
+      "intro": "Practica el diagnóstico como en el taller: un síntoma, un esquema y tus herramientas de medida. Comprueba tensiones, continuidad y componentes paso a paso hasta encontrar la avería, con puntuación según lo eficiente que sea tu diagnóstico.",
+      "proximo": "Llegará con los próximos vídeos del canal. Suscríbete para enterarte el primero."
     },
     {
       "id": "electricidad",
