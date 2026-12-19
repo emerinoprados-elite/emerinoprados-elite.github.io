@@ -28,7 +28,7 @@
       "titulo": "Simuladores de medida",
       "icono": "📏",
       "seo_titulo": "Simuladores de calibre y micrómetro online",
-      "resumen": "Calibre (pie de rey), micrómetros centesimal y milesimal y reloj comparador interactivos, con modo reto, puntos e insignias para aprender a medir como en el taller.",
+      "resumen": "Calibre (pie de rey), micrómetros centesimal y milesimal y reloj comparador interactivos, y próximamente cigüeñal, árbol de levas y culata, con modo reto, puntos e insignias para aprender a medir como en el taller.",
       "intro": "Aprende metrología de taller con instrumentos que se mueven como los de verdad. Ábrelos, muévelos y lee la medida; cuando lo tengas claro, pasa al modo reto con piezas al azar, suma puntos, sube de nivel y gana insignias. Se usan en la app de Taller Élite, desde el móvil o el ordenador, con una cuenta gratuita.",
       "seo_descripcion": "Calibre, micrómetros centesimal y milesimal y reloj comparador interactivos, con retos, puntos e insignias para aprender a medir como en el taller."
     },
@@ -337,6 +337,145 @@
         ]
       },
       "app": "https://app.tallerelite.org/sim/instrumentos/reloj-comparador"
+    },
+    {
+      "id": "ciguenal",
+      "seccion": "instrumentos",
+      "titulo": "Cigüeñal y volante",
+      "seo_titulo": "Medir el cigüeñal y el volante: simulador",
+      "seo_descripcion": "Simulador de medición del cigüeñal: alabeo con reloj comparador, muñequillas de bancada y biela con micrómetro, ovalización, conicidad, minorados, juego axial, plastigage y alabeo del volante.",
+      "descripcion": "Alabeo con reloj comparador, muñequillas de bancada y biela con micrómetro, juego axial, holgura con plastigage y alabeo del volante de inercia. Y al final decides: se monta, se rectifica o se cambia.",
+      "icono": "🔄",
+      "archivo": "instrumentos/ciguenal.html",
+      "boton": "📲 Pruébalo en la app",
+      "nivel": 3,
+      "proximamente": true,
+      "app": "https://app.tallerelite.org/sim/instrumentos/ciguenal",
+      "guia": {
+        "que_es": "Cuando se desmonta un motor hay que comprobar el cigüeñal antes de volver a montarlo. Se mide si está doblado (alabeo), el diámetro de las muñequillas de bancada y de biela para saber su desgaste, ovalización y conicidad, el juego axial y la holgura de aceite de los cojinetes. Con esas medidas se decide si el cigüeñal vale tal cual, si hay que rectificarlo a una medida minorada con cojinetes de esa medida o si hay que cambiarlo. El volante de inercia también se revisa: su cara de fricción no puede tener alabeo.",
+        "titulo_pasos": "Cómo se mide paso a paso",
+        "pasos": [
+          "Limpia el cigüeñal y revisa a la vista las muñequillas: rayas, gripado, grietas o color azulado por calentamiento.",
+          "Alabeo: apoya el cigüeñal en calzos en V por los apoyos de los extremos, pon el reloj comparador en el apoyo central y gíralo una vuelta. El alabeo es la mitad de la lectura total (máxima menos mínima).",
+          "Muñequillas: mide cada muñequilla de bancada y de biela con el micrómetro en dos direcciones (a 90°) y en dos o tres puntos a lo largo.",
+          "Ovalización: diferencia entre las dos direcciones en un mismo punto. Conicidad: diferencia entre los extremos de la muñequilla en una misma dirección.",
+          "Juego axial: con el reloj en un extremo, empuja el cigüeñal hacia un lado, pon el reloj a cero, empújalo hacia el otro lado y lee.",
+          "Holgura de aceite: pon un hilo de galga plástica (plastigage) sobre la muñequilla, aprieta el sombrerete al par, desmonta y compara el ancho aplastado con la escala del sobre.",
+          "Volante de inercia: con el reloj apoyado en la cara de fricción, gíralo una vuelta y compara la lectura con la cota del fabricante.",
+          "Decide: si todo está en cotas, se monta; si las muñequillas están fuera, se rectifica al primer minorado que limpie el desgaste (con cojinetes de esa medida); si no hay minorado posible o está doblado de más, se cambia."
+        ],
+        "ejemplo": "Una muñequilla de bancada de 52,00 mm nominales mide 51,96 mm en una dirección y 51,94 mm en la otra. La ovalización es 0,02 mm, pero el punto más gastado está 0,06 mm por debajo de la nominal: si el desgaste máximo es 0,04 mm, hay que rectificar. El primer minorado que deja 0,05 mm por debajo del punto más gastado es −0,25 mm: se rectifica a 51,75 mm y se montan cojinetes de −0,25.",
+        "preguntas": [
+          {
+            "p": "¿Por qué el alabeo es la mitad de la lectura del reloj?",
+            "r": "Porque al girar el cigüeñal una vuelta el punto doblado pasa por arriba y por abajo: el reloj recorre dos veces la desviación. Por eso la lectura total se divide entre dos."
+          },
+          {
+            "p": "¿Qué es un cigüeñal minorado?",
+            "r": "Uno rectificado a un diámetro menor que el original, normalmente −0,25, −0,50 o −0,75 mm. Se montan cojinetes más gruesos de esa misma medida para mantener la holgura de aceite."
+          },
+          {
+            "p": "¿Para qué sirve la galga plástica?",
+            "r": "Para medir la holgura de aceite entre la muñequilla y el cojinete sin desmontar el micrómetro de interiores: el hilo se aplasta al apretar el sombrerete y su anchura indica la holgura."
+          },
+          {
+            "p": "¿Qué parte del simulador es de libre acceso?",
+            "r": "El modo Aprende es de libre acceso con registro. Medir la pieza, la autoevaluación y el examen forman parte de Medidas, de pago; las cuentas nuevas tienen 3 días con acceso completo (una sola vez por correo). El simulador llega a la app con su vídeo tutorial."
+          }
+        ]
+      }
+    },
+    {
+      "id": "arbol-levas",
+      "seccion": "instrumentos",
+      "titulo": "Árbol de levas",
+      "seo_titulo": "Medir el árbol de levas: simulador",
+      "seo_descripcion": "Simulador para medir el árbol de levas: altura y alzada de las levas y apoyos con micrómetro, alabeo y juego axial con reloj comparador y holgura con galga plástica.",
+      "descripcion": "Mide la altura de las levas y los apoyos con el micrómetro, el alabeo y el juego axial con el reloj comparador y la holgura con galga plástica. Al final decides si el árbol se monta o se cambia.",
+      "icono": "🔧",
+      "archivo": "instrumentos/arbol-levas.html",
+      "boton": "📲 Pruébalo en la app",
+      "nivel": 3,
+      "proximamente": true,
+      "app": "https://app.tallerelite.org/sim/instrumentos/arbol-levas",
+      "guia": {
+        "que_es": "El árbol de levas abre las válvulas en el momento justo. Con los kilómetros las levas se desgastan y pierden alzada, los apoyos se gastan y el árbol se puede doblar. Antes de montarlo se mide la altura de cada leva, el diámetro de los apoyos, el alabeo, el juego axial y la holgura de aceite de los apoyos, y se revisa que no tenga rayas ni marcas de gripado. Con todo eso se decide si el árbol vale, si hay que cambiarlo o si el daño está en la culata.",
+        "titulo_pasos": "Cómo se mide paso a paso",
+        "pasos": [
+          "Revisa a la vista las levas y los apoyos: rayas, picaduras o marcas de gripado.",
+          "Altura de leva: mídela con el micrómetro de la punta al talón. La alzada es la altura menos el diámetro del círculo base; compárala con la mínima del fabricante.",
+          "Apoyos: mide cada apoyo con el micrómetro en dos direcciones para ver el desgaste y la ovalización.",
+          "Alabeo: apoya el árbol en calzos en V por los apoyos de los extremos, pon el reloj comparador en el apoyo central, gíralo una vuelta y apunta la lectura.",
+          "Juego axial: con el árbol montado en la culata y los sombreretes apretados, empújalo hacia atrás, pon el reloj a cero en la punta, empújalo hacia delante y lee.",
+          "Holgura de aceite: limpia sin aceite, pon un hilo de galga plástica, aprieta el sombrerete al par, desmonta y compara el ancho del hilo con la escala.",
+          "Decide: árbol válido, cambiar el árbol, cambiar la culata (si lo gastado son los alojamientos) o cambiar los dos."
+        ],
+        "ejemplo": "Una leva de admisión mide 44,20 mm de altura y el círculo base 35,00 mm: la alzada es 9,20 mm. Si la altura mínima del fabricante es 44,25 mm (alzada mínima 9,25 mm), esa leva está gastada y hay que cambiar el árbol de levas.",
+        "preguntas": [
+          {
+            "p": "¿Qué pasa si las levas pierden alzada?",
+            "r": "Las válvulas abren menos, entra menos mezcla y salen peor los gases: el motor pierde potencia y puede ir irregular. No se arregla ajustando, hay que cambiar el árbol."
+          },
+          {
+            "p": "¿Por qué el juego axial se mide con el árbol en la culata?",
+            "r": "Porque lo limitan las caras de un apoyo del árbol contra la culata o un sombrerete. Fuera de la culata no hay nada que lo frene."
+          },
+          {
+            "p": "Si la holgura de los apoyos es grande pero el árbol mide bien, ¿qué se cambia?",
+            "r": "El desgaste está en los alojamientos de la culata, así que el problema es la culata y no el árbol."
+          },
+          {
+            "p": "¿Qué parte del simulador es de libre acceso?",
+            "r": "El modo Aprende es de libre acceso con registro. Medir la pieza, la autoevaluación y el examen forman parte de Medidas, de pago; las cuentas nuevas tienen 3 días con acceso completo (una sola vez por correo). El simulador llega a la app con su vídeo tutorial."
+          }
+        ]
+      }
+    },
+    {
+      "id": "culata",
+      "seccion": "instrumentos",
+      "titulo": "Culata",
+      "seo_titulo": "Medir la culata: planitud, fisuras y válvulas · simulador",
+      "seo_descripcion": "Simulador de verificación de la culata: planitud con regla y galgas, altura mínima, fisuras, estanqueidad de válvulas con líquido, volumen de cámaras, guías, asientos y muelles.",
+      "descripcion": "Planitud con regla y juego de galgas, fisuras, estanqueidad de las válvulas con líquido en las cámaras, volumen de cámaras, guías, asientos y muelles: la culata completa en el banco.",
+      "icono": "🧱",
+      "archivo": "instrumentos/culata.html",
+      "boton": "📲 Pruébalo en la app",
+      "nivel": 3,
+      "proximamente": true,
+      "app": "https://app.tallerelite.org/sim/instrumentos/culata",
+      "guia": {
+        "que_es": "Antes de montar una culata que ha estado fuera del motor, por una junta quemada, un calentón o un rectificado, hay que comprobar que la cara de junta está plana, que no tiene grietas, que las válvulas cierran, que las cámaras son iguales y que las guías, los asientos y los muelles están dentro de cotas. Si la culata no está plana, la junta no sella y el motor vuelve a fallar.",
+        "titulo_pasos": "Cómo se mide paso a paso",
+        "pasos": [
+          "Limpia la cara de junta sin rayarla y revisa a la vista que no haya grietas ni corrosión.",
+          "Planitud: apoya la regla de canto sobre la cara de junta a lo largo, en las dos diagonales y a lo ancho, y busca la galga más gruesa que entra entre la regla y la culata.",
+          "Si hay que planear, mide antes la altura de la culata con el calibre: después del planeado no puede quedar por debajo de la altura mínima.",
+          "Fisuras: prueba a presión en agua caliente o con líquidos penetrantes.",
+          "Estanqueidad de válvulas: con las válvulas montadas, llena las cámaras de combustión con líquido y mira si se escapa por los conductos de admisión o de escape.",
+          "Volumen de las cámaras (gasolina): con una placa y una bureta, mide cuánto líquido cabe en cada cámara y compáralas.",
+          "Guías y vástagos: micrómetro en el vástago y reloj comparador en la guía para la holgura. Asientos: ancho y posición de la marca con azul de Prusia. Muelles: longitud libre, escuadra y carga."
+        ],
+        "ejemplo": "Con la regla en diagonal entra la galga de 0,05 mm pero no la de 0,06 mm: la deformación es 0,05 mm. Si el máximo del fabricante es 0,05 mm, la culata aún vale; si entrara la de 0,08 mm habría que planearla, siempre que la altura medida con el calibre lo permita.",
+        "preguntas": [
+          {
+            "p": "¿Por qué se mide la planitud en diagonal?",
+            "r": "Porque una culata puede estar torcida en forma de hélice (alabeada) y eso no se ve midiendo solo a lo largo y a lo ancho."
+          },
+          {
+            "p": "¿Qué indica que el líquido de una cámara baje?",
+            "r": "Que una válvula no cierra bien: por el conducto por donde sale el líquido se sabe si es la de admisión o la de escape. Hay que repasar el asiento o la válvula."
+          },
+          {
+            "p": "¿Se puede planear una culata siempre?",
+            "r": "No. Cada planeado le quita altura y sube la compresión. Si después de planear quedaría por debajo de la altura mínima del fabricante, hay que cambiar la culata."
+          },
+          {
+            "p": "¿Qué parte del simulador es de libre acceso?",
+            "r": "El modo Aprende es de libre acceso con registro. Medir la pieza, la autoevaluación y el examen forman parte de Medidas, de pago; las cuentas nuevas tienen 3 días con acceso completo (una sola vez por correo). El simulador llega a la app con su vídeo tutorial."
+          }
+        ]
+      }
     },
     {
       "id": "polimetro",

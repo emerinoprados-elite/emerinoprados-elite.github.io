@@ -35,6 +35,11 @@ e = lambda t: html.escape(str(t), quote=True)
 ICONO_YT = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>'
 
 
+def disponibles(sec_id):
+    """Los que ya se pueden usar (sin los «próximamente»), para el contador de la portada."""
+    return [i for i in items_de(sec_id) if not i.get("proximamente")]
+
+
 def items_de(sec_id):
     if sec_id == "juegos":
         return [i for i in ITEMS if i.get("reto")]
@@ -175,6 +180,7 @@ def enlace_app(i):
     return e(i["app"] + ("&" if "?" in i["app"] else "?") + f'origen=web-{i["id"]}')
 
 BOTON_APP = "📲 Pruébalo en la app"
+BOTON_PROX = "🔔 Avísame (en la app)"
 
 def tarjeta(i, r, con_video=False):
     s = SEC[i["seccion"]]
@@ -191,11 +197,12 @@ def tarjeta(i, r, con_video=False):
                  f'src="https://www.youtube-nocookie.com/embed/{vid}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>')
     boton_v = (f'<a class="btn yt" href="{e(i["video"])}" target="_blank" rel="noopener">{ICONO_YT} Ver el vídeo</a>' if i.get("video")
                else f'<span class="btn" aria-disabled="true" title="El vídeo aún no está publicado">{ICONO_YT} Vídeo próximamente</span>')
+    prox = i.get("proximamente")   # ya tiene ficha, pero en la app se abre con su vídeo: hasta entonces «Me interesa» en la app
     return f'''<article class="tarjeta">
   <h3><span class="em" aria-hidden="true">{i.get("icono", "🔧")}</span><a href="{r}{i["archivo"]}">{e(i["titulo"])}</a></h3>
-  <div class="etiquetas"><span>{e(s["menu"])}</span><span>{NIVELES.get(i.get("nivel"), "")}</span>{"<span>Con reto</span>" if i.get("reto") else ""}</div>
+  <div class="etiquetas"><span>{e(s["menu"])}</span><span>{NIVELES.get(i.get("nivel"), "")}</span>{"<span>Con reto</span>" if i.get("reto") else ""}{"<span>📅 Próximamente</span>" if prox else ""}</div>
   <p>{e(i["descripcion"])}</p>{video}
-  <div class="botones"><a class="btn prim" href="{abrir}">{BOTON_APP if i.get("app") else e(i.get("boton", "Abrir"))}</a>{boton_v}</div>
+  <div class="botones"><a class="btn prim" href="{abrir}">{BOTON_PROX if prox else (BOTON_APP if i.get("app") else e(i.get("boton", "Abrir")))}</a>{boton_v}</div>
 </article>'''
 
 
@@ -252,7 +259,7 @@ def portada():
     tarjetas_sec = "\n".join(f'''<a class="tarjeta sec" href="{s["id"]}/">
   <h3><span class="em" aria-hidden="true">{s["icono"]}</span>{e(s["titulo"])}</h3>
   <p>{e(s["resumen"])}</p>
-  <span class="estado{" listo" if items_de(s["id"]) else ""}">{"🛠️ En proceso" if s["id"] == "cursos" else (f"{len(items_de(s['id']))} disponibles" if len(items_de(s["id"])) > 1 else "✅ Ya disponible: " + e(items_de(s["id"])[0].get("nombre_corto", items_de(s["id"])[0]["titulo"]))) if items_de(s["id"]) else "Próximamente"}</span>
+  <span class="estado{" listo" if disponibles(s["id"]) else ""}">{"🛠️ En proceso" if s["id"] == "cursos" else (f"{len(disponibles(s['id']))} disponibles" if len(disponibles(s["id"])) > 1 else "✅ Ya disponible: " + e(disponibles(s["id"])[0].get("nombre_corto", disponibles(s["id"])[0]["titulo"]))) if disponibles(s["id"]) else "Próximamente"}</span>
 </a>''' for s in SECCIONES)
     cuerpo = f'''  <section class="heroe">
     <div>
@@ -571,7 +578,7 @@ def guia_html(i):
   <nav class="migas" aria-label="Estás en"><a class="casa" href="../" target="_top">🏠 Inicio</a> › <a href="../{s["id"]}/">{e(s["titulo"])}</a> › <span>{e(i["titulo"])}</span></nav>
   <h2>{e(i["titulo"])}: {"qué es y cómo se lee" if i["seccion"] == "instrumentos" else "qué es y cómo se usa"}</h2>
   <p>{e(g["que_es"])}</p>
-  <h3>{"Cómo leer la medida paso a paso" if i["seccion"] == "instrumentos" else "Cómo se usa paso a paso"}</h3>
+  <h3>{g.get("titulo_pasos") or ("Cómo leer la medida paso a paso" if i["seccion"] == "instrumentos" else "Cómo se usa paso a paso")}</h3>
   <ol>{pasos}</ol>
   {f'<h3>Ejemplo</h3><p class="ej">{e(g["ejemplo"])}</p>' if g.get("ejemplo") else ""}
   {video}

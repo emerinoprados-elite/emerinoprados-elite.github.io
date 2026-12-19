@@ -1,15 +1,15 @@
 {
  "index.html": {
-  "hash": "e88efa0d1526",
-  "fecha": "2026-12-18"
+  "hash": "54aa963459cb",
+  "fecha": "2026-12-19"
  },
  "cursos/index.html": {
   "hash": "272fd9378da5",
   "fecha": "2026-12-18"
  },
  "instrumentos/index.html": {
-  "hash": "ea1e3cd07f7c",
-  "fecha": "2026-12-18"
+  "hash": "e9a73de401a6",
+  "fecha": "2026-12-19"
  },
  "mecanica/index.html": {
   "hash": "382cdd48dcb1",
@@ -36,8 +36,8 @@
   "fecha": "2026-12-18"
  },
  "videos/index.html": {
-  "hash": "533bf949321e",
-  "fecha": "2026-12-18"
+  "hash": "a2417073f0a3",
+  "fecha": "2026-12-19"
  },
  "contacto/index.html": {
   "hash": "ff1dfcf28639",
@@ -56,20 +56,32 @@
   "fecha": "2026-12-18"
  },
  "instrumentos/calibre.html": {
-  "hash": "ca15eb53bcaf",
-  "fecha": "2026-12-18"
+  "hash": "2e0054dab9fe",
+  "fecha": "2026-12-19"
  },
  "instrumentos/micrometro-centesimal.html": {
-  "hash": "ca7e835e0044",
-  "fecha": "2026-12-18"
+  "hash": "29ceb7753cc5",
+  "fecha": "2026-12-19"
  },
  "instrumentos/micrometro-milesimal.html": {
-  "hash": "e2b1ad354656",
-  "fecha": "2026-12-18"
+  "hash": "764f99c0ab94",
+  "fecha": "2026-12-19"
  },
  "instrumentos/reloj-comparador.html": {
-  "hash": "455d23df4d2a",
-  "fecha": "2026-12-18"
+  "hash": "c65b5b0a7d7a",
+  "fecha": "2026-12-19"
+ },
+ "instrumentos/ciguenal.html": {
+  "hash": "ea46e07cf002",
+  "fecha": "2026-12-19"
+ },
+ "instrumentos/arbol-levas.html": {
+  "hash": "a3b4e3b07abc",
+  "fecha": "2026-12-19"
+ },
+ "instrumentos/culata.html": {
+  "hash": "c78191a11e0b",
+  "fecha": "2026-12-19"
  },
  "instrumentos/polimetro.html": {
   "hash": "5ba138054a95",
