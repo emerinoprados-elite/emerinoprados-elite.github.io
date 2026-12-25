@@ -1,0 +1,220 @@
+/* Estilos comunes de la web de Eduardo Merino */
+:root{
+  --naranja:#FF7A1A; --coral:#FF5257; --amarillo:#FFC23D; --verde:#22C55E; --rojo-yt:#FF0033;
+  --fondo:#14161B; --panel:#1E2129; --panel2:#262A34; --borde:#343946;
+  --texto:#F4F5F7; --texto2:#AEB4C2; --lema:#FFC23D;
+  --grad:linear-gradient(135deg,var(--naranja),var(--coral));
+  --halo1:#3a1d10; --halo2:#3b1424;
+  --sombra:0 20px 40px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(1200px 600px at 10% -10%,var(--halo1) 0%,transparent 60%),
+     radial-gradient(900px 500px at 110% 10%,var(--halo2) 0%,transparent 55%),var(--fondo);
+     background-attachment:fixed;color:var(--texto);
+     font-family:"Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif;font-size:17px;line-height:1.55;min-height:100vh;
+     display:flex;flex-direction:column}
+a{color:inherit}
+img{max-width:100%}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* Cabecera */
+.cab{display:flex;align-items:center;gap:14px;padding:12px 16px;flex-wrap:wrap;
+     background:linear-gradient(90deg,rgba(255,122,26,.18),rgba(255,82,87,.10) 60%,transparent);
+     border-bottom:1px solid var(--borde)}
+.cab .logo{display:flex;align-items:center;gap:12px;text-decoration:none;min-width:0}
+.cab .logo img{width:52px;height:52px;flex:none;filter:drop-shadow(0 4px 10px rgba(255,100,40,.4))}
+.cab .logo b{display:block;font-size:20px;letter-spacing:1px;line-height:1.1}
+.cab .logo i{display:block;font-size:13px;color:var(--lema);font-weight:600}
+.cab nav{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.cab nav a{font-weight:700;font-size:15px;text-decoration:none;color:var(--texto2);padding:8px 11px;border-radius:999px;border:1px solid transparent}
+.cab nav a:hover{color:var(--texto);border-color:var(--borde)}
+.cab nav a[aria-current="page"]{color:var(--texto);border-color:var(--naranja);background:var(--panel)}
+
+/* Botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:10px 20px;border-radius:14px;
+     font-weight:800;font-size:16px;text-decoration:none;border:1px solid var(--borde);background:var(--panel2);color:var(--texto);cursor:pointer;
+     transition:transform .15s, box-shadow .15s, border-color .15s}
+.btn:hover{transform:translateY(-2px);border-color:var(--naranja)}
+.btn.prim{background:var(--grad);border:0;color:#fff;box-shadow:0 8px 20px rgba(255,90,60,.35)}
+.btn.yt{background:var(--rojo-yt);border:0;color:#fff;box-shadow:0 8px 20px rgba(255,0,51,.25)}
+.btn.peq{min-height:40px;padding:7px 14px;font-size:14px;border-radius:11px}
+.btn[aria-disabled="true"]{opacity:.55;cursor:default;transform:none}
+.botones{display:flex;gap:10px;flex-wrap:wrap}
+svg.ico{width:22px;height:22px;flex:none;fill:currentColor}
+
+/* Contenido */
+main{flex:1;width:100%;max-width:1100px;margin:0 auto;padding:24px 16px 40px}
+h1,h2,h3{line-height:1.2}
+.heroe{display:grid;grid-template-columns:1.3fr 1fr;gap:28px;align-items:center;padding:20px 0 36px}
+.heroe h1{font-size:clamp(34px,6vw,58px);margin:0 0 6px;letter-spacing:.5px}
+.heroe .lema{font-size:clamp(19px,2.6vw,24px);font-style:italic;font-weight:700;color:var(--lema);margin:0 0 16px}
+.heroe p{color:var(--texto2);margin:0 0 22px;max-width:56ch}
+.heroe .emblema{justify-self:center;width:min(300px,70vw);filter:drop-shadow(0 18px 40px rgba(255,90,40,.35))}
+.seccion{margin-top:28px}
+.seccion > h2{font-size:26px;margin:0 0 6px}
+.seccion > p{color:var(--texto2);margin:0 0 18px}
+.rejilla{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.tarjeta{background:var(--panel);border:1px solid var(--borde);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:var(--sombra)}
+.tarjeta h3{margin:0;font-size:20px;display:flex;gap:10px;align-items:center}
+.tarjeta h3 .em{font-size:28px}
+.tarjeta p{margin:0;color:var(--texto2);font-size:15.5px}
+.tarjeta .botones{margin-top:auto;padding-top:6px}
+.etiquetas{display:flex;gap:6px;flex-wrap:wrap}
+.etiquetas span{font-size:12.5px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--panel2);border:1px solid var(--borde);color:var(--texto2)}
+.video{position:relative;width:100%;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#000}
+.video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vista{position:relative;display:block;width:100%;aspect-ratio:2/1;border-radius:12px;overflow:hidden;background:#262a33;border:1px solid rgba(255,255,255,.08)}
+.vista img{width:100%;height:100%;object-fit:contain;display:block;transition:transform .25s}
+.vista:hover img,.vista:focus-visible img{transform:scale(1.04)}
+.sello-app{position:absolute;right:10px;bottom:10px;padding:6px 12px;border-radius:999px;background:var(--grad);color:#fff;font-weight:800;font-size:14px;box-shadow:0 6px 16px rgba(0,0,0,.35)}
+.aviso{background:var(--panel);border:1px dashed var(--borde);border-radius:14px;padding:14px 16px;color:var(--texto2);font-size:15px}
+.texto{max-width:70ch}
+.texto p{margin:0 0 14px}
+.franja{margin-top:36px;background:var(--panel);border:1px solid var(--borde);border-radius:20px;padding:22px;display:flex;gap:20px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.franja h2{margin:0 0 4px;font-size:22px}
+.franja p{margin:0;color:var(--texto2)}
+
+/* Pie */
+.pie{border-top:1px solid var(--borde);padding:20px 16px 28px;text-align:center;color:var(--texto2);font-size:14px}
+.pie .botones{justify-content:center;margin-bottom:12px}
+.pie img{height:34px;width:auto;opacity:.9}
+
+@media (max-width:760px){
+  .heroe{grid-template-columns:1fr;padding-top:6px}
+  .heroe .emblema{grid-row:1;width:160px}
+  .cab nav{margin-left:0;width:100%}
+  .cab nav a{padding:8px 12px}
+  .franja .btn,.heroe .btn{flex:1 1 auto}
+}
+
+
+/* Secciones, migas y títulos de página */
+.titular{font-size:clamp(30px,5vw,44px);margin:0 0 8px}
+.migas{font-size:14px;color:var(--texto2);margin:0 0 10px}
+.migas a{color:var(--texto2)}
+.migas a.casa{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid var(--borde);border-radius:999px;background:var(--panel);color:var(--texto);font-weight:700;text-decoration:none}
+.migas a.casa:hover{border-color:var(--naranja);color:var(--naranja)}
+/* Portada: 8 secciones en filas completas (4 + 4 en ordenador, 2 por fila en tableta, 1 en móvil) */
+@media (min-width:1000px){.rejilla.secciones{grid-template-columns:repeat(4,1fr)}}
+@media (min-width:600px) and (max-width:999px){.rejilla.secciones{grid-template-columns:repeat(2,1fr)}}
+.tarjeta h3 a{text-decoration:none}
+.tarjeta h3 a:hover{text-decoration:underline}
+a.tarjeta.sec{text-decoration:none;transition:transform .15s,border-color .15s}
+a.tarjeta.sec:hover{transform:translateY(-3px);border-color:var(--naranja)}
+.tarjeta .estado{margin-top:auto;align-self:flex-start;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--borde);color:var(--texto2)}
+.tarjeta .estado.listo{border-color:var(--verde);color:var(--verde)}
+.texto h2{margin-top:0}
+
+/* Menú en el móvil: una fila que se desliza en lugar de ocupar media pantalla */
+@media (max-width:760px){
+  .cab nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:2px;
+           mask-image:linear-gradient(90deg,#000 88%,transparent)}
+  .cab nav::-webkit-scrollbar{display:none}
+  .cab nav a{flex:none}
+}
+
+/* App a pantalla completa incrustada en su sección (por ejemplo, el taller 3D del motor) */
+.incrustado .marco{position:relative;width:100%;height:min(82vh,760px);border-radius:18px;overflow:hidden;border:1px solid var(--borde);box-shadow:var(--sombra);background:#0c181e;margin:6px 0 14px}
+.incrustado .marco iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.guia-sec h3{margin:20px 0 6px}
+.guia-sec ol{padding-left:22px;color:var(--texto2)}
+.guia-sec details{background:var(--panel);border:1px solid var(--borde);border-radius:12px;padding:10px 14px;margin:8px 0}
+.guia-sec summary{font-weight:700;cursor:pointer}
+.guia-sec .ej{background:var(--panel);border-left:4px solid var(--naranja);border-radius:12px;padding:12px 14px}
+@media (max-width:760px){.incrustado .marco{height:78vh;border-radius:12px}}
+
+.oferta{margin-top:18px;background:var(--panel);border:1px solid var(--borde);border-radius:20px;padding:24px;border-left:5px solid #ff7a18}
+.oferta h2{margin:0 0 6px}
+.incluye{list-style:none;padding:0;margin:14px 0;display:grid;gap:10px}
+.incluye li{display:flex;gap:10px;align-items:baseline}
+.incluye li span{font-size:20px;flex:none}
+.pasos-compra li{margin-bottom:8px}
+.prox{display:inline-block;vertical-align:middle;margin-left:8px;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px;background:var(--panel2);border:1px solid var(--borde);color:var(--texto2)}
+/* Autoaprendizaje: fichas desplegables de los cursos */
+.cursos{display:grid;gap:14px;margin-top:14px}
+.curso{background:var(--panel);border:1px solid var(--borde);border-radius:18px;box-shadow:var(--sombra)}
+.curso[open]{border-color:var(--naranja)}
+.curso summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;padding:16px 18px;font-weight:800;font-size:18px}
+.curso summary::-webkit-details-marker{display:none}
+.curso summary::after{content:"▾";margin-left:auto;color:var(--texto2);transition:transform .2s}
+.curso[open] summary::after{transform:rotate(180deg)}
+.curso summary .em{font-size:24px}
+.curso summary .prox{margin-left:4px}
+.curso-ficha{padding:0 18px 18px}
+.curso-ficha .botones{margin-top:16px}
+.curso-ficha h3{margin:16px 0 6px}
+.curso-ficha h4{margin:12px 0 4px;color:var(--naranja)}
+.curso-horas{font-size:16px}
+.temas{margin:0;padding-left:26px;display:grid;gap:4px}
+.temas .pend{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px dashed var(--borde);color:var(--texto2);margin-left:6px}
+.comenzar{margin-top:16px}
+.comenzar summary{list-style:none;display:inline-flex}
+.comenzar summary::-webkit-details-marker{display:none}
+.comenzar .aviso{margin-top:12px}
+.curso .comenzar summary::after{content:none}
+.comenzar + .botones{margin-top:12px}
+.como-funciona{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:22px;align-items:center;margin-top:18px;background:var(--panel);border:1px solid var(--borde);border-radius:20px;padding:22px}
+.como-funciona h2{margin:0 0 8px}
+.avatar-video{aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:var(--panel2);border:4px solid var(--naranja)}
+.avatar-video iframe,.avatar-video video{width:100%;height:100%;border:0;display:block}
+.avatar-prox{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;color:var(--texto2)}
+.avatar-prox span{font-size:56px}
+.avatar-prox b{color:var(--texto);font-size:18px}
+.pasos{margin:0;padding-left:22px;display:grid;gap:8px}
+@media (max-width:760px){.como-funciona{grid-template-columns:1fr}}
+.familia .modelos{display:flex;gap:6px;flex-wrap:wrap}
+.familia .modelos a{padding:5px 12px;border-radius:999px;border:1px solid var(--borde);background:var(--panel2);color:var(--texto2);font-weight:700;font-size:13px;text-decoration:none}
+.familia .modelos a:hover,.familia .modelos a:focus-visible{border-color:#ff7a18;color:#ff9a4a}
+
+/* Aviso de pruebas bajo la cabecera (contenido.json → aviso) */
+.aviso-pruebas{margin:0;padding:8px 16px;text-align:center;font-size:14px;font-weight:600;background:rgba(255,194,61,.12);border-bottom:1px solid rgba(255,194,61,.35);color:#FFC23D}
+.aviso-pruebas a{color:inherit;font-weight:800}
+
+/* Portada: sección con carpetas (Diagnosis) — cada carpeta es una píldora que lleva a su página */
+.tarjeta.con-carpetas h3 a{color:inherit;text-decoration:none}
+.tarjeta.con-carpetas h3 a:hover,.tarjeta.con-carpetas h3 a:focus-visible{color:var(--naranja)}
+.carpetas-sec{margin-top:auto;display:flex;flex-direction:column;gap:8px}
+.carpetas-sec a{align-self:flex-start;padding:6px 12px;border-radius:14px;border:1px solid var(--verde);background:var(--panel2);color:var(--verde);font-weight:800;font-size:13px;text-decoration:none}
+.carpetas-sec a:hover,.carpetas-sec a:focus-visible{border-color:var(--naranja);color:var(--naranja)}
+
+/* Menú del móvil: botón de tres rayas que despliega el menú en lista (en ordenador no cambia nada) */
+.menu-btn{display:none}
+@media (max-width:760px){
+  .con-menu .cab{flex-wrap:nowrap;position:relative;padding:10px 14px}
+  .con-menu .cab .logo img{width:44px;height:44px}
+  .con-menu .cab .logo b{font-size:18px}
+  .con-menu .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:5px;margin-left:auto;flex:none;
+    width:48px;height:48px;padding:0 12px;border-radius:12px;border:1px solid var(--borde);background:var(--panel2);cursor:pointer}
+  .con-menu .menu-btn span{display:block;height:3px;border-radius:2px;background:var(--texto);transition:transform .2s,opacity .2s}
+  .con-menu .menu-btn[aria-expanded="true"]{border-color:var(--naranja)}
+  .con-menu .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(8px) rotate(45deg)}
+  .con-menu .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+  .con-menu .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-8px) rotate(-45deg)}
+  .con-menu .cab nav{display:none;position:absolute;top:100%;left:0;right:0;z-index:50;margin:0;
+    flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:4px;overflow:visible;mask-image:none;-webkit-mask-image:none;
+    padding:10px 14px 14px;background:var(--fondo);border-bottom:1px solid var(--borde);box-shadow:var(--sombra);
+    max-height:calc(100vh - 70px);overflow-y:auto}
+  .con-menu .cab nav.abierto{display:flex}
+  .con-menu .cab nav a{padding:12px 14px;border-radius:12px;font-size:16px}
+  .con-menu .cab nav a.btn{margin-top:6px;justify-content:center;min-height:48px}
+}
+
+/* Botón ☰ pequeño en las páginas de cada simulador (no llevan la cabecera grande) */
+.cab-mini{position:absolute;top:12px;right:12px;z-index:50}
+.cab-mini .menu-btn{display:inline-flex;flex-direction:column;justify-content:center;gap:4px;width:40px;height:40px;padding:0 10px;
+  border-radius:11px;border:1px solid var(--borde);background:var(--panel2);cursor:pointer}
+.cab-mini .menu-btn span{display:block;height:2px;border-radius:2px;background:var(--texto);transition:transform .2s,opacity .2s}
+.cab-mini .menu-btn:hover,.cab-mini .menu-btn[aria-expanded="true"]{border-color:var(--naranja)}
+.cab-mini .menu-btn[aria-expanded="true"] span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.cab-mini .menu-btn[aria-expanded="true"] span:nth-child(2){opacity:0}
+.cab-mini .menu-btn[aria-expanded="true"] span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.cab-mini nav{display:none;position:absolute;top:calc(100% + 6px);right:0;width:min(280px,calc(100vw - 24px));
+  flex-direction:column;gap:2px;padding:8px;background:var(--fondo);border:1px solid var(--borde);border-radius:14px;box-shadow:var(--sombra);
+  max-height:calc(100vh - 80px);overflow-y:auto}
+.cab-mini nav.abierto{display:flex}
+.cab-mini nav a{padding:10px 12px;border-radius:10px;font-weight:700;font-size:15px;text-decoration:none;color:var(--texto2)}
+.cab-mini nav a:hover{color:var(--texto);background:var(--panel)}
+.cab-mini nav a.btn{margin-top:6px;justify-content:center;color:#fff}
+.cab-mini ~ .migas.traslado{padding-right:56px}

@@ -1,0 +1,186 @@
+{
+ "index.html": {
+  "hash": "04d210fee3fb",
+  "fecha": "2026-12-24"
+ },
+ "cursos/index.html": {
+  "hash": "6eeff8e8905b",
+  "fecha": "2026-12-24"
+ },
+ "instrumentos/index.html": {
+  "hash": "62d7d2ec6a5d",
+  "fecha": "2026-12-24"
+ },
+ "mecanica/index.html": {
+  "hash": "263a5e42f89a",
+  "fecha": "2026-12-24"
+ },
+ "averias/index.html": {
+  "hash": "c29a53c51858",
+  "fecha": "2026-12-24"
+ },
+ "averias/verificaciones-motor/index.html": {
+  "hash": "d5c13c9d0f3c",
+  "fecha": "2026-12-24"
+ },
+ "electricidad/index.html": {
+  "hash": "2a68407af20b",
+  "fecha": "2026-12-24"
+ },
+ "electrificados/index.html": {
+  "hash": "da5e48c79090",
+  "fecha": "2026-12-24"
+ },
+ "adas/index.html": {
+  "hash": "99070c317cdf",
+  "fecha": "2026-12-24"
+ },
+ "alineacion/index.html": {
+  "hash": "f614a745c14f",
+  "fecha": "2026-12-24"
+ },
+ "videos/index.html": {
+  "hash": "6e3b1ce65b46",
+  "fecha": "2026-12-24"
+ },
+ "contacto/index.html": {
+  "hash": "06c495eaa770",
+  "fecha": "2026-12-24"
+ },
+ "progreso/index.html": {
+  "hash": "53cfd336f3aa",
+  "fecha": "2026-12-24"
+ },
+ "privacidad/index.html": {
+  "hash": "4f9788d473f9",
+  "fecha": "2026-12-24"
+ },
+ "sobre-mi/index.html": {
+  "hash": "4e9f305028de",
+  "fecha": "2026-12-24"
+ },
+ "instrumentos/calibre.html": {
+  "hash": "797957c3cfd4",
+  "fecha": "2026-12-25"
+ },
+ "instrumentos/micrometro-centesimal.html": {
+  "hash": "0a479e4e5963",
+  "fecha": "2026-12-25"
+ },
+ "instrumentos/micrometro-milesimal.html": {
+  "hash": "490f97846510",
+  "fecha": "2026-12-25"
+ },
+ "instrumentos/culata.html": {
+  "hash": "7e783e5f3639",
+  "fecha": "2026-12-25"
+ },
+ "instrumentos/arbol-levas.html": {
+  "hash": "beed5dfc6d69",
+  "fecha": "2026-12-25"
+ },
+ "instrumentos/reloj-comparador.html": {
+  "hash": "d734d0adcf08",
+  "fecha": "2026-12-25"
+ },
+ "instrumentos/pistones-bielas.html": {
+  "hash": "5fd20624fc17",
+  "fecha": "2026-12-25"
+ },
+ "instrumentos/ciguenal.html": {
+  "hash": "cf8ee263bb11",
+  "fecha": "2026-12-25"
+ },
+ "instrumentos/casquillos-axiales.html": {
+  "hash": "3873bcf5fe9f",
+  "fecha": "2026-12-25"
+ },
+ "instrumentos/polimetro.html": {
+  "hash": "b01346ac1d55",
+  "fecha": "2026-12-25"
+ },
+ "instrumentos/osciloscopio.html": {
+  "hash": "53b046d19599",
+  "fecha": "2026-12-25"
+ },
+ "taller-motor/index.html": {
+  "hash": "de885f7653d1",
+  "fecha": "2026-12-25"
+ },
+ "taller-embrague/index.html": {
+  "hash": "af42f716aed6",
+  "fecha": "2026-12-25"
+ },
+ "taller-doble-embrague/index.html": {
+  "hash": "c7ff73968457",
+  "fecha": "2026-12-25"
+ },
+ "taller-caja-cambios/index.html": {
+  "hash": "28f0b3e48d04",
+  "fecha": "2026-12-25"
+ },
+ "taller-caja-simplificada/index.html": {
+  "hash": "7788075a3934",
+  "fecha": "2026-12-25"
+ },
+ "taller-caja-pilotada/index.html": {
+  "hash": "5c23122d77f8",
+  "fecha": "2026-12-25"
+ },
+ "taller-caja-automatica/index.html": {
+  "hash": "0a8bb6857027",
+  "fecha": "2026-12-25"
+ },
+ "taller-transmision-delantera/index.html": {
+  "hash": "44b036a9e8f6",
+  "fecha": "2026-12-25"
+ },
+ "taller-transmision-trasera/index.html": {
+  "hash": "cc4aa02a4dbc",
+  "fecha": "2026-12-25"
+ },
+ "taller-transmision-4x4/index.html": {
+  "hash": "5515e0d4a1d2",
+  "fecha": "2026-12-25"
+ },
+ "taller-frenos/index.html": {
+  "hash": "c5cd9c877a40",
+  "fecha": "2026-12-25"
+ },
+ "taller-suspension/index.html": {
+  "hash": "1584af9843b3",
+  "fecha": "2026-12-25"
+ },
+ "taller-direccion-electrica/index.html": {
+  "hash": "a6ab8a4616ef",
+  "fecha": "2026-12-25"
+ },
+ "taller-direccion-hidraulica/index.html": {
+  "hash": "5042f340fb54",
+  "fecha": "2026-12-25"
+ },
+ "taller-alineacion/index.html": {
+  "hash": "74e75a088eaf",
+  "fecha": "2026-12-25"
+ },
+ "taller-vehiculo/index.html": {
+  "hash": "b607a8a9afa8",
+  "fecha": "2026-12-25"
+ },
+ "taller-mhev/index.html": {
+  "hash": "ed30056b2a37",
+  "fecha": "2026-12-25"
+ },
+ "taller-hev/index.html": {
+  "hash": "90c2d9070485",
+  "fecha": "2026-12-25"
+ },
+ "taller-phev/index.html": {
+  "hash": "e27e778780b2",
+  "fecha": "2026-12-25"
+ },
+ "taller-ev/index.html": {
+  "hash": "c85a56bd8046",
+  "fecha": "2026-12-25"
+ }
+}
