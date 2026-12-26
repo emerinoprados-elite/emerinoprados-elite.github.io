@@ -153,6 +153,27 @@ Cómo se lee:
 
 **¿En qué orden se monta un embrague?** Volante motor, disco centrado con el útil, maza apretada en cruz y poco a poco; en la caja, horquilla y cojinete de empuje; después se acopla la caja, se monta el bombín y se une con la tubería a la bomba del pedal. Al final se purga el circuito.
 
+### Taller 3D del embrague electrónico
+
+URL: https://tallerelite.org/taller-embrague-electronico/
+
+Embrague electrónico en 3D: sensor del pedal, unidad de control y actuador electrohidráulico. Mira cómo abre el embrague solo para avanzar por inercia.
+
+El Taller 3D del embrague electrónico es un simulador del embrague por cable eléctrico de las cajas manuales de algunos microhíbridos de 48 V: el pedal solo mueve un sensor de posición, una unidad de control lee la señal y manda un actuador electrohidráulico, en el lugar de la bomba de embrague, que empuja el líquido hacia el bombín. El embrague monodisco es el mismo de siempre. Además, el alternador-arrancador de 48 V permite parar el motor mientras el coche avanza por inercia y volver a arrancarlo al instante. Se pueden estudiar sus 15 piezas.
+
+Cómo se lee:
+1. Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.
+2. Conducir: mueve el pedal y mira cómo el actuador sigue al sensor. Pulsa Soltar acelerador: la unidad abre el embrague, para el motor y el primario sigue girando por inercia. Pulsa Acelerar: el alternador-arrancador arranca el motor, la unidad iguala vueltas y cierra el embrague.
+3. Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.
+4. Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.
+5. Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.
+
+**¿Qué mueve el bombín en un embrague electrónico?** Un actuador electrohidráulico mandado por la unidad de control: el pedal solo lleva un sensor de posición.
+
+**¿Para qué sirve que el embrague se pueda abrir solo?** Para que, al levantar el pie del acelerador con la marcha metida, el coche avance por inercia con el motor parado; el alternador-arrancador de 48 V lo vuelve a arrancar al acelerar o pisar el pedal.
+
+**¿Qué hay que hacer después de cambiar el kit de embrague o el actuador?** Purgar el circuito y hacer el aprendizaje del punto de embrague con el equipo de diagnosis, siguiendo el procedimiento del fabricante.
+
 ### Taller 3D del doble embrague
 
 URL: https://tallerelite.org/taller-doble-embrague/
@@ -196,6 +217,27 @@ Cómo se lee:
 **¿Por qué la 4ª es directa?** Porque su sincronizador une el primario con el secundario sin pasar por el intermediario: la relación es 1:1 y los piñones giran sin carga.
 
 **¿Por qué hace ruido la caja en todas las marchas menos en 4ª?** Porque en 4ª el par no pasa por el intermediario ni por la toma constante. Si el ruido desaparece en directa, suelen ser esos piñones o sus rodamientos.
+
+### Taller 3D de la caja robotizada
+
+URL: https://tallerelite.org/taller-caja-robotizada/
+
+Caja robotizada de un embrague en 3D: actuadores de embrague y de cambio, sensores y unidad de control. Mira cómo se corta la tracción en cada cambio.
+
+El Taller 3D de la caja robotizada es un simulador de una caja manual pilotada o robotizada de un solo embrague (AMT), la caja más habitual hoy en los vehículos industriales: por dentro es una caja de ejes paralelos de tres ejes con 6 marchas sincronizadas y marcha atrás, pero no tiene pedal ni palanca. Un actuador electromecánico abre y cierra el embrague, otro con dos motores selecciona y mete las marchas, y una unidad de control lo manda todo con los sensores de régimen y el selector R, N, A y M. Se pueden estudiar sus 15 piezas.
+
+Cómo se lee:
+1. Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.
+2. Conducir: pon la A y acelera. En cada cambio la unidad abre el embrague (se corta la tracción), saca la marcha, mete la nueva con el sincronizador, iguala vueltas y cierra el embrague. Con Cámara lenta lo ves paso a paso; con M, + y − cambias tú y con R metes la marcha atrás.
+3. Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.
+4. Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.
+5. Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.
+
+**¿Por qué se nota un cabeceo al cambiar en una caja robotizada?** Porque solo tiene un embrague: para cambiar hay que abrirlo y, mientras, no llega par a las ruedas.
+
+**¿Qué tipos de actuadores puede llevar una caja pilotada?** Electrohidráulicos, con bomba, acumulador y válvulas; electromecánicos, con motores eléctricos; y neumáticos en camiones y autobuses.
+
+**¿En qué se diferencia de una caja de doble embrague?** La de doble embrague tiene dos embragues y dos primarios y prepara la siguiente marcha sin cortar la tracción; la robotizada tiene un solo embrague y corta la tracción en cada cambio.
 
 ### Taller 3D de la caja simplificada
 
@@ -324,6 +366,27 @@ Cómo se lee:
 **¿Cuándo se mete la 4L?** Con el coche parado y la caja en punto muerto, porque la reductora no lleva sincronizador.
 
 **¿Para qué sirven los bujes de rueda libre?** En 2H desacoplan las ruedas delanteras de los palieres, de modo que el eje delantero no gira. Así hay menos desgaste y menos consumo.
+
+### Taller 3D de la tracción total pilotada
+
+URL: https://tallerelite.org/taller-transmision-awd/
+
+Tracción total de los SUV en 3D: reenvío, árbol, acoplamiento multidisco con bomba eléctrica y centralita. Mira cómo cambia solo el reparto del par.
+
+El Taller 3D de la tracción total pilotada es un simulador de la tracción total automática de casi todos los SUV de motor transversal: el coche es de tracción delantera y un acoplamiento multidisco, apretado por una bomba eléctrica y mandado por su centralita, une el eje trasero cuando hace falta. Tiene transeje con diferencial delantero, grupo de reenvío, árbol de transmisión, acoplamiento, grupo trasero y palieres.
+
+Cómo se lee:
+1. Explorar: gira el modelo, toca una pieza para ver qué hace, sus datos de taller y los riesgos al manipularla. Usa Despiece para separar las piezas y Rayos X para ver por dentro.
+2. Conducir: acelera fuerte desde parado y la centralita preaprieta los discos; pon las delanteras en nieve y el eje trasero saca el coche; a velocidad de crucero con poco acelerador se abre; el Bloqueo 4WD aprieta del todo hasta 40 km/h y con Fallo de la bomba se queda en tracción delantera.
+3. Montar: empieza con el conjunto despiezado y coloca las piezas en un orden posible. Si eliges una pieza antes de tiempo, el simulador explica por qué y resta puntos.
+4. Desmontar: quita las piezas en un orden posible. Si una pieza todavía está sujeta por otra, te dice qué hay que quitar antes.
+5. Averías: lee el síntoma y señala la pieza responsable. Cada caso trae una pista y la explicación.
+
+**¿Por qué el árbol de transmisión de un AWD gira siempre?** Porque el grupo de reenvío lo mueve siempre: el que decide si pasa par al eje trasero es el acoplamiento multidisco.
+
+**¿Por qué se abre el acoplamiento a velocidad de crucero?** Para no arrastrar el eje trasero cuando no hace falta y gastar menos.
+
+**¿Qué pasa si falla la bomba del acoplamiento?** Los discos no se aprietan y el coche se queda en tracción delantera; la centralita enciende el testigo.
 
 ### Taller 3D de frenos y ruedas
 
