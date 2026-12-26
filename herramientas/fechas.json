@@ -1,7 +1,7 @@
 {
  "index.html": {
-  "hash": "04d210fee3fb",
-  "fecha": "2026-12-24"
+  "hash": "b3f7dc4c76e1",
+  "fecha": "2026-12-26"
  },
  "cursos/index.html": {
   "hash": "6eeff8e8905b",
@@ -12,8 +12,8 @@
   "fecha": "2026-12-24"
  },
  "mecanica/index.html": {
-  "hash": "263a5e42f89a",
-  "fecha": "2026-12-24"
+  "hash": "5baaaff3896d",
+  "fecha": "2026-12-26"
  },
  "averias/index.html": {
   "hash": "c29a53c51858",
@@ -40,8 +40,8 @@
   "fecha": "2026-12-24"
  },
  "videos/index.html": {
-  "hash": "6e3b1ce65b46",
-  "fecha": "2026-12-24"
+  "hash": "f2e10baf489f",
+  "fecha": "2026-12-26"
  },
  "contacto/index.html": {
   "hash": "06c495eaa770",
@@ -104,83 +104,95 @@
   "fecha": "2026-12-25"
  },
  "taller-motor/index.html": {
-  "hash": "de885f7653d1",
-  "fecha": "2026-12-25"
+  "hash": "2ccd0d4ac097",
+  "fecha": "2026-12-26"
  },
  "taller-embrague/index.html": {
-  "hash": "af42f716aed6",
-  "fecha": "2026-12-25"
+  "hash": "424a52d392aa",
+  "fecha": "2026-12-26"
+ },
+ "taller-embrague-electronico/index.html": {
+  "hash": "ed4ca8f40b2d",
+  "fecha": "2026-12-26"
  },
  "taller-doble-embrague/index.html": {
-  "hash": "c7ff73968457",
-  "fecha": "2026-12-25"
+  "hash": "874ad7685b60",
+  "fecha": "2026-12-26"
  },
  "taller-caja-cambios/index.html": {
-  "hash": "28f0b3e48d04",
-  "fecha": "2026-12-25"
+  "hash": "c20e950258df",
+  "fecha": "2026-12-26"
+ },
+ "taller-caja-robotizada/index.html": {
+  "hash": "3b94517b4051",
+  "fecha": "2026-12-26"
  },
  "taller-caja-simplificada/index.html": {
-  "hash": "7788075a3934",
-  "fecha": "2026-12-25"
+  "hash": "c2aa3899b210",
+  "fecha": "2026-12-26"
  },
  "taller-caja-pilotada/index.html": {
-  "hash": "5c23122d77f8",
-  "fecha": "2026-12-25"
+  "hash": "c2014434f75b",
+  "fecha": "2026-12-26"
  },
  "taller-caja-automatica/index.html": {
-  "hash": "0a8bb6857027",
-  "fecha": "2026-12-25"
+  "hash": "6e61e89cb4d5",
+  "fecha": "2026-12-26"
  },
  "taller-transmision-delantera/index.html": {
-  "hash": "44b036a9e8f6",
-  "fecha": "2026-12-25"
+  "hash": "05c825e46209",
+  "fecha": "2026-12-26"
  },
  "taller-transmision-trasera/index.html": {
-  "hash": "cc4aa02a4dbc",
-  "fecha": "2026-12-25"
+  "hash": "691cde0059b1",
+  "fecha": "2026-12-26"
  },
  "taller-transmision-4x4/index.html": {
-  "hash": "5515e0d4a1d2",
-  "fecha": "2026-12-25"
+  "hash": "f4f76cf22d1a",
+  "fecha": "2026-12-26"
+ },
+ "taller-transmision-awd/index.html": {
+  "hash": "499ee83ca5a5",
+  "fecha": "2026-12-26"
  },
  "taller-frenos/index.html": {
-  "hash": "c5cd9c877a40",
-  "fecha": "2026-12-25"
+  "hash": "11ba20069a74",
+  "fecha": "2026-12-26"
  },
  "taller-suspension/index.html": {
-  "hash": "1584af9843b3",
-  "fecha": "2026-12-25"
+  "hash": "e6cc9ac0cd58",
+  "fecha": "2026-12-26"
  },
  "taller-direccion-electrica/index.html": {
-  "hash": "a6ab8a4616ef",
-  "fecha": "2026-12-25"
+  "hash": "a979ef0f8473",
+  "fecha": "2026-12-26"
  },
  "taller-direccion-hidraulica/index.html": {
-  "hash": "5042f340fb54",
-  "fecha": "2026-12-25"
+  "hash": "eff9e056b8af",
+  "fecha": "2026-12-26"
  },
  "taller-alineacion/index.html": {
   "hash": "74e75a088eaf",
   "fecha": "2026-12-25"
  },
  "taller-vehiculo/index.html": {
-  "hash": "b607a8a9afa8",
-  "fecha": "2026-12-25"
+  "hash": "7e2ae25a6dee",
+  "fecha": "2026-12-26"
  },
  "taller-mhev/index.html": {
   "hash": "ed30056b2a37",
-  "fecha": "2026-12-25"
+  "fecha": "2026-12-26"
  },
  "taller-hev/index.html": {
   "hash": "90c2d9070485",
-  "fecha": "2026-12-25"
+  "fecha": "2026-12-26"
  },
  "taller-phev/index.html": {
   "hash": "e27e778780b2",
-  "fecha": "2026-12-25"
+  "fecha": "2026-12-26"
  },
  "taller-ev/index.html": {
   "hash": "c85a56bd8046",
-  "fecha": "2026-12-25"
+  "fecha": "2026-12-26"
  }
 }
