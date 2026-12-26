@@ -125,6 +125,17 @@
       "seo_titulo": "Simulador de alineación de dirección: convergencia, caída y avance",
       "resumen": "Alineación de la dirección como en el taller: convergencia, caída, avance y salida, cómo se miden y cómo se ajustan.",
       "intro": "Aprende a alinear la dirección como en el taller: convergencia y divergencia, caída, avance y ángulo de salida, qué síntomas da cada desajuste en el coche y en el desgaste de los neumáticos, y cómo se mide y se corrige en la alineadora."
+    },
+    {
+      "id": "neumatica-hidraulica-plc",
+      "menu": "Neumática y PLC",
+      "titulo": "Simulador de neumática, hidráulica y PLC",
+      "icono": "⚙️",
+      "seo_titulo": "Simulador de neumática, hidráulica y PLC online",
+      "resumen": "Automatización en el taller: monta y simula circuitos de neumática, electroneumática e hidráulica con símbolos ISO y programa un autómata (PLC) en texto estructurado, con su vista en contactos y GRAFCET. Ejemplos del libro, creación libre, retos que se corrigen solos y evaluación con nota.",
+      "intro": "Automatización explicada y para practicar: circuitos neumáticos y electroneumáticos, hidráulicos y electrohidráulicos con los símbolos de la norma ISO 1219, y el autómata programable (PLC) que los gobierna. Abre los ejemplos del libro ya montados, móntalos tú desde cero, ponlos en marcha y mira por dónde va la presión. Los retos te dan un enunciado y el simulador comprueba tu circuito; la evaluación encadena varios con nota e informe. Se usa en la app de Taller Élite, desde el móvil o el ordenador, con registro gratuito.",
+      "seo_descripcion": "Simulador online de neumática, electroneumática, hidráulica y PLC con símbolos ISO: ejemplos del libro, creación libre, retos que se corrigen solos y evaluación con nota. Programa el autómata y míralo en contactos y GRAFCET.",
+      "tarjetas": true
     }
   ],
   "items": [
@@ -1642,6 +1653,135 @@
         ]
       },
       "app": "https://app.tallerelite.org/sim/taller-ev"
+    },
+    {
+      "id": "neumatica",
+      "seccion": "neumatica-hidraulica-plc",
+      "titulo": "Neumática y electroneumática",
+      "icono": "💨",
+      "nombre_corto": "Neumática",
+      "seo_titulo": "Simulador de neumática y electroneumática online",
+      "seo_descripcion": "Simulador de circuitos neumáticos y electroneumáticos con símbolos ISO: cilindros, válvulas distribuidoras, finales de carrera, relés y sensores. Ejemplos, creación libre, retos y evaluación.",
+      "descripcion": "Monta circuitos con cilindros, válvulas distribuidoras, finales de carrera, relés y sensores, ponlos en marcha y mira por dónde va el aire. Más de 20 ejemplos del libro, retos y evaluación.",
+      "archivo": "neumatica-hidraulica-plc/neumatica.html",
+      "boton": "📲 Pruébalo en la app",
+      "reto": true,
+      "nivel": 2,
+      "app": "https://app.tallerelite.org/sim/instrumentos/neumatica",
+      "guia": {
+        "que_es": "La neumática mueve cilindros y motores con aire comprimido; la electroneumática manda esas válvulas con pulsadores, relés y sensores eléctricos. En el taller está en elevadores, prensas, pistolas de impacto y en el propio vehículo (frenos de aire, suspensión neumática). Este simulador dibuja los circuitos con los símbolos de la norma ISO 1219 y los hace funcionar: ves qué tubo tiene presión, cómo conmuta cada válvula y cuándo sale o entra cada cilindro.",
+        "pasos": [
+          "Elige el modo: Ejemplos para abrir un circuito del libro ya montado o Creación libre para empezar en blanco.",
+          "En Montar, arrastra los componentes (cilindros, válvulas, fuente de aire, finales de carrera, relés…) y únelos tirando de un orificio a otro.",
+          "Pulsa Simular y acciona los pulsadores o pedales: el aire a presión se ve en los tubos y los cilindros salen o entran.",
+          "Activa Orificios y Presiones para leer la numeración ISO (1, 2, 3, 4, 5, 12, 14) y la presión de cada tubo.",
+          "Pásate a Retos: lee el enunciado, monta el circuito y pulsa Comprobar; si fallas, pide una pista."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Qué significan los números de los orificios de una válvula?",
+            "r": "Según ISO 5599: 1 es la alimentación, 2 y 4 las utilizaciones (al cilindro), 3 y 5 los escapes, y 12 y 14 los pilotajes: el 14 une 1 con 4 y el 12 une 1 con 2."
+          },
+          {
+            "p": "¿Qué diferencia hay entre mando directo e indirecto?",
+            "r": "En el directo el pulsador alimenta el cilindro; en el indirecto el pulsador solo pilota una válvula distribuidora más grande, que es la que mueve el cilindro. Se usa en cuanto el cilindro es grande o está lejos."
+          },
+          {
+            "p": "¿Qué es la electroneumática?",
+            "r": "Un circuito neumático en el que las válvulas se mueven con electroimanes y la lógica (memorias, secuencias, temporizaciones) la hacen relés, sensores o un autómata en lugar de válvulas neumáticas."
+          },
+          {
+            "p": "¿Qué parte del simulador es de libre acceso?",
+            "r": "Los ejemplos y la creación libre son de libre acceso con una cuenta gratuita. Los retos, la evaluación y guardar, abrir y descargar circuitos forman parte de Medidas, de pago; las cuentas nuevas tienen 3 días con acceso completo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "hidraulica",
+      "seccion": "neumatica-hidraulica-plc",
+      "titulo": "Hidráulica y electrohidráulica",
+      "icono": "🛢️",
+      "nombre_corto": "Hidráulica",
+      "seo_titulo": "Simulador de hidráulica y electrohidráulica online",
+      "seo_descripcion": "Simulador de circuitos hidráulicos y electrohidráulicos con símbolos ISO: bomba, limitadora de presión, distribuidores 4/3 de centro tándem y cerrado, reguladoras de caudal, cilindros y motores.",
+      "descripcion": "Bomba, limitadora, distribuidores 4/3 de centro tándem o cerrado, reguladoras de caudal, cilindros y motores hidráulicos: monta el circuito, regúlalo y mira la presión en cada tubo.",
+      "archivo": "neumatica-hidraulica-plc/hidraulica.html",
+      "boton": "📲 Pruébalo en la app",
+      "reto": true,
+      "nivel": 2,
+      "app": "https://app.tallerelite.org/sim/instrumentos/hidraulica",
+      "guia": {
+        "que_es": "La hidráulica transmite fuerza con aceite a presión: con poco esfuerzo mueve cargas enormes, como en el elevador, la grúa de taller, la prensa o la dirección asistida. La electrohidráulica manda las válvulas con electroimanes. En el simulador montas el grupo hidráulico (bomba, depósito y limitadora de presión), el distribuidor y los actuadores, y ves la presión y el caudal reales en cada tramo.",
+        "pasos": [
+          "Abre un ejemplo del libro (H1 a H5) o empieza en Creación libre.",
+          "Coloca el grupo hidráulico: bomba, limitadora de presión y retorno a depósito.",
+          "Añade el distribuidor (por ejemplo, 4/3 de centro tándem) y el cilindro o el motor, y une los orificios P, T, A y B.",
+          "Pulsa Simular, acciona el distribuidor y regula la estranguladora o la limitadora para ver cómo cambian la velocidad y la presión.",
+          "Ponte a prueba en Retos o en la Evaluación, que da nota e informe."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Para qué sirve la limitadora de presión?",
+            "r": "Protege el circuito: cuando la presión llega a su tarado, abre y manda el aceite al depósito. Sin ella, al llegar el cilindro al final de su carrera la bomba rompería algo."
+          },
+          {
+            "p": "¿Qué diferencia hay entre centro tándem y centro cerrado?",
+            "r": "En el centro tándem, con el distribuidor en reposo, la bomba descarga al depósito sin presión y el cilindro queda bloqueado. En el centro cerrado todas las vías se tapan: el cilindro también queda bloqueado, pero la bomba sigue a presión y descarga por la limitadora."
+          },
+          {
+            "p": "¿Cómo se regula la velocidad de un cilindro hidráulico?",
+            "r": "Con una reguladora de caudal (estranguladora con antirretorno): cuanto menos caudal deja pasar, más despacio se mueve. Lo habitual es regular el aceite que sale del cilindro."
+          },
+          {
+            "p": "¿Qué parte del simulador es de libre acceso?",
+            "r": "Los ejemplos y la creación libre son de libre acceso con una cuenta gratuita. Los retos, la evaluación y guardar, abrir y descargar circuitos forman parte de Medidas, de pago; las cuentas nuevas tienen 3 días con acceso completo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "plc",
+      "seccion": "neumatica-hidraulica-plc",
+      "titulo": "Autómatas programables (PLC)",
+      "icono": "🖥️",
+      "nombre_corto": "Autómatas (PLC)",
+      "seo_titulo": "Simulador de PLC online: autómata con contactos y GRAFCET",
+      "seo_descripcion": "Simulador de autómata programable (PLC) con circuitos electroneumáticos: cablea entradas y salidas, programa en texto estructurado (IEC 61131-3) y míralo en contactos y en GRAFCET.",
+      "descripcion": "Cablea pulsadores y sensores a las entradas del autómata y los electroimanes a sus salidas, escribe el programa y míralo en contactos y en GRAFCET mientras el circuito funciona.",
+      "archivo": "neumatica-hidraulica-plc/plc.html",
+      "boton": "📲 Pruébalo en la app",
+      "reto": true,
+      "nivel": 3,
+      "app": "https://app.tallerelite.org/sim/instrumentos/neumatica#plc",
+      "guia": {
+        "que_es": "Un autómata programable (PLC) es el ordenador industrial que gobierna máquinas: lee pulsadores y sensores por sus entradas, ejecuta un programa y activa electroimanes, relés o pilotos por sus salidas. Sustituye a los relés de la electroneumática y permite cambiar el funcionamiento sin recablear. En el simulador el PLC manda un circuito electroneumático real: escribes el programa en texto estructurado y lo ves en contactos y en GRAFCET.",
+        "pasos": [
+          "Abre el ejemplo P1 (ciclo único con sensores): el enlace de esta página lo abre directamente.",
+          "Mira el cableado: pulsadores y sensores van a las entradas (arriba) y las bobinas de las válvulas a las salidas (abajo).",
+          "Pulsa «Editar programa» para ver o cambiar el programa en texto estructurado (IEC 61131-3).",
+          "Cambia entre la vista de contactos y la de GRAFCET para ver el mismo programa de las dos formas.",
+          "Simula, pulsa la marcha y sigue cómo se activan entradas, etapas y salidas; luego prueba P2 y P3 (secuencia de dos cilindros y ciclo temporizado)."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Qué es el GRAFCET?",
+            "r": "Una forma de describir una secuencia por etapas y transiciones: cada etapa activa unas salidas y se pasa a la siguiente cuando se cumple su condición (un sensor, un tiempo, un pulsador)."
+          },
+          {
+            "p": "¿Qué es el lenguaje de contactos?",
+            "r": "El lenguaje gráfico más usado en los autómatas (LD o KOP): el programa se dibuja como un esquema de relés, con contactos abiertos y cerrados que activan bobinas."
+          },
+          {
+            "p": "¿Por qué un PLC en lugar de relés?",
+            "r": "Porque la lógica está en el programa: cambiar una secuencia, añadir una temporización o un contador es editar unas líneas, sin tocar el cableado, y el autómata permite diagnosticar viendo sus entradas y salidas."
+          },
+          {
+            "p": "¿Qué parte del simulador es de libre acceso?",
+            "r": "Los ejemplos y la creación libre son de libre acceso con una cuenta gratuita. Los retos, la evaluación y guardar, abrir y descargar circuitos forman parte de Medidas, de pago; las cuentas nuevas tienen 3 días con acceso completo."
+          }
+        ]
+      }
     }
   ],
   "aula": "https://aula.tallerelite.org/",

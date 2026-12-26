@@ -87,6 +87,15 @@ Alineación de la dirección como en el taller: convergencia, caída, avance y s
 - [Simulador de alineación: ver todo](https://tallerelite.org/alineacion/)
 - [Taller 3D de alineación](https://tallerelite.org/taller-alineacion/): Simulador 3D de alineación: convergencia, caída, avance, salida y 7 ángulos más, en castellano y en inglés. Muévelos en carretera y mira hacia dónde tira el coche y cómo se gasta el neumático.
 
+## Simulador de neumática, hidráulica y PLC
+
+Automatización en el taller: monta y simula circuitos de neumática, electroneumática e hidráulica con símbolos ISO y programa un autómata (PLC) en texto estructurado, con su vista en contactos y GRAFCET. Ejemplos del libro, creación libre, retos que se corrigen solos y evaluación con nota.
+
+- [Simulador de neumática, hidráulica y PLC: ver todo](https://tallerelite.org/neumatica-hidraulica-plc/)
+- [Neumática y electroneumática](https://tallerelite.org/neumatica-hidraulica-plc/neumatica.html): Simulador de circuitos neumáticos y electroneumáticos con símbolos ISO: cilindros, válvulas distribuidoras, finales de carrera, relés y sensores. Ejemplos, creación libre, retos y evaluación.
+- [Hidráulica y electrohidráulica](https://tallerelite.org/neumatica-hidraulica-plc/hidraulica.html): Simulador de circuitos hidráulicos y electrohidráulicos con símbolos ISO: bomba, limitadora de presión, distribuidores 4/3 de centro tándem y cerrado, reguladoras de caudal, cilindros y motores.
+- [Autómatas programables (PLC)](https://tallerelite.org/neumatica-hidraulica-plc/plc.html): Simulador de autómata programable (PLC) con circuitos electroneumáticos: cablea entradas y salidas, programa en texto estructurado (IEC 61131-3) y míralo en contactos y en GRAFCET.
+
 ## Próximamente
 
 Sistemas ADAS: en preparación, con sus vídeos.

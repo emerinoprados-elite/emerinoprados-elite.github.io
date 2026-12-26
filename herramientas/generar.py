@@ -211,7 +211,8 @@ def pagina(ruta, titulo, desc, cuerpo, actual, grafo, indexar=True, scripts=(), 
 
 def enlace_app(i):
     """Enlace a la app con el origen del clic (web-<id>), para saber desde qué página llega cada persona."""
-    return e(i["app"] + ("&" if "?" in i["app"] else "?") + f'origen=web-{i["id"]}')
+    base, _, ancla = i["app"].partition("#")   # el #ancla (p. ej. …/neumatica#plc, que abre el ejemplo de PLC) va al final
+    return e(base + ("&" if "?" in base else "?") + f'origen=web-{i["id"]}' + (f"#{ancla}" if ancla else ""))
 
 BOTON_APP = "📲 Pruébalo en la app"
 BOTON_APP_MEDIDA = "📲 Abrir en la app"   # los aparatos de medida solo se practican en la app: la tarjeta lo dice claro

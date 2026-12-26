@@ -1,198 +1,214 @@
 {
  "index.html": {
-  "hash": "b3f7dc4c76e1",
+  "hash": "d3c4ebd2d5cb",
   "fecha": "2026-12-26"
  },
  "cursos/index.html": {
-  "hash": "6eeff8e8905b",
-  "fecha": "2026-12-24"
+  "hash": "2a2aa0abc9c6",
+  "fecha": "2026-12-26"
  },
  "instrumentos/index.html": {
-  "hash": "62d7d2ec6a5d",
-  "fecha": "2026-12-24"
+  "hash": "4da84b67369d",
+  "fecha": "2026-12-26"
  },
  "mecanica/index.html": {
-  "hash": "5baaaff3896d",
+  "hash": "cfcb278eafdb",
   "fecha": "2026-12-26"
  },
  "averias/index.html": {
-  "hash": "c29a53c51858",
-  "fecha": "2026-12-24"
+  "hash": "7acba52c2305",
+  "fecha": "2026-12-26"
  },
  "averias/verificaciones-motor/index.html": {
-  "hash": "d5c13c9d0f3c",
-  "fecha": "2026-12-24"
+  "hash": "9cf711743d55",
+  "fecha": "2026-12-26"
  },
  "electricidad/index.html": {
-  "hash": "2a68407af20b",
-  "fecha": "2026-12-24"
+  "hash": "f77ffd309e89",
+  "fecha": "2026-12-26"
  },
  "electrificados/index.html": {
-  "hash": "da5e48c79090",
-  "fecha": "2026-12-24"
+  "hash": "d3b0425a4bc2",
+  "fecha": "2026-12-26"
  },
  "adas/index.html": {
-  "hash": "99070c317cdf",
-  "fecha": "2026-12-24"
+  "hash": "75202b416ae0",
+  "fecha": "2026-12-26"
  },
  "alineacion/index.html": {
-  "hash": "f614a745c14f",
-  "fecha": "2026-12-24"
+  "hash": "944e4145e9e6",
+  "fecha": "2026-12-26"
+ },
+ "neumatica-hidraulica-plc/index.html": {
+  "hash": "67c0b81a334b",
+  "fecha": "2026-12-26"
  },
  "videos/index.html": {
-  "hash": "f2e10baf489f",
+  "hash": "1a786f58e507",
   "fecha": "2026-12-26"
  },
  "contacto/index.html": {
-  "hash": "06c495eaa770",
-  "fecha": "2026-12-24"
+  "hash": "c04782e8bd75",
+  "fecha": "2026-12-26"
  },
  "progreso/index.html": {
-  "hash": "53cfd336f3aa",
-  "fecha": "2026-12-24"
+  "hash": "8398f5743ab9",
+  "fecha": "2026-12-26"
  },
  "privacidad/index.html": {
-  "hash": "4f9788d473f9",
-  "fecha": "2026-12-24"
+  "hash": "01a9a8a20d0e",
+  "fecha": "2026-12-26"
  },
  "sobre-mi/index.html": {
-  "hash": "4e9f305028de",
-  "fecha": "2026-12-24"
+  "hash": "3b4070d70aba",
+  "fecha": "2026-12-26"
  },
  "instrumentos/calibre.html": {
-  "hash": "797957c3cfd4",
-  "fecha": "2026-12-25"
+  "hash": "b1df2d5bfcc7",
+  "fecha": "2026-12-26"
  },
  "instrumentos/micrometro-centesimal.html": {
-  "hash": "0a479e4e5963",
-  "fecha": "2026-12-25"
+  "hash": "f594a1c823bd",
+  "fecha": "2026-12-26"
  },
  "instrumentos/micrometro-milesimal.html": {
-  "hash": "490f97846510",
-  "fecha": "2026-12-25"
+  "hash": "9b1285fa6048",
+  "fecha": "2026-12-26"
  },
  "instrumentos/culata.html": {
-  "hash": "7e783e5f3639",
-  "fecha": "2026-12-25"
+  "hash": "e4f4b1fa61b6",
+  "fecha": "2026-12-26"
  },
  "instrumentos/arbol-levas.html": {
-  "hash": "beed5dfc6d69",
-  "fecha": "2026-12-25"
+  "hash": "c28591a87c9e",
+  "fecha": "2026-12-26"
  },
  "instrumentos/reloj-comparador.html": {
-  "hash": "d734d0adcf08",
-  "fecha": "2026-12-25"
+  "hash": "57975f4b6966",
+  "fecha": "2026-12-26"
  },
  "instrumentos/pistones-bielas.html": {
-  "hash": "5fd20624fc17",
-  "fecha": "2026-12-25"
+  "hash": "7ec54d32f044",
+  "fecha": "2026-12-26"
  },
  "instrumentos/ciguenal.html": {
-  "hash": "cf8ee263bb11",
-  "fecha": "2026-12-25"
+  "hash": "f934c138acb1",
+  "fecha": "2026-12-26"
  },
  "instrumentos/casquillos-axiales.html": {
-  "hash": "3873bcf5fe9f",
-  "fecha": "2026-12-25"
+  "hash": "61ffb09bc3a2",
+  "fecha": "2026-12-26"
  },
  "instrumentos/polimetro.html": {
-  "hash": "b01346ac1d55",
-  "fecha": "2026-12-25"
+  "hash": "93357eba5b26",
+  "fecha": "2026-12-26"
  },
  "instrumentos/osciloscopio.html": {
-  "hash": "53b046d19599",
-  "fecha": "2026-12-25"
+  "hash": "b489e1c2486e",
+  "fecha": "2026-12-26"
  },
  "taller-motor/index.html": {
-  "hash": "2ccd0d4ac097",
+  "hash": "d67f7ed345d9",
   "fecha": "2026-12-26"
  },
  "taller-embrague/index.html": {
-  "hash": "424a52d392aa",
+  "hash": "5161c4900187",
   "fecha": "2026-12-26"
  },
  "taller-embrague-electronico/index.html": {
-  "hash": "ed4ca8f40b2d",
+  "hash": "353168320c1b",
   "fecha": "2026-12-26"
  },
  "taller-doble-embrague/index.html": {
-  "hash": "874ad7685b60",
+  "hash": "fda741963217",
   "fecha": "2026-12-26"
  },
  "taller-caja-cambios/index.html": {
-  "hash": "c20e950258df",
+  "hash": "074d1212fb77",
   "fecha": "2026-12-26"
  },
  "taller-caja-robotizada/index.html": {
-  "hash": "3b94517b4051",
+  "hash": "cc9ddd828062",
   "fecha": "2026-12-26"
  },
  "taller-caja-simplificada/index.html": {
-  "hash": "c2aa3899b210",
+  "hash": "8c3fab501aa6",
   "fecha": "2026-12-26"
  },
  "taller-caja-pilotada/index.html": {
-  "hash": "c2014434f75b",
+  "hash": "41b351e11e65",
   "fecha": "2026-12-26"
  },
  "taller-caja-automatica/index.html": {
-  "hash": "6e61e89cb4d5",
+  "hash": "89c00fa8f6fc",
   "fecha": "2026-12-26"
  },
  "taller-transmision-delantera/index.html": {
-  "hash": "05c825e46209",
+  "hash": "1323777c7ade",
   "fecha": "2026-12-26"
  },
  "taller-transmision-trasera/index.html": {
-  "hash": "691cde0059b1",
+  "hash": "5e5c7b1bc990",
   "fecha": "2026-12-26"
  },
  "taller-transmision-4x4/index.html": {
-  "hash": "f4f76cf22d1a",
+  "hash": "e490d11233d5",
   "fecha": "2026-12-26"
  },
  "taller-transmision-awd/index.html": {
-  "hash": "499ee83ca5a5",
+  "hash": "8ae764900a94",
   "fecha": "2026-12-26"
  },
  "taller-frenos/index.html": {
-  "hash": "11ba20069a74",
+  "hash": "4838e3720243",
   "fecha": "2026-12-26"
  },
  "taller-suspension/index.html": {
-  "hash": "e6cc9ac0cd58",
+  "hash": "b6b7c385685e",
   "fecha": "2026-12-26"
  },
  "taller-direccion-electrica/index.html": {
-  "hash": "a979ef0f8473",
+  "hash": "ff58aa80758c",
   "fecha": "2026-12-26"
  },
  "taller-direccion-hidraulica/index.html": {
-  "hash": "eff9e056b8af",
+  "hash": "caeac740f078",
   "fecha": "2026-12-26"
  },
  "taller-alineacion/index.html": {
-  "hash": "74e75a088eaf",
-  "fecha": "2026-12-25"
+  "hash": "88525be7850f",
+  "fecha": "2026-12-26"
  },
  "taller-vehiculo/index.html": {
-  "hash": "7e2ae25a6dee",
+  "hash": "bfbafc3bdf09",
   "fecha": "2026-12-26"
  },
  "taller-mhev/index.html": {
-  "hash": "ed30056b2a37",
+  "hash": "a49f13db34ec",
   "fecha": "2026-12-26"
  },
  "taller-hev/index.html": {
-  "hash": "90c2d9070485",
+  "hash": "10c5c063be7b",
   "fecha": "2026-12-26"
  },
  "taller-phev/index.html": {
-  "hash": "e27e778780b2",
+  "hash": "d904d962d535",
   "fecha": "2026-12-26"
  },
  "taller-ev/index.html": {
-  "hash": "c85a56bd8046",
+  "hash": "0c1068f8f4d5",
+  "fecha": "2026-12-26"
+ },
+ "neumatica-hidraulica-plc/neumatica.html": {
+  "hash": "6eea6d9c34f1",
+  "fecha": "2026-12-26"
+ },
+ "neumatica-hidraulica-plc/hidraulica.html": {
+  "hash": "8673d30ad5a9",
+  "fecha": "2026-12-26"
+ },
+ "neumatica-hidraulica-plc/plc.html": {
+  "hash": "6f4c2cb1a37f",
   "fecha": "2026-12-26"
  }
 }
