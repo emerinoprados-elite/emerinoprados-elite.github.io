@@ -151,7 +151,7 @@ a.tarjeta.sec:hover{transform:translateY(-3px);border-color:var(--naranja)}
 .curso summary::after{content:"▾";margin-left:auto;color:var(--texto2);transition:transform .2s}
 .curso[open] summary::after{transform:rotate(180deg)}
 .curso summary .em{font-size:24px}
-.curso summary .prox{margin-left:4px}
+.curso summary .prox{margin-left:4px;white-space:nowrap}
 .curso-ficha{padding:0 18px 18px}
 .curso-ficha .botones{margin-top:16px}
 .curso-ficha h3{margin:16px 0 6px}
@@ -159,6 +159,20 @@ a.tarjeta.sec:hover{transform:translateY(-3px);border-color:var(--naranja)}
 .curso-horas{font-size:16px}
 .temas{margin:0;padding-left:26px;display:grid;gap:4px}
 .temas .pend{font-size:12.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--panel2);border:1px dashed var(--borde);color:var(--texto2);margin-left:6px}
+/* Autoaprendizaje por niveles */
+.niveles-saltos{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.niveles-saltos a{text-decoration:none;font-weight:800;font-size:14.5px;padding:8px 14px;border-radius:999px;background:var(--panel2);border:1px solid var(--borde);color:var(--texto)}
+.niveles-saltos a:hover{border-color:var(--naranja)}
+.nivel{margin-top:26px;padding:18px 18px 20px;border-radius:22px;background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,0));border:1px solid var(--borde);border-top:4px solid var(--nv,#ff7a18);scroll-margin-top:80px}
+.nivel-basico{--nv:#3fb27f}.nivel-medio{--nv:#3d8bfd}.nivel-superior{--nv:#a970ff}.nivel-elite{--nv:#ff7a18}
+.nivel-cab{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px}
+.nivel-cab h3{margin:0;font-size:24px;color:var(--nv)}
+.nivel-datos{font-size:13.5px;font-weight:800;padding:4px 12px;border-radius:999px;border:1px solid var(--nv);color:var(--texto)}
+.nivel > p{margin:8px 0 0;color:var(--texto2)}
+.nivel .curso[open]{border-color:var(--nv)}
+.curso-tit{display:flex;flex-direction:column;gap:2px}
+.curso-tit small{font-size:13px;font-weight:600;color:var(--texto2)}
+@media (max-width:560px){.nivel{padding:14px 10px 16px}.curso summary{font-size:16.5px;padding:14px}}
 .comenzar{margin-top:16px}
 .comenzar summary{list-style:none;display:inline-flex}
 .comenzar summary::-webkit-details-marker{display:none}

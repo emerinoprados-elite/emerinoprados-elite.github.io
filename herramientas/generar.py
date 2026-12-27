@@ -467,7 +467,7 @@ ENTRAR_AULA = AULA.rstrip("/") + "/login/index.php" if AULA else ""
 
 
 PASOS_AUTOAPRENDIZAJE = [
-    ("Pide tu acceso", "Escríbeme y te doy un usuario y una contraseña para el aula."),
+    ("Consigue tu acceso", "El acceso vendrá con el libro: un usuario y una contraseña para entrar al aula."),
     ("Avanza tema a tema", "Cada tema tiene sus lecciones con retos de aprendizaje guiado. El avatar te presenta el tema y te acompaña en los momentos clave."),
     ("Comprueba lo que sabes", "Al final de cada tema haces su autoevaluación. Puedes repetirla las veces que quieras y cuenta tu mejor nota."),
     ("Consigue tu diploma", "Cada tema superado te da su medalla y, al terminar, recibes el diploma del autoaprendizaje."),
@@ -492,26 +492,27 @@ def como_funciona():
 
 
 def acceso_cursos():
-    """Recuadro bajo la introducción de Autoaprendizaje: estado y correo para pedir información.
-    Mientras los cursos están en proceso no se enlaza el aula."""
+    """Recuadro bajo la introducción de Autoaprendizaje: entrada al aula y una línea para quien aún no tiene usuario."""
+    if not ENTRAR_AULA:
+        return ""
     return f'''<div class="oferta">
       <div class="oferta-txt">
-        <h2>📩 Solicita información <span class="prox">Autoaprendizaje en proceso</span></h2>
-        <p>Estoy terminando de pulir cada autoaprendizaje. Si te interesa alguno, escríbeme a <a href="mailto:{e(CORREO)}?subject={quote('Información sobre Autoaprendizaje')}">{e(CORREO)}</a> y te cuento.</p>
-        <p class="aviso">🛠️ El Autoaprendizaje está en proceso de montaje: voy añadiendo contenidos poco a poco. Formación no reglada.</p>
-        <div class="botones"><a class="btn" href="mailto:{e(CORREO)}?subject={quote('Información sobre Autoaprendizaje')}">📩 Solicitar información</a>{f'<a class="btn prim" href="{e(ENTRAR_AULA)}" target="_blank" rel="noopener">▶️ Comenzar el autoaprendizaje ↗</a>' if ENTRAR_AULA else ""}</div>
+        <h2>▶️ Entra al aula <span class="prox">Autoaprendizaje en montaje</span></h2>
         <p>Si ya tienes usuario y contraseña, pulsa «Comenzar el autoaprendizaje» para entrar al aula.</p>
+        <div class="botones"><a class="btn prim" href="{e(ENTRAR_AULA)}" target="_blank" rel="noopener">▶️ Comenzar el autoaprendizaje ↗</a></div>
+        <p class="aviso">🛠️ El aula aún no está abierta. Se está preparando un libro que incluirá el acceso al autoaprendizaje. Mientras tanto, aquí puedes ver todo lo que viene.</p>
       </div>
     </div>'''
 
 
 def tarjetas_cursos():
-    """Elementos de aprendizaje: los cursos del aula Moodle, en "cursos" de contenido.json.
+    """Elementos de aprendizaje por niveles ("niveles" de contenido.json): cada nivel con sus cursos ("cursos", campo "nivel").
     Cada curso: titulo, icono, descripcion, horas, estado ("disponible" o "elaboracion") y bloques de temas
     (un tema con "pendiente": true sale marcado «en preparación»). Al pulsar el curso se despliega su ficha."""
     cursos = D.get("cursos", [])
     if not cursos:
         return ""
+    niveles = D.get("niveles") or [{"id": "", "titulo": "", "icono": "", "descripcion": ""}]
     def temas(c):
         out, n = [], 0
         for bl in c.get("bloques", []):
@@ -523,29 +524,41 @@ def tarjetas_cursos():
             cab = f'<h4>{e(bl["nombre"])}</h4>' if bl.get("nombre") else ""
             out.append(f'{cab}<ol class="temas">{"".join(lis)}</ol>')
         return "".join(out)
+    def n_temas(c):
+        return sum(len(bl["temas"]) for bl in c.get("bloques", []))
     def estado(c):
         return '<span class="prox">Disponible</span>' if c.get("estado") == "disponible" else '<span class="prox">En proceso</span>'
     def ficha(c):
-        asunto = quote(f"Información del autoaprendizaje: {c['titulo']}")
         return f'''<details class="curso" id="{e(c["id"])}">
-  <summary><span class="em" aria-hidden="true">{c.get("icono", "🎓")}</span><span class="curso-tit">{e(c["titulo"])}</span>{estado(c)}</summary>
+  <summary><span class="em" aria-hidden="true">{c.get("icono", "🎓")}</span><span class="curso-tit">{e(c["titulo"])}<small>{c["horas"]} h · {n_temas(c)} temas</small></span>{estado(c)}</summary>
   <div class="curso-ficha">
     <p>{e(c["descripcion"])}</p>
     <p class="curso-horas">⏱️ <b>{c["horas"]} horas</b> de autoaprendizaje · Formación no reglada</p>
     <h3>Temas</h3>
     {temas(c)}
-    <details class="comenzar">
-      <summary class="btn">📩 Solicitar información</summary>
-      <p class="aviso">🛠️ <b>Autoaprendizaje en proceso.</b> Para pedir información sobre este autoaprendizaje, escríbeme a <a href="mailto:{e(CORREO)}?subject={asunto}">{e(CORREO)}</a>.</p>
-    </details>
     {f'<div class="botones"><a class="btn prim" href="{e(c.get("url") or ENTRAR_AULA)}" target="_blank" rel="noopener">▶️ Comenzar el autoaprendizaje ↗</a></div>' if ENTRAR_AULA else ""}
   </div>
 </details>'''
+    def de_nivel(nv):
+        return [c for c in cursos if c.get("nivel", "") == nv["id"]] if nv["id"] else cursos
+    def bloque(nv):
+        cs = de_nivel(nv)
+        if not cs:
+            return ""
+        horas = sum(c["horas"] for c in cs)
+        cab = f'''<div class="nivel-cab"><h3><span aria-hidden="true">{nv["icono"]}</span> {e(nv["titulo"])}</h3><span class="nivel-datos">{len(cs)} curso{"s" if len(cs) > 1 else ""} · {horas} h</span></div>
+      <p>{e(nv["descripcion"])}</p>''' if nv["id"] else ""
+        return f'''<div class="nivel nivel-{e(nv["id"])}" id="nivel-{e(nv["id"])}">
+      {cab}
+      <div class="cursos">{"".join(ficha(c) for c in cs)}</div>
+    </div>'''
+    saltos = "".join(f'<a href="#nivel-{e(nv["id"])}">{nv["icono"]} {e(nv["titulo"])}</a>' for nv in niveles if nv["id"] and de_nivel(nv))
     return f'''
     <section class="seccion" id="elementos-de-aprendizaje">
       <h2>Elementos de aprendizaje</h2>
-      <p>Pulsa en cada autoaprendizaje para ver de qué trata, sus horas y sus temas. Todos están en proceso: voy añadiendo y puliendo temas poco a poco.</p>
-      <div class="cursos">{"".join(ficha(c) for c in cursos)}</div>
+      <p>Cuatro niveles, de empezar desde cero a la especialización. Pulsa en cada autoaprendizaje para ver de qué trata, sus horas y sus temas. Todos están en montaje: los libros ya están hechos y voy añadiendo los vídeos poco a poco.</p>
+      {f'<nav class="niveles-saltos" aria-label="Niveles">{saltos}</nav>' if saltos else ""}
+      {"".join(bloque(nv) for nv in niveles)}
     </section>'''
 
 
@@ -877,8 +890,9 @@ def llms():
     for s in SECCIONES:
         it = items_de(s["id"])
         if s["id"] == "cursos":
-            lista = "\n".join(f"- {c['titulo']}" + f" ({c.get('horas', '?')} h" + ("" if c.get("estado") == "disponible" else ", en proceso") + ")" for c in D.get("cursos", []))
-            corto.append(f"\n## {s['titulo']}\n\n{s['intro']} Autoaprendizaje en proceso: información escribiendo a {CORREO}.\n\n- [{s['titulo']}]({WEB}cursos/)\n{lista}\n")
+            niv = {n['id']: n['titulo'] for n in D.get('niveles', [])}
+            lista = "\n".join(f"- {c['titulo']}" + (f" [{niv[c['nivel']]}]" if c.get('nivel') in niv else '') + f" ({c.get('horas', '?')} h" + ("" if c.get("estado") == "disponible" else ", en proceso") + ")" for c in D.get("cursos", []))
+            corto.append(f"\n## {s['titulo']}\n\n{s['intro']} Autoaprendizaje en montaje, por niveles (Básico, Medio, Superior y Élite).\n\n- [{s['titulo']}]({WEB}cursos/)\n{lista}\n")
             continue
         if not it:
             continue
