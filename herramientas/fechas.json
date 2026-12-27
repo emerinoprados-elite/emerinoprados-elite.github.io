@@ -1,6 +1,6 @@
 {
  "index.html": {
-  "hash": "9c7d0678628e",
+  "hash": "bc4561cf3886",
   "fecha": "2026-12-27"
  },
  "cursos/index.html": {
@@ -40,11 +40,11 @@
   "fecha": "2026-12-27"
  },
  "adas/index.html": {
-  "hash": "5904d6ec06f8",
+  "hash": "230f31f24542",
   "fecha": "2026-12-27"
  },
  "videos/index.html": {
-  "hash": "06abe6f85a15",
+  "hash": "898e7b5f8c5c",
   "fecha": "2026-12-27"
  },
  "contacto/index.html": {
@@ -177,6 +177,10 @@
  },
  "taller-alineacion/index.html": {
   "hash": "3a4ed40a7f1c",
+  "fecha": "2026-12-27"
+ },
+ "taller-adas/index.html": {
+  "hash": "26b97689fe56",
   "fecha": "2026-12-27"
  },
  "taller-vehiculo/index.html": {

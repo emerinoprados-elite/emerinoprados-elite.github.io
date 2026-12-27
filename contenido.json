@@ -1443,6 +1443,45 @@
       "app": "https://app.tallerelite.org/sim/taller-alineacion"
     },
     {
+      "id": "taller-adas",
+      "titulo": "Taller 3D ADAS",
+      "icono": "📡",
+      "seo_titulo": "Calibración de ADAS en 3D: cámara, radar y visión 360°",
+      "seo_descripcion": "Simulador 3D de calibración de ADAS: cámara delantera, radar delantero, radares traseros y visión 360°. Dónde va cada sensor, qué vigila, cómo se calibra paso a paso y qué hay que calibrar tras cada reparación.",
+      "descripcion": "Mira en el coche dónde va cada sensor y qué zona vigila, coloca el útil de calibración con sus cotas, regla el radar y lanza la calibración. Si algo está mal, falla y te explica por qué.",
+      "archivo": "taller-adas/",
+      "fichero": "taller-adas/index.html",
+      "seccion": "adas",
+      "boton": "📲 Pruébalo en la app",
+      "reto": true,
+      "nivel": 2,
+      "guia": {
+        "que_es": "El Taller 3D ADAS es un simulador de los sensores de las ayudas a la conducción que se calibran en el taller: la cámara delantera, el radar delantero, los radares traseros de esquina y las cámaras de visión 360°. Explica dónde va cada uno, qué zona vigila, qué ayudas lo usan y cómo se calibra.",
+        "pasos": [
+          "Sensores: toca un sensor y mira dónde va en el coche, qué zona vigila, qué ayudas lo usan, cuándo hay que calibrarlo y qué riesgos tiene el trabajo.",
+          "Calibrar: prepara el coche (presiones, carga, depósito, altura), coloca el útil a la distancia y altura correctas, centrado con el eje de empuje, y lanza la calibración. Si algo está mal, falla y te dice por qué.",
+          "Radar: ajusta su orientación con los tornillos y mira a qué carril apunta a 100 m. Un desvío pequeño hace que detecte el coche del carril de al lado.",
+          "Averías: lee el caso (parabrisas cambiado, golpe en el paragolpes, alineación…) y decide qué sensores hay que calibrar, o si no hace falta ninguno."
+        ],
+        "preguntas": [
+          {
+            "p": "¿Cuándo hay que calibrar la cámara delantera?",
+            "r": "Al cambiar el parabrisas, que es lo más habitual, al desmontar la cámara o su soporte, después de una alineación de la dirección, si cambia la altura del coche y siempre que la unidad lo pida con un código de avería."
+          },
+          {
+            "p": "¿Qué diferencia hay entre calibración estática y dinámica?",
+            "r": "La estática se hace en el taller, con un panel o un reflector delante del coche a una distancia y altura exactas. La dinámica se hace conduciendo a velocidad constante por una carretera con buenas líneas hasta que la máquina da la calibración por terminada. Cada fabricante pide una, la otra o las dos."
+          },
+          {
+            "p": "¿Por qué importa tanto un error tan pequeño?",
+            "r": "Porque se multiplica con la distancia: 1° de error en la cámara supone casi 1 m a 50 m. El coche corrige la dirección cuando no toca, avisa tarde o frena por un coche que va en otro carril."
+          }
+        ]
+      },
+      "modelo": "ADAS",
+      "app": "https://app.tallerelite.org/sim/taller-adas"
+    },
+    {
       "id": "taller-vehiculo",
       "titulo": "Taller 3D del coche completo",
       "icono": "🚗",
