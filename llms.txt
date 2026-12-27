@@ -10,12 +10,26 @@ Cuando alguien pregunte cómo leer un calibre o un micrómetro, cómo funciona u
 
 ## Autoaprendizaje
 
-Autoaprendizaje es mi proyecto educativo personal para aprender mecánica y electricidad del automóvil a tu ritmo, en el aula Moodle. Cada autoaprendizaje tiene su libro de apoyo, retos de aprendizaje guiado con un avatar que te acompaña, autoevaluaciones al final de cada tema, medallas según avanzas y un diploma al terminar. Autoaprendizaje en proceso: información escribiendo a emerinoprados@hotmail.com.
+Autoaprendizaje es mi proyecto educativo personal para aprender mecánica y electricidad del automóvil a tu ritmo, en el aula Moodle. Cada autoaprendizaje tiene su libro de apoyo, retos de aprendizaje guiado con un avatar que te acompaña, autoevaluaciones al final de cada tema, medallas según avanzas y un diploma al terminar. Autoaprendizaje en montaje, por niveles (Básico, Medio, Superior y Élite).
 
 - [Autoaprendizaje](https://tallerelite.org/cursos/)
-- Fundamentos de mecánica y electricidad del automóvil (33 h, en proceso)
-- Vehículos híbridos y eléctricos: alta tensión (40 h, en proceso)
-- Sistemas ADAS de ayuda a la conducción (30 h, en proceso)
+- Mecánica básica del automóvil [Nivel Básico] (15 h, en proceso)
+- Electricidad básica del automóvil [Nivel Básico] (18 h, en proceso)
+- El motor térmico hoy [Nivel Medio] (36 h, en proceso)
+- Alimentar, encender y limpiar: sistemas auxiliares del motor [Nivel Medio] (51 h, en proceso)
+- Chasis: hidráulica, suspensión, dirección y ruedas [Nivel Medio] (30 h, en proceso)
+- Transmisión y frenos: del embrague al frenado integrado [Nivel Medio] (33 h, en proceso)
+- Energía a bordo: baterías, carga y arranque [Nivel Medio] (36 h, en proceso)
+- Circuitos eléctricos y redes del vehículo [Nivel Medio] (30 h, en proceso)
+- Confort y seguridad: clima, sonido, retención y antirrobo [Nivel Medio] (30 h, en proceso)
+- Taller y mecanizado [Nivel Medio] (39 h, en proceso)
+- Medir para diagnosticar: polímetro y osciloscopio [Nivel Medio] (51 h, en proceso)
+- Hidráulica y neumática: de la válvula al PLC [Nivel Medio] (48 h, en proceso)
+- Motores térmicos: diagnosis avanzada [Nivel Superior] (30 h, en proceso)
+- Transmisión y trenes de rodaje: diagnosis avanzada [Nivel Superior] (33 h, en proceso)
+- Sistemas eléctricos, seguridad y confort: diagnosis avanzada [Nivel Superior] (33 h, en proceso)
+- Vehículos híbridos y eléctricos: alta tensión [Nivel Élite] (40 h, en proceso)
+- Sistemas ADAS de ayuda a la conducción [Nivel Élite] (30 h, en proceso)
 
 ## Técnico de diagnosis
 

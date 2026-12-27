@@ -1836,15 +1836,16 @@
   "video_avatar": "",
   "cursos": [
     {
-      "id": "fundamentos",
-      "titulo": "Fundamentos de mecánica y electricidad del automóvil",
+      "id": "fpb-mecanica",
+      "nivel": "basico",
+      "titulo": "Mecánica básica del automóvil",
       "icono": "🔧",
-      "descripcion": "La base para empezar desde cero: cómo funciona el motor, sus circuitos, la suspensión, la dirección, la transmisión y los frenos, y los circuitos eléctricos del coche. Está basado en las clases que doy como profesor, pero es formación no reglada: no es un ciclo oficial ni lo imparte ningún centro educativo.",
-      "horas": 33,
+      "descripcion": "Cómo funciona el motor y sus circuitos, la suspensión, la dirección, las ruedas, la transmisión y los frenos, explicado desde cero. Basado en las clases de FP Básica que doy como profesor.",
+      "horas": 15,
       "estado": "elaboracion",
       "bloques": [
         {
-          "nombre": "Mecánica",
+          "nombre": "",
           "temas": [
             {
               "t": "El motor de combustión interna"
@@ -1862,9 +1863,20 @@
               "t": "Sistemas de transmisión y frenado"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "id": "fpb-electricidad",
+      "nivel": "basico",
+      "titulo": "Electricidad básica del automóvil",
+      "icono": "💡",
+      "descripcion": "Los circuitos eléctricos del coche desde cero: magnitudes y medida, carga y arranque, alumbrado, señalización y maniobra. Basado en las clases de FP Básica que doy como profesor.",
+      "horas": 18,
+      "estado": "elaboracion",
+      "bloques": [
         {
-          "nombre": "Electricidad",
+          "nombre": "",
           "temas": [
             {
               "t": "Circuitos eléctricos básicos"
@@ -1892,7 +1904,696 @@
       ]
     },
     {
+      "id": "mv-motores",
+      "nivel": "medio",
+      "titulo": "El motor térmico hoy",
+      "icono": "⚙️",
+      "descripcion": "Ciclos, características, culata y distribución, tren alternativo, metrología, lubricación, refrigeración y diagnosis del motor en el taller.",
+      "horas": 36,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "El motor térmico en el automóvil de hoy"
+            },
+            {
+              "t": "Ciclos de trabajo: Otto, diésel, Atkinson y Miller"
+            },
+            {
+              "t": "Características del motor: par, potencia, consumo y rendimiento"
+            },
+            {
+              "t": "Arquitecturas: cilindros, equilibrado y desconexión"
+            },
+            {
+              "t": "La culata y la distribución"
+            },
+            {
+              "t": "Diagnosis y reparación de la culata y la distribución"
+            },
+            {
+              "t": "El bloque y el tren alternativo"
+            },
+            {
+              "t": "Metrología y verificación del tren alternativo"
+            },
+            {
+              "t": "La lubricación"
+            },
+            {
+              "t": "La refrigeración y la gestión térmica"
+            },
+            {
+              "t": "La diagnosis del motor en el taller"
+            },
+            {
+              "t": "Otros motores: dos tiempos, rotativo y lo que viene"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mv-auxiliares",
+      "nivel": "medio",
+      "titulo": "Alimentar, encender y limpiar: sistemas auxiliares del motor",
+      "icono": "⛽",
+      "descripcion": "Gestión electrónica, sensores y actuadores con sus oscilogramas, encendido, inyección de gasolina y diésel, sobrealimentación, anticontaminación y normativa de emisiones.",
+      "horas": 51,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "La gestión electrónica del motor"
+            },
+            {
+              "t": "Sensores comunes a gasolina y diésel"
+            },
+            {
+              "t": "Sensores exclusivos de gasolina y de diésel"
+            },
+            {
+              "t": "Actuadores del motor"
+            },
+            {
+              "t": "El encendido"
+            },
+            {
+              "t": "La inyección indirecta de gasolina actual"
+            },
+            {
+              "t": "Inyección directa de gasolina y sistemas dobles"
+            },
+            {
+              "t": "Diagnosis de la inyección de gasolina"
+            },
+            {
+              "t": "Inyección diésel de conducto común"
+            },
+            {
+              "t": "Diagnosis del diésel"
+            },
+            {
+              "t": "La inyección en los vehículos híbridos"
+            },
+            {
+              "t": "Admisión y sobrealimentación"
+            },
+            {
+              "t": "Emisiones y sistemas en el motor"
+            },
+            {
+              "t": "Anticontaminación en gasolina"
+            },
+            {
+              "t": "Anticontaminación en diésel"
+            },
+            {
+              "t": "Normativa de emisiones y diagnosis a bordo"
+            },
+            {
+              "t": "Combustibles alternativos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mv-chasis",
+      "nivel": "medio",
+      "titulo": "Chasis: hidráulica, suspensión, dirección y ruedas",
+      "icono": "🛞",
+      "descripcion": "Mecanismos, hidráulica y neumática, suspensión convencional y pilotada, ruedas y neumáticos, geometría, dirección asistida y diagnosis del chasis.",
+      "horas": 30,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Mecanismos: cómo se transmiten el movimiento y la fuerza"
+            },
+            {
+              "t": "Hidráulica y neumática: principios y leyes"
+            },
+            {
+              "t": "Componentes y circuitos hidráulicos y neumáticos"
+            },
+            {
+              "t": "La suspensión convencional"
+            },
+            {
+              "t": "Suspensiones pilotadas"
+            },
+            {
+              "t": "Ruedas y neumáticos"
+            },
+            {
+              "t": "Geometría de la dirección y alineación"
+            },
+            {
+              "t": "La dirección asistida"
+            },
+            {
+              "t": "Dirección a las cuatro ruedas y dirección por cable"
+            },
+            {
+              "t": "Diagnosis y mantenimiento del chasis"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mv-transmision",
+      "nivel": "medio",
+      "titulo": "Transmisión y frenos: del embrague al frenado integrado",
+      "icono": "🔩",
+      "descripcion": "Embragues, cajas manuales y automáticas, CVT, diferenciales y 4x4, frenos hidráulicos, ABS y ESC, frenado integrado y freno de estacionamiento eléctrico.",
+      "horas": 33,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "La cadena cinemática"
+            },
+            {
+              "t": "Embragues y volante bimasa"
+            },
+            {
+              "t": "Cajas de cambios manuales"
+            },
+            {
+              "t": "Cambios automáticos de convertidor y de doble embrague"
+            },
+            {
+              "t": "Cambio continuo y transmisiones de híbridos y eléctricos"
+            },
+            {
+              "t": "Diferenciales, tracción total, árboles y juntas"
+            },
+            {
+              "t": "El freno hidráulico"
+            },
+            {
+              "t": "Mantenimiento y diagnosis de los frenos"
+            },
+            {
+              "t": "Control electrónico de frenos y estabilidad"
+            },
+            {
+              "t": "Servofreno eléctrico, frenado integrado y frenada regenerativa"
+            },
+            {
+              "t": "Freno de estacionamiento eléctrico y frenos de vehículos industriales"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mv-carga",
+      "nivel": "medio",
+      "titulo": "Energía a bordo: baterías, carga y arranque",
+      "icono": "🔋",
+      "descripcion": "Electricidad y electrónica aplicadas, baterías de 12 V, alternador, motor de arranque, start-stop, microhíbridos de 48 V y su diagnosis.",
+      "horas": 36,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Electricidad aplicada al automóvil"
+            },
+            {
+              "t": "Magnetismo y electromagnetismo"
+            },
+            {
+              "t": "Electrónica básica"
+            },
+            {
+              "t": "Baterías de 12 V"
+            },
+            {
+              "t": "Mantenimiento, carga, registro de batería y consumo parásito"
+            },
+            {
+              "t": "El alternador y su regulación"
+            },
+            {
+              "t": "Diagnosis del circuito de carga"
+            },
+            {
+              "t": "El motor de arranque y el sistema start-stop"
+            },
+            {
+              "t": "Diagnosis del arranque y del start-stop"
+            },
+            {
+              "t": "Los microhíbridos de 48 V"
+            },
+            {
+              "t": "La red de 12 V en el vehículo electrificado"
+            },
+            {
+              "t": "Riesgo eléctrico, prevención y primeros auxilios"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mv-circuitos",
+      "nivel": "medio",
+      "titulo": "Circuitos eléctricos y redes del vehículo",
+      "icono": "🔌",
+      "descripcion": "Cableado y esquemas, distribución de la energía, alumbrado y señalización, cuadro de instrumentos, sistemas de confort, redes multiplexadas y autodiagnosis.",
+      "horas": 30,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Conductores, conectores y reparación de mazos"
+            },
+            {
+              "t": "Cómo leer un esquema eléctrico del fabricante"
+            },
+            {
+              "t": "Protección y mando: fusibles, relés y distribución electrónica"
+            },
+            {
+              "t": "El alumbrado: halógeno, xenón, LED, matriz y píxel"
+            },
+            {
+              "t": "Señalización y acústica"
+            },
+            {
+              "t": "Cuadro de instrumentos, pantallas y HUD"
+            },
+            {
+              "t": "Sistemas eléctricos de confort"
+            },
+            {
+              "t": "Redes de comunicación del vehículo"
+            },
+            {
+              "t": "Diagnosis de redes"
+            },
+            {
+              "t": "Diagnosis, software y ciberseguridad"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mv-confort",
+      "nivel": "medio",
+      "titulo": "Confort y seguridad: clima, sonido, retención y antirrobo",
+      "icono": "❄️",
+      "descripcion": "Climatización y refrigerantes, estación de carga, multimedia, airbags y cinturones, inmovilizador y antirrobo, y lunas.",
+      "horas": 30,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Ventilación, calefacción y filtrado del aire"
+            },
+            {
+              "t": "El ciclo frigorífico y sus componentes"
+            },
+            {
+              "t": "Refrigerantes y normativa"
+            },
+            {
+              "t": "Climatización automática y bomba de calor"
+            },
+            {
+              "t": "Diagnosis y mantenimiento del aire acondicionado"
+            },
+            {
+              "t": "Audio, conectividad y telemática"
+            },
+            {
+              "t": "Airbags y pretensores"
+            },
+            {
+              "t": "Cinturones, retención infantil, registrador de datos y llamada de emergencia"
+            },
+            {
+              "t": "Antirrobo: inmovilizador, llave sin contacto y llave digital"
+            },
+            {
+              "t": "Las lunas: tipos, equipamiento y sustitución"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mv-mecanizado",
+      "nivel": "medio",
+      "titulo": "Taller y mecanizado",
+      "icono": "🛠️",
+      "descripcion": "Organización del taller, metrología, materiales, trazado, taladrado, torno, uniones, soldadura e impresión 3D.",
+      "horas": 39,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "El taller: organización, seguridad y residuos"
+            },
+            {
+              "t": "Magnitudes, unidades y tolerancias"
+            },
+            {
+              "t": "Instrumentos de medida"
+            },
+            {
+              "t": "Dibujo técnico: vistas, croquis, acotación y lectura de planos"
+            },
+            {
+              "t": "Materiales del automóvil: propiedades y ensayos"
+            },
+            {
+              "t": "Tratamientos térmicos y superficiales"
+            },
+            {
+              "t": "Trazado, corte, limado y abrasivos"
+            },
+            {
+              "t": "Taladrado, roscado y recuperación de roscas"
+            },
+            {
+              "t": "Torno y fresadora: nociones de taller"
+            },
+            {
+              "t": "Uniones desmontables y pares de apriete"
+            },
+            {
+              "t": "Soldadura blanda y oxigás"
+            },
+            {
+              "t": "Soldadura eléctrica"
+            },
+            {
+              "t": "Impresión 3D en el taller"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mv-diagnosis",
+      "nivel": "medio",
+      "titulo": "Medir para diagnosticar: polímetro y osciloscopio",
+      "icono": "📈",
+      "descripcion": "Cómo usar el polímetro y el osciloscopio con método para comprobar sensores, actuadores, encendido, arranque y red CAN, con las capturas de los simuladores.",
+      "horas": 51,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Señales eléctricas del automóvil"
+            },
+            {
+              "t": "El polímetro"
+            },
+            {
+              "t": "Diagnosis de circuitos con el polímetro"
+            },
+            {
+              "t": "El osciloscopio"
+            },
+            {
+              "t": "Método de diagnosis de un componente"
+            },
+            {
+              "t": "Sensores de posición y velocidad"
+            },
+            {
+              "t": "Sensores de posición del acelerador y de la mariposa"
+            },
+            {
+              "t": "Sensores de aire y de presión"
+            },
+            {
+              "t": "Sensores de temperatura, picado y corriente"
+            },
+            {
+              "t": "Sondas lambda"
+            },
+            {
+              "t": "Inyectores"
+            },
+            {
+              "t": "Encendido"
+            },
+            {
+              "t": "Electroválvulas, motores y calentadores"
+            },
+            {
+              "t": "Arranque, carga e inversor"
+            },
+            {
+              "t": "Redes y seguridad de alta tensión"
+            },
+            {
+              "t": "Averías de los sensores"
+            },
+            {
+              "t": "Averías de los actuadores, la alimentación y las redes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mv-hidraulica",
+      "nivel": "medio",
+      "titulo": "Hidráulica y neumática: de la válvula al PLC",
+      "icono": "💨",
+      "descripcion": "Neumática, electroneumática e hidráulica con esquemas normalizados, cálculos, PLC y mantenimiento, con ejercicios resueltos.",
+      "horas": 48,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Fluidos que trabajan"
+            },
+            {
+              "t": "Física de los fluidos sin miedo"
+            },
+            {
+              "t": "Símbolos, numeración y esquemas"
+            },
+            {
+              "t": "Producción y tratamiento del aire comprimido"
+            },
+            {
+              "t": "Actuadores neumáticos"
+            },
+            {
+              "t": "Válvulas distribuidoras, una a una"
+            },
+            {
+              "t": "Válvulas de bloqueo, caudal y presión"
+            },
+            {
+              "t": "Circuitos neumáticos"
+            },
+            {
+              "t": "Electroneumática"
+            },
+            {
+              "t": "El grupo hidráulico"
+            },
+            {
+              "t": "Actuadores y válvulas hidráulicas"
+            },
+            {
+              "t": "Circuitos hidráulicos y electrohidráulica"
+            },
+            {
+              "t": "Fórmulas aplicadas"
+            },
+            {
+              "t": "Programación de PLC aplicada a la neumática y la hidráulica"
+            },
+            {
+              "t": "Mantenimiento, diagnosis y seguridad"
+            },
+            {
+              "t": "Anexo. Cuaderno de ejercicios resueltos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mvs-motores",
+      "nivel": "superior",
+      "titulo": "Motores térmicos: diagnosis avanzada",
+      "icono": "⚙️",
+      "descripcion": "Nivel avanzado sobre los cursos de motor y sistemas auxiliares: método de diagnosis, datos reales, osciloscopio, diésel, sobrealimentación, autodiagnosis y el motor dentro de un híbrido.",
+      "horas": 30,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Método de diagnosis y documentación técnica"
+            },
+            {
+              "t": "Cálculo y ensayo de prestaciones"
+            },
+            {
+              "t": "Diagnosis mecánica sin desmontar"
+            },
+            {
+              "t": "La gestión electrónica: datos reales y adaptaciones"
+            },
+            {
+              "t": "Osciloscopio avanzado"
+            },
+            {
+              "t": "Diagnosis avanzada del diésel"
+            },
+            {
+              "t": "El aire: sobrealimentación, distribución variable y fugas"
+            },
+            {
+              "t": "Emisiones y diagnosis a bordo avanzada"
+            },
+            {
+              "t": "Software: programación, codificación y sustitución de unidades"
+            },
+            {
+              "t": "El motor en los híbridos y los combustibles alternativos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mvs-transmision",
+      "nivel": "superior",
+      "titulo": "Transmisión y trenes de rodaje: diagnosis avanzada",
+      "icono": "🛞",
+      "descripcion": "Nivel avanzado sobre los cursos de transmisión y chasis: cálculo, cambios automáticos y de doble embrague, ruidos y vibraciones, tracción total, geometría, suspensión pilotada y frenos.",
+      "horas": 33,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Cálculo de la transmisión: relaciones, par en rueda, velocidad y resistencias"
+            },
+            {
+              "t": "Embragues, volante bimasa y actuadores: medidas y aprendizajes"
+            },
+            {
+              "t": "Cambios automáticos de convertidor: datos reales, presiones, aceite y adaptaciones"
+            },
+            {
+              "t": "Doble embrague y cambio continuo: diagnosis y adaptaciones"
+            },
+            {
+              "t": "Transmisiones de híbridos y eléctricos: reductores, ejes eléctricos y su diagnosis"
+            },
+            {
+              "t": "Ruidos y vibraciones: diagnosis por frecuencia de la transmisión y el rodaje"
+            },
+            {
+              "t": "Tracción total y reparto electrónico del par"
+            },
+            {
+              "t": "Ruedas y neumáticos: uniformidad, equilibrado con carga y sensores de presión"
+            },
+            {
+              "t": "Geometría avanzada: alineación, tirones y calibraciones posteriores"
+            },
+            {
+              "t": "Suspensión pilotada y dirección eléctrica: diagnosis y calibraciones"
+            },
+            {
+              "t": "Frenos: cálculo, banco de frenos, frenado integrado y modos de servicio"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mvs-electricidad",
+      "nivel": "superior",
+      "titulo": "Sistemas eléctricos, seguridad y confort: diagnosis avanzada",
+      "icono": "🔌",
+      "descripcion": "Nivel avanzado sobre los cursos de electricidad: osciloscopio, balance energético, redes y arquitectura zonal, ciberseguridad, normativa, seguridad pasiva y confort.",
+      "horas": 33,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Medidas avanzadas: osciloscopio, pinza amperimétrica, caída de tensión y cálculo de cables"
+            },
+            {
+              "t": "Gestión de la energía de 12 V y 48 V"
+            },
+            {
+              "t": "Diagnosis sistemática de averías eléctricas e intermitentes"
+            },
+            {
+              "t": "Redes CAN, CAN FD, LIN y Ethernet: medidas físicas y diagnosis"
+            },
+            {
+              "t": "Arquitectura zonal, actualizaciones y codificación de unidades"
+            },
+            {
+              "t": "Ciberseguridad, acceso seguro a la información y antirrobo"
+            },
+            {
+              "t": "Alumbrado adaptativo: reglaje, calibración y codificación"
+            },
+            {
+              "t": "Climatización avanzada y bomba de calor: diagnosis por presiones y temperaturas"
+            },
+            {
+              "t": "ADAS: sensores y calibraciones"
+            },
+            {
+              "t": "Seguridad pasiva: diagnosis, trabajo seguro y reparación tras un accidente"
+            },
+            {
+              "t": "Instalación de equipos y reformas eléctricas: cálculo y documentación"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "alta-tension",
+      "nivel": "elite",
       "titulo": "Vehículos híbridos y eléctricos: alta tensión",
       "icono": "⚡",
       "descripcion": "Cómo funcionan los vehículos electrificados y cómo se trabaja con seguridad en su sistema de alta tensión: batería, motores eléctricos, electrónica de potencia, carga y climatización.",
@@ -1948,6 +2649,7 @@
     },
     {
       "id": "adas",
+      "nivel": "elite",
       "titulo": "Sistemas ADAS de ayuda a la conducción",
       "icono": "📡",
       "descripcion": "Qué son los sistemas de ayuda a la conducción, cómo ven el entorno con cámaras, radar y otros sensores, qué exige la normativa y cómo se diagnostican y calibran en el taller.",
@@ -2043,6 +2745,32 @@
         "taller-direccion-electrica",
         "taller-direccion-hidraulica"
       ]
+    }
+  ],
+  "niveles": [
+    {
+      "id": "basico",
+      "titulo": "Nivel Básico",
+      "icono": "🔰",
+      "descripcion": "Para empezar desde cero. Los contenidos de FP Básica que doy en clase, contados paso a paso."
+    },
+    {
+      "id": "medio",
+      "titulo": "Nivel Medio",
+      "icono": "🔧",
+      "descripcion": "El nivel de un técnico de taller: cómo funciona cada sistema del vehículo actual y cómo se revisa y se diagnostica."
+    },
+    {
+      "id": "superior",
+      "titulo": "Nivel Superior",
+      "icono": "🧠",
+      "descripcion": "Diagnosis avanzada sobre el Nivel Medio: medida, cálculo, datos reales, adaptaciones y calibraciones."
+    },
+    {
+      "id": "elite",
+      "titulo": "Nivel Élite",
+      "icono": "🏆",
+      "descripcion": "Especialización en la tecnología que más exige hoy al taller: vehículos de alta tensión y sistemas ADAS."
     }
   ]
 }
