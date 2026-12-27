@@ -20,28 +20,8 @@
       "icono": "🎓",
       "seo_titulo": "Autoaprendizaje de mecánica del automóvil",
       "resumen": "Autoaprendizaje de mecánica y electricidad del automóvil en el aula Moodle: retos de aprendizaje guiado, autoevaluaciones, medallas y diploma.",
-      "intro": "Autoaprendizaje es mi proyecto educativo personal para aprender mecánica y electricidad del automóvil a tu ritmo, en el aula Moodle. Cada autoaprendizaje tiene su libro de apoyo, retos de aprendizaje guiado con un avatar que te acompaña, autoevaluaciones al final de cada tema, medallas según avanzas y un diploma al terminar."
-    },
-    {
-      "id": "instrumentos",
-      "menu": "Medida",
-      "titulo": "Simuladores de medida",
-      "icono": "📏",
-      "seo_titulo": "Simuladores de calibre y micrómetro online",
-      "resumen": "Calibre (pie de rey) y micrómetros centesimal y milesimal: cada uno con su explicación y su vídeo, y para practicar en la app de Taller Élite, como en el taller. Las verificaciones del motor están en Técnico de diagnosis.",
-      "intro": "Aprende metrología de taller con instrumentos que se mueven como los de verdad. Aquí tienes cada aparato explicado paso a paso, con su vídeo y el botón para abrirlo en la app de Taller Élite, que es donde se practica: mueves el instrumento, lees la medida y, cuando lo tengas claro, te pones a prueba con piezas al azar. La app funciona en el móvil o el ordenador, con una cuenta gratuita.",
-      "seo_descripcion": "Calibre y micrómetros centesimal y milesimal explicados paso a paso, con vídeo y simulador para practicar en la app de Taller Élite."
-    },
-    {
-      "id": "mecanica",
-      "menu": "Mecánica 3D",
-      "titulo": "Simuladores de mecánica 3D",
-      "icono": "🛠️",
-      "seo_titulo": "Simuladores 3D de mecánica del automóvil",
-      "resumen": "Talleres 3D del automóvil para explorar, montar, desmontar y diagnosticar: motor, embrague, cajas de cambios, transmisiones de tracción delantera, propulsión y 4x4, frenos con ABS y suspensión con dirección.",
-      "intro": "Los sistemas del coche en 3D, pieza a pieza. Gira el modelo, toca cada pieza para ver qué hace y qué precauciones tomar, despiézalo con rayos X, móntalo y desmóntalo en el orden correcto y resuelve averías reales de taller. Subes de nivel y tu progreso se guarda en tu cuenta. Se usan en la app de Taller Élite, desde el móvil o el ordenador, con registro gratuito.",
-      "tarjetas": true,
-      "seo_descripcion": "Simuladores 3D de mecánica del automóvil: motor, embrague, cajas de cambios, transmisiones, frenos, suspensión y dirección para explorar, montar, desmontar y diagnosticar."
+      "intro": "Autoaprendizaje es mi proyecto educativo personal para aprender mecánica y electricidad del automóvil a tu ritmo, en el aula Moodle. Cada autoaprendizaje tiene su libro de apoyo, retos de aprendizaje guiado con un avatar que te acompaña, autoevaluaciones al final de cada tema, medallas según avanzas y un diploma al terminar.",
+      "fila": "principal"
     },
     {
       "id": "averias",
@@ -65,12 +45,24 @@
           "seo_descripcion": "Verificaciones métricas en el motor en orden de taller: culata, árbol de levas, bloque y cilindros, pistones y bielas, cigüeñal y volante, y casquillos y arandelas axiales. Simuladores en la app de Taller Élite."
         }
       ],
-      "proximo_resto": "El diagnóstico eléctrico (un síntoma, un esquema y tus herramientas de medida) llegará con los próximos vídeos del canal."
+      "proximo_resto": "El diagnóstico eléctrico (un síntoma, un esquema y tus herramientas de medida) llegará con los próximos vídeos del canal.",
+      "fila": "aprende"
+    },
+    {
+      "id": "instrumentos",
+      "menu": "Medida",
+      "titulo": "Simuladores de medida",
+      "icono": "📏",
+      "seo_titulo": "Simuladores de calibre y micrómetro online",
+      "resumen": "Calibre (pie de rey) y micrómetros centesimal y milesimal: cada uno con su explicación y su vídeo, y para practicar en la app de Taller Élite, como en el taller. Las verificaciones del motor están en Técnico de diagnosis.",
+      "intro": "Aprende metrología de taller con instrumentos que se mueven como los de verdad. Aquí tienes cada aparato explicado paso a paso, con su vídeo y el botón para abrirlo en la app de Taller Élite, que es donde se practica: mueves el instrumento, lees la medida y, cuando lo tengas claro, te pones a prueba con piezas al azar. La app funciona en el móvil o el ordenador, con una cuenta gratuita.",
+      "seo_descripcion": "Calibre y micrómetros centesimal y milesimal explicados paso a paso, con vídeo y simulador para practicar en la app de Taller Élite.",
+      "fila": "aprende"
     },
     {
       "id": "electricidad",
       "menu": "Electricidad",
-      "titulo": "Electricidad",
+      "titulo": "Simuladores de electricidad",
       "icono": "⚡",
       "seo_titulo": "Electricidad del automóvil: polímetro y circuitos",
       "resumen": "Electricidad del automóvil con dos aparatos completos: el polímetro (escalas, bornes, circuitos y averías) y el osciloscopio (señales de sensores y actuadores). Con ley de Ohm y circuitos explicados.",
@@ -97,34 +89,8 @@
           "h": "Electricidad del automóvil: relés, masas y caídas de tensión",
           "p": "Un relé permite que un interruptor pequeño gobierne un consumo grande: la bobina (bornes 85 y 86) mueve el contacto que une el 30 con el 87. Muchas averías no son un componente roto sino una mala masa o un conector oxidado. Para encontrarlas se mide la caída de tensión con el circuito funcionando: más de 0,2 a 0,3 V en un cable o una masa indica una resistencia que no debería estar ahí."
         }
-      ]
-    },
-    {
-      "id": "electrificados",
-      "menu": "Electrificados",
-      "titulo": "Simuladores de vehículos electrificados 3D",
-      "icono": "🔋",
-      "seo_titulo": "Vehículos eléctricos e híbridos: simuladores para el taller",
-      "resumen": "Vehículos eléctricos e híbridos (híbrido ligero o mild hybrid, híbrido completo y enchufable): batería de alta tensión, motor eléctrico, inversor, carga y seguridad en el taller.",
-      "intro": "Los vehículos electrificados explicados para el taller: eléctricos puros (BEV), híbridos ligeros (mild hybrid, MHEV), híbridos completos (HEV) y enchufables (PHEV). Batería de alta tensión, motor eléctrico, inversor y convertidor, reparto de par entre el motor térmico y el eléctrico, carga, freno regenerativo y las medidas de seguridad para trabajar con alta tensión. Aquí irán llegando los simuladores que acompañan a los vídeos del canal."
-    },
-    {
-      "id": "adas",
-      "menu": "ADAS",
-      "titulo": "Sistemas ADAS",
-      "icono": "📡",
-      "seo_titulo": "Sistemas ADAS y su calibración",
-      "resumen": "Sistemas avanzados de ayuda a la conducción: cámaras, radares y sensores, cómo funcionan y cómo se calibran en el taller.",
-      "intro": "Los sistemas avanzados de ayuda a la conducción (ADAS) explicados paso a paso: frenada de emergencia, control de crucero adaptativo, mantenimiento de carril, ángulo muerto y aparcamiento. Cómo trabajan sus cámaras, radares y sensores y por qué hay que calibrarlos tras una reparación."
-    },
-    {
-      "id": "alineacion",
-      "menu": "Alineación",
-      "titulo": "Simulador de alineación",
-      "icono": "🎯",
-      "seo_titulo": "Simulador de alineación de dirección: convergencia, caída y avance",
-      "resumen": "Alineación de la dirección como en el taller: convergencia, caída, avance y salida, cómo se miden y cómo se ajustan.",
-      "intro": "Aprende a alinear la dirección como en el taller: convergencia y divergencia, caída, avance y ángulo de salida, qué síntomas da cada desajuste en el coche y en el desgaste de los neumáticos, y cómo se mide y se corrige en la alineadora."
+      ],
+      "fila": "aprende"
     },
     {
       "id": "neumatica-hidraulica-plc",
@@ -135,7 +101,50 @@
       "resumen": "Automatización en el taller: monta y simula circuitos de neumática, electroneumática e hidráulica con símbolos ISO y programa un autómata (PLC) en texto estructurado, con su vista en contactos y GRAFCET. Ejemplos del libro, creación libre, retos que se corrigen solos y evaluación con nota.",
       "intro": "Automatización explicada y para practicar: circuitos neumáticos y electroneumáticos, hidráulicos y electrohidráulicos con los símbolos de la norma ISO 1219, y el autómata programable (PLC) que los gobierna. Abre los ejemplos del libro ya montados, móntalos tú desde cero, ponlos en marcha y mira por dónde va la presión. Los retos te dan un enunciado y el simulador comprueba tu circuito; la evaluación encadena varios con nota e informe. Se usa en la app de Taller Élite, desde el móvil o el ordenador, con registro gratuito.",
       "seo_descripcion": "Simulador online de neumática, electroneumática, hidráulica y PLC con símbolos ISO: ejemplos del libro, creación libre, retos que se corrigen solos y evaluación con nota. Programa el autómata y míralo en contactos y GRAFCET.",
-      "tarjetas": true
+      "tarjetas": true,
+      "fila": "aprende"
+    },
+    {
+      "id": "mecanica",
+      "menu": "Mecánica 3D",
+      "titulo": "Simuladores de mecánica 3D",
+      "icono": "🛠️",
+      "seo_titulo": "Simuladores 3D de mecánica del automóvil",
+      "resumen": "Talleres 3D del automóvil para explorar, montar, desmontar y diagnosticar: motor, embrague, cajas de cambios, transmisiones de tracción delantera, propulsión y 4x4, frenos con ABS y suspensión con dirección.",
+      "intro": "Los sistemas del coche en 3D, pieza a pieza. Gira el modelo, toca cada pieza para ver qué hace y qué precauciones tomar, despiézalo con rayos X, móntalo y desmóntalo en el orden correcto y resuelve averías reales de taller. Subes de nivel y tu progreso se guarda en tu cuenta. Se usan en la app de Taller Élite, desde el móvil o el ordenador, con registro gratuito.",
+      "tarjetas": true,
+      "seo_descripcion": "Simuladores 3D de mecánica del automóvil: motor, embrague, cajas de cambios, transmisiones, frenos, suspensión y dirección para explorar, montar, desmontar y diagnosticar.",
+      "fila": "3d"
+    },
+    {
+      "id": "electrificados",
+      "menu": "Electrificados",
+      "titulo": "Simuladores de vehículos electrificados 3D",
+      "icono": "🔋",
+      "seo_titulo": "Vehículos eléctricos e híbridos: simuladores para el taller",
+      "resumen": "Vehículos eléctricos e híbridos (híbrido ligero o mild hybrid, híbrido completo y enchufable): batería de alta tensión, motor eléctrico, inversor, carga y seguridad en el taller.",
+      "intro": "Los vehículos electrificados explicados para el taller: eléctricos puros (BEV), híbridos ligeros (mild hybrid, MHEV), híbridos completos (HEV) y enchufables (PHEV). Batería de alta tensión, motor eléctrico, inversor y convertidor, reparto de par entre el motor térmico y el eléctrico, carga, freno regenerativo y las medidas de seguridad para trabajar con alta tensión. Aquí irán llegando los simuladores que acompañan a los vídeos del canal.",
+      "fila": "3d"
+    },
+    {
+      "id": "alineacion",
+      "menu": "Alineación",
+      "titulo": "Simulador de alineación 3D",
+      "icono": "🎯",
+      "seo_titulo": "Simulador de alineación de dirección: convergencia, caída y avance",
+      "resumen": "Alineación de la dirección como en el taller: convergencia, caída, avance y salida, cómo se miden y cómo se ajustan.",
+      "intro": "Aprende a alinear la dirección como en el taller: convergencia y divergencia, caída, avance y ángulo de salida, qué síntomas da cada desajuste en el coche y en el desgaste de los neumáticos, y cómo se mide y se corrige en la alineadora.",
+      "fila": "3d"
+    },
+    {
+      "id": "adas",
+      "menu": "ADAS 3D",
+      "titulo": "Simuladores ADAS 3D",
+      "icono": "📡",
+      "seo_titulo": "Sistemas ADAS y su calibración",
+      "resumen": "Sistemas avanzados de ayuda a la conducción: cámaras, radares y sensores, cómo funcionan y cómo se calibran en el taller.",
+      "intro": "Los sistemas avanzados de ayuda a la conducción (ADAS) explicados paso a paso: frenada de emergencia, control de crucero adaptativo, mantenimiento de carril, ángulo muerto y aparcamiento. Cómo trabajan sus cámaras, radares y sensores y por qué hay que calibrarlos tras una reparación.",
+      "fila": "3d"
     }
   ],
   "items": [

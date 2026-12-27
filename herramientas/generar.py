@@ -308,9 +308,13 @@ def portada():
         return f'''<a class="tarjeta sec" href="{s["id"]}/">
   <h3><span class="em" aria-hidden="true">{s["icono"]}</span>{e(s["titulo"])}</h3>
   <p>{e(s["resumen"])}</p>
-  <span class="estado{" listo" if disponibles(s["id"]) else ""}">{"🛠️ En proceso" if s["id"] == "cursos" else (f"{len(disponibles(s['id']))} disponibles" if len(disponibles(s["id"])) > 1 else "✅ Ya disponible: " + e(disponibles(s["id"])[0].get("nombre_corto", disponibles(s["id"])[0]["titulo"]))) if disponibles(s["id"]) else "Próximamente"}</span>
+  <span class="estado{" listo" if disponibles(s["id"]) else ""}">{"🛠️ En proceso" if s["id"] == "cursos" else (f"{len(disponibles(s['id']))} disponible{'s' if len(disponibles(s['id'])) > 1 else ''}") if disponibles(s["id"]) else "Próximamente"}</span>
 </a>'''
-    tarjetas_sec = "\n".join(tarjeta_sec(s) for s in SECCIONES)
+    # Autoaprendizaje arriba, a todo el ancho; debajo dos filas de 4: aprende y practica, y simuladores 3D (contenido.json → secciones[].fila)
+    filas = [("principal", ""), ("aprende", "Aprende y practica"), ("3d", "Simuladores 3D")]
+    tarjetas_sec = "\n".join(
+        (f'<h3 class="fila-sec">{titulo}</h3>\n' if titulo else "") + f'<div class="rejilla secciones fila-{fid}">' + "\n".join(tarjeta_sec(s) for s in SECCIONES if s.get("fila", "aprende") == fid) + "</div>"
+        for fid, titulo in filas if any(s.get("fila", "aprende") == fid for s in SECCIONES))
     cuerpo = f'''  <section class="heroe">
     <div>
       <h1>Mecánica y electricidad <span class="grad">para practicar</span></h1>
@@ -328,7 +332,7 @@ def portada():
   <section class="seccion">
     <h2>Secciones</h2>
     <p>Elige qué quieres aprender. Cada sección crece con los vídeos del canal.</p>
-    <div class="rejilla secciones">{tarjetas_sec}</div>
+    <div class="filas-secciones">{tarjetas_sec}</div>
   </section>
 
   <section class="seccion texto">

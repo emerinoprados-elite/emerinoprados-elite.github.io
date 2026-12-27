@@ -96,9 +96,19 @@ h1,h2,h3{line-height:1.2}
 .migas a{color:var(--texto2)}
 .migas a.casa{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border:1px solid var(--borde);border-radius:999px;background:var(--panel);color:var(--texto);font-weight:700;text-decoration:none}
 .migas a.casa:hover{border-color:var(--naranja);color:var(--naranja)}
-/* Portada: 8 secciones en filas completas (4 + 4 en ordenador, 2 por fila en tableta, 1 en móvil) */
-@media (min-width:1000px){.rejilla.secciones{grid-template-columns:repeat(4,1fr)}}
-@media (min-width:600px) and (max-width:999px){.rejilla.secciones{grid-template-columns:repeat(2,1fr)}}
+/* Portada: Autoaprendizaje arriba a todo el ancho y debajo dos filas de 4 sin huecos:
+   «Aprende y practica» y «Simuladores 3D» (2 por fila en tableta, 1 en móvil). */
+.filas-secciones{display:flex;flex-direction:column;gap:12px}
+.fila-sec{margin:10px 0 0;font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--texto2)}
+.rejilla.secciones{grid-template-columns:1fr}
+.rejilla.secciones.fila-principal .tarjeta{border-color:var(--naranja);background:linear-gradient(120deg,var(--panel2),var(--panel))}
+@media (min-width:760px){
+  .rejilla.secciones.fila-principal .tarjeta{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:22px;padding:20px 24px}
+  .rejilla.secciones.fila-principal .tarjeta h3{font-size:24px}
+  .rejilla.secciones.fila-principal .tarjeta .estado{margin:0;align-self:center}
+}
+@media (min-width:600px) and (max-width:999px){.rejilla.secciones.fila-aprende,.rejilla.secciones.fila-3d{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1000px){.rejilla.secciones.fila-aprende,.rejilla.secciones.fila-3d{grid-template-columns:repeat(4,1fr)}}
 .tarjeta h3 a{text-decoration:none}
 .tarjeta h3 a:hover{text-decoration:underline}
 a.tarjeta.sec{text-decoration:none;transition:transform .15s,border-color .15s}
