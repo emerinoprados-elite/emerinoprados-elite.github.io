@@ -467,7 +467,7 @@ ENTRAR_AULA = AULA.rstrip("/") + "/login/index.php" if AULA else ""
 
 
 PASOS_AUTOAPRENDIZAJE = [
-    ("Consigue tu acceso", "El acceso vendrá con el libro: un usuario y una contraseña para entrar al aula."),
+    ("Consigue tu acceso", "Viene con el libro de cada contenido: un usuario y una contraseña para entrar al aula."),
     ("Avanza tema a tema", "Cada tema tiene sus lecciones con retos de aprendizaje guiado. El avatar te presenta el tema y te acompaña en los momentos clave."),
     ("Comprueba lo que sabes", "Al final de cada tema haces su autoevaluación. Puedes repetirla las veces que quieras y cuenta tu mejor nota."),
     ("Consigue tu diploma", "Cada tema superado te da su medalla y, al terminar, recibes el diploma del autoaprendizaje."),
@@ -500,7 +500,7 @@ def acceso_cursos():
         <h2>▶️ Entra al aula <span class="prox">Autoaprendizaje en montaje</span></h2>
         <p>Si ya tienes usuario y contraseña, pulsa «Comenzar el autoaprendizaje» para entrar al aula.</p>
         <div class="botones"><a class="btn prim" href="{e(ENTRAR_AULA)}" target="_blank" rel="noopener">▶️ Comenzar el autoaprendizaje ↗</a></div>
-        <p class="aviso">🛠️ El aula aún no está abierta. Se está preparando un libro que incluirá el acceso al autoaprendizaje. Mientras tanto, aquí puedes ver todo lo que viene.</p>
+        <p class="aviso">🛠️ Estoy preparando los libros de estos contenidos, que darán acceso al autoaprendizaje. Mientras tanto, aquí puedes ver todo lo que viene.</p>
       </div>
     </div>'''
 
@@ -556,7 +556,7 @@ def tarjetas_cursos():
     return f'''
     <section class="seccion" id="elementos-de-aprendizaje">
       <h2>Elementos de aprendizaje</h2>
-      <p>Cuatro niveles, de empezar desde cero a la especialización. Pulsa en cada autoaprendizaje para ver de qué trata, sus horas y sus temas. Todos están en montaje: los libros ya están hechos y voy añadiendo los vídeos poco a poco.</p>
+      <p>Cuatro niveles, de empezar desde cero a la especialización. Pulsa en cada autoaprendizaje para ver de qué trata, sus horas y sus temas. Todos están en montaje: voy añadiendo contenidos poco a poco.</p>
       {f'<nav class="niveles-saltos" aria-label="Niveles">{saltos}</nav>' if saltos else ""}
       {"".join(bloque(nv) for nv in niveles)}
     </section>'''
