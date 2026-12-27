@@ -121,10 +121,33 @@
       "menu": "Electrificados",
       "titulo": "Simuladores de vehículos electrificados 3D",
       "icono": "🔋",
-      "seo_titulo": "Vehículos eléctricos e híbridos: simuladores para el taller",
+      "seo_titulo": "Simulador de coche eléctrico e híbrido 3D",
       "resumen": "Vehículos eléctricos e híbridos (híbrido ligero o mild hybrid, híbrido completo y enchufable): batería de alta tensión, motor eléctrico, inversor, carga y seguridad en el taller.",
       "intro": "Los vehículos electrificados explicados para el taller: eléctricos puros (BEV), híbridos ligeros (mild hybrid, MHEV), híbridos completos (HEV) y enchufables (PHEV). Batería de alta tensión, motor eléctrico, inversor y convertidor, reparto de par entre el motor térmico y el eléctrico, carga, freno regenerativo y las medidas de seguridad para trabajar con alta tensión. Aquí irán llegando los simuladores que acompañan a los vídeos del canal.",
-      "fila": "3d"
+      "fila": "3d",
+      "seo_descripcion": "Simuladores 3D de coche eléctrico e híbrido (MHEV, HEV, PHEV y EV): batería de alta tensión, inversor, carga y seguridad. Conduce, monta y diagnostica.",
+      "texto": [
+        {
+          "h": "Eléctrico, híbrido ligero, híbrido completo y enchufable: en qué se diferencian",
+          "p": "El híbrido ligero (MHEV) suele trabajar a 48 V: un motor-generador, normalmente unido al motor térmico por la correa, ayuda en el arranque y al acelerar, recupera energía al frenar y permite el start-stop y la navegación a vela, pero no mueve el coche él solo. El híbrido completo (HEV) lleva una batería de alta tensión pequeña, de 1 a 2 kWh, que no se enchufa: se carga con el motor térmico y la frenada, y permite circular en eléctrico distancias cortas y a poca velocidad. El enchufable (PHEV) tiene una batería mayor, de unos 10 a 25 kWh, que se carga en la red y da varias decenas de kilómetros en eléctrico. El eléctrico puro (BEV o EV) solo tiene motor eléctrico y una batería de unos 40 a 100 kWh, a 400 V o, en los más recientes, a 800 V."
+        },
+        {
+          "h": "Los componentes del sistema de alta tensión",
+          "p": "La batería de tracción está formada por celdas agrupadas en módulos y la vigila el sistema de gestión de la batería (BMS), que controla tensiones, temperaturas y estado de carga. El inversor convierte la corriente continua de la batería en alterna trifásica para el motor y, al frenar, hace lo contrario para recuperar energía. El motor suele ser síncrono de imanes permanentes, aunque también se usan motores asíncronos. El convertidor DC/DC baja la alta tensión a 12 V para cargar la batería auxiliar y alimentar el resto del coche, el trabajo que antes hacía el alternador. Los cables de alta tensión van siempre en color naranja."
+        },
+        {
+          "h": "Carga en corriente alterna y en corriente continua",
+          "p": "En corriente alterna, en casa o en un poste, el cargador de a bordo (OBC) convierte la alterna en continua para la batería; en Europa se usa la toma Tipo 2 y la potencia habitual es de 7,4 u 11 kW. En la carga rápida en corriente continua el cargador está en el poste y la corriente entra directamente a la batería por la toma CCS (Combo 2), con potencias de 50 kW a más de 300 kW. La batería admite más potencia con poca carga y la va reduciendo al llenarse, por eso una carga rápida del 10 al 80 % tarda mucho menos que llegar al 100 %."
+        },
+        {
+          "h": "Seguridad para trabajar con alta tensión",
+          "p": "En un vehículo se considera alta tensión a partir de 60 V en continua o 30 V en alterna, así que un híbrido o un eléctrico necesita un procedimiento propio y personal formado. Antes de tocar un componente naranja hay que seguir las instrucciones del fabricante: desconectar el sistema con el conector de servicio, asegurarlo para que nadie lo vuelva a conectar, esperar a que se descarguen los condensadores del inversor y comprobar la ausencia de tensión con un medidor de categoría adecuada, usando guantes aislantes y herramienta aislada. Los simuladores permiten practicar ese orden sin riesgo."
+        },
+        {
+          "h": "Qué se practica en los simuladores 3D",
+          "p": "Cada simulador muestra el vehículo por dentro: puedes conducirlo y ver en tiempo real cómo se reparte el par entre el motor térmico y el eléctrico, cuándo se carga la batería y cómo funciona el freno regenerativo; desmontar y montar sus componentes; y diagnosticar averías como lo harías en el taller. Están pensados para alumnos de Formación Profesional de automoción, profesores y mecánicos que quieren ponerse al día con los vehículos electrificados."
+        }
+      ]
     },
     {
       "id": "alineacion",

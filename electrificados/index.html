@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vehículos eléctricos e híbridos: simuladores para el taller · Taller Élite</title>
-<meta name="description" content="Vehículos eléctricos e híbridos (híbrido ligero o mild hybrid, híbrido completo y enchufable): batería de alta tensión, motor eléctrico, inversor, carga y seguridad en el taller.">
+<title>Simulador de coche eléctrico e híbrido 3D · Taller Élite</title>
+<meta name="description" content="Simuladores 3D de coche eléctrico e híbrido (MHEV, HEV, PHEV y EV): batería de alta tensión, inversor, carga y seguridad. Conduce, monta y diagnostica.">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <link rel="canonical" href="https://tallerelite.org/electrificados/">
 <meta name="author" content="Eduardo Merino">
@@ -12,8 +12,8 @@
 <meta property="og:site_name" content="Taller Élite">
 <meta property="og:locale" content="es_ES">
 <meta property="og:url" content="https://tallerelite.org/electrificados/">
-<meta property="og:title" content="Vehículos eléctricos e híbridos: simuladores para el taller · Taller Élite">
-<meta property="og:description" content="Vehículos eléctricos e híbridos (híbrido ligero o mild hybrid, híbrido completo y enchufable): batería de alta tensión, motor eléctrico, inversor, carga y seguridad en el taller.">
+<meta property="og:title" content="Simulador de coche eléctrico e híbrido 3D · Taller Élite">
+<meta property="og:description" content="Simuladores 3D de coche eléctrico e híbrido (MHEV, HEV, PHEV y EV): batería de alta tensión, inversor, carga y seguridad. Conduce, monta y diagnostica.">
 <meta property="og:image" content="https://tallerelite.org/assets/og/web.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -172,6 +172,18 @@
   <p>Conduce un eléctrico puro con el modo de un pedal, cárgalo en casa o en un cargador rápido y móntalo con el procedimiento de alta tensión. Y con él, elige entre todos los circuitos ganados.</p><a class="vista" href="https://app.tallerelite.org/sim/taller-ev?origen=web-taller-ev" aria-label="Practicar con Taller 3D EV · Eléctrico"><img src="../assets/vistas/taller-ev.webp" alt="Simulador: Taller 3D EV · Eléctrico" loading="lazy"></a>
   <div class="botones"><a class="btn prim" href="https://app.tallerelite.org/sim/taller-ev?origen=web-taller-ev">📲 Pruébalo en la app</a><span class="btn" aria-disabled="true" title="El vídeo aún no está publicado"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg> Vídeo próximamente</span></div>
 </article></div>
+  <section class="seccion texto guia-sec">
+    <h2>Eléctrico, híbrido ligero, híbrido completo y enchufable: en qué se diferencian</h2>
+    <p>El híbrido ligero (MHEV) suele trabajar a 48 V: un motor-generador, normalmente unido al motor térmico por la correa, ayuda en el arranque y al acelerar, recupera energía al frenar y permite el start-stop y la navegación a vela, pero no mueve el coche él solo. El híbrido completo (HEV) lleva una batería de alta tensión pequeña, de 1 a 2 kWh, que no se enchufa: se carga con el motor térmico y la frenada, y permite circular en eléctrico distancias cortas y a poca velocidad. El enchufable (PHEV) tiene una batería mayor, de unos 10 a 25 kWh, que se carga en la red y da varias decenas de kilómetros en eléctrico. El eléctrico puro (BEV o EV) solo tiene motor eléctrico y una batería de unos 40 a 100 kWh, a 400 V o, en los más recientes, a 800 V.</p>
+    <h2>Los componentes del sistema de alta tensión</h2>
+    <p>La batería de tracción está formada por celdas agrupadas en módulos y la vigila el sistema de gestión de la batería (BMS), que controla tensiones, temperaturas y estado de carga. El inversor convierte la corriente continua de la batería en alterna trifásica para el motor y, al frenar, hace lo contrario para recuperar energía. El motor suele ser síncrono de imanes permanentes, aunque también se usan motores asíncronos. El convertidor DC/DC baja la alta tensión a 12 V para cargar la batería auxiliar y alimentar el resto del coche, el trabajo que antes hacía el alternador. Los cables de alta tensión van siempre en color naranja.</p>
+    <h2>Carga en corriente alterna y en corriente continua</h2>
+    <p>En corriente alterna, en casa o en un poste, el cargador de a bordo (OBC) convierte la alterna en continua para la batería; en Europa se usa la toma Tipo 2 y la potencia habitual es de 7,4 u 11 kW. En la carga rápida en corriente continua el cargador está en el poste y la corriente entra directamente a la batería por la toma CCS (Combo 2), con potencias de 50 kW a más de 300 kW. La batería admite más potencia con poca carga y la va reduciendo al llenarse, por eso una carga rápida del 10 al 80 % tarda mucho menos que llegar al 100 %.</p>
+    <h2>Seguridad para trabajar con alta tensión</h2>
+    <p>En un vehículo se considera alta tensión a partir de 60 V en continua o 30 V en alterna, así que un híbrido o un eléctrico necesita un procedimiento propio y personal formado. Antes de tocar un componente naranja hay que seguir las instrucciones del fabricante: desconectar el sistema con el conector de servicio, asegurarlo para que nadie lo vuelva a conectar, esperar a que se descarguen los condensadores del inversor y comprobar la ausencia de tensión con un medidor de categoría adecuada, usando guantes aislantes y herramienta aislada. Los simuladores permiten practicar ese orden sin riesgo.</p>
+    <h2>Qué se practica en los simuladores 3D</h2>
+    <p>Cada simulador muestra el vehículo por dentro: puedes conducirlo y ver en tiempo real cómo se reparte el par entre el motor térmico y el eléctrico, cuándo se carga la batería y cómo funciona el freno regenerativo; desmontar y montar sus componentes; y diagnosticar averías como lo harías en el taller. Están pensados para alumnos de Formación Profesional de automoción, profesores y mecánicos que quieren ponerse al día con los vehículos electrificados.</p>
+  </section>
   </section>
 </main>
 <footer class="pie">
