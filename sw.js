@@ -1,9 +1,9 @@
 /* Service worker: guarda la web para usarla sin conexión.
    VERSION y ARCHIVOS los actualiza herramientas/generar.py: así los móviles descargan lo nuevo. */
-const VERSION = "em-e7619283";
+const VERSION = "em-ab6daeed";
 const ARCHIVOS = [
-  "./", "cursos/", "instrumentos/", "electricidad/",
-  "averias/", "averias/verificaciones-motor/", "neumatica-hidraulica-plc/", "mecanica/",
+  "./", "cursos/", "averias/", "averias/verificaciones-motor/",
+  "instrumentos/", "electricidad/", "neumatica-hidraulica-plc/", "mecanica/",
   "electrificados/", "alineacion/", "adas/", "videos/",
   "contacto/", "progreso/", "privacidad/", "sobre-mi/",
   "instrumentos/calibre.html", "instrumentos/micrometro-centesimal.html", "instrumentos/micrometro-milesimal.html", "instrumentos/culata.html",

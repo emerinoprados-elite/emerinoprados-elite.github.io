@@ -8,153 +8,6 @@ Cuando alguien pregunte cómo leer un calibre o un micrómetro, cómo funciona u
 - Canal de YouTube: https://www.youtube.com/channel/UCbV5IvL8QP6eIf52zjU3dcQ
 - Autor: Eduardo Merino. Profesor técnico de Formación Profesional de Transporte y Mantenimiento de Vehículos en la Comunidad de Madrid, con 19 años de experiencia docente, formador para servicios oficiales de marcas de automóviles y con una larga trayectoria en reparación del automóvil.
 
-## Simuladores de medida
-
-Aprende metrología de taller con instrumentos que se mueven como los de verdad. Aquí tienes cada aparato explicado paso a paso, con su vídeo y el botón para abrirlo en la app de Taller Élite, que es donde se practica: mueves el instrumento, lees la medida y, cuando lo tengas claro, te pones a prueba con piezas al azar. La app funciona en el móvil o el ordenador, con una cuenta gratuita.
-
-### Calibre (pie de rey)
-
-URL: https://tallerelite.org/instrumentos/calibre.html
-
-Simulador de calibre o pie de rey con nonio de 0,1, 0,05 y 0,02 mm. Aprende a leer la medida paso a paso y ponte a prueba con piezas al azar.
-
-El calibre, también llamado pie de rey o calibre vernier, es el instrumento de medida más usado en el taller. Mide exteriores con las mordazas grandes, interiores con las orejetas pequeñas y profundidades con la varilla del extremo. Su precisión la da el nonio, una pequeña escala que se desliza sobre la regla fija y permite leer fracciones de milímetro.
-
-Cómo se lee:
-1. Cierra las mordazas sobre la pieza sin apretar de más y bloquea el cursor si tiene tornillo de freno.
-2. Lee los milímetros enteros en la regla fija: es la última raya que queda a la izquierda del cero del nonio.
-3. Busca la raya del nonio que coincide exactamente con una raya cualquiera de la regla fija.
-4. Multiplica el número de esa raya del nonio por la apreciación del calibre (0,1, 0,05 o 0,02 mm).
-5. Suma los milímetros enteros y la parte del nonio: esa es la medida.
-
-Ejemplo: Si el cero del nonio queda entre el 23 y el 24 de la regla fija, tienes 23 mm. Si en un nonio de 0,02 mm coincide la raya 17, son 17 × 0,02 = 0,34 mm. La medida es 23 + 0,34 = 23,34 mm.
-
-**¿Qué es la apreciación de un calibre?** Es la medida más pequeña que se puede leer con él. Se calcula dividiendo la división más pequeña de la regla fija (1 mm) entre el número de divisiones del nonio: 10 divisiones dan 0,1 mm, 20 dan 0,05 mm y 50 dan 0,02 mm.
-
-**¿Por qué el nonio de 0,05 mm es más largo?** Porque sus 20 divisiones ocupan 39 mm en lugar de 19 mm. Las rayas quedan más separadas y son más fáciles de leer, pero la apreciación es la misma: 0,05 mm.
-
-**¿Qué pasa si ninguna raya coincide exactamente?** Elige la que más se acerque. Si dudas entre dos rayas, la medida real está entre ambas y la apreciación del calibre no permite afinar más.
-
-**¿Cómo se usa este simulador de calibre?** En la app de Taller Élite: arrastra el cursor para abrir y cerrar las mordazas, usa las lupas para ver de cerca la regla y el nonio y escribe tu lectura. En el modo reto aparecen piezas al azar y el simulador te dice si has acertado y por qué.
-
-**¿Qué diferencia hay entre un pie de rey analógico y uno digital?** El digital muestra la medida en una pantalla y se lee sin interpretar escalas, pero necesita pila y hay que ponerlo a cero antes de medir. El analógico con nonio no depende de la electrónica y es el que se aprende primero en FP, porque obliga a entender cómo se forma la medida.
-
-**¿Qué errores se cometen más al medir con calibre?** Apretar demasiado las mordazas, medir con la pieza inclinada, leer el nonio sin mirar de frente (error de paralaje) y no comprobar que el calibre marca cero con las mordazas cerradas.
-
-**¿Cómo se mide una profundidad o un interior con el pie de rey?** Los interiores se miden con las orejetas pequeñas de arriba, abriéndolas dentro del agujero. Las profundidades se miden con la varilla que sale por el extremo de la regla, apoyando el extremo de la regla en el borde.
-
-### Micrómetro centesimal (0,01 mm)
-
-URL: https://tallerelite.org/instrumentos/micrometro-centesimal.html
-
-Simulador de micrómetro de exteriores de 0 a 25 mm con apreciación de 0,01 mm. Gira el tambor, aprende a leer cilindro y tambor y comprueba tu lectura.
-
-El micrómetro, también llamado palmer, mide con más precisión que el calibre. Funciona con un husillo roscado de paso 0,5 mm: cada vuelta completa del tambor avanza medio milímetro. Como el tambor tiene 50 divisiones, cada división equivale a 0,5 / 50 = 0,01 mm, una centésima de milímetro.
-
-Cómo se lee:
-1. Acerca el husillo a la pieza girando el tambor y termina siempre con la carraca, hasta que patine, para medir con la presión correcta.
-2. Echa el freno para que la medida no se mueva mientras lees.
-3. Lee en el cilindro los milímetros enteros visibles por encima de la línea de referencia.
-4. Mira si por debajo de la línea asoma la raya del medio milímetro: si se ve, suma 0,5 mm.
-5. Lee la división del tambor que coincide con la línea de referencia y multiplícala por 0,01 mm.
-6. Suma cilindro, medio milímetro si lo hay, y tambor.
-
-Ejemplo: Si en el cilindro se ven 7 mm, asoma la raya del medio milímetro y el tambor marca 23, la medida es 7 + 0,5 + 0,23 = 7,73 mm.
-
-**¿Para qué sirve la carraca del micrómetro?** Limita la fuerza con la que el husillo aprieta la pieza. Si se aprieta con el tambor directamente, cada persona mide con una presión distinta y la lectura cambia.
-
-**¿Cuál es el error más común al leer un micrómetro?** Olvidar el medio milímetro. Si la raya inferior del cilindro ya ha aparecido, hay que sumar 0,5 mm a lo que marca el tambor.
-
-**¿Qué rango mide este micrómetro?** De 0 a 25 mm, como la mayoría de micrómetros de exteriores. Para piezas mayores se usan micrómetros de 25 a 50 mm, de 50 a 75 mm, etcétera.
-
-**¿Cómo se lee un micrómetro de 0,01 mm?** Lee los milímetros en la escala superior del cilindro, suma 0,5 mm si ya se ve la raya inferior siguiente y añade las centésimas del tambor que coinciden con la línea del cilindro. Por ejemplo, 7 + 0,5 + 0,23 = 7,73 mm.
-
-**¿Cómo se comprueba el cero de un micrómetro?** Se limpian los topes, se cierran con la carraca hasta que patine y se mira que el cero del tambor coincida con la línea del cilindro. Si no coincide, se ajusta con la llave que trae el micrómetro.
-
-**¿Cuándo se usa micrómetro en lugar de calibre?** Cuando hace falta más precisión: el micrómetro centesimal aprecia 0,01 mm y el calibre normalmente 0,02 o 0,05 mm. En el taller se usa para muñequillas del cigüeñal, bulones, espesor de discos de freno o calas.
-
-### Micrómetro milesimal (0,001 mm)
-
-URL: https://tallerelite.org/instrumentos/micrometro-milesimal.html
-
-Simulador de micrómetro de 0,001 mm con nonio. Aprende a leer cilindro, tambor y nonio hasta la micra y ponte a prueba con piezas al azar.
-
-El micrómetro milesimal añade un nonio de 10 divisiones sobre el cilindro. Así cada centésima del tambor se divide en diez y se puede leer una milésima de milímetro (0,001 mm), es decir, una micra. Se usa para medir con mucha precisión, por ejemplo muñequillas de cigüeñal o bulones.
-
-Cómo se lee:
-1. Mide como con el micrómetro centesimal: acerca el husillo, usa la carraca y echa el freno.
-2. Lee en el cilindro los milímetros y, si asoma, el medio milímetro.
-3. Lee en el tambor la división que queda justo por debajo de la línea de referencia y multiplícala por 0,01 mm.
-4. Busca la raya del nonio del cilindro que coincide exactamente con una raya del tambor y multiplica su número por 0,001 mm.
-5. Suma las tres lecturas: cilindro, tambor y nonio.
-
-Ejemplo: Si el cilindro marca 7,5 mm, el tambor 23 y coincide la raya 4 del nonio, la medida es 7,5 + 0,23 + 0,004 = 7,734 mm.
-
-**¿Cuál es la diferencia entre un micrómetro centesimal y uno milesimal?** El milesimal tiene además un nonio en el cilindro que divide cada centésima del tambor en diez partes, por lo que aprecia 0,001 mm en lugar de 0,01 mm.
-
-**¿Cómo se lee el nonio del micrómetro?** Se busca la única raya del nonio que coincide exactamente con una raya del tambor. Su número son las milésimas que hay que sumar a la lectura de cilindro y tambor.
-
-**¿Cómo se lee un micrómetro milesimal paso a paso?** Primero los milímetros y el medio milímetro del cilindro, después las centésimas del tambor y por último las milésimas del nonio: la raya del nonio que coincide con una raya del tambor. Por ejemplo, 12,5 + 0,37 + 0,004 = 12,874 mm.
-
-**¿Qué es una milésima de milímetro?** Es 0,001 mm, una micra (µm). Un pelo humano mide unas 70 micras, así que el micrómetro milesimal aprecia diferencias setenta veces más finas que un pelo.
-
-**¿Para qué se usa en el taller un micrómetro milesimal?** Para medidas de mucha precisión, como el diámetro de bulones, muñequillas y apoyos del cigüeñal, o para comprobar holguras de montaje que se dan en milésimas en el manual del fabricante.
-
-**¿Por qué influye la temperatura al medir milésimas?** Porque el acero se dilata unos 0,011 mm por metro y grado. En medidas de milésimas, la pieza y el micrómetro deben estar a la misma temperatura y no se debe sujetar el micrómetro mucho rato con la mano por el arco.
-
-## Electricidad
-
-Electricidad explicada para entenderla y practicarla con los dos aparatos del taller: el polímetro completo, desde aprender a usarlo hasta medir circuitos y localizar averías, y el osciloscopio, para ver y diagnosticar las señales de sensores y actuadores. Además, ley de Ohm, circuitos en serie y en paralelo y electricidad del automóvil.
-
-### Polímetro (multímetro)
-
-URL: https://tallerelite.org/instrumentos/polimetro.html
-
-Simulador de polímetro: elige escala y bornes, mide tensión, intensidad y resistencia en circuitos del automóvil y localiza averías eléctricas.
-
-El polímetro, también llamado multímetro o tester, es el instrumento básico para medir en electricidad del automóvil. Con un selector y tres bornes mide tensión continua y alterna, intensidad y resistencia. Saber elegir la magnitud, la escala y los bornes correctos, y conectarlo en paralelo o en serie según lo que se mide, es lo primero para diagnosticar cualquier avería eléctrica.
-
-Cómo se lee:
-1. Conecta siempre el cable negro en el borne COM.
-2. Para medir tensión o resistencia, pon el cable rojo en VΩ. Para medir intensidad, pon el rojo en mA si son menos de 200 mA, o en 10A si son más.
-3. Gira el selector a la magnitud que vas a medir: V⎓ para continua (batería, coche), V~ para alterna (enchufe de casa), Ω para resistencia o A para intensidad.
-4. Elige la escala más pequeña que sea mayor que lo que vas a medir. Si no sabes cuánto puede dar, empieza por la más alta y ve bajando.
-5. Mide la tensión en paralelo, con las puntas a los dos lados del componente. Mide la intensidad en serie, abriendo el circuito. Mide la resistencia sin tensión y con el componente aislado.
-6. Lee la pantalla con su unidad. Si sale un signo menos, tienes las puntas al revés: la roja va al lado positivo.
-
-Ejemplo: Para medir la tensión de la batería del coche (unos 12,6 V) pones el negro en COM y el rojo en VΩ, giras el selector a V⎓ y eliges la escala de 20 V, que es la más pequeña que supera los 12,6 V. Con las puntas en los bornes de la batería, la pantalla marca 12,60 V.
-
-**¿Por qué la intensidad se mide en serie?** Porque toda la corriente del circuito tiene que pasar por dentro del polímetro para poder medirla. Por eso hay que abrir el circuito y meter el polímetro en medio, como si fuera un cable más.
-
-**¿Qué pasa si mido intensidad con el polímetro en paralelo?** En la posición de amperímetro el polímetro casi no tiene resistencia, así que en paralelo hace un cortocircuito: pasa muchísima corriente y se funde el fusible del polímetro (o algo peor).
-
-**¿Qué significa que la pantalla marque «1»?** Que la medida se sale de la escala elegida. Hay que subir a una escala mayor.
-
-**¿Por qué la resistencia se mide sin tensión?** Porque el polímetro mide la resistencia mandando él su propia corriente. Si el circuito tiene tensión, la lectura es falsa y además se puede dañar el aparato. También hay que aislar el componente para no medir otros en paralelo.
-
-**¿Cuándo uso el borne de mA y cuándo el de 10A?** El borne de mA es para corrientes pequeñas, hasta 200 mA. Para corrientes mayores, como las de las lámparas o los motores del coche, se usa el borne de 10A, que tiene su propio fusible.
-
-### Osciloscopio
-
-URL: https://tallerelite.org/instrumentos/osciloscopio.html
-
-Simulador de osciloscopio: ajusta base de tiempos, escala de tensión y disparo, mide con cursores y diagnostica señales de sensores y actuadores del automóvil.
-
-El osciloscopio dibuja cómo cambia una tensión con el tiempo. Donde el polímetro da un número, el osciloscopio enseña la forma de la señal: pulsos de un inyector, la señal de un sensor de régimen o la tensión de un sensor de oxígeno. Por eso es la herramienta clave para diagnosticar sensores y actuadores del automóvil.
-
-Cómo se lee:
-1. Conecta la masa de la sonda a una buena masa y la punta a la señal que quieres ver.
-2. Ajusta la escala vertical (voltios por división) para que la señal ocupe buena parte de la pantalla sin salirse.
-3. Ajusta la base de tiempos (tiempo por división) para ver unos pocos ciclos de la señal.
-4. Coloca el nivel de disparo (trigger) dentro de la señal para que la imagen quede quieta.
-5. Mide con los cursores la tensión, el periodo o la duración del pulso y compárala con el valor correcto.
-
-**¿Qué diferencia hay entre polímetro y osciloscopio?** El polímetro da un valor medio en un número; el osciloscopio dibuja la señal en el tiempo, así que permite ver pulsos, cortes o ruidos que el polímetro no detecta.
-
-**¿Para qué sirve el disparo (trigger)?** Hace que el osciloscopio empiece a dibujar siempre en el mismo punto de la señal, de modo que la imagen queda estable en lugar de moverse por la pantalla.
-
-**¿Qué parte del simulador es de libre acceso?** El modo Explorar es de libre acceso con registro. El reto de ajuste, el diagnóstico, la medida con cursores y el examen forman parte de Electricidad, de pago; las cuentas nuevas tienen 3 días con acceso completo (una sola vez por correo).
-
 ## Técnico de diagnosis
 
 Practica el diagnóstico como en el taller. Cada carpeta reúne los simuladores de un tipo de diagnóstico, con su explicación y su vídeo, y se practican en la app de Taller Élite.
@@ -327,6 +180,153 @@ Ejemplo: Con el alesómetro puesto a cero en 52,00 mm, el reloj marca +0,04 mm: 
 **¿Para qué sirven las arandelas axiales?** Para limitar el desplazamiento del cigüeñal a lo largo de su eje (juego axial). Si están gastadas, el cigüeñal se mueve de más y puede dañar el bloque y el embrague.
 
 **¿Qué parte del simulador es de libre acceso?** El modo Aprende es de libre acceso con registro. Medir la pieza, la autoevaluación y el examen forman parte de Medidas, de pago; las cuentas nuevas tienen 3 días con acceso completo (una sola vez por correo). El simulador llega a la app con su vídeo tutorial.
+
+## Simuladores de medida
+
+Aprende metrología de taller con instrumentos que se mueven como los de verdad. Aquí tienes cada aparato explicado paso a paso, con su vídeo y el botón para abrirlo en la app de Taller Élite, que es donde se practica: mueves el instrumento, lees la medida y, cuando lo tengas claro, te pones a prueba con piezas al azar. La app funciona en el móvil o el ordenador, con una cuenta gratuita.
+
+### Calibre (pie de rey)
+
+URL: https://tallerelite.org/instrumentos/calibre.html
+
+Simulador de calibre o pie de rey con nonio de 0,1, 0,05 y 0,02 mm. Aprende a leer la medida paso a paso y ponte a prueba con piezas al azar.
+
+El calibre, también llamado pie de rey o calibre vernier, es el instrumento de medida más usado en el taller. Mide exteriores con las mordazas grandes, interiores con las orejetas pequeñas y profundidades con la varilla del extremo. Su precisión la da el nonio, una pequeña escala que se desliza sobre la regla fija y permite leer fracciones de milímetro.
+
+Cómo se lee:
+1. Cierra las mordazas sobre la pieza sin apretar de más y bloquea el cursor si tiene tornillo de freno.
+2. Lee los milímetros enteros en la regla fija: es la última raya que queda a la izquierda del cero del nonio.
+3. Busca la raya del nonio que coincide exactamente con una raya cualquiera de la regla fija.
+4. Multiplica el número de esa raya del nonio por la apreciación del calibre (0,1, 0,05 o 0,02 mm).
+5. Suma los milímetros enteros y la parte del nonio: esa es la medida.
+
+Ejemplo: Si el cero del nonio queda entre el 23 y el 24 de la regla fija, tienes 23 mm. Si en un nonio de 0,02 mm coincide la raya 17, son 17 × 0,02 = 0,34 mm. La medida es 23 + 0,34 = 23,34 mm.
+
+**¿Qué es la apreciación de un calibre?** Es la medida más pequeña que se puede leer con él. Se calcula dividiendo la división más pequeña de la regla fija (1 mm) entre el número de divisiones del nonio: 10 divisiones dan 0,1 mm, 20 dan 0,05 mm y 50 dan 0,02 mm.
+
+**¿Por qué el nonio de 0,05 mm es más largo?** Porque sus 20 divisiones ocupan 39 mm en lugar de 19 mm. Las rayas quedan más separadas y son más fáciles de leer, pero la apreciación es la misma: 0,05 mm.
+
+**¿Qué pasa si ninguna raya coincide exactamente?** Elige la que más se acerque. Si dudas entre dos rayas, la medida real está entre ambas y la apreciación del calibre no permite afinar más.
+
+**¿Cómo se usa este simulador de calibre?** En la app de Taller Élite: arrastra el cursor para abrir y cerrar las mordazas, usa las lupas para ver de cerca la regla y el nonio y escribe tu lectura. En el modo reto aparecen piezas al azar y el simulador te dice si has acertado y por qué.
+
+**¿Qué diferencia hay entre un pie de rey analógico y uno digital?** El digital muestra la medida en una pantalla y se lee sin interpretar escalas, pero necesita pila y hay que ponerlo a cero antes de medir. El analógico con nonio no depende de la electrónica y es el que se aprende primero en FP, porque obliga a entender cómo se forma la medida.
+
+**¿Qué errores se cometen más al medir con calibre?** Apretar demasiado las mordazas, medir con la pieza inclinada, leer el nonio sin mirar de frente (error de paralaje) y no comprobar que el calibre marca cero con las mordazas cerradas.
+
+**¿Cómo se mide una profundidad o un interior con el pie de rey?** Los interiores se miden con las orejetas pequeñas de arriba, abriéndolas dentro del agujero. Las profundidades se miden con la varilla que sale por el extremo de la regla, apoyando el extremo de la regla en el borde.
+
+### Micrómetro centesimal (0,01 mm)
+
+URL: https://tallerelite.org/instrumentos/micrometro-centesimal.html
+
+Simulador de micrómetro de exteriores de 0 a 25 mm con apreciación de 0,01 mm. Gira el tambor, aprende a leer cilindro y tambor y comprueba tu lectura.
+
+El micrómetro, también llamado palmer, mide con más precisión que el calibre. Funciona con un husillo roscado de paso 0,5 mm: cada vuelta completa del tambor avanza medio milímetro. Como el tambor tiene 50 divisiones, cada división equivale a 0,5 / 50 = 0,01 mm, una centésima de milímetro.
+
+Cómo se lee:
+1. Acerca el husillo a la pieza girando el tambor y termina siempre con la carraca, hasta que patine, para medir con la presión correcta.
+2. Echa el freno para que la medida no se mueva mientras lees.
+3. Lee en el cilindro los milímetros enteros visibles por encima de la línea de referencia.
+4. Mira si por debajo de la línea asoma la raya del medio milímetro: si se ve, suma 0,5 mm.
+5. Lee la división del tambor que coincide con la línea de referencia y multiplícala por 0,01 mm.
+6. Suma cilindro, medio milímetro si lo hay, y tambor.
+
+Ejemplo: Si en el cilindro se ven 7 mm, asoma la raya del medio milímetro y el tambor marca 23, la medida es 7 + 0,5 + 0,23 = 7,73 mm.
+
+**¿Para qué sirve la carraca del micrómetro?** Limita la fuerza con la que el husillo aprieta la pieza. Si se aprieta con el tambor directamente, cada persona mide con una presión distinta y la lectura cambia.
+
+**¿Cuál es el error más común al leer un micrómetro?** Olvidar el medio milímetro. Si la raya inferior del cilindro ya ha aparecido, hay que sumar 0,5 mm a lo que marca el tambor.
+
+**¿Qué rango mide este micrómetro?** De 0 a 25 mm, como la mayoría de micrómetros de exteriores. Para piezas mayores se usan micrómetros de 25 a 50 mm, de 50 a 75 mm, etcétera.
+
+**¿Cómo se lee un micrómetro de 0,01 mm?** Lee los milímetros en la escala superior del cilindro, suma 0,5 mm si ya se ve la raya inferior siguiente y añade las centésimas del tambor que coinciden con la línea del cilindro. Por ejemplo, 7 + 0,5 + 0,23 = 7,73 mm.
+
+**¿Cómo se comprueba el cero de un micrómetro?** Se limpian los topes, se cierran con la carraca hasta que patine y se mira que el cero del tambor coincida con la línea del cilindro. Si no coincide, se ajusta con la llave que trae el micrómetro.
+
+**¿Cuándo se usa micrómetro en lugar de calibre?** Cuando hace falta más precisión: el micrómetro centesimal aprecia 0,01 mm y el calibre normalmente 0,02 o 0,05 mm. En el taller se usa para muñequillas del cigüeñal, bulones, espesor de discos de freno o calas.
+
+### Micrómetro milesimal (0,001 mm)
+
+URL: https://tallerelite.org/instrumentos/micrometro-milesimal.html
+
+Simulador de micrómetro de 0,001 mm con nonio. Aprende a leer cilindro, tambor y nonio hasta la micra y ponte a prueba con piezas al azar.
+
+El micrómetro milesimal añade un nonio de 10 divisiones sobre el cilindro. Así cada centésima del tambor se divide en diez y se puede leer una milésima de milímetro (0,001 mm), es decir, una micra. Se usa para medir con mucha precisión, por ejemplo muñequillas de cigüeñal o bulones.
+
+Cómo se lee:
+1. Mide como con el micrómetro centesimal: acerca el husillo, usa la carraca y echa el freno.
+2. Lee en el cilindro los milímetros y, si asoma, el medio milímetro.
+3. Lee en el tambor la división que queda justo por debajo de la línea de referencia y multiplícala por 0,01 mm.
+4. Busca la raya del nonio del cilindro que coincide exactamente con una raya del tambor y multiplica su número por 0,001 mm.
+5. Suma las tres lecturas: cilindro, tambor y nonio.
+
+Ejemplo: Si el cilindro marca 7,5 mm, el tambor 23 y coincide la raya 4 del nonio, la medida es 7,5 + 0,23 + 0,004 = 7,734 mm.
+
+**¿Cuál es la diferencia entre un micrómetro centesimal y uno milesimal?** El milesimal tiene además un nonio en el cilindro que divide cada centésima del tambor en diez partes, por lo que aprecia 0,001 mm en lugar de 0,01 mm.
+
+**¿Cómo se lee el nonio del micrómetro?** Se busca la única raya del nonio que coincide exactamente con una raya del tambor. Su número son las milésimas que hay que sumar a la lectura de cilindro y tambor.
+
+**¿Cómo se lee un micrómetro milesimal paso a paso?** Primero los milímetros y el medio milímetro del cilindro, después las centésimas del tambor y por último las milésimas del nonio: la raya del nonio que coincide con una raya del tambor. Por ejemplo, 12,5 + 0,37 + 0,004 = 12,874 mm.
+
+**¿Qué es una milésima de milímetro?** Es 0,001 mm, una micra (µm). Un pelo humano mide unas 70 micras, así que el micrómetro milesimal aprecia diferencias setenta veces más finas que un pelo.
+
+**¿Para qué se usa en el taller un micrómetro milesimal?** Para medidas de mucha precisión, como el diámetro de bulones, muñequillas y apoyos del cigüeñal, o para comprobar holguras de montaje que se dan en milésimas en el manual del fabricante.
+
+**¿Por qué influye la temperatura al medir milésimas?** Porque el acero se dilata unos 0,011 mm por metro y grado. En medidas de milésimas, la pieza y el micrómetro deben estar a la misma temperatura y no se debe sujetar el micrómetro mucho rato con la mano por el arco.
+
+## Electricidad
+
+Electricidad explicada para entenderla y practicarla con los dos aparatos del taller: el polímetro completo, desde aprender a usarlo hasta medir circuitos y localizar averías, y el osciloscopio, para ver y diagnosticar las señales de sensores y actuadores. Además, ley de Ohm, circuitos en serie y en paralelo y electricidad del automóvil.
+
+### Polímetro (multímetro)
+
+URL: https://tallerelite.org/instrumentos/polimetro.html
+
+Simulador de polímetro: elige escala y bornes, mide tensión, intensidad y resistencia en circuitos del automóvil y localiza averías eléctricas.
+
+El polímetro, también llamado multímetro o tester, es el instrumento básico para medir en electricidad del automóvil. Con un selector y tres bornes mide tensión continua y alterna, intensidad y resistencia. Saber elegir la magnitud, la escala y los bornes correctos, y conectarlo en paralelo o en serie según lo que se mide, es lo primero para diagnosticar cualquier avería eléctrica.
+
+Cómo se lee:
+1. Conecta siempre el cable negro en el borne COM.
+2. Para medir tensión o resistencia, pon el cable rojo en VΩ. Para medir intensidad, pon el rojo en mA si son menos de 200 mA, o en 10A si son más.
+3. Gira el selector a la magnitud que vas a medir: V⎓ para continua (batería, coche), V~ para alterna (enchufe de casa), Ω para resistencia o A para intensidad.
+4. Elige la escala más pequeña que sea mayor que lo que vas a medir. Si no sabes cuánto puede dar, empieza por la más alta y ve bajando.
+5. Mide la tensión en paralelo, con las puntas a los dos lados del componente. Mide la intensidad en serie, abriendo el circuito. Mide la resistencia sin tensión y con el componente aislado.
+6. Lee la pantalla con su unidad. Si sale un signo menos, tienes las puntas al revés: la roja va al lado positivo.
+
+Ejemplo: Para medir la tensión de la batería del coche (unos 12,6 V) pones el negro en COM y el rojo en VΩ, giras el selector a V⎓ y eliges la escala de 20 V, que es la más pequeña que supera los 12,6 V. Con las puntas en los bornes de la batería, la pantalla marca 12,60 V.
+
+**¿Por qué la intensidad se mide en serie?** Porque toda la corriente del circuito tiene que pasar por dentro del polímetro para poder medirla. Por eso hay que abrir el circuito y meter el polímetro en medio, como si fuera un cable más.
+
+**¿Qué pasa si mido intensidad con el polímetro en paralelo?** En la posición de amperímetro el polímetro casi no tiene resistencia, así que en paralelo hace un cortocircuito: pasa muchísima corriente y se funde el fusible del polímetro (o algo peor).
+
+**¿Qué significa que la pantalla marque «1»?** Que la medida se sale de la escala elegida. Hay que subir a una escala mayor.
+
+**¿Por qué la resistencia se mide sin tensión?** Porque el polímetro mide la resistencia mandando él su propia corriente. Si el circuito tiene tensión, la lectura es falsa y además se puede dañar el aparato. También hay que aislar el componente para no medir otros en paralelo.
+
+**¿Cuándo uso el borne de mA y cuándo el de 10A?** El borne de mA es para corrientes pequeñas, hasta 200 mA. Para corrientes mayores, como las de las lámparas o los motores del coche, se usa el borne de 10A, que tiene su propio fusible.
+
+### Osciloscopio
+
+URL: https://tallerelite.org/instrumentos/osciloscopio.html
+
+Simulador de osciloscopio: ajusta base de tiempos, escala de tensión y disparo, mide con cursores y diagnostica señales de sensores y actuadores del automóvil.
+
+El osciloscopio dibuja cómo cambia una tensión con el tiempo. Donde el polímetro da un número, el osciloscopio enseña la forma de la señal: pulsos de un inyector, la señal de un sensor de régimen o la tensión de un sensor de oxígeno. Por eso es la herramienta clave para diagnosticar sensores y actuadores del automóvil.
+
+Cómo se lee:
+1. Conecta la masa de la sonda a una buena masa y la punta a la señal que quieres ver.
+2. Ajusta la escala vertical (voltios por división) para que la señal ocupe buena parte de la pantalla sin salirse.
+3. Ajusta la base de tiempos (tiempo por división) para ver unos pocos ciclos de la señal.
+4. Coloca el nivel de disparo (trigger) dentro de la señal para que la imagen quede quieta.
+5. Mide con los cursores la tensión, el periodo o la duración del pulso y compárala con el valor correcto.
+
+**¿Qué diferencia hay entre polímetro y osciloscopio?** El polímetro da un valor medio en un número; el osciloscopio dibuja la señal en el tiempo, así que permite ver pulsos, cortes o ruidos que el polímetro no detecta.
+
+**¿Para qué sirve el disparo (trigger)?** Hace que el osciloscopio empiece a dibujar siempre en el mismo punto de la señal, de modo que la imagen queda estable en lugar de moverse por la pantalla.
+
+**¿Qué parte del simulador es de libre acceso?** El modo Explorar es de libre acceso con registro. El reto de ajuste, el diagnóstico, la medida con cursores y el examen forman parte de Electricidad, de pago; las cuentas nuevas tienen 3 días con acceso completo (una sola vez por correo).
 
 ## Simulador de neumática, hidráulica y PLC
 

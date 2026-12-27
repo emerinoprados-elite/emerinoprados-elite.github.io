@@ -17,6 +17,18 @@ Autoaprendizaje es mi proyecto educativo personal para aprender mecánica y elec
 - Vehículos híbridos y eléctricos: alta tensión (40 h, en proceso)
 - Sistemas ADAS de ayuda a la conducción (30 h, en proceso)
 
+## Técnico de diagnosis
+
+Aprende a ser un buen técnico de diagnosis, paso a paso y como en el taller.
+
+- [Técnico de diagnosis: ver todo](https://tallerelite.org/averias/)
+- [Culata](https://tallerelite.org/instrumentos/culata.html): Simulador de verificación de la culata: planitud con regla y galgas, altura mínima, fisuras, estanqueidad de válvulas con líquido, volumen de cámaras, guías, asientos y muelles.
+- [Árbol de levas](https://tallerelite.org/instrumentos/arbol-levas.html): Simulador para medir el árbol de levas: altura y alzada de las levas y apoyos con micrómetro, alabeo y juego axial con reloj comparador y holgura con galga plástica.
+- [Bloque y cilindros (reloj comparador)](https://tallerelite.org/instrumentos/reloj-comparador.html): Simulador de alesómetro con reloj comparador de 0,01 mm: mide los cilindros, calcula ovalización y conicidad y decide si rectificar o encamisar.
+- [Pistones y bielas](https://tallerelite.org/instrumentos/pistones-bielas.html): Simulador para medir el pistón y su holgura, las puntas y la ranura de los segmentos, el bulón y el pie de biela, la alineación y el juego lateral de la biela y el saliente del pistón en diésel.
+- [Cigüeñal y volante](https://tallerelite.org/instrumentos/ciguenal.html): Simulador de medición del cigüeñal: alabeo con reloj comparador, muñequillas de bancada y biela con micrómetro, ovalización, conicidad, minorados, juego axial, plastigage y alabeo del volante.
+- [Casquillos y arandelas axiales](https://tallerelite.org/instrumentos/casquillos-axiales.html): Simulador para medir los casquillos de bancada y de biela con el alesómetro, calcular la holgura de aceite con la muñequilla y medir el espesor de las arandelas axiales con el micrómetro.
+
 ## Simuladores de medida
 
 Calibre (pie de rey) y micrómetros centesimal y milesimal: cada uno con su explicación y su vídeo, y para practicar en la app de Taller Élite, como en el taller. Las verificaciones del motor están en Técnico de diagnosis.
@@ -33,18 +45,6 @@ Electricidad del automóvil con dos aparatos completos: el polímetro (escalas, 
 - [Electricidad: ver todo](https://tallerelite.org/electricidad/)
 - [Polímetro (multímetro)](https://tallerelite.org/instrumentos/polimetro.html): Simulador de polímetro: elige escala y bornes, mide tensión, intensidad y resistencia en circuitos del automóvil y localiza averías eléctricas.
 - [Osciloscopio](https://tallerelite.org/instrumentos/osciloscopio.html): Simulador de osciloscopio: ajusta base de tiempos, escala de tensión y disparo, mide con cursores y diagnostica señales de sensores y actuadores del automóvil.
-
-## Técnico de diagnosis
-
-Aprende a ser un buen técnico de diagnosis, paso a paso y como en el taller.
-
-- [Técnico de diagnosis: ver todo](https://tallerelite.org/averias/)
-- [Culata](https://tallerelite.org/instrumentos/culata.html): Simulador de verificación de la culata: planitud con regla y galgas, altura mínima, fisuras, estanqueidad de válvulas con líquido, volumen de cámaras, guías, asientos y muelles.
-- [Árbol de levas](https://tallerelite.org/instrumentos/arbol-levas.html): Simulador para medir el árbol de levas: altura y alzada de las levas y apoyos con micrómetro, alabeo y juego axial con reloj comparador y holgura con galga plástica.
-- [Bloque y cilindros (reloj comparador)](https://tallerelite.org/instrumentos/reloj-comparador.html): Simulador de alesómetro con reloj comparador de 0,01 mm: mide los cilindros, calcula ovalización y conicidad y decide si rectificar o encamisar.
-- [Pistones y bielas](https://tallerelite.org/instrumentos/pistones-bielas.html): Simulador para medir el pistón y su holgura, las puntas y la ranura de los segmentos, el bulón y el pie de biela, la alineación y el juego lateral de la biela y el saliente del pistón en diésel.
-- [Cigüeñal y volante](https://tallerelite.org/instrumentos/ciguenal.html): Simulador de medición del cigüeñal: alabeo con reloj comparador, muñequillas de bancada y biela con micrómetro, ovalización, conicidad, minorados, juego axial, plastigage y alabeo del volante.
-- [Casquillos y arandelas axiales](https://tallerelite.org/instrumentos/casquillos-axiales.html): Simulador para medir los casquillos de bancada y de biela con el alesómetro, calcular la holgura de aceite con la muñequilla y medir el espesor de las arandelas axiales con el micrómetro.
 
 ## Simulador de neumática, hidráulica y PLC
 

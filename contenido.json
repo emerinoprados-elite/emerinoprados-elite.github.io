@@ -24,6 +24,31 @@
       "fila": "principal"
     },
     {
+      "id": "averias",
+      "menu": "Diagnosis",
+      "titulo": "Técnico de diagnosis",
+      "icono": "🩺",
+      "seo_titulo": "Técnico de diagnosis: verificaciones métricas en el motor",
+      "resumen": "Aprende a ser un buen técnico de diagnosis, paso a paso y como en el taller.",
+      "intro": "Practica el diagnóstico como en el taller. Cada carpeta reúne los simuladores de un tipo de diagnóstico, con su explicación y su vídeo, y se practican en la app de Taller Élite.",
+      "proximo": "Llegará con los próximos vídeos del canal. Suscríbete para enterarte el primero.",
+      "seo_descripcion": "Diagnosis paso a paso como en el taller. Verificaciones métricas en el motor: culata, árbol de levas, bloque y cilindros, pistones y bielas, cigüeñal y casquillos. Simuladores en la app de Taller Élite.",
+      "grupos": [
+        {
+          "id": "motor",
+          "titulo": "Verificaciones métricas en el motor",
+          "icono": "📐",
+          "intro": "Todas las medidas para verificar un motor entero, en orden: culata, árbol de levas, bloque y cilindros (reloj comparador), pistones y bielas, cigüeñal y volante, y casquillos y arandelas axiales. Mides cada pieza con el aparato que toca (alesómetro, micrómetro, reloj comparador, galgas y galga plástica), comparas con las cotas y decides si se monta, se rectifica o se cambia.",
+          "carpeta": "verificaciones-motor",
+          "resumen": "Todas las medidas para verificar un motor entero, en orden: culata, árbol de levas, bloque y cilindros (reloj comparador), pistones y bielas, cigüeñal y volante, y casquillos y arandelas axiales.",
+          "seo_titulo": "Verificaciones métricas en el motor: culata, cilindros, cigüeñal y más",
+          "seo_descripcion": "Verificaciones métricas en el motor en orden de taller: culata, árbol de levas, bloque y cilindros, pistones y bielas, cigüeñal y volante, y casquillos y arandelas axiales. Simuladores en la app de Taller Élite."
+        }
+      ],
+      "proximo_resto": "El diagnóstico eléctrico (un síntoma, un esquema y tus herramientas de medida) llegará con los próximos vídeos del canal.",
+      "fila": "aprende"
+    },
+    {
       "id": "instrumentos",
       "menu": "Medida",
       "titulo": "Simuladores de medida",
@@ -65,31 +90,6 @@
           "p": "Un relé permite que un interruptor pequeño gobierne un consumo grande: la bobina (bornes 85 y 86) mueve el contacto que une el 30 con el 87. Muchas averías no son un componente roto sino una mala masa o un conector oxidado. Para encontrarlas se mide la caída de tensión con el circuito funcionando: más de 0,2 a 0,3 V en un cable o una masa indica una resistencia que no debería estar ahí."
         }
       ],
-      "fila": "aprende"
-    },
-    {
-      "id": "averias",
-      "menu": "Diagnosis",
-      "titulo": "Técnico de diagnosis",
-      "icono": "🩺",
-      "seo_titulo": "Técnico de diagnosis: verificaciones métricas en el motor",
-      "resumen": "Aprende a ser un buen técnico de diagnosis, paso a paso y como en el taller.",
-      "intro": "Practica el diagnóstico como en el taller. Cada carpeta reúne los simuladores de un tipo de diagnóstico, con su explicación y su vídeo, y se practican en la app de Taller Élite.",
-      "proximo": "Llegará con los próximos vídeos del canal. Suscríbete para enterarte el primero.",
-      "seo_descripcion": "Diagnosis paso a paso como en el taller. Verificaciones métricas en el motor: culata, árbol de levas, bloque y cilindros, pistones y bielas, cigüeñal y casquillos. Simuladores en la app de Taller Élite.",
-      "grupos": [
-        {
-          "id": "motor",
-          "titulo": "Verificaciones métricas en el motor",
-          "icono": "📐",
-          "intro": "Todas las medidas para verificar un motor entero, en orden: culata, árbol de levas, bloque y cilindros (reloj comparador), pistones y bielas, cigüeñal y volante, y casquillos y arandelas axiales. Mides cada pieza con el aparato que toca (alesómetro, micrómetro, reloj comparador, galgas y galga plástica), comparas con las cotas y decides si se monta, se rectifica o se cambia.",
-          "carpeta": "verificaciones-motor",
-          "resumen": "Todas las medidas para verificar un motor entero, en orden: culata, árbol de levas, bloque y cilindros (reloj comparador), pistones y bielas, cigüeñal y volante, y casquillos y arandelas axiales.",
-          "seo_titulo": "Verificaciones métricas en el motor: culata, cilindros, cigüeñal y más",
-          "seo_descripcion": "Verificaciones métricas en el motor en orden de taller: culata, árbol de levas, bloque y cilindros, pistones y bielas, cigüeñal y volante, y casquillos y arandelas axiales. Simuladores en la app de Taller Élite."
-        }
-      ],
-      "proximo_resto": "El diagnóstico eléctrico (un síntoma, un esquema y tus herramientas de medida) llegará con los próximos vídeos del canal.",
       "fila": "aprende"
     },
     {
