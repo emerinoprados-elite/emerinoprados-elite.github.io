@@ -545,8 +545,7 @@ def tarjetas_cursos():
         cs = de_nivel(nv)
         if not cs:
             return ""
-        horas = sum(c["horas"] for c in cs)
-        cab = f'''<div class="nivel-cab"><h3><span aria-hidden="true">{nv["icono"]}</span> {e(nv["titulo"])}</h3><span class="nivel-datos">{len(cs)} curso{"s" if len(cs) > 1 else ""} · {horas} h</span></div>
+        cab = f'''<div class="nivel-cab"><h3><span aria-hidden="true">{nv["icono"]}</span> {e(nv["titulo"])}</h3><span class="nivel-datos">{len(cs)} curso{"s" if len(cs) > 1 else ""}</span></div>
       <p>{e(nv["descripcion"])}</p>''' if nv["id"] else ""
         return f'''<div class="nivel nivel-{e(nv["id"])}" id="nivel-{e(nv["id"])}">
       {cab}

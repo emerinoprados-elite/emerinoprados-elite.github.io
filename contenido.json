@@ -1838,7 +1838,7 @@
     {
       "id": "fpb-mecanica",
       "nivel": "basico",
-      "titulo": "Mecánica básica del automóvil",
+      "titulo": "Mecánica del vehículo",
       "icono": "🔧",
       "descripcion": "Cómo funciona el motor y sus circuitos, la suspensión, la dirección, las ruedas, la transmisión y los frenos, explicado desde cero. Basado en las clases de FP Básica que doy como profesor.",
       "horas": 15,
@@ -1869,7 +1869,7 @@
     {
       "id": "fpb-electricidad",
       "nivel": "basico",
-      "titulo": "Electricidad básica del automóvil",
+      "titulo": "Electricidad del vehículo",
       "icono": "💡",
       "descripcion": "Los circuitos eléctricos del coche desde cero: magnitudes y medida, carga y arranque, alumbrado, señalización y maniobra. Basado en las clases de FP Básica que doy como profesor.",
       "horas": 18,
@@ -1898,6 +1898,132 @@
             {
               "t": "Limpiaparabrisas y lavaparabrisas",
               "pendiente": true
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fpb-mecanizado",
+      "nivel": "basico",
+      "titulo": "Mecanizado y soldadura en el taller",
+      "icono": "🛠️",
+      "descripcion": "Seguridad y orden en el taller, medir con calibre y micrómetro, trazar, cortar, limar, taladrar, roscar y soldar, explicado paso a paso.",
+      "horas": 27,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Seguridad y orden en el taller"
+            },
+            {
+              "t": "Medir en el taller: unidades, calibre y micrómetro"
+            },
+            {
+              "t": "Leer un plano sencillo"
+            },
+            {
+              "t": "Los metales del vehículo"
+            },
+            {
+              "t": "Trazar, cortar y limar"
+            },
+            {
+              "t": "Taladrar y roscar"
+            },
+            {
+              "t": "Tornillos, tuercas y pares de apriete"
+            },
+            {
+              "t": "Soldadura blanda y oxigás"
+            },
+            {
+              "t": "Soldadura eléctrica"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fpb-amovibles",
+      "nivel": "basico",
+      "titulo": "Desmontar y montar la carrocería",
+      "icono": "🚪",
+      "descripcion": "Cómo es la carrocería, qué herramientas se usan y cómo se desmontan, se montan y se ajustan paragolpes, puertas, capós, guarnecidos y lunas.",
+      "horas": 27,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "El vehículo y su carrocería"
+            },
+            {
+              "t": "Herramientas y seguridad en el taller de carrocería"
+            },
+            {
+              "t": "Tornillos, grapas y otras uniones de la carrocería"
+            },
+            {
+              "t": "Puertas, capós, portones y aletas"
+            },
+            {
+              "t": "Paragolpes"
+            },
+            {
+              "t": "Guarnecidos y airbag"
+            },
+            {
+              "t": "Lunas"
+            },
+            {
+              "t": "La electricidad al desmontar"
+            },
+            {
+              "t": "Desmontar piezas mecánicas"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fpb-preparacion",
+      "nivel": "basico",
+      "titulo": "Preparar la carrocería para pintar",
+      "icono": "🎨",
+      "descripcion": "La corrosión y cómo se protege la carrocería, lijado, masillas, aparejos y enmascarado, con seguridad y gestión de residuos.",
+      "horas": 24,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "La corrosión y la protección de la carrocería"
+            },
+            {
+              "t": "Seguridad, salud y residuos en el taller de pintura"
+            },
+            {
+              "t": "Abrasivos y lijado"
+            },
+            {
+              "t": "Masillas"
+            },
+            {
+              "t": "Imprimaciones y aparejos"
+            },
+            {
+              "t": "Enmascarado"
+            },
+            {
+              "t": "El secado"
+            },
+            {
+              "t": "Reparación rápida"
             }
           ]
         }
@@ -2172,7 +2298,7 @@
     {
       "id": "mv-circuitos",
       "nivel": "medio",
-      "titulo": "Circuitos eléctricos y redes del vehículo",
+      "titulo": "Cables, luces y redes",
       "icono": "🔌",
       "descripcion": "Cableado y esquemas, distribución de la energía, alumbrado y señalización, cuadro de instrumentos, sistemas de confort, redes multiplexadas y autodiagnosis.",
       "horas": 30,
@@ -2317,131 +2443,273 @@
       ]
     },
     {
-      "id": "mv-diagnosis",
+      "id": "mv-amovibles",
       "nivel": "medio",
-      "titulo": "Medir para diagnosticar: polímetro y osciloscopio",
-      "icono": "📈",
-      "descripcion": "Cómo usar el polímetro y el osciloscopio con método para comprobar sensores, actuadores, encendido, arranque y red CAN, con las capturas de los simuladores.",
-      "horas": 51,
+      "titulo": "Elementos amovibles",
+      "icono": "🚪",
+      "descripcion": "La carrocería y su documentación, uniones desmontables, puertas, capós, paragolpes, guarnecidos, lunas y elementos de seguridad, con su desmontaje, ajuste y comprobación.",
+      "horas": 33,
       "estado": "elaboracion",
       "bloques": [
         {
           "nombre": "",
           "temas": [
             {
-              "t": "Señales eléctricas del automóvil"
+              "t": "Tipos de carrocería e identificación del vehículo"
             },
             {
-              "t": "El polímetro"
+              "t": "Documentación técnica, valoración y tiempos"
             },
             {
-              "t": "Diagnosis de circuitos con el polímetro"
+              "t": "Uniones desmontables de la carrocería"
             },
             {
-              "t": "El osciloscopio"
+              "t": "Puertas, capós, portones y aletas"
             },
             {
-              "t": "Método de diagnosis de un componente"
+              "t": "Paragolpes con sensores"
             },
             {
-              "t": "Sensores de posición y velocidad"
+              "t": "Guarnecidos y salpicaderos con airbag"
             },
             {
-              "t": "Sensores de posición del acelerador y de la mariposa"
+              "t": "Lunas pegadas y calzadas"
             },
             {
-              "t": "Sensores de aire y de presión"
+              "t": "La electricidad en la reparación de carrocería"
             },
             {
-              "t": "Sensores de temperatura, picado y corriente"
+              "t": "Desmontaje de órganos mecánicos"
             },
             {
-              "t": "Sondas lambda"
+              "t": "Grupo motopropulsor y batería de tracción"
             },
             {
-              "t": "Inyectores"
-            },
-            {
-              "t": "Encendido"
-            },
-            {
-              "t": "Electroválvulas, motores y calentadores"
-            },
-            {
-              "t": "Arranque, carga e inversor"
-            },
-            {
-              "t": "Redes y seguridad de alta tensión"
-            },
-            {
-              "t": "Averías de los sensores"
-            },
-            {
-              "t": "Averías de los actuadores, la alimentación y las redes"
+              "t": "Equipos y herramientas del taller de carrocería"
             }
           ]
         }
       ]
     },
     {
-      "id": "mv-hidraulica",
+      "id": "mv-fijos",
       "nivel": "medio",
-      "titulo": "Hidráulica y neumática: de la válvula al PLC",
-      "icono": "💨",
-      "descripcion": "Neumática, electroneumática e hidráulica con esquemas normalizados, cálculos, PLC y mantenimiento, con ejercicios resueltos.",
-      "horas": 48,
+      "titulo": "Sustitución de elementos fijos",
+      "icono": "🔥",
+      "descripcion": "Cuándo y cómo se sustituye un elemento soldado o pegado: corte, preparación, soldadura por puntos y MIG/MAG, remaches, adhesivos estructurales y protección final.",
+      "horas": 27,
       "estado": "elaboracion",
       "bloques": [
         {
           "nombre": "",
           "temas": [
             {
-              "t": "Fluidos que trabajan"
+              "t": "Cómo se fabrica hoy la carrocería"
             },
             {
-              "t": "Física de los fluidos sin miedo"
+              "t": "Documentación del fabricante y zonas de corte"
             },
             {
-              "t": "Símbolos, numeración y esquemas"
+              "t": "Uniones de fábrica"
             },
             {
-              "t": "Producción y tratamiento del aire comprimido"
+              "t": "Desmontaje de uniones fijas"
             },
             {
-              "t": "Actuadores neumáticos"
+              "t": "Soldadura por puntos de resistencia en aceros de alta resistencia"
             },
             {
-              "t": "Válvulas distribuidoras, una a una"
+              "t": "MIG/MAG y soldobrazing en carrocería"
             },
             {
-              "t": "Válvulas de bloqueo, caudal y presión"
+              "t": "Uniones remachadas y pegadas en reparación"
             },
             {
-              "t": "Circuitos neumáticos"
+              "t": "Sustitución parcial y total: procedimiento completo"
             },
             {
-              "t": "Electroneumática"
+              "t": "Seguridad: humos, polvo de aluminio y EPI"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mv-chapa",
+      "nivel": "medio",
+      "titulo": "Reparación de chapa y plásticos",
+      "icono": "🔨",
+      "descripcion": "Diagnóstico del daño, conformado de chapa de acero y aluminio, desabollado sin pintura y reparación de plásticos.",
+      "horas": 27,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "El proceso de reparación en el taller de carrocería"
             },
             {
-              "t": "El grupo hidráulico"
+              "t": "Análisis del daño: reparar o sustituir"
             },
             {
-              "t": "Actuadores y válvulas hidráulicas"
+              "t": "Materiales de la carrocería y su identificación"
             },
             {
-              "t": "Circuitos hidráulicos y electrohidráulica"
+              "t": "Reparación de chapa de acero"
             },
             {
-              "t": "Fórmulas aplicadas"
+              "t": "Reparación de aluminio"
             },
             {
-              "t": "Programación de PLC aplicada a la neumática y la hidráulica"
+              "t": "Plásticos: familias, códigos y propiedades"
             },
             {
-              "t": "Mantenimiento, diagnosis y seguridad"
+              "t": "Reparación de termoplásticos: soldadura y grapado"
             },
             {
-              "t": "Anexo. Cuaderno de ejercicios resueltos"
+              "t": "Reparación de termoestables y composites"
+            },
+            {
+              "t": "Materiales de relleno y conformado"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mv-estructura",
+      "nivel": "medio",
+      "titulo": "Estructura del vehículo: daños y bancada",
+      "icono": "📐",
+      "descripcion": "Cómo está hecha la estructura, cómo se reparte la energía de un choque, la medición en bancada y el estirado y la sustitución de elementos estructurales.",
+      "horas": 27,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Cómo se concibe y fabrica la estructura"
+            },
+            {
+              "t": "Seguridad pasiva y deformación programada"
+            },
+            {
+              "t": "Metrología de carrocerías"
+            },
+            {
+              "t": "Fuerzas del impacto y propagación del golpe"
+            },
+            {
+              "t": "Diagnóstico de daños estructurales"
+            },
+            {
+              "t": "Equipos de enderezado: bancadas y sistemas universales"
+            },
+            {
+              "t": "Planificación de tiros y contratiros"
+            },
+            {
+              "t": "Reparación en bancada: qué se puede enderezar y qué no"
+            },
+            {
+              "t": "Reparación estructural en híbridos y eléctricos y comprobación final"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mv-preparacion",
+      "nivel": "medio",
+      "titulo": "Preparar antes de pintar",
+      "icono": "🧴",
+      "descripcion": "Corrosión y protección, lijado, masillas, imprimaciones y aparejos, enmascarado, equipos y seguridad en el área de preparación.",
+      "horas": 27,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "La corrosión: cómo se produce y qué la acelera"
+            },
+            {
+              "t": "Protección de fábrica: cataforesis, galvanizado, ceras y selladores"
+            },
+            {
+              "t": "Abrasivos y lijado con aspiración"
+            },
+            {
+              "t": "Masillas y rellenos"
+            },
+            {
+              "t": "Imprimaciones y aparejos: 2K, al agua y de curado UV"
+            },
+            {
+              "t": "Enmascarado"
+            },
+            {
+              "t": "Secado: cabina, infrarrojos y UV"
+            },
+            {
+              "t": "Reparación rápida (SMART repair)"
+            },
+            {
+              "t": "Seguridad, higiene y medio ambiente: disolventes, protección respiratoria y residuos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mv-pintura",
+      "nivel": "medio",
+      "titulo": "Pintura del automóvil: color y acabado",
+      "icono": "🎨",
+      "descripcion": "Pinturas y sistemas de acabado, colorimetría y ajuste del color, aplicación con pistola, secado, defectos y su corrección, y pulido.",
+      "horas": 36,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "La pintura: composición y familias"
+            },
+            {
+              "t": "Sistemas de pintado actuales: bicapa al agua, tricapa y mates"
+            },
+            {
+              "t": "Equipos: pistolas, cabinas y mezcladoras"
+            },
+            {
+              "t": "Colorimetría y búsqueda del color con espectrofotómetro"
+            },
+            {
+              "t": "Preparación de mezclas y ajuste del color"
+            },
+            {
+              "t": "Técnicas de aplicación y difuminado"
+            },
+            {
+              "t": "Pintado de plásticos"
+            },
+            {
+              "t": "Defectos de pintura: causas y corrección"
+            },
+            {
+              "t": "Pulido, acabado y protecciones"
+            },
+            {
+              "t": "Personalización: aerografía y vinilado"
+            },
+            {
+              "t": "Pintura y sensores: espesores máximos delante de los radares"
+            },
+            {
+              "t": "Seguridad, higiene y medio ambiente en el taller de pintura"
             }
           ]
         }
@@ -2592,9 +2860,107 @@
       ]
     },
     {
+      "id": "mvs-amovibles",
+      "nivel": "superior",
+      "titulo": "Elementos amovibles y fijos: reparación avanzada",
+      "icono": "🚪",
+      "descripcion": "Nivel avanzado sobre los cursos de amovibles y elementos fijos: recepción del siniestro, valoración, parámetros de unión, control de calidad y documentación.",
+      "horas": 33,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Recepción del vehículo siniestrado y plan de reparación"
+            },
+            {
+              "t": "Valoración: tiempos, baremos y presupuesto"
+            },
+            {
+              "t": "Materiales de la carrocería actual: cómo condicionan la reparación"
+            },
+            {
+              "t": "Ajuste de piezas amovibles: holguras, enrasados y verificación"
+            },
+            {
+              "t": "Plásticos: identificación, reparación y zonas de sensores"
+            },
+            {
+              "t": "Lunas pegadas: adhesivos, tiempos de seguridad y cámaras"
+            },
+            {
+              "t": "Soldadura por puntos de resistencia: parámetros y ensayos"
+            },
+            {
+              "t": "Soldadura MIG/MAG, soldobrazing y aluminio: parámetros y defectos"
+            },
+            {
+              "t": "Remachado y pegado estructural en reparación"
+            },
+            {
+              "t": "Protección anticorrosiva tras la reparación"
+            },
+            {
+              "t": "Control de calidad y documentación de la reparación"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mvs-superficies",
+      "nivel": "superior",
+      "titulo": "Tratamiento y recubrimiento de superficies",
+      "icono": "🎨",
+      "descripcion": "Nivel avanzado sobre los cursos de preparación y pintura: diagnóstico del acabado, valoración, cálculo de materiales y tiempos, color, defectos y calidad.",
+      "horas": 33,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Diagnóstico del acabado: espesores, daños y reparaciones anteriores"
+            },
+            {
+              "t": "Valoración de pintura: baremos, materiales y presupuesto"
+            },
+            {
+              "t": "Seguridad, COV y residuos en el área de pintura"
+            },
+            {
+              "t": "Preparación avanzada: lijado, masillas y plásticos"
+            },
+            {
+              "t": "Imprimaciones y aparejos"
+            },
+            {
+              "t": "Cabina de pintura y secado"
+            },
+            {
+              "t": "Colorimetría: identificar y ajustar el color"
+            },
+            {
+              "t": "Aplicación: pistolas, reglajes y técnica"
+            },
+            {
+              "t": "Difuminado y reparación de pequeños daños"
+            },
+            {
+              "t": "Defectos de pintura: causas y reparación"
+            },
+            {
+              "t": "Control de calidad y entrega del trabajo de pintura"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "alta-tension",
       "nivel": "elite",
-      "titulo": "Vehículos híbridos y eléctricos: alta tensión",
+      "titulo": "Vehículos híbridos y eléctricos 1: alta tensión",
       "icono": "⚡",
       "descripcion": "Cómo funcionan los vehículos electrificados y cómo se trabaja con seguridad en su sistema de alta tensión: batería, motores eléctricos, electrónica de potencia, carga y climatización.",
       "url": "https://aula.tallerelite.org/course/view.php?id=2",
@@ -2648,6 +3014,137 @@
       ]
     },
     {
+      "id": "alta-tension-2",
+      "nivel": "elite",
+      "titulo": "Vehículos híbridos y eléctricos 2: diagnosis",
+      "icono": "🔋",
+      "descripcion": "Segunda parte de alta tensión: cómo se diagnostica con seguridad un vehículo híbrido o eléctrico, de la batería y el inversor a la carga, la gestión térmica y los frenos, con casos prácticos.",
+      "horas": 48,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Prevención de riesgos y seguridad antes de diagnosticar"
+            },
+            {
+              "t": "Aparatos de medida"
+            },
+            {
+              "t": "Método de diagnosis y lectura de esquemas"
+            },
+            {
+              "t": "Redes de comunicación"
+            },
+            {
+              "t": "Circuito de seguridad de alta tensión"
+            },
+            {
+              "t": "Batería de alta tensión: diagnosis"
+            },
+            {
+              "t": "Batería de alta tensión: reparación"
+            },
+            {
+              "t": "Máquina eléctrica y transmisión"
+            },
+            {
+              "t": "Inversor, convertidor CC/CC y 12 V"
+            },
+            {
+              "t": "Sistemas de carga"
+            },
+            {
+              "t": "Híbridos y 48 V"
+            },
+            {
+              "t": "El motor térmico en el híbrido"
+            },
+            {
+              "t": "Gestión térmica y climatización"
+            },
+            {
+              "t": "Sistema de frenado"
+            },
+            {
+              "t": "Diagnosis por síntoma"
+            },
+            {
+              "t": "Casos prácticos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mv-diagnosis",
+      "nivel": "elite",
+      "titulo": "Diagnosis con polímetro y osciloscopio",
+      "icono": "📈",
+      "descripcion": "Cómo usar el polímetro y el osciloscopio con método para comprobar sensores, actuadores, encendido, arranque y red CAN, con las capturas de los simuladores.",
+      "horas": 51,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Señales eléctricas del automóvil"
+            },
+            {
+              "t": "El polímetro"
+            },
+            {
+              "t": "Diagnosis de circuitos con el polímetro"
+            },
+            {
+              "t": "El osciloscopio"
+            },
+            {
+              "t": "Método de diagnosis de un componente"
+            },
+            {
+              "t": "Sensores de posición y velocidad"
+            },
+            {
+              "t": "Sensores de posición del acelerador y de la mariposa"
+            },
+            {
+              "t": "Sensores de aire y de presión"
+            },
+            {
+              "t": "Sensores de temperatura, picado y corriente"
+            },
+            {
+              "t": "Sondas lambda"
+            },
+            {
+              "t": "Inyectores"
+            },
+            {
+              "t": "Encendido"
+            },
+            {
+              "t": "Electroválvulas, motores y calentadores"
+            },
+            {
+              "t": "Arranque, carga e inversor"
+            },
+            {
+              "t": "Redes y seguridad de alta tensión"
+            },
+            {
+              "t": "Averías de los sensores"
+            },
+            {
+              "t": "Averías de los actuadores, la alimentación y las redes"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "adas",
       "nivel": "elite",
       "titulo": "Sistemas ADAS de ayuda a la conducción",
@@ -2692,6 +3189,70 @@
             },
             {
               "t": "Epílogo: lo que viene"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mv-hidraulica",
+      "nivel": "elite",
+      "titulo": "Hidráulica y neumática: de la válvula al PLC",
+      "icono": "💨",
+      "descripcion": "Neumática, electroneumática e hidráulica con esquemas normalizados, cálculos, PLC y mantenimiento, con ejercicios resueltos.",
+      "horas": 48,
+      "estado": "elaboracion",
+      "bloques": [
+        {
+          "nombre": "",
+          "temas": [
+            {
+              "t": "Fluidos que trabajan"
+            },
+            {
+              "t": "Física de los fluidos sin miedo"
+            },
+            {
+              "t": "Símbolos, numeración y esquemas"
+            },
+            {
+              "t": "Producción y tratamiento del aire comprimido"
+            },
+            {
+              "t": "Actuadores neumáticos"
+            },
+            {
+              "t": "Válvulas distribuidoras, una a una"
+            },
+            {
+              "t": "Válvulas de bloqueo, caudal y presión"
+            },
+            {
+              "t": "Circuitos neumáticos"
+            },
+            {
+              "t": "Electroneumática"
+            },
+            {
+              "t": "El grupo hidráulico"
+            },
+            {
+              "t": "Actuadores y válvulas hidráulicas"
+            },
+            {
+              "t": "Circuitos hidráulicos y electrohidráulica"
+            },
+            {
+              "t": "Fórmulas aplicadas"
+            },
+            {
+              "t": "Programación de PLC aplicada a la neumática y la hidráulica"
+            },
+            {
+              "t": "Mantenimiento, diagnosis y seguridad"
+            },
+            {
+              "t": "Anexo. Cuaderno de ejercicios resueltos"
             }
           ]
         }
@@ -2770,7 +3331,7 @@
       "id": "elite",
       "titulo": "Nivel Élite",
       "icono": "🏆",
-      "descripcion": "Especialización en la tecnología que más exige hoy al taller: vehículos de alta tensión y sistemas ADAS."
+      "descripcion": "Especialización en la tecnología que más exige hoy al taller: alta tensión, diagnosis con polímetro y osciloscopio, ADAS e hidráulica y neumática."
     }
   ]
 }
