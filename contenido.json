@@ -62,7 +62,7 @@
     {
       "id": "electricidad",
       "menu": "Electricidad",
-      "titulo": "Electricidad",
+      "titulo": "Simuladores de electricidad",
       "icono": "⚡",
       "seo_titulo": "Electricidad del automóvil: polímetro y circuitos",
       "resumen": "Electricidad del automóvil con dos aparatos completos: el polímetro (escalas, bornes, circuitos y averías) y el osciloscopio (señales de sensores y actuadores). Con ley de Ohm y circuitos explicados.",
@@ -138,8 +138,8 @@
     },
     {
       "id": "adas",
-      "menu": "ADAS",
-      "titulo": "Sistemas ADAS 3D",
+      "menu": "ADAS 3D",
+      "titulo": "Simuladores ADAS 3D",
       "icono": "📡",
       "seo_titulo": "Sistemas ADAS y su calibración",
       "resumen": "Sistemas avanzados de ayuda a la conducción: cámaras, radares y sensores, cómo funcionan y cómo se calibran en el taller.",

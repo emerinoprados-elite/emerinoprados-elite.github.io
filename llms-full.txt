@@ -275,7 +275,7 @@ Ejemplo: Si el cilindro marca 7,5 mm, el tambor 23 y coincide la raya 4 del noni
 
 **¿Por qué influye la temperatura al medir milésimas?** Porque el acero se dilata unos 0,011 mm por metro y grado. En medidas de milésimas, la pieza y el micrómetro deben estar a la misma temperatura y no se debe sujetar el micrómetro mucho rato con la mano por el arco.
 
-## Electricidad
+## Simuladores de electricidad
 
 Electricidad explicada para entenderla y practicarla con los dos aparatos del taller: el polímetro completo, desde aprender a usarlo hasta medir circuitos y localizar averías, y el osciloscopio, para ver y diagnosticar las señales de sensores y actuadores. Además, ley de Ohm, circuitos en serie y en paralelo y electricidad del automóvil.
 

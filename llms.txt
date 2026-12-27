@@ -38,11 +38,11 @@ Calibre (pie de rey) y micrómetros centesimal y milesimal: cada uno con su expl
 - [Micrómetro centesimal (0,01 mm)](https://tallerelite.org/instrumentos/micrometro-centesimal.html): Simulador de micrómetro de exteriores de 0 a 25 mm con apreciación de 0,01 mm. Gira el tambor, aprende a leer cilindro y tambor y comprueba tu lectura. Vídeo: https://www.youtube.com/watch?v=Mvob1TLmi-Y
 - [Micrómetro milesimal (0,001 mm)](https://tallerelite.org/instrumentos/micrometro-milesimal.html): Simulador de micrómetro de 0,001 mm con nonio. Aprende a leer cilindro, tambor y nonio hasta la micra y ponte a prueba con piezas al azar. Vídeo: https://www.youtube.com/watch?v=Mvob1TLmi-Y
 
-## Electricidad
+## Simuladores de electricidad
 
 Electricidad del automóvil con dos aparatos completos: el polímetro (escalas, bornes, circuitos y averías) y el osciloscopio (señales de sensores y actuadores). Con ley de Ohm y circuitos explicados.
 
-- [Electricidad: ver todo](https://tallerelite.org/electricidad/)
+- [Simuladores de electricidad: ver todo](https://tallerelite.org/electricidad/)
 - [Polímetro (multímetro)](https://tallerelite.org/instrumentos/polimetro.html): Simulador de polímetro: elige escala y bornes, mide tensión, intensidad y resistencia en circuitos del automóvil y localiza averías eléctricas.
 - [Osciloscopio](https://tallerelite.org/instrumentos/osciloscopio.html): Simulador de osciloscopio: ajusta base de tiempos, escala de tensión y disparo, mide con cursores y diagnostica señales de sensores y actuadores del automóvil.
 
@@ -98,7 +98,7 @@ Alineación de la dirección como en el taller: convergencia, caída, avance y s
 
 ## Próximamente
 
-Sistemas ADAS 3D: en preparación, con sus vídeos.
+Simuladores ADAS 3D: en preparación, con sus vídeos.
 
 ## Opcional
 
