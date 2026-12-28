@@ -1,7 +1,7 @@
 {
  "index.html": {
-  "hash": "e2bf28115f08",
-  "fecha": "2026-12-27"
+  "hash": "b58321eeb815",
+  "fecha": "2026-12-28"
  },
  "cursos/index.html": {
   "hash": "f0ae9c26f3a1",
@@ -12,20 +12,20 @@
   "fecha": "2026-12-27"
  },
  "averias/verificaciones-motor/index.html": {
-  "hash": "ca7874043066",
-  "fecha": "2026-12-27"
+  "hash": "28e68abe6f90",
+  "fecha": "2026-12-28"
  },
  "instrumentos/index.html": {
-  "hash": "4629084c3b3b",
-  "fecha": "2026-12-27"
+  "hash": "4dba2fa927db",
+  "fecha": "2026-12-28"
  },
  "electricidad/index.html": {
-  "hash": "ef77eda39038",
-  "fecha": "2026-12-27"
+  "hash": "e29989024803",
+  "fecha": "2026-12-28"
  },
  "neumatica-hidraulica-plc/index.html": {
-  "hash": "b15e894524a0",
-  "fecha": "2026-12-27"
+  "hash": "2932bb4e3ca5",
+  "fecha": "2026-12-28"
  },
  "mecanica/index.html": {
   "hash": "7573d7960609",
@@ -44,8 +44,8 @@
   "fecha": "2026-12-27"
  },
  "videos/index.html": {
-  "hash": "898e7b5f8c5c",
-  "fecha": "2026-12-27"
+  "hash": "f3b510bb47d2",
+  "fecha": "2026-12-28"
  },
  "contacto/index.html": {
   "hash": "b76f3869b42d",
@@ -68,44 +68,44 @@
   "fecha": "2026-12-27"
  },
  "instrumentos/micrometro-centesimal.html": {
-  "hash": "e96d1338a22f",
-  "fecha": "2026-12-27"
+  "hash": "c7ff8eb9a8a8",
+  "fecha": "2026-12-28"
  },
  "instrumentos/micrometro-milesimal.html": {
-  "hash": "334c4f30d76f",
-  "fecha": "2026-12-27"
+  "hash": "150a803ab22c",
+  "fecha": "2026-12-28"
  },
  "instrumentos/culata.html": {
-  "hash": "f6c7995767a3",
-  "fecha": "2026-12-27"
+  "hash": "8c02c5284721",
+  "fecha": "2026-12-28"
  },
  "instrumentos/arbol-levas.html": {
-  "hash": "36408c1fa8e4",
-  "fecha": "2026-12-27"
+  "hash": "e34d36d5bba6",
+  "fecha": "2026-12-28"
  },
  "instrumentos/reloj-comparador.html": {
-  "hash": "b2b8d5540ee4",
-  "fecha": "2026-12-27"
+  "hash": "578272a59c39",
+  "fecha": "2026-12-28"
  },
  "instrumentos/pistones-bielas.html": {
-  "hash": "12a8e5c15be6",
-  "fecha": "2026-12-27"
+  "hash": "149d2c0d5686",
+  "fecha": "2026-12-28"
  },
  "instrumentos/ciguenal.html": {
-  "hash": "47aef18b7fb4",
-  "fecha": "2026-12-27"
+  "hash": "e2d426a7c4ed",
+  "fecha": "2026-12-28"
  },
  "instrumentos/casquillos-axiales.html": {
-  "hash": "40b7f4d6c191",
-  "fecha": "2026-12-27"
+  "hash": "0eb01a6e8c81",
+  "fecha": "2026-12-28"
  },
  "instrumentos/polimetro.html": {
-  "hash": "d22759b8b7aa",
-  "fecha": "2026-12-27"
+  "hash": "8d1f4b979364",
+  "fecha": "2026-12-28"
  },
  "instrumentos/osciloscopio.html": {
-  "hash": "8293de034a41",
-  "fecha": "2026-12-27"
+  "hash": "6f4578ebb45a",
+  "fecha": "2026-12-28"
  },
  "taller-motor/index.html": {
   "hash": "280199422346",
@@ -204,15 +204,15 @@
   "fecha": "2026-12-27"
  },
  "neumatica-hidraulica-plc/neumatica.html": {
-  "hash": "534fd4d8ab0e",
-  "fecha": "2026-12-27"
+  "hash": "438baf42486d",
+  "fecha": "2026-12-28"
  },
  "neumatica-hidraulica-plc/hidraulica.html": {
-  "hash": "7627cf2efa63",
-  "fecha": "2026-12-27"
+  "hash": "e425c46a27b2",
+  "fecha": "2026-12-28"
  },
  "neumatica-hidraulica-plc/plc.html": {
-  "hash": "3f5db459139f",
-  "fecha": "2026-12-27"
+  "hash": "e758a7d6a31e",
+  "fecha": "2026-12-28"
  }
 }

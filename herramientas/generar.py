@@ -35,9 +35,80 @@ e = lambda t: html.escape(str(t), quote=True)
 ICONO_YT = '<svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>'
 
 
+# ---------- estrenos: el simulador se abre en la app el día de su vídeo tutorial ----------
+# Las fechas son las de la app (ESTRENO en taller-servidor/servidor.py, 16:00 UTC = 17:00 en España). En Atenea se leen de
+# allí y se copian en herramientas/estrenos.json, que es lo que se usa si se genera la web en otro sitio.
+# Mientras no llega la fecha, la tarjeta dice «📅 Se abre el …» y no cuenta como disponible; assets/estreno.js lo cambia
+# solo en el navegador a su hora, aunque no se vuelva a generar la web (Eduardo, 28-12: «al igual que en los de polímetro
+# y osciloscopio se abren cuando salga el tutorial en YouTube y pones la fecha de publicación del tutorial»).
+SERVIDOR_APP = Path("/srv/proyectos/taller-servidor/servidor.py")
+MESES = ("enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre")
+SIN_FECHA = 2099   # en la app, año 2099 = «Disponible próximamente» (sin fecha)
+
+
+def cargar_estrenos():
+    f = HERR / "estrenos.json"
+    if SERVIDOR_APP.exists():
+        s = SERVIDOR_APP.read_text(encoding="utf-8")
+        bloque = s[s.index("ESTRENO = {"):s.index("SIN_FECHA =")]
+        fe = {sid: f"{a}-{int(m):02d}-{int(d):02d}T16:00:00Z"
+              for sid, a, m, d in re.findall(r'"(instrumentos/[a-z0-9-]+)": _utc\((\d{4}), (\d+), (\d+)\)', bloque)}
+        texto = json.dumps(dict(sorted(fe.items())), indent=1, ensure_ascii=False) + "\n"
+        if not f.exists() or f.read_text(encoding="utf-8") != texto:
+            f.write_text(texto, encoding="utf-8")
+    return json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
+
+
+ESTRENOS = cargar_estrenos()
+# WEB_AHORA=2027-03-01T00:00:00Z simula otra hora (pruebas)
+AHORA = datetime.datetime.fromisoformat(__import__("os").environ.get("WEB_AHORA", "").replace("Z", "+00:00") or datetime.datetime.now(datetime.timezone.utc).isoformat())
+
+
+def estreno(i):
+    """Fecha de estreno en la app (datetime UTC) si tiene fecha; None si no tiene o es «sin fecha»."""
+    m = re.match(r"https://app\.tallerelite\.org/sim/([^?#]+)", i.get("app", ""))
+    iso = ESTRENOS.get(m.group(1)) if m else None
+    if not iso:
+        return None
+    f = datetime.datetime.fromisoformat(iso.replace("Z", "+00:00"))
+    return f if f.year < SIN_FECHA else None
+
+
+def sin_estrenar(i):
+    """Fecha de estreno si aún no ha llegado (a la hora de generar); si no, None."""
+    f = estreno(i)
+    return f if f and AHORA < f else None
+
+
+def prox(i):
+    """«Próximamente» sin fecha: el de contenido.json, salvo que la app ya le haya puesto fecha (entonces manda la fecha)."""
+    return bool(i.get("proximamente")) and not estreno(i)
+
+
+def dia(f):
+    return f"{f.day} de {MESES[f.month - 1]}"
+
+
+def iso(f):
+    return f.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def hasta_estreno(f, ahora, luego):
+    """Texto que se ve hasta la fecha; a su hora, assets/estreno.js pone el de «luego» (HTML; vacío = desaparece)."""
+    return f'<span class="estreno" data-abre="{iso(f)}" data-luego="{e(luego)}">{ahora}</span>'
+
+
+def texto_estreno(f):
+    return f"📅 Se abre el {dia(f)} a las 17:00, con su vídeo en YouTube"
+
+
 def disponibles(sec_id):
-    """Los que ya se pueden usar (sin los «próximamente»), para el contador de la portada."""
-    return [i for i in items_de(sec_id) if not i.get("proximamente")]
+    """Los que ya se pueden usar (sin los «próximamente» ni los que aún no se han estrenado), para el contador de la portada."""
+    return [i for i in items_de(sec_id) if not prox(i) and not sin_estrenar(i)]
+
+
+def n_disponibles(n):
+    return f"{n} disponible{'s' if n > 1 else ''}"
 
 
 def items_de(sec_id):
@@ -176,6 +247,8 @@ def pagina(ruta, titulo, desc, cuerpo, actual, grafo, indexar=True, scripts=(), 
     profundo = ruta.count("/")
     r = "../" * profundo
     url = WEB + (ruta[:-len("index.html")] if ruta.endswith("index.html") else ruta)
+    if "data-abre" in cuerpo:   # algún simulador por estrenar: el aviso cambia solo a su hora
+        scripts = tuple(scripts) + ("assets/estreno.js",)
     extra = "".join(f'\n<script src="{r}{s}" defer></script>' for s in scripts)
     if ruta != "index.html" and 'class="migas"' not in cuerpo:   # casita para volver al inicio en todas las páginas
         cuerpo = f'  <nav class="migas" aria-label="Estás en"><a class="casa" href="{r}" target="_top">🏠 Inicio</a></nav>\n' + cuerpo
@@ -234,15 +307,20 @@ def tarjeta(i, r, con_video=False):
     elif con_video and vid:
         video = (f'<div class="video"><iframe loading="lazy" title="Vídeo: {e(i["titulo"])}" '
                  f'src="https://www.youtube-nocookie.com/embed/{vid}" allow="accelerometer; encrypted-media; gyroscope; picture-in-picture; fullscreen" allowfullscreen></iframe></div>')
+    f_est = sin_estrenar(i)   # con fecha: «Se abre el …» hasta su hora (y el vídeo, ese mismo día)
     boton_v = (f'<a class="btn yt" href="{e(i["video"])}" target="_blank" rel="noopener">{ICONO_YT} Ver el vídeo</a>' if i.get("video")
-               else f'<span class="btn" aria-disabled="true" title="El vídeo aún no está publicado">{ICONO_YT} Vídeo próximamente</span>')
-    prox = i.get("proximamente")   # ya tiene ficha, pero en la app se abre con su vídeo: hasta entonces «Me interesa» en la app
+               else f'<span class="btn" aria-disabled="true" title="El vídeo aún no está publicado">{ICONO_YT} '
+                    + (hasta_estreno(f_est, f"Vídeo el {dia(f_est)}", "Vídeo próximamente") if f_est else "Vídeo próximamente") + '</span>')
+    prox_ = prox(i)   # ya tiene ficha, pero en la app se abre con su vídeo y aún no tiene fecha: hasta entonces «Me interesa» en la app
     medida = i["archivo"].startswith("instrumentos/") and i.get("app")
+    boton = BOTON_PROX if prox_ else (BOTON_APP_MEDIDA if medida else (BOTON_APP if i.get("app") else e(i.get("boton", "Abrir"))))
+    if f_est:
+        boton = hasta_estreno(f_est, texto_estreno(f_est), boton)
     return f'''<article class="tarjeta">
   <h3><span class="em" aria-hidden="true">{i.get("icono", "🔧")}</span><a href="{r}{i["archivo"]}">{e(i["titulo"])}</a></h3>
-  <div class="etiquetas"><span>{e(s["menu"])}</span><span>{NIVELES.get(i.get("nivel"), "")}</span>{"<span>Con reto</span>" if i.get("reto") else ""}{"<span>⏳ Próximamente</span>" if prox else ""}</div>
+  <div class="etiquetas"><span>{e(s["menu"])}</span><span>{NIVELES.get(i.get("nivel"), "")}</span>{"<span>Con reto</span>" if i.get("reto") else ""}{"<span>⏳ Próximamente</span>" if prox_ else ""}{hasta_estreno(f_est, f"📅 {dia(f_est)}", "") if f_est else ""}</div>
   <p>{e(i["descripcion"])}</p>{video}
-  <div class="botones"><a class="btn prim" href="{abrir}">{BOTON_PROX if prox else (BOTON_APP_MEDIDA if medida else (BOTON_APP if i.get("app") else e(i.get("boton", "Abrir"))))}</a>{boton_v}</div>
+  <div class="botones"><a class="btn prim" href="{abrir}">{boton}</a>{boton_v}</div>
 </article>'''
 
 
@@ -297,7 +375,7 @@ def lista_items(items):
 
 def portada():
     def tarjeta_sec(s):
-        if s.get("grupos") and disponibles(s["id"]):   # sección con carpetas (Diagnosis): sus carpetas como enlaces; otra carpeta = otro grupo
+        if s.get("grupos") and items_de(s["id"]):   # sección con carpetas (Diagnosis): sus carpetas como enlaces; otra carpeta = otro grupo
             pildoras = "".join(f'<a href="{url_carpeta(s, g)}">{g.get("icono", "📁")} {e(g["titulo"])} · {len(items_carpeta(g))} simuladores</a>'
                                for g in s["grupos"] if g.get("carpeta") and items_carpeta(g))
             return f'''<div class="tarjeta sec con-carpetas">
@@ -305,10 +383,15 @@ def portada():
   <p>{e(s["resumen"])}</p>
   <nav class="carpetas-sec" aria-label="Apartados de {e(s["titulo"].lower())}">{pildoras}</nav>
 </div>'''
+        n = len(disponibles(s["id"]))
+        abren = sorted(f for f in (sin_estrenar(i) for i in items_de(s["id"])) if f)
+        texto = "🛠️ En proceso" if s["id"] == "cursos" else n_disponibles(n) if n else (f"📅 Próximamente: {dia(abren[0])}" if abren else "Próximamente")
+        # con simuladores por estrenar, assets/estreno.js suma cada uno a su hora
+        cuenta = f' data-cuenta="{n}" data-abren="{e(json.dumps([iso(f) for f in abren]))}"' if abren and s["id"] != "cursos" else ""
         return f'''<a class="tarjeta sec" href="{s["id"]}/">
   <h3><span class="em" aria-hidden="true">{s["icono"]}</span>{e(s["titulo"])}</h3>
   <p>{e(s["resumen"])}</p>
-  <span class="estado{" listo" if disponibles(s["id"]) else ""}">{"🛠️ En proceso" if s["id"] == "cursos" else (f"{len(disponibles(s['id']))} disponible{'s' if len(disponibles(s['id'])) > 1 else ''}") if disponibles(s["id"]) else "Próximamente"}</span>
+  <span class="estado{" listo" if n else ""}"{cuenta}>{texto}</span>
 </a>'''
     # Autoaprendizaje arriba, a todo el ancho; debajo dos filas de 4: aprende y practica, y simuladores 3D (contenido.json → secciones[].fila)
     filas = [("principal", ""), ("aprende", "Aprende y practica"), ("3d", "Simuladores 3D")]
@@ -767,6 +850,22 @@ def guia_app(i):
     <div class="botones"><a class="btn prim" href="../{i["archivo"]}">{e(i.get("boton", "Abrir"))}</a> <a class="btn" href="../{i["archivo"]}#guia">📖 Guía completa</a></div>
   </section>'''
 
+def boton_ficha(i, txt):
+    """Botón «Pruébalo en la app» de la ficha: hasta el estreno, «📅 Se abre el …» (y a su hora, otra vez el de siempre)."""
+    m = re.search(r'(<section class="traslado">.*?<a class="btn prim" href="https://app\.tallerelite\.org/[^"]*">)(.*?)(</a>(?:<script src="\.\./assets/estreno\.js" defer></script>)?)', txt, flags=re.S)
+    if not m:
+        return txt
+    dentro = m.group(2)
+    previo = re.match(r'<span class="estreno" data-abre="[^"]*" data-luego="([^"]*)">.*</span>$', dentro, flags=re.S)
+    normal = html.unescape(previo.group(1)) if previo else dentro
+    if estreno(i) and i.get("proximamente") and "Avísame" in normal:
+        normal = BOTON_APP   # ya tiene fecha: a su hora se abre, no hace falta «Avísame»
+    f = sin_estrenar(i)
+    nuevo = hasta_estreno(f, texto_estreno(f), normal) if f else normal
+    cierre = "</a>" + ('<script src="../assets/estreno.js" defer></script>' if f else "")
+    return txt[:m.start(2)] + nuevo + cierre + txt[m.end(3):]
+
+
 def procesar_herramienta(i):
     fichero = i.get("fichero", i["archivo"])
     ruta = RAIZ / fichero
@@ -803,6 +902,7 @@ def procesar_herramienta(i):
             txt = txt.replace("</body>", guia + "\n</body>", 1)
         else:
             txt = txt.replace("<footer>", guia + "\n<footer>", 1)
+    txt = boton_ficha(i, txt)
     if '<nav class="migas traslado"' in txt:
         # Páginas de aviso (el simulador vive en la app): migas completas arriba y sin repetirlas en la guía
         paso_c = f' › <a href="../{url_carpeta(s, c)}">{e(c["titulo"])}</a>' if c else ""
@@ -919,7 +1019,7 @@ def service_worker():
     paginas = [r[:-len("index.html")] if r.endswith("index.html") else r for r, _, _ in ESCRITOS]
     paginas = ["./" if p == "" else p for p in paginas if not p.startswith("taller-")]   # los talleres 3D viven en la app
     fijos = ["contenido.json", "manifest.webmanifest", "404.html", "assets/estilos.css", "assets/web.js",
-             "assets/emblema.svg", "assets/emblema-200.png", "assets/marca_agua.png",
+             "assets/estreno.js", "assets/emblema.svg", "assets/emblema-200.png", "assets/marca_agua.png",
              "assets/icono-192.png", "assets/icono-512.png", "assets/apple-touch-icon.png"]
     lista = paginas + fijos
     huella = hashlib.sha1()

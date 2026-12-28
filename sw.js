@@ -1,6 +1,6 @@
 /* Service worker: guarda la web para usarla sin conexión.
    VERSION y ARCHIVOS los actualiza herramientas/generar.py: así los móviles descargan lo nuevo. */
-const VERSION = "em-d41fadc1";
+const VERSION = "em-fa738ebe";
 const ARCHIVOS = [
   "./", "cursos/", "averias/", "averias/verificaciones-motor/",
   "instrumentos/", "electricidad/", "neumatica-hidraulica-plc/", "mecanica/",
@@ -10,9 +10,9 @@ const ARCHIVOS = [
   "instrumentos/arbol-levas.html", "instrumentos/reloj-comparador.html", "instrumentos/pistones-bielas.html", "instrumentos/ciguenal.html",
   "instrumentos/casquillos-axiales.html", "instrumentos/polimetro.html", "instrumentos/osciloscopio.html", "neumatica-hidraulica-plc/neumatica.html",
   "neumatica-hidraulica-plc/hidraulica.html", "neumatica-hidraulica-plc/plc.html", "contenido.json", "manifest.webmanifest",
-  "404.html", "assets/estilos.css", "assets/web.js", "assets/emblema.svg",
-  "assets/emblema-200.png", "assets/marca_agua.png", "assets/icono-192.png", "assets/icono-512.png",
-  "assets/apple-touch-icon.png"
+  "404.html", "assets/estilos.css", "assets/web.js", "assets/estreno.js",
+  "assets/emblema.svg", "assets/emblema-200.png", "assets/marca_agua.png", "assets/icono-192.png",
+  "assets/icono-512.png", "assets/apple-touch-icon.png"
 ];
 
 self.addEventListener("install", e => {
